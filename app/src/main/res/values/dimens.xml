@@ -5,6 +5,10 @@
     <dimen name="reg_logo_size">200dp</dimen>
     <dimen name="default_padding">16dp</dimen>
     <dimen name="small_def_padding">8dp</dimen>
-
-
+    <dimen name="line_height">1dp</dimen>
+    <dimen name="line_height_big">4dp</dimen>
+    <dimen name="aut_code_height">47dp</dimen>
+    <dimen name="aut_code_width">36dp</dimen>
+    <dimen name="aut_code_frame_width">192dp</dimen>
+    <dimen name="avatar_background_size">120dp</dimen>
 </resources>

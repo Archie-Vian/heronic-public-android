@@ -1,0 +1,43 @@
+package ru.axas.heronic.base.compose_items.utils
+
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.runtime.*
+import androidx.compose.ui.res.stringResource
+import ru.axas.heronic.base.compose_items.DialogExitOrNo
+import ru.axas.heronic.R
+
+@Composable
+fun BackPressHandler(
+    backPressedDispatcher: OnBackPressedDispatcher? = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher,
+    onBackPressed: () -> Unit
+) {
+    var countRestart by remember{ mutableStateOf(0) }
+    val currentOnBackPressed by rememberUpdatedState(newValue = onBackPressed)
+    val backCallback = remember {
+        object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                currentOnBackPressed()
+            }
+        }
+    }
+    LifeScreen(onResume = {countRestart++})
+    DisposableEffect(key1 = backPressedDispatcher,key2 = countRestart, effect = {
+        backPressedDispatcher?.addCallback(backCallback)
+        onDispose {
+            backCallback.remove()
+        }
+    })
+}
+
+@Composable
+fun BackPressExit() {
+    val exitCheck = remember { mutableStateOf(false) }
+    BackPressHandler { exitCheck.value = true }
+    if (exitCheck.value) DialogExitOrNo(
+        title = stringResource(R.string.text_exit_app)) {
+        exitCheck.value = false
+    }
+}
+

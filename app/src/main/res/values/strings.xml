@@ -12,4 +12,21 @@
     <string name="text_agreement_end">" на обработку персональных данных"</string>
     <string name="placeholder_login">Логин</string>
     <string name="placeholder_password">Пароль</string>
+    <string name="pas_vis_toggle">Переключение видимости пароля</string>
+    <string name="text_exit_app">Хотите выйти из приложения?</string>
+    <string name="button_code_continue">Продолжить</string>
+    <string name="text_title_code">Подтверждение телефона</string>
+    <string name="text_code_from_sms">Введите код из СМС</string>
+    <string name="text_send_code_to">"Отправили код на номер %1$n"</string>
+    <string name="text_send_code_again">"Отправить код повторно "</string>
+    <string name="text_after">"через %1$n"</string>
+    <string name="text_registration_title">Регистрация</string>
+    <string name="text_user_data_title">Укажите ваши данные</string>
+    <string name="text_add_photo">добавить \n фото</string>
+    <string name="placeholder_nickname">Ник</string>
+    <string name="placeholder_first_name">Имя</string>
+    <string name="placeholder_sur_name">Фамилия</string>
+    <string name="placeholder_patronymic">Отчество</string>,
+    <string name="placeholder_tell_about_yourself">Расскажите о себе</string>
+    <string name="placeholder_confirm_password">Подтвердите пароль</string>
 </resources>

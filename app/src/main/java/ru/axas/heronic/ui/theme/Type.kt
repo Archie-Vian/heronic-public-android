@@ -18,11 +18,11 @@ object HeronicTypography {
         titleMedium = TextStyle(
             fontFamily = FontFamily(Font(R.font.roboto_medium)),
             fontSize = 20.sp,
-            fontWeight = FontWeight.W400),
+            fontWeight = FontWeight.W500),
         titleSmall = TextStyle(
             fontFamily = FontFamily(Font(R.font.roboto_medium)),
             fontSize = 16.sp,
-            fontWeight = FontWeight.W500),
+            fontWeight = FontWeight.W600),
         bodyLarge = TextStyle(
             fontFamily = FontFamily(Font(R.font.roboto_regular)),
             fontSize = 16.sp,

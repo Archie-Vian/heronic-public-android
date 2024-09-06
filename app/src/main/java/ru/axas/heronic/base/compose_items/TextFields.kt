@@ -1,28 +1,39 @@
 package ru.axas.heronic.base.compose_items
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.ui.theme.ThemeHeronic
@@ -87,7 +98,8 @@ fun InputTextField(
     disabledContainerColor: Color = ThemeHeronic.colors.primary,
     focusedIndicatorColor: Color = Color.Transparent,
     unfocusedIndicatorColor: Color = Color.Transparent,
-    disabledIndicatorColor: Color = Color.Transparent
+    disabledIndicatorColor: Color = Color.Transparent,
+    keyboardType: KeyboardType = KeyboardType.Text
 ){
     val imeHelp = LocalFocusManager.current
 
@@ -103,7 +115,7 @@ fun InputTextField(
                       },
         keyboardOptions = KeyboardOptions(
             imeAction = ImeAction.Next,
-            keyboardType = KeyboardType.Phone),
+            keyboardType = keyboardType),
         keyboardActions = KeyboardActions(onNext = {
             if (value.text.isNotBlank()) onClickNext()
             imeHelp.clearFocus()
@@ -122,5 +134,75 @@ fun InputTextField(
             disabledIndicatorColor = disabledIndicatorColor
         )
     )
+}
 
+@Composable
+fun PasswordInputTextField(
+    modifier: Modifier = Modifier,
+    value: TextFieldValue,
+    onValueChange:(TextFieldValue) -> Unit,
+    onClickNext: () -> Unit = {},
+    placeholder: String = "",
+    placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant ,
+    unfocusedTextColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    disabledTextColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    focusedTextColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    focusedContainerColor: Color = ThemeHeronic.colors.primary,
+    unfocusedContainerColor: Color = ThemeHeronic.colors.primary,
+    disabledContainerColor: Color = ThemeHeronic.colors.primary,
+    focusedIndicatorColor: Color = Color.Transparent,
+    unfocusedIndicatorColor: Color = Color.Transparent,
+    disabledIndicatorColor: Color = Color.Transparent,
+    keyboardType: KeyboardType = KeyboardType.Password,
+    trailingIconColor: Color = ThemeHeronic.colors.onPrimaryVariant
+){
+    val imeHelp = LocalFocusManager.current
+    var showPassword by remember { mutableStateOf(false) }
+    val passwordVisualTransformation = remember {PasswordVisualTransformation()}
+
+    TextField(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape = RoundedCornerShape(percent = 8)),
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = { if(placeholder.isNotBlank()) Text(
+            color = placeholderColor,
+            text = placeholder)
+        },
+        visualTransformation = if (showPassword){ VisualTransformation.None } else passwordVisualTransformation,
+        trailingIcon = {
+                       Icon(
+                           modifier = Modifier
+                               .clickable { showPassword = !showPassword },
+                           painter = if (showPassword) {
+                               painterResource(R.drawable.ic_visibility_on)
+                           } else{
+                               painterResource(R.drawable.ic_visibility_off)
+                           },
+                           contentDescription = stringResource(R.string.pas_vis_toggle),
+                           tint = trailingIconColor
+                       )
+        },
+        keyboardOptions = KeyboardOptions(
+            imeAction = ImeAction.Next,
+            keyboardType = keyboardType),
+        keyboardActions = KeyboardActions(onNext = {
+            if (value.text.isNotBlank()) onClickNext()
+            imeHelp.clearFocus()
+        }),
+        singleLine = true,
+        textStyle = ThemeHeronic.typography.bodyMedium,
+        colors = TextFieldDefaults.colors(
+            unfocusedTextColor = unfocusedTextColor,
+            disabledTextColor = disabledTextColor,
+            focusedTextColor = focusedTextColor,
+            focusedContainerColor = focusedContainerColor,
+            unfocusedContainerColor = unfocusedContainerColor,
+            disabledContainerColor = disabledContainerColor,
+            focusedIndicatorColor = focusedIndicatorColor,
+            unfocusedIndicatorColor = unfocusedIndicatorColor,
+            disabledIndicatorColor = disabledIndicatorColor
+        )
+    )
 }

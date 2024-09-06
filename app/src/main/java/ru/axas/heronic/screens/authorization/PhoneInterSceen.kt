@@ -1,6 +1,8 @@
-package ru.axas.heronic.screens
+package ru.axas.heronic.screens.authorization
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,23 +17,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.input.key.Key.Companion.Ro
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.AnnotatedClickableTextAgree
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CheckerApp
 import ru.axas.heronic.base.compose_items.InputTextField
+import ru.axas.heronic.base.compose_items.PasswordInputTextField
 import ru.axas.heronic.base.compose_items.PhoneTextField
 import ru.axas.heronic.base.extensions.getFormattedNumberRu
 import ru.axas.heronic.base.extensions.onlyDigit
@@ -49,10 +52,10 @@ fun InterPhoneScreen(
     var isChooseTerms by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
 
-    var phoneValue by remember { mutableStateOf(TextFieldValue(text = phoneSuccessOld))}
+    var phoneValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(text = phoneSuccessOld))}
 
-    var loginValue by remember { mutableStateOf(TextFieldValue()) }
-    var passwordValue by remember { mutableStateOf(TextFieldValue()) }
+    var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
 
     //Отключение кнопки
     val enabled = remember(phoneValue, isChooseTerms) {
@@ -76,6 +79,7 @@ fun InterPhoneScreen(
         }
     }
 
+    val interactionSource = remember{ MutableInteractionSource() }
 
 
     Column(
@@ -159,14 +163,16 @@ fun InterPhoneScreen(
                         InputTextField(
                             value = loginValue,
                             onValueChange = { loginValue = it},
-                            placeholder = stringResource(R.string.placeholder_login)
+                            placeholder = stringResource(R.string.placeholder_login),
+                            keyboardType = KeyboardType.Text
                         )
-                        InputTextField(
+                        PasswordInputTextField(
                             modifier = Modifier
                                 .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                            value = loginValue,
-                            onValueChange = { loginValue = it},
-                            placeholder = stringResource(R.string.placeholder_password)
+                            value = passwordValue,
+                            onValueChange = { passwordValue = it},
+                            placeholder = stringResource(R.string.placeholder_password),
+                            keyboardType = KeyboardType.Password
                         )
                     }
                 }
@@ -192,7 +198,12 @@ fun InterPhoneScreen(
 
                     Text(
                         modifier = Modifier
-                            .padding(start = dimensionResource(R.dimen.small_def_padding) / 2),
+                            .padding(start = dimensionResource(R.dimen.small_def_padding) / 2)
+                            .clickable(
+                                interactionSource = interactionSource,
+                                indication = null,
+                                onClick = { isSignUp = !isSignUp }
+                            ),
                         text = if (isSignUp) stringResource(R.string.text_signUp_login) else stringResource(R.string.text_signIn_signUp),
                         color = ThemeHeronic.colors.secondary,
                         style = ThemeHeronic.typography.button
@@ -201,7 +212,8 @@ fun InterPhoneScreen(
 
                 ButtonApp(
                     modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
+                        .padding(vertical = dimensionResource(R.dimen.default_padding))
+                        .fillMaxWidth(),
                     text = stringResource(R.string.button_get_code),
                     enabled = true,
                     backgroundColor = ThemeHeronic.colors.secondaryVariant,
