@@ -19,6 +19,7 @@ import ru.axas.heronic.base.compose_items.utils.rememberOpenIntentUrl
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.local.StatusCode
+import ru.axas.heronic.screens.registration.InterUserDataScreen
 
 class AuthorizationScreen(
     private val navBuilder: NavGraphBuilder,
@@ -46,7 +47,7 @@ class AuthorizationScreen(
 //        val phoneSuccessOld by model.phoneSuccessOld.collectAsState()
 //        val resetCounterValue by model.resetCounterValue.collectAsState()
 
-        AuthorizationContent()
+        InterUserDataScreen()
 
     }
 

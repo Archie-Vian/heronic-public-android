@@ -1,0 +1,18 @@
+package ru.axas.heronic.models.api
+
+import android.icu.text.CaseMap.Title
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class User(
+    val phoneNumber: String? = null,
+    val hashKey: String? = null,
+    val login: String? = null,
+    val nickname: String? = null,
+    val password: String? = null,
+    val firstname: String? = null,
+    val lastname: String? = null,
+    val middlename: String? = null,
+    val title: String? = null,
+    val avatarImageId: String? = null
+)

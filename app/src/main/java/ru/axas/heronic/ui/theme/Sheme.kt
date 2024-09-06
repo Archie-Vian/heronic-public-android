@@ -35,6 +35,7 @@ data class TypographyScheme(
     val titleLarge: TextStyle,
     val titleMedium: TextStyle,
     val titleSmall: TextStyle,
+    val titleSmall2: TextStyle,
     val bodyLarge: TextStyle,
     val bodyMedium: TextStyle,
     val button: TextStyle,

@@ -22,11 +22,19 @@
     <string name="text_after">"через %1$n"</string>
     <string name="text_registration_title">Регистрация</string>
     <string name="text_user_data_title">Укажите ваши данные</string>
-    <string name="text_add_photo">добавить \n фото</string>
+    <string name="text_add_avatar">добавить \n фото</string>
     <string name="placeholder_nickname">Ник</string>
     <string name="placeholder_first_name">Имя</string>
     <string name="placeholder_sur_name">Фамилия</string>
     <string name="placeholder_patronymic">Отчество</string>,
     <string name="placeholder_tell_about_yourself">Расскажите о себе</string>
     <string name="placeholder_confirm_password">Подтвердите пароль</string>
+    <string name="text_verification_title">Верификация пользователя</string>
+    <string name="text_lets_intro">Давай знакомиться</string>
+    <string name="text_take_selfie">Сделай селфи с запоминающимся жестом</string>
+    <string name="text_gesture_info">Этим жестом ты сможешь воспользоваться, если решишь восстановить запись</string>
+    <string name="text_add_photo">Добавить фото</string>
+    <string name="button_verify_later">Подтвердить позже</string>
+    <string name="button_verify_next">Привет!</string>
+    <string name="text_something_wrong">Что-то пошло не так</string>
 </resources>
