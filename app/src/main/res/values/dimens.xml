@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="small_shape_size">6dp</dimen>
+    <dimen name="medium_shape_size">20dp</dimen>
+    <dimen name="reg_logo_size">200dp</dimen>
+    <dimen name="default_padding">16dp</dimen>
+    <dimen name="small_def_padding">8dp</dimen>
+
+
+</resources>

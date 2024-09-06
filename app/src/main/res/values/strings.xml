@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Heronic</string>
+    <string name="text_signUp_title">Регистрация</string>
+    <string name="text_signIn_title">Вход</string>
+    <string name="text_signUp_check">Уже есть аккаунт?</string>
+    <string name="text_signUp_login">Войти</string>
+    <string name="button_get_code">Получить код</string>
+    <string name="text_signIn_check">Впервые с нами?</string>
+    <string name="text_signIn_signUp">Зарегистрироваться</string>
+    <string name="text_agreement_start">"Даю "</string>
+    <string name="text_agreement">согласие</string>
+    <string name="text_agreement_end">" на обработку персональных данных"</string>
+    <string name="placeholder_login">Логин</string>
+    <string name="placeholder_password">Пароль</string>
+</resources>
