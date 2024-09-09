@@ -1,0 +1,154 @@
+package ru.axas.heronic.domain.use_case
+
+import android.content.res.Resources
+import ru.axas.heronic.R
+import ru.axas.heronic.base.extensions.errorBodyToMap
+import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.data.api.EntryApi
+import ru.axas.heronic.models.api.GettingHashCode
+import ru.axas.heronic.models.api.GettingUsername
+import ru.axas.heronic.models.api.RequestEnterTel
+import ru.axas.heronic.models.api.RequestEnterTelCode
+import ru.axas.heronic.models.api.User
+
+class UseCaseEntry(
+    private val api: EntryApi
+) {
+
+    /**  Запросить смс с кодом*/
+    suspend fun smsRequest(
+        tel: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: () -> Unit,
+    ){
+        startFlow.invoke()
+        val response = try{
+            api.smsRequest(body = RequestEnterTel(tel= tel))
+        } catch (e: Exception){
+            logE("sms request 1 ${e.message.toString()}")
+            e.printStackTrace()
+            errorFlow.invoke()
+            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            return
+        }
+
+        if (!response.isSuccessful){
+            val errorMessage = response.errorBodyToMap()
+            logE("sms request 2", errorMessage.toString())
+            val errorFlowMessage = errorMessage.description ?: response.code().toString()
+            errorFlow.invoke()
+            messageFlow.invoke(errorFlowMessage)
+            return
+        }
+
+        if (response.body()?.status != "SUCCESS"){
+            logE("sms request 3", response.body()?.description)
+            errorFlow.invoke()
+            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
+        } else{
+            successFlow.invoke()
+        }
+    }
+
+    /**  Регистрация По Номеру Телефона И Коду Подтверждения*/
+    suspend fun smsCodeInput(
+        tel: String,
+        code: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (GettingHashCode) -> Unit,
+    ){
+        startFlow.invoke()
+        val response = try {
+            api.smsCodeInput(body = RequestEnterTelCode(tel = tel, code = code))
+        } catch (e: Exception) {
+            logE("smsCodeInput 1 ${e.message.toString()}")
+            e.printStackTrace()
+            errorFlow.invoke()
+            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            return
+        }
+
+        if (!response.isSuccessful) {
+            val errorMessage = response.errorBodyToMap()
+            logE("smsCodeInput 2", errorMessage.toString())
+            val errorFlowMessage = errorMessage.description ?: response.code().toString()
+            errorFlow.invoke()
+            messageFlow.invoke(errorFlowMessage)
+            return
+        }
+
+        if (response.body()?.status != "SUCCESS"){
+            logE("smsCodeInput 3", response.body()?.description)
+            errorFlow.invoke()
+            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
+        } else{
+            response.body()?.data?.let{hashCode ->
+                successFlow.invoke(hashCode)
+            }
+        }
+    }
+
+
+    /**  Создание пользователя (завершение регистрации)*/
+    suspend fun creatingUser(
+        phoneNumber: String,
+        hashCode: String,
+        login: String,
+        nickname: String,
+        password: String,
+        firstName: String,
+        lastName: String,
+        middleName: String,
+        title: String,
+        avatarImageId: String
+    ){
+
+    }
+
+    /**  Войти По Email И Постоянному Паролю*/
+    suspend fun logIn(
+        login: String,
+        password: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (User) -> Unit,
+    ){
+        startFlow.invoke()
+        val response = try {
+            api.logIn(login, password)
+        } catch (e: Exception) {
+            logE("logIn 1 ${e.message.toString()}")
+            e.printStackTrace()
+            errorFlow.invoke()
+            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            return
+        }
+
+        if (!response.isSuccessful) {
+            val errorMessage = response.errorBodyToMap()
+            logE("logIn 2", errorMessage.toString())
+            val errorFlowMessage = errorMessage.description ?: response.code().toString()
+            errorFlow.invoke()
+            messageFlow.invoke(errorFlowMessage)
+            return
+        }
+
+        if (response.body()?.status != "SUCCESS"){
+            logE("logIn 3", response.body()?.description)
+            errorFlow.invoke()
+            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
+        } else{
+            response.body()?.data?.let{username ->
+                successFlow.invoke(username)
+            }
+        }
+    }
+
+
+
+}
