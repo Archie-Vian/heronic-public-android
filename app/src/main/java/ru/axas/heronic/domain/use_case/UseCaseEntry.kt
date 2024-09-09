@@ -10,8 +10,9 @@ import ru.axas.heronic.models.api.GettingUsername
 import ru.axas.heronic.models.api.RequestEnterTel
 import ru.axas.heronic.models.api.RequestEnterTelCode
 import ru.axas.heronic.models.api.User
+import javax.inject.Inject
 
-class UseCaseEntry(
+class UseCaseEntry @Inject constructor(
     private val api: EntryApi
 ) {
 
