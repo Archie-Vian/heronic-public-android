@@ -43,8 +43,8 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 @Preview(showBackground = true)
 @Composable()
 fun CodeInterScreen(
-    phoneNumber:String = "79186725060",
-    counterValue: String = "33",
+    phoneNumber:String = "",
+    counterValue: String = "",
     onClickBack: () -> Unit = {},
     onClickButton: (String, StatusCode) -> Unit = { _, _ ->},
     triggerLightText: Int = 4

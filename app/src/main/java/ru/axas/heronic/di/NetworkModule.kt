@@ -1,5 +1,9 @@
 package ru.axas.heronic.di
 
+import android.util.Log
+import com.google.gson.GsonBuilder
+import com.google.gson.JsonParser
+import com.google.gson.JsonSyntaxException
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -10,6 +14,8 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import ru.axas.heronic.data.local.DataStorePrefs
 import javax.inject.Singleton
+import ru.axas.heronic.BuildConfig
+import java.util.concurrent.TimeUnit
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -20,9 +26,7 @@ object NetworkModule {
     private const val WRITE_TIMEOUT = 20L
     private val IS_DEBUG = BuildConfig.DEBUG
 
-//    const val BASE_URL = "http://91.210.168.92:99" OLD - TEST
-    const val BASE_URL = "http://91.210.168.92/"
-//    const val BASE_URL = "http://91.210.168.92:99"
+    const val BASE_URL = "http://api.heronic.io/api/"
 
     @Provides
     @Singleton
@@ -58,4 +62,23 @@ object NetworkModule {
     fun provideInterceptor(
         prefs: DataStorePrefs
     ) = RequestInterceptor(prefs)
+}
+
+private class ApiLogger : HttpLoggingInterceptor.Logger {
+    override fun log(message: String) {
+        val logName = "ApiLogger"
+        if (message.startsWith("{") || message.startsWith("[")) {
+            try {
+                val prettyPrintJson = GsonBuilder().setPrettyPrinting()
+                    .create().toJson(JsonParser().parse(message))
+                Log.i(logName, prettyPrintJson)
+            } catch (m: JsonSyntaxException) {
+                Log.i(logName, message)
+            }
+        }
+        else {
+            Log.i(logName, message)
+            return
+        }
+    }
 }

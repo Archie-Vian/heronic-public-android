@@ -22,14 +22,14 @@ class RequestInterceptor(private val prefs: DataStorePrefs) : Interceptor {
     )
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        val token = Tokens(prefs.TokenData().getToken(), prefs.TokenData().getTokenFirebase())
+//        val token = Tokens(prefs.TokenData().getToken(), prefs.TokenData().getTokenFirebase())
         val newRequest = chain.request()
             .newBuilder().apply {
-                addHeader("Content-Type", "application/json")
-                if (token.token != null && token.token.length > 10)
-                    addHeader("Authorization", "Bearer ${token.token}")
-                if (token.tokenFirebase != null && token.tokenFirebase.length > 10)
-                    addHeader("x-firebase-token", "${token.tokenFirebase}")
+//                addHeader("Content-Type", "application/json")
+//                if (token.token != null && token.token.length > 10)
+//                    addHeader("Authorization", "Bearer ${token.token}")
+//                if (token.tokenFirebase != null && token.tokenFirebase.length > 10)
+//                    addHeader("x-firebase-token", "${token.tokenFirebase}")
             }.build()
 
         try {
@@ -48,7 +48,7 @@ class RequestInterceptor(private val prefs: DataStorePrefs) : Interceptor {
                                 message = message,
                             )
                         ),
-                        message = message,
+                        status = message,
                     )
                 }
 
@@ -62,7 +62,7 @@ class RequestInterceptor(private val prefs: DataStorePrefs) : Interceptor {
                                 message = message,
                             )
                         ),
-                        message = message,
+                        status = message,
                     )
                 }
             }
@@ -75,14 +75,14 @@ class RequestInterceptor(private val prefs: DataStorePrefs) : Interceptor {
         }
     }
 
-    private suspend fun getToken(): Tokens {
-        var token: String? = null
-        var tokenFirebase: String? = null
-        val waitFor = CoroutineScope(Dispatchers.IO).async {
-            token = prefs.TokenData().getToken()
-            tokenFirebase = prefs.TokenData().getTokenFirebase()
-        }
-        waitFor.await()
-        return Tokens(token, tokenFirebase)
-    }
+//    private suspend fun getToken(): Tokens {
+//        var token: String? = null
+//        var tokenFirebase: String? = null
+//        val waitFor = CoroutineScope(Dispatchers.IO).async {
+//            token = prefs.TokenData().getToken()
+//            tokenFirebase = prefs.TokenData().getTokenFirebase()
+//        }
+//        waitFor.await()
+//        return Tokens(token, tokenFirebase)
+//    }
 }

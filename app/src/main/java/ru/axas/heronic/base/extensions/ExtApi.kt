@@ -10,7 +10,7 @@ fun <T> Response<T>.errorBodyToMap(): RudApi<Any> {
     val responseError = this.errorBody()?.string()?: str
     return responseError.jsonToObject() ?: RudApi(
         errors = listOf(ErrorApi( code = 0, message = str)),
-        message = str)
+        status = str)
 }
 
 inline fun <reified T> String.jsonToObject(): T? = try {
@@ -35,7 +35,7 @@ fun <T> Response<T>.toMapResponseData(): RudApi<T> {
             path = null
         )
         ),
-        message = responseError,
+        status = responseError,
         meta = null
     )
 }

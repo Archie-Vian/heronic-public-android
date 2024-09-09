@@ -25,8 +25,8 @@
     <string name="text_add_avatar">добавить \n фото</string>
     <string name="placeholder_nickname">Ник</string>
     <string name="placeholder_first_name">Имя</string>
-    <string name="placeholder_sur_name">Фамилия</string>
-    <string name="placeholder_patronymic">Отчество</string>,
+    <string name="placeholder_last_name">Фамилия</string>
+    <string name="placeholder_middle_name">Отчество</string>,
     <string name="placeholder_tell_about_yourself">Расскажите о себе</string>
     <string name="placeholder_confirm_password">Подтвердите пароль</string>
     <string name="text_verification_title">Верификация пользователя</string>

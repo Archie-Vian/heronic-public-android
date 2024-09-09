@@ -12,15 +12,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.data.local.DataStorePrefs
+import ru.axas.heronic.domain.use_case.UseCaseEntry
 import ru.axas.heronic.main.GraphApp
 import ru.axas.heronic.models.local.StatusCode
+import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import javax.inject.Inject
 
 @HiltViewModel
 class AuthorizationViewModel @Inject constructor(
-//    private val api: UseCaseEntry,
-//    private val prefs: DataStorePrefs
+    private val api: UseCaseEntry,
+    private val prefs: DataStorePrefs
 ): BaseViewModel() {
     private var viewModelJob: CompletableJob? = null
 
@@ -33,8 +36,9 @@ class AuthorizationViewModel @Inject constructor(
     private val _phoneSuccessOld = MutableStateFlow("")
     val phoneSuccessOld = _phoneSuccessOld.asStateFlow()
 
-    private val _codeSuccessForeSend = MutableStateFlow("")
+    private val _codeSuccessForeSend = MutableStateFlow(false)
     val codeSuccessForeSend = _codeSuccessForeSend.asStateFlow()
+
 
     private var _viewModelScope: CoroutineScope? = null
 
@@ -64,84 +68,85 @@ class AuthorizationViewModel @Inject constructor(
 //        onCleared()
 //    }
 
+    fun login(login: String, password: String) = getViewModelScope().launch{
+        api.logIn(
+            login,
+            password,
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { user ->
+                gDLoaderStop()
+                prefs.updateLocalData { localData ->
+                    localData.copy(
+                        user = user
+                    )
+                }
+                //goToMain
+            }
+        )
+    }
 
-//    fun sendPhone(phone: String) = getViewModelScope().launch {
-//        api.verificationSendPhone(
-//            tel = phone,
-//            startFlow = ::gDLoaderStart,
-//            messageFlow = ::message,
-//            errorFlow = ::gDLoaderStop,
-//            successFlow = {
-//                gDLoaderStop()
-//                _phoneSuccessForeSend.value = phone
-//                _phoneSuccessOld.value = phone
-//                _codeSuccessForeSend.value = it.code
-//            }
-//        )
-//    }
+    fun sendPhone(phone: String) = getViewModelScope().launch {
+        api.smsRequest(
+            tel = phone,
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = {
+                gDLoaderStop()
+                _phoneSuccessForeSend.value = phone
+                _phoneSuccessOld.value = phone
+                _codeSuccessForeSend.value = true
+            }
+        )
+    }
 
     fun clearPhoneAndCode() {
         _phoneSuccessForeSend.value = ""
-        _codeSuccessForeSend.value = ""
+        _codeSuccessForeSend.value = false
     }
 
-//    fun sendCode(code: String, status: StatusCode) {
-//        when (status) {
-//            StatusCode.NO_READY -> restartCounter()
-//            StatusCode.GO_SEND_AGAIN -> {
-//                sendPhone()
-//                restartCounter()
-//            }
-//            StatusCode.SEND -> sendCode(code)
-//        }
-//    }
+    fun sendCode(code: String, status: StatusCode) {
+        when (status) {
+            StatusCode.NO_READY -> restartCounter()
+            StatusCode.GO_SEND_AGAIN -> {
+                sendPhone()
+                restartCounter()
+            }
+            StatusCode.SEND -> sendCode(code)
+        }
+    }
 
-//    private fun sendCode(code: String) = getViewModelScope().launch {
-//        val phone = _phoneSuccessForeSend.value
-//        if (phone.isEmpty()) return@launch
-//        api.signIn(
-//            tel = phone,
-//            code = code,
-//            startFlow = {},
-//            messageFlow = ::message,
-//            errorFlow = {},
-//            successFlow = { newUser ->
-//                _phoneSuccessForeSend.value = ""
-//                _codeSuccessForeSend.value = ""
-//                _phoneSuccessOld.value = ""
-//                if (newUser.user.isFullRegistration()) {
-//                    prefs.updateLocalData {localData ->
-//                        localData.copy(
-//                            user = newUser.user,
-//                            token = newUser.access_token
-//                        )
-//                    }
-//                    navController.navigate(GraphApp.MAIN_GRAPH.name) {
-//                        val id = navController.graph.findStartDestination().id
-//                        popUpTo(id) { saveState = true }
-//                        launchSingleTop = true
-//                        restoreState = true
-//                    }
-//                } else {
-//                    RegistrationAccount.rote(navController)
-//                }
-//
-//            })
-//        onCleared()
-//    }
+    private fun sendCode(code: String) = getViewModelScope().launch {
+        val phone = _phoneSuccessForeSend.value
+        if (phone.isEmpty()) return@launch
+        api.smsCodeInput(
+            tel = phone,
+            code = code,
+            startFlow = {},
+            messageFlow = ::message,
+            errorFlow = {},
+            successFlow = { newHash ->
+                _phoneSuccessForeSend.value = ""
+                _codeSuccessForeSend.value = false
+                _phoneSuccessOld.value = ""
+                prefs.putHash(newHash.hashCode)
+//                RegistrationAccount.rote(navController)
+            })
+        onCleared()
+    }
 
-//    private fun sendPhone() = getViewModelScope().launch {
-//        val phone = _phoneSuccessForeSend.value
-//        if (phone.isNotEmpty()) api.verificationSendPhone(
-//            tel = phone,
-//            startFlow = {},
-//            messageFlow = ::message,
-//            errorFlow = {},
-//            successFlow = {
-//                _codeSuccessForeSend.value = it.code
-//            }
-//        )
-//    }
+    private fun sendPhone() = getViewModelScope().launch {
+        val phone = _phoneSuccessForeSend.value
+        if (phone.isNotEmpty()) api.smsRequest(
+            tel = phone,
+            startFlow = {},
+            messageFlow = ::message,
+            errorFlow = {},
+            successFlow = {}
+        )
+    }
 
     fun restartCounter() {
         viewModelJob?.cancel()

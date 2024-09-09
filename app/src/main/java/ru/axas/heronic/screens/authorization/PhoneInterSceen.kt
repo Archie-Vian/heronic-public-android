@@ -45,8 +45,7 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 fun InterPhoneScreen(
     phoneSuccessOld: String = "",
     onClickSignUp: (String) -> Unit = {},
-    onClickSignIn: (String, String) -> Unit = {_,_ ->},
-    onClickLinc: (String) -> Unit = {}
+    onClickSignIn: (String, String) -> Unit = {_,_ ->}
 ){
 
     var isChooseTerms by remember { mutableStateOf(false) }
@@ -66,7 +65,9 @@ fun InterPhoneScreen(
 
     val onClickButtonInter = remember(
         enabled,
-        phoneValue
+        phoneValue,
+        loginValue,
+        passwordValue
     ) {
         {
             if (enabled){

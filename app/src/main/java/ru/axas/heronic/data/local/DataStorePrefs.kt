@@ -24,35 +24,35 @@ class DataStorePrefs @Inject constructor(@ApplicationContext val context: Contex
     private val Context.dataStore by dataStore(fileName = "local_data_${BuildConfig.APPLICATION_ID}.json",
         serializer = UserSettingsSerializer(CryptoManager(context)))
 
-    inner class TokenData {
-        //Токен с сервера
-        fun putToken(token: String) = updateLocalData { it.copy(token = token) }
-        fun getToken() = getLocalData().token
-
-        //Токен Firebase
-        fun putTokenFirebase(token: String) = updateLocalData { it.copy(tokenFirebase = token) }
-        fun getTokenFirebase() = getLocalData().tokenFirebase
-    }
-
-    //Переключение уведомлений
-    inner class RefusalOfNotification{
-        fun putFlag(flag: Boolean) = updateLocalData { it.copy(refusalOfNotifications = flag) }
-
-        fun get() = getLocalData().refusalOfNotifications
-    }
-
-    inner class ViewOnBoarding {
-        //OnBoarding или нет
-        fun putTrue() = updateLocalData { it.copy(isViewOnBoarding = true) }
-        fun putFalse() = updateLocalData { it.copy(isViewOnBoarding = false) }
-        fun get() = getLocalData().isViewOnBoarding
-    }
-
-    inner class RefusalOfPolicy {
-        //Отказ от политики
-        fun putTrue() = updateLocalData { it.copy(refusalOfPolicy = true) }
-        fun get() = getLocalData().isViewOnBoarding
-    }
+//    inner class TokenData {
+//        //Токен с сервера
+//        fun putToken(token: String) = updateLocalData { it.copy(token = token) }
+//        fun getToken() = getLocalData().token
+//
+//        //Токен Firebase
+//        fun putTokenFirebase(token: String) = updateLocalData { it.copy(tokenFirebase = token) }
+//        fun getTokenFirebase() = getLocalData().tokenFirebase
+//    }
+//
+//    //Переключение уведомлений
+//    inner class RefusalOfNotification{
+//        fun putFlag(flag: Boolean) = updateLocalData { it.copy(refusalOfNotifications = flag) }
+//
+//        fun get() = getLocalData().refusalOfNotifications
+//    }
+//
+//    inner class ViewOnBoarding {
+//        //OnBoarding или нет
+//        fun putTrue() = updateLocalData { it.copy(isViewOnBoarding = true) }
+//        fun putFalse() = updateLocalData { it.copy(isViewOnBoarding = false) }
+//        fun get() = getLocalData().isViewOnBoarding
+//    }
+//
+//    inner class RefusalOfPolicy {
+//        //Отказ от политики
+//        fun putTrue() = updateLocalData { it.copy(refusalOfPolicy = true) }
+//        fun get() = getLocalData().isViewOnBoarding
+//    }
 
     inner class UserData {
         fun delete() = updateLocalData { it.copy(user = User()) }
@@ -65,6 +65,9 @@ class DataStorePrefs @Inject constructor(@ApplicationContext val context: Contex
             }
         }
     }
+
+    fun putHash(newHash: String) = updateLocalData { it.copy(hashCode = newHash) }
+    fun getHash() = getLocalData().hashCode
 
     fun updateLocalData(
         onUpdate: (LocalAppData) -> LocalAppData

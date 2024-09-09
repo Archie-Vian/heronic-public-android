@@ -5,10 +5,10 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.logE
 
 data class RudApi<T>(
+    val status: String? = null,
     val data: T? = null,
     val description: String? = null,
     val errors: List<ErrorApi>? = null,
-    val message: String? = null,
     val meta: MetaApi? = null,
 ) {
 
@@ -26,7 +26,6 @@ data class RudApi<T>(
                     message = description ?: str,
                     code = errorCode ?: 508
                 )) else errors,
-                message = null,
                 meta = null
             )
         }

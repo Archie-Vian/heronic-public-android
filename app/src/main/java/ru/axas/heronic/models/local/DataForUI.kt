@@ -12,10 +12,11 @@ enum class StatusCode {
 @Serializable
 data class LocalAppData(
     val user: User? = null,
-    val token: String? = null,
-    val tokenFirebase: String? = null,
-    val isViewOnBoarding: Boolean = false,
+    val hashCode: String? = null,
+//    val token: String? = null,
+//    val tokenFirebase: String? = null,
+//    val isViewOnBoarding: Boolean = false,
     val route: Int? = null,
-    val refusalOfPolicy: Boolean = false,
-    val refusalOfNotifications: Boolean = false
+//    val refusalOfPolicy: Boolean = false,
+//    val refusalOfNotifications: Boolean = false
 )

@@ -51,14 +51,12 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 fun InterUserDataScreen(
     avatar: Any? = "",
     onClickNewAvatar: () -> Unit = {},
-    nicknameValue: TextFieldValue = TextFieldValue(),
-    editNickname: (TextFieldValue) -> Unit = {},
 ){
 
-    var nicknameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     var firstNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-    var surNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-    var patronymicValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var lastNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var middleNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     var aboutMyselfValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
@@ -149,8 +147,8 @@ fun InterUserDataScreen(
         OutlinedTextFieldApp(
             modifier = Modifier
                 .padding(dimensionResource(R.dimen.default_padding)),
-            value = nicknameValue,
-            onValueChange = {nicknameValue = it},
+            value = nickNameValue,
+            onValueChange = {nickNameValue = it},
             placeholder = {
                 Text(text = stringResource(R.string.placeholder_nickname))
             },
@@ -179,10 +177,10 @@ fun InterUserDataScreen(
         OutlinedTextFieldApp(
             modifier = Modifier
                 .padding(vertical = dimensionResource(R.dimen.default_padding) / 2, horizontal = dimensionResource(R.dimen.default_padding)),
-            value = surNameValue,
-            onValueChange = {surNameValue = it},
+            value = lastNameValue,
+            onValueChange = {lastNameValue = it},
             placeholder = {
-                Text(text = stringResource(R.string.placeholder_sur_name))
+                Text(text = stringResource(R.string.placeholder_last_name))
             },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -194,10 +192,10 @@ fun InterUserDataScreen(
         OutlinedTextFieldApp(
             modifier = Modifier
                 .padding(dimensionResource(R.dimen.default_padding)),
-            value = patronymicValue,
-            onValueChange = {patronymicValue = it},
+            value = middleNameValue,
+            onValueChange = {middleNameValue = it},
             placeholder = {
-                Text(text = stringResource(R.string.placeholder_patronymic))
+                Text(text = stringResource(R.string.placeholder_middle_name))
             },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
