@@ -29,7 +29,7 @@ data class CreatingUser(
 )
 
 data class RequestEnterTel(
-    val tel: String
+    val phone: String
 )
 
 data class GettingHashCode(

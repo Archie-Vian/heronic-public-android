@@ -26,7 +26,7 @@ class UseCaseEntry @Inject constructor(
     ){
         startFlow.invoke()
         val response = try{
-            api.smsRequest(body = RequestEnterTel(tel= tel))
+            api.smsRequest(body = RequestEnterTel(phone =  tel))
         } catch (e: Exception){
             logE("sms request 1 ${e.message.toString()}")
             e.printStackTrace()
