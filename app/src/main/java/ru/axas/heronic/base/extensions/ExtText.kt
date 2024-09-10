@@ -2,6 +2,9 @@ package ru.axas.heronic.base.extensions
 
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 
 fun TextFieldValue.getFormattedNumberRu(): TextFieldValue {
@@ -45,3 +48,11 @@ fun TextFieldValue.getFormattedNumberRu(): TextFieldValue {
 }
 
 fun String.onlyDigit()= Regex("[^0-9]").replace(this, "")
+
+val LocaleRu = Locale("ru", "RU")
+
+fun Date.toTimeStringForeFile(): String =
+    SimpleDateFormat("yyyyMMdd_HHmmss", LocaleRu).format(this)
+
+fun Long.toTimeStringForeFile(): String =
+    SimpleDateFormat("yyyyMMdd_HHmmss", LocaleRu).format(this)

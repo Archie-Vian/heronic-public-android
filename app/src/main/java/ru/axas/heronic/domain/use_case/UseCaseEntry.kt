@@ -5,6 +5,7 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.data.api.EntryApi
+import ru.axas.heronic.models.api.CreatingUser
 import ru.axas.heronic.models.api.GettingHashCode
 import ru.axas.heronic.models.api.GettingUsername
 import ru.axas.heronic.models.api.RequestEnterTel
@@ -105,9 +106,52 @@ class UseCaseEntry @Inject constructor(
         lastName: String,
         middleName: String,
         title: String,
-        avatarImageId: String
+        avatarImageId: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (GettingUsername) -> Unit,
     ){
+        startFlow.invoke()
+        val response = try {
+            api.creatingUser(body = CreatingUser(
+                phoneNumber = phoneNumber,
+                hashKey = hashCode,
+                login =login,
+                nickname = nickname,
+                password = password,
+                firstname = firstName,
+                lastname = lastName,
+                middlename = middleName,
+                title = title,
+                avatarImageId = avatarImageId)
+            )
+        } catch (e: Exception) {
+            logE("creating User ${e.message.toString()}")
+            e.printStackTrace()
+            errorFlow.invoke()
+            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            return
+        }
 
+        if (!response.isSuccessful) {
+            val errorMessage = response.errorBodyToMap()
+            logE("creating User", errorMessage.toString())
+            val errorFlowMessage = errorMessage.description ?: response.code().toString()
+            errorFlow.invoke()
+            messageFlow.invoke(errorFlowMessage)
+            return
+        }
+
+        if (response.body()?.status != "SUCCESS"){
+            logE("creating User", response.body()?.description)
+            errorFlow.invoke()
+            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
+        } else{
+            response.body()?.data?.let{ username ->
+                successFlow.invoke(username)
+            }
+        }
     }
 
     /**  Войти По Email И Постоянному Паролю*/
@@ -144,8 +188,8 @@ class UseCaseEntry @Inject constructor(
             errorFlow.invoke()
             messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
         } else{
-            response.body()?.data?.let{username ->
-                successFlow.invoke(username)
+            response.body()?.data?.let{ user ->
+                successFlow.invoke(user)
             }
         }
     }

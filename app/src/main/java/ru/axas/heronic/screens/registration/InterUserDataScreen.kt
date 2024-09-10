@@ -1,5 +1,7 @@
 package ru.axas.heronic.screens.registration
 
+import android.graphics.Bitmap
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,6 +44,7 @@ import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.clickableRipple
@@ -50,7 +54,8 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 @Composable
 fun InterUserDataScreen(
     avatar: Any? = "",
-    onClickNewAvatar: () -> Unit = {},
+    onChangeAvatar: (Bitmap) -> Unit = {},
+    uploadImage: (Uri) -> Unit = {}
 ){
 
     var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
@@ -62,6 +67,7 @@ fun InterUserDataScreen(
     var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     var confirmPasswordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
 
+    var alertGetImage by remember { mutableStateOf(false) }
 
     val avatarPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
@@ -101,7 +107,7 @@ fun InterUserDataScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .clip(CircleShape)
-                    .clickableRipple { onClickNewAvatar.invoke() }
+                    .clickableRipple { alertGetImage = true }
                     .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
             ) {
                 Box(
@@ -271,11 +277,16 @@ fun InterUserDataScreen(
             backgroundColor = ThemeHeronic.colors.secondary,
             contentColor = ThemeHeronic.colors.primary
         )
+    }
 
-
-
-
-
+    if (alertGetImage) {
+        DialogGetImageNew(
+            onDismiss = { alertGetImage = false },
+            uploadPhoto = { bitmap, uri ->
+                onChangeAvatar(bitmap)
+                uploadImage(uri)
+            }
+        )
     }
 
 }

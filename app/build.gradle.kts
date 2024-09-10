@@ -80,6 +80,8 @@ dependencies {
 
     implementation ("androidx.datastore:datastore-preferences:1.0.0")
 
+    implementation ("com.github.NicosNicolaou16:ImagePickerAndroid:2.0.16")
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

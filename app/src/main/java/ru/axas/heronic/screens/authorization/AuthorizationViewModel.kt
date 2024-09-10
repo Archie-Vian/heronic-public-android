@@ -15,6 +15,7 @@ import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.UseCaseEntry
 import ru.axas.heronic.main.GraphApp
+import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.local.StatusCode
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
@@ -54,20 +55,6 @@ class AuthorizationViewModel @Inject constructor(
         _viewModelScope = null
     }
 
-//    private fun analyzeSend() = viewModelScope.launch {
-//        analysis.sendLoginAnalytics()
-//    }
-//    fun goToNotRegistration() {
-//        analyzeSend()
-//        MainHome.rote(navController)
-//    //        if (api.isViewOnBoarding()){
-//    //            MainHome.rote(navController)
-//    //        } else {
-//    //            OnBoarding.rote(navController, true)
-//    //        }
-//        onCleared()
-//    }
-
     fun login(login: String, password: String) = getViewModelScope().launch{
         api.logIn(
             login,
@@ -77,11 +64,7 @@ class AuthorizationViewModel @Inject constructor(
             errorFlow = ::gDLoaderStop,
             successFlow = { user ->
                 gDLoaderStop()
-                prefs.updateLocalData { localData ->
-                    localData.copy(
-                        user = user
-                    )
-                }
+                prefs.UserData().update { user }
                 //goToMain
             }
         )
@@ -132,6 +115,7 @@ class AuthorizationViewModel @Inject constructor(
                 _codeSuccessForeSend.value = false
                 _phoneSuccessOld.value = ""
                 prefs.putHash(newHash.hashCode)
+                prefs.UserData().update { User(phone) }
 //                RegistrationAccount.rote(navController)
             })
         onCleared()

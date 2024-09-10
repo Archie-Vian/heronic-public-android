@@ -37,4 +37,8 @@
     <string name="button_verify_later">Подтвердить позже</string>
     <string name="button_verify_next">Привет!</string>
     <string name="text_something_wrong">Что-то пошло не так</string>
+    <string name="text_missing_permission">Отсутствуют необходимые разрешения</string>
+    <string name="button_open_camera">Открыть камеру</string>
+    <string name="button_open_galery">Открыть галерею</string>
+    <string name="button_cancel">Отмена</string>
 </resources>
