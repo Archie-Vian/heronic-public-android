@@ -43,11 +43,28 @@ class RegistrationScreen (
         }
     }
 
-    fun addRoute() = navBuilder.composable(route = AuthorizationScreen.rote) { entry ->
+    fun addRoute() = navBuilder.composable(route = rote) { entry ->
         val model = hiltViewModelApp<RegistrationViewModel>(navController, entry)
 
         val avatar by model.avatar.collectAsState()
+        val isVerification by model.isVerification.collectAsState()
+        val gesturePhoto by model.gesturePhoto.collectAsState()
 
+        RegistrationContent(
+            avatar = avatar,
+            changeAvatar = model::setAvatar,
+            uploadAvatar = {/*Сделать когда будет понятно откуда брать ссылку*/},
+            isVerification = isVerification,
+            gesturePhoto = gesturePhoto,
+            changeGesture = model::setGesture,
+            uploadGesture = {/*Сделать когда будет понятно откуда брать ссылку*/},
+            deleteGesture = model::clearGesture,
+            nextWithGesture = {},
+            newtWithoutGesture = {},
+            goToVerification = model::goToVerification,
+            goToStart = model::goBackStack,
+            goToPrev = model::goBackPrev
+        )
 
     }
 }
@@ -56,11 +73,18 @@ class RegistrationScreen (
 @Composable
 private fun RegistrationContent(
     avatar: Any? = "",
-    onChangeAvatar: (Bitmap) -> Unit = {},
-    uploadImage: (Uri) -> Unit = {},
+    changeAvatar: (Bitmap) -> Unit = {},
+    uploadAvatar: (Uri) -> Unit = {},
     isVerification: Boolean = false,
+    goToVerification: () -> Unit = {},
     gesturePhoto: Any? = "",
-    onChangeGesture: (Bitmap) -> Unit = {}
+    changeGesture: (Bitmap) -> Unit = {},
+    uploadGesture: (Uri) -> Unit = {},
+    deleteGesture: () -> Unit = {},
+    nextWithGesture: () -> Unit = {},
+    newtWithoutGesture: () -> Unit = {},
+    goToStart: () -> Unit = {},
+    goToPrev: () -> Unit = {}
 ) {
 
     AnimatedVisibility(
@@ -72,8 +96,10 @@ private fun RegistrationContent(
     ) {
         InterUserDataScreen(
             avatar = avatar,
-            onChangeAvatar = onChangeAvatar,
-            uploadImage = uploadImage
+            onChangeAvatar = changeAvatar,
+            uploadAvatar = uploadAvatar,
+            onClickButton = goToVerification,
+            onClickBack = goToStart
         )
     }
 
@@ -85,7 +111,13 @@ private fun RegistrationContent(
         exit = fadeOut()
     ) {
         VerificationScreen(
-            gesturePhoto = gesturePhoto
+            gesturePhoto = gesturePhoto,
+            changeGesture = changeGesture,
+            uploadGesture = uploadGesture,
+            onDeleteGesture = deleteGesture,
+            nextWithGesture = nextWithGesture,
+            newtWithoutGesture = newtWithoutGesture,
+            onClickBack = goToPrev
         )
     }
 

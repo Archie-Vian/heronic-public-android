@@ -28,11 +28,34 @@ class RegistrationViewModel @Inject constructor(
     private var _isVerification = MutableStateFlow(false)
     val isVerification = _isVerification.asStateFlow()
 
+    private var _gesturePhoto = MutableStateFlow<Bitmap?>(null)
+    val gesturePhoto = _gesturePhoto.asStateFlow()
+
     private fun getViewModelScope(): CoroutineScope {
         if (_viewModelScope == null) {
             _viewModelScope = viewModelScope
         }
         return _viewModelScope!!
+    }
+
+    fun goToVerification(){
+        _isVerification.value = true
+    }
+
+    fun goBackPrev(){
+        _isVerification.value = false
+    }
+
+    fun setAvatar(newAvatar: Bitmap){
+        _avatar.value = newAvatar
+    }
+
+    fun setGesture(newGesture: Bitmap){
+        _gesturePhoto.value = newGesture
+    }
+
+    fun clearGesture(){
+        _gesturePhoto.value = null
     }
 
     fun finishRegistration(

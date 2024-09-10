@@ -47,6 +47,9 @@ fun VerificationScreen(
     onDeleteGesture: () -> Unit = {},
     changeGesture: (Bitmap) -> Unit = {},
     uploadGesture: (Uri) -> Unit = {},
+    nextWithGesture: () -> Unit = {},
+    newtWithoutGesture: () -> Unit = {},
+    onClickBack: () -> Unit = {}
 ){
     var alertGetImage by remember { mutableStateOf(false) }
 
@@ -65,7 +68,8 @@ fun VerificationScreen(
         TopPanelBack(
             modifier = Modifier
                 .padding(dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.text_verification_title)
+            text = stringResource(R.string.text_verification_title),
+            onClick = onClickBack
         )
 
         Column(
@@ -106,88 +110,93 @@ fun VerificationScreen(
                 textAlign = TextAlign.Center
             )
 
-            Column(
-                modifier = Modifier
-                    .padding(dimensionResource(R.dimen.default_padding))
-                    .fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
 
-                Icon(
-                    painter = painterResource(R.drawable.ic_image),
-                    contentDescription = "add photo",
-                    tint = ThemeHeronic.colors.secondary
-                )
-
-                Text(
+            if (gesturePhoto != null && gesturePhoto != "") {
+                Box(
                     modifier = Modifier
-                        .padding(dimensionResource(R.dimen.default_padding) / 2),
-                    text = stringResource(R.string.text_add_photo),
-                    style = ThemeHeronic.typography.button,
-                    color = ThemeHeronic.colors.secondary
-                )
+                        .height(dimensionResource(R.dimen.gesture_photo_height))
+                        .fillMaxWidth()
+                        .clip(ThemeHeronic.shape.smallAll)
+                        .border(
+                            dimensionResource(R.dimen.line_height),
+                            color = ThemeHeronic.colors.secondary,
+                            ThemeHeronic.shape.smallAll
+                        )
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .paint(
+                                painter = gesturePainter,
+                                sizeToIntrinsics = true,
+                                alignment = Alignment.Center,
+                                contentScale = ContentScale.Crop,
+                            )
+                    )
+                    Icon(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(dimensionResource(R.dimen.default_padding) /2)
+                            .clickable(onClick = {onDeleteGesture()}),
+                        painter = painterResource(R.drawable.ic_cross),
+                        tint = ThemeHeronic.colors.onPrimaryVariant,
+                        contentDescription = "remove gesture photo")
+                }
+
+            } else{
+                Column(
+                    modifier = Modifier
+                        .padding(dimensionResource(R.dimen.default_padding))
+                        .fillMaxWidth()
+                        .clickable { alertGetImage = true  },
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+
+                    Icon(
+                        painter = painterResource(R.drawable.ic_image),
+                        contentDescription = "add photo",
+                        tint = ThemeHeronic.colors.secondary
+                    )
+
+                    Text(
+                        modifier = Modifier
+                            .padding(dimensionResource(R.dimen.default_padding) / 2),
+                        text = stringResource(R.string.text_add_photo),
+                        style = ThemeHeronic.typography.button,
+                        color = ThemeHeronic.colors.secondary
+                    )
+                }
             }
         }
 
 
-        if (gesturePhoto != null && gesturePhoto != "") {
-            Box(
-                modifier = Modifier
-                    .height(dimensionResource(R.dimen.gesture_photo_height))
-                    .fillMaxWidth()
-                    .clip(ThemeHeronic.shape.smallAll)
-                    .border(
-                        dimensionResource(R.dimen.line_height),
-                        color = ThemeHeronic.colors.secondary
-                    )
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .paint(
-                            painter = gesturePainter,
-                            sizeToIntrinsics = true,
-                            alignment = Alignment.Center,
-                            contentScale = ContentScale.Crop,
-                        )
-                )
-                Icon(
-                    modifier = Modifier
-                        .padding(dimensionResource(R.dimen.default_padding))
-                        .clickable(onClick = {onDeleteGesture()}),
-                    painter = painterResource(R.drawable.ic_cross),
-                    tint = ThemeHeronic.colors.onPrimaryVariant,
-                    contentDescription = "remove gesture photo")
-            }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
 
-        } else{
-            Column(
+            ButtonApp(
                 modifier = Modifier
                     .fillMaxWidth()
-            ) {
+                    .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                text = stringResource(R.string.button_verify_later),
+                onClick = newtWithoutGesture,
+                backgroundColor = ThemeHeronic.colors.primary,
+                contentColor = ThemeHeronic.colors.secondary
+            )
 
-                ButtonApp(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.button_verify_later),
-                    onClick = { alertGetImage = true },
-                    backgroundColor = ThemeHeronic.colors.primary,
-                    contentColor = ThemeHeronic.colors.secondary
-                )
-
-                ButtonApp(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.button_verify_next),
-                    onClick = { alertGetImage = true },
-                    backgroundDisableColor = ThemeHeronic.colors.secondaryVariant,
-                    contentDisableColor = ThemeHeronic.colors.primary,
-                    backgroundColor = ThemeHeronic.colors.secondary,
-                    contentColor = ThemeHeronic.colors.primary
-                )
-            }
+            ButtonApp(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.default_padding)),
+                text = stringResource(R.string.button_verify_next),
+                onClick = nextWithGesture,
+                enabled = gesturePhoto != null && gesturePhoto != "",
+                backgroundDisableColor = ThemeHeronic.colors.secondaryVariant,
+                contentDisableColor = ThemeHeronic.colors.primary,
+                backgroundColor = ThemeHeronic.colors.secondary,
+                contentColor = ThemeHeronic.colors.primary
+            )
         }
     }
 

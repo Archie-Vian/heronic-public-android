@@ -22,7 +22,6 @@ import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.local.StatusCode
-import ru.axas.heronic.screens.registration.InterUserDataScreen
 
 class AuthorizationScreen(
     private val navBuilder: NavGraphBuilder,

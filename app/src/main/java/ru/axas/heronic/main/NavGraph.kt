@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -32,7 +33,13 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
+import ru.axas.heronic.base.utils.logD
+import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.models.local.DataSingleLive
+import ru.axas.heronic.models.local.GlobalDada
+import ru.axas.heronic.models.local.GlobalDataObserver
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
+import ru.axas.heronic.screens.registration.RegistrationScreen
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 enum class GraphApp {
@@ -45,9 +52,15 @@ fun NavGraph(
     navController: NavHostController = rememberNavController()
 ){
 
+    val snackBarHost = remember { SnackbarHostState() }
+
     val context = LocalContext.current.applicationContext
     val des = LocalDensity.current
     val scope = rememberCoroutineScope()
+    var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
+    GlobalDataObserver {
+        globalData = it
+    }
 
 //    PermissionsModule.SetLocation(
 //        address = { address ->
@@ -61,6 +74,18 @@ fun NavGraph(
 //
 //    PermissionsModule.launchPermissionScheduleExactAlarms(response = {})
 
+    LaunchedEffect(globalData.messageSnack) {
+        scope.launch {
+            val text = globalData.messageSnack.value
+            if (!text.isNullOrEmpty()){
+                logE("Вывод снекбара")
+                snackBarHost.showSnackbar(
+                    message = text,
+                    duration = SnackbarDuration.Short
+                )
+            }
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -76,7 +101,8 @@ fun NavGraph(
         ){
 //            Splash(this, navController).addRoute()
             AuthorizationScreen(this, navController).addRoute()
-//            RegistrationAccount(this, navController).addRoute()
+            RegistrationScreen(this, navController).addRoute()
+
 
 //            navigation(
 //                startDestination = MainHome.rote,

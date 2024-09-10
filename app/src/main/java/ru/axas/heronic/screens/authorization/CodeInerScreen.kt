@@ -94,7 +94,8 @@ fun CodeInterScreen(
         TopPanelBack(
             modifier = Modifier
                 .padding(dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.text_title_code)
+            text = stringResource(R.string.text_title_code),
+            onClick = onClickBack
         )
 
         Column(

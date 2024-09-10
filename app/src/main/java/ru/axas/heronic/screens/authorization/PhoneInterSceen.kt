@@ -57,25 +57,22 @@ fun InterPhoneScreen(
     var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
 
     //Отключение кнопки
-    val enabled = remember(phoneValue, isChooseTerms) {
-        phoneValue.text.isNotBlank() && phoneValue.text.onlyDigit().length == 11 && isChooseTerms
-    }
+//    val enabled = remember(phoneValue, isChooseTerms) {
+//        phoneValue.text.isNotBlank() && phoneValue.text.onlyDigit().length == 11 && isChooseTerms
+//    }
 
     var isSignUp  by remember { mutableStateOf(false) }
 
     val onClickButtonInter = remember(
-        enabled,
         phoneValue,
         loginValue,
         passwordValue
     ) {
         {
-            if (enabled){
-                if (isSignUp){
-                    onClickSignUp(phoneValue.text.onlyDigit())
-                } else{
-                    onClickSignIn(loginValue.text,passwordValue.text)
-                }
+            if (isSignUp){
+                onClickSignUp(phoneValue.text.onlyDigit())
+            } else{
+                onClickSignIn(loginValue.text,passwordValue.text)
             }
         }
     }

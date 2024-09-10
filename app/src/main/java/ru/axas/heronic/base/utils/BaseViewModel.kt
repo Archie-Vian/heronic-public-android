@@ -36,7 +36,7 @@ abstract class BaseViewModel : ViewModel() {
 
     protected fun message(message: String) = viewModelScope.launch {
         gDMessage(message)
-        delay(5000L)
+        delay(1000L)
         gDMessage(null)
     }
 }

@@ -19,6 +19,7 @@ import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.local.StatusCode
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
+import ru.axas.heronic.screens.registration.RegistrationScreen
 import javax.inject.Inject
 
 @HiltViewModel
@@ -71,18 +72,23 @@ class AuthorizationViewModel @Inject constructor(
     }
 
     fun sendPhone(phone: String) = getViewModelScope().launch {
-        api.smsRequest(
-            tel = phone,
-            startFlow = ::gDLoaderStart,
-            messageFlow = ::message,
-            errorFlow = ::gDLoaderStop,
-            successFlow = {
-                gDLoaderStop()
-                _phoneSuccessForeSend.value = phone
-                _phoneSuccessOld.value = phone
-                _codeSuccessForeSend.value = true
-            }
-        )
+        if(phone == "")
+            message("Плохой телефон")
+//        api.smsRequest(
+//            tel = phone,
+//            startFlow = ::gDLoaderStart,
+//            messageFlow = ::message,
+//            errorFlow = ::gDLoaderStop,
+//            successFlow = {
+//                gDLoaderStop()
+//                _phoneSuccessForeSend.value = phone
+//                _phoneSuccessOld.value = phone
+//                _codeSuccessForeSend.value = true
+//            }
+//        )
+        _phoneSuccessForeSend.value = phone
+        _phoneSuccessOld.value = phone
+        _codeSuccessForeSend.value = true
     }
 
     fun clearPhoneAndCode() {
@@ -103,22 +109,25 @@ class AuthorizationViewModel @Inject constructor(
 
     private fun sendCode(code: String) = getViewModelScope().launch {
         val phone = _phoneSuccessForeSend.value
-        if (phone.isEmpty()) return@launch
-        api.smsCodeInput(
-            tel = phone,
-            code = code,
-            startFlow = {},
-            messageFlow = ::message,
-            errorFlow = {},
-            successFlow = { newHash ->
-                _phoneSuccessForeSend.value = ""
-                _codeSuccessForeSend.value = false
-                _phoneSuccessOld.value = ""
-                prefs.putHash(newHash.hashCode)
-                prefs.UserData().update { User(phone) }
-//                RegistrationAccount.rote(navController)
-            })
+//        if (phone.isEmpty()) return@launch
+//        api.smsCodeInput(
+//            tel = phone,
+//            code = code,
+//            startFlow = {},
+//            messageFlow = ::message,
+//            errorFlow = {},
+//            successFlow = { newHash ->
+//                _phoneSuccessForeSend.value = ""
+//                _codeSuccessForeSend.value = false
+//                _phoneSuccessOld.value = ""
+//                prefs.putHash(newHash.hashCode)
+//                prefs.UserData().update { User(phone) }
+////                RegistrationAccount.rote(navController)
+//            })
         onCleared()
+        if (code == "9999"){
+            RegistrationScreen.rote(navController)
+        }
     }
 
     private fun sendPhone() = getViewModelScope().launch {

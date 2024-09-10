@@ -18,7 +18,7 @@ fun CheckerApp(
     onCheckedChange: ((Boolean) -> Unit)? = null,
     enabled: Boolean = true,
     colors: CheckboxColors = CheckboxDefaults.colors(
-        checkedColor = ThemeHeronic.colors.primaryVariant,
+        checkedColor = ThemeHeronic.colors.primary,
         uncheckedColor = ThemeHeronic.colors.primaryVariant,
         checkmarkColor = ThemeHeronic.colors.secondary,
         disabledIndeterminateColor = ThemeHeronic.colors.primaryVariant,

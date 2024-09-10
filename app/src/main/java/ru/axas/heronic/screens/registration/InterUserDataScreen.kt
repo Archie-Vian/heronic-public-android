@@ -55,7 +55,9 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 fun InterUserDataScreen(
     avatar: Any? = "",
     onChangeAvatar: (Bitmap) -> Unit = {},
-    uploadImage: (Uri) -> Unit = {}
+    uploadAvatar: (Uri) -> Unit = {},
+    onClickButton: () -> Unit = {},
+    onClickBack: () -> Unit = {}
 ){
 
     var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
@@ -87,7 +89,8 @@ fun InterUserDataScreen(
         TopPanelBack(
             modifier = Modifier
                 .padding(dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.text_registration_title)
+            text = stringResource(R.string.text_registration_title),
+            onClick = onClickBack
         )
 
         Text(
@@ -117,33 +120,33 @@ fun InterUserDataScreen(
                             painter = avatarPainter,
                             sizeToIntrinsics = true,
                             alignment = Alignment.Center,
-                            contentScale = ContentScale.FillHeight,
+                            contentScale = ContentScale.Crop,
                         )
                 )
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box(
+                if(avatar == null){
+                    Column(
                         modifier = Modifier
-                            .size(24.dp)
-                            .paint(
-                                painter = painterResource(R.drawable.ic_photo),
-                                contentScale = ContentScale.Fit,
-                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.secondary)
-                            )
-                    )
-                    Text(
-                        modifier = Modifier
-                            .padding(top = dimensionResource(R.dimen.default_padding) / 2),
-                        text = stringResource(R.string.text_add_avatar),
-                        color = ThemeHeronic.colors.secondary,
-                        textAlign = TextAlign.Center,
-                        style = ThemeHeronic.typography.caption
-                    )
-
-
+                            .align(Alignment.Center),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(24.dp)
+                                .paint(
+                                    painter = painterResource(R.drawable.ic_photo),
+                                    contentScale = ContentScale.Fit,
+                                    colorFilter = ColorFilter.tint(ThemeHeronic.colors.secondary)
+                                )
+                        )
+                        Text(
+                            modifier = Modifier
+                                .padding(top = dimensionResource(R.dimen.default_padding) / 2),
+                            text = stringResource(R.string.text_add_avatar),
+                            color = ThemeHeronic.colors.secondary,
+                            textAlign = TextAlign.Center,
+                            style = ThemeHeronic.typography.caption
+                        )
+                    }
                 }
 
             }
@@ -273,7 +276,7 @@ fun InterUserDataScreen(
                 .fillMaxWidth()
                 .padding(dimensionResource(R.dimen.default_padding)),
             text =  stringResource(R.string.button_code_continue),
-            onClick = { /*TODO*/ },
+            onClick = onClickButton,
             backgroundColor = ThemeHeronic.colors.secondary,
             contentColor = ThemeHeronic.colors.primary
         )
@@ -284,7 +287,7 @@ fun InterUserDataScreen(
             onDismiss = { alertGetImage = false },
             uploadPhoto = { bitmap, uri ->
                 onChangeAvatar(bitmap)
-                uploadImage(uri)
+                uploadAvatar(uri)
             }
         )
     }
