@@ -82,6 +82,12 @@ dependencies {
 
     implementation ("com.github.NicosNicolaou16:ImagePickerAndroid:2.0.16")
 
+    // AndroidX Media 3
+    val mediaVersion = "1.4.1"
+    implementation ("androidx.media3:media3-exoplayer:$mediaVersion")
+    implementation ("androidx.media3:media3-exoplayer-hls:$mediaVersion")
+    implementation ("androidx.media3:media3-ui:$mediaVersion")
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

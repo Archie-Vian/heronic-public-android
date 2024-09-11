@@ -1,6 +1,8 @@
 package ru.axas.heronic.base.extensions
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.compose.runtime.Composable
@@ -11,8 +13,10 @@ import androidx.compose.runtime.remember
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.media3.common.MediaItem
 import androidx.navigation.NavHostController
 import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.models.api.VideoData
 import java.io.File
 import java.io.FileOutputStream
 import java.util.UUID
@@ -83,4 +87,17 @@ fun getExtensionFromUri(context: Context, uri: Uri): String? {
     }
     cursor?.close()
     return null
+}
+
+
+fun List<VideoData>.toMediaItems(): List<MediaItem> {
+    return map {
+        MediaItem.fromUri(it.mediaUri)
+    }
+}
+
+fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

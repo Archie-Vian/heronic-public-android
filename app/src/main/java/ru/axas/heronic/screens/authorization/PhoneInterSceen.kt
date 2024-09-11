@@ -45,10 +45,10 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 fun InterPhoneScreen(
     phoneSuccessOld: String = "",
     onClickSignUp: (String) -> Unit = {},
-    onClickSignIn: (String, String) -> Unit = {_,_ ->}
+    onClickSignIn: (String, String) -> Unit = {_,_ ->},
+    isChooseTerms: Boolean,
+    checkTerms: () -> Unit
 ){
-
-    var isChooseTerms by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
 
     var phoneValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(text = phoneSuccessOld))}
@@ -142,7 +142,7 @@ fun InterPhoneScreen(
                             modifier = Modifier,
                             checked = isChooseTerms,
                             onCheckedChange = {
-                                isChooseTerms = it
+                                checkTerms()
                                 focusManager.clearFocus()
                             }
                         )

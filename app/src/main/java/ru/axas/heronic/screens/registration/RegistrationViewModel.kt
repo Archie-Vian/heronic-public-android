@@ -67,28 +67,54 @@ class RegistrationViewModel @Inject constructor(
         middleName: String,
         title: String,
         avatarImageId: String = ""
-    ) = getViewModelScope().launch{
+    ) {
+
+        val isSuccess = when{
+            login.isBlank() ->{
+                message("Введите логин")
+                false
+            }
+            nickName.isBlank() ->{
+                message("Введите ник")
+                false
+            }
+            password.isBlank() ->{
+                message("Введите пароль")
+                false
+            }
+            firstName.isBlank() ->{
+                message("Введите имя")
+                false
+            }
+            lastName.isBlank() ->{
+                message("Введите фамилию")
+                false
+            }
+            else -> true
+        }
         val phone = prefs.UserData().get().phoneNumber
         val hash = prefs.getHash()
-        api.creatingUser(
-            phoneNumber = phone!!,
-            hashCode = hash!!,
-            login =login,
-            nickname = nickName,
-            password = password,
-            firstName = firstName,
-            lastName = lastName,
-            middleName = middleName,
-            title = title,
-            avatarImageId = avatarImageId,
-            startFlow = ::gDLoaderStart,
-            messageFlow = ::message,
-            errorFlow = ::gDLoaderStop,
-            successFlow = {
-                gDLoaderStop()
-                /*Что-то сделать с логином*/
-            }
-        )
+        if (isSuccess) getViewModelScope().launch{
+            api.creatingUser(
+                phoneNumber = phone!!,
+                hashCode = hash!!,
+                login =login,
+                nickname = nickName,
+                password = password,
+                firstName = firstName,
+                lastName = lastName,
+                middleName = middleName,
+                title = title,
+                avatarImageId = avatarImageId,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    gDLoaderStop()
+                    /*Что-то сделать с логином*/
+                }
+            )
+        }
     }
 
    fun goToMain(){

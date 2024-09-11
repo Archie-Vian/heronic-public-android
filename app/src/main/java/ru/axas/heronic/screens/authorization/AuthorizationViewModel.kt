@@ -20,6 +20,7 @@ import ru.axas.heronic.models.local.StatusCode
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.registration.RegistrationScreen
+import java.util.regex.Pattern
 import javax.inject.Inject
 
 @HiltViewModel
@@ -41,6 +42,9 @@ class AuthorizationViewModel @Inject constructor(
     private val _codeSuccessForeSend = MutableStateFlow(false)
     val codeSuccessForeSend = _codeSuccessForeSend.asStateFlow()
 
+    private val _isCheekedTerms = MutableStateFlow(false)
+    val isCheekedTerms = _isCheekedTerms.asStateFlow()
+
 
     private var _viewModelScope: CoroutineScope? = null
 
@@ -56,25 +60,37 @@ class AuthorizationViewModel @Inject constructor(
         _viewModelScope = null
     }
 
+    fun changeChecked(){
+        _isCheekedTerms.value = !_isCheekedTerms.value
+    }
+
     fun login(login: String, password: String) = getViewModelScope().launch{
-        api.logIn(
-            login,
-            password,
-            startFlow = ::gDLoaderStart,
-            messageFlow = ::message,
-            errorFlow = ::gDLoaderStop,
-            successFlow = { user ->
-                gDLoaderStop()
-                prefs.UserData().update { user }
-                //goToMain
-            }
-        )
+        if (login.isBlank() || password.isBlank()){
+            message("Введите логин и пароль")
+        } else{
+            api.logIn(
+                login,
+                password,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { user ->
+                    gDLoaderStop()
+                    prefs.UserData().update { user }
+                    //goToMain
+                }
+            )
+        }
     }
 
     fun sendPhone(phone: String) = getViewModelScope().launch {
-        if(phone == "")
-            message("Плохой телефон")
-//        api.smsRequest(
+        val pattern: Pattern = Pattern.compile("^((8|\\+7)[\\- ]?)?(\\(?\\d{3}\\)?[\\- ]?)?[\\d\\- ]{7,10}$")
+        if (!pattern.matcher(phone).matches()){
+            message("Некорректный номер телефона")
+        } else if (!_isCheekedTerms.value){
+            message("Подтвердите согласие на обработку данных")
+        } else{
+//            api.smsRequest(
 //            tel = phone,
 //            startFlow = ::gDLoaderStart,
 //            messageFlow = ::message,
@@ -86,9 +102,10 @@ class AuthorizationViewModel @Inject constructor(
 //                _codeSuccessForeSend.value = true
 //            }
 //        )
-        _phoneSuccessForeSend.value = phone
-        _phoneSuccessOld.value = phone
-        _codeSuccessForeSend.value = true
+            _phoneSuccessForeSend.value = phone
+            _phoneSuccessOld.value = phone
+            _codeSuccessForeSend.value = true
+        }
     }
 
     fun clearPhoneAndCode() {

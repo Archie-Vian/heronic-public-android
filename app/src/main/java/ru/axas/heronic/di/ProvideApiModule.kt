@@ -7,6 +7,7 @@ import dagger.hilt.android.components.ViewModelComponent
 import dagger.hilt.android.scopes.ViewModelScoped
 import retrofit2.Retrofit
 import ru.axas.heronic.data.api.EntryApi
+import ru.axas.heronic.data.api.RedditApi
 
 @Module
 @InstallIn(ViewModelComponent::class)
@@ -16,6 +17,11 @@ class ProvideApiModule {
     @ViewModelScoped
     fun provideEntryApi(retrofit: Retrofit)
             : EntryApi = retrofit.create(EntryApi::class.java)
+
+    @Provides
+    @ViewModelScoped
+    fun provideRedditApi(retrofit: Retrofit)
+            : RedditApi = retrofit.create(RedditApi::class.java)
 
 //    @Provides
 //    @ViewModelScoped

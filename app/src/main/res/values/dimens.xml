@@ -13,4 +13,5 @@
     <dimen name="avatar_background_size">120dp</dimen>
     <dimen name="gesture_photo_height">215dp</dimen>
     <dimen name="gesture_photo_width">325</dimen>
+    <dimen name="nav_bottom_bar_height">80dp</dimen>
 </resources>

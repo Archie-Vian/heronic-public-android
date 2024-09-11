@@ -48,6 +48,7 @@ class AuthorizationScreen(
         val codeSuccessForeSend by model.codeSuccessForeSend.collectAsState()
         val phoneSuccessOld by model.phoneSuccessOld.collectAsState()
         val resetCounterValue by model.resetCounterValue.collectAsState()
+        val isChooseTerms by model.isCheekedTerms.collectAsState()
 
         AuthorizationContent(
             phoneSuccessForeSend = phoneSuccessForeSend,
@@ -57,7 +58,9 @@ class AuthorizationScreen(
             onClickSendPhone = model::sendPhone,
             onClickSendLogAndPas = model::login,
             onClickSendCode = model::sendCode,
-            onClickBack = model::clearPhoneAndCode
+            onClickBack = model::clearPhoneAndCode,
+            isChooseTerms = isChooseTerms,
+            checkTerms = model::changeChecked
         )
 
     }
@@ -76,6 +79,8 @@ private fun AuthorizationContent(
     onClickSendLogAndPas: (String, String) -> Unit = {_,_ ->},
     onClickSendCode: (String, StatusCode) -> Unit ={ _, _ ->},
     onClickBack: () -> Unit = {},
+    isChooseTerms: Boolean,
+    checkTerms: () -> Unit
 ) {
 
     AnimatedVisibility(
@@ -89,6 +94,8 @@ private fun AuthorizationContent(
             phoneSuccessOld = phoneSuccessOld,
             onClickSignIn = onClickSendLogAndPas,
             onClickSignUp = onClickSendPhone,
+            isChooseTerms = isChooseTerms,
+            checkTerms = checkTerms
         )
     }
 

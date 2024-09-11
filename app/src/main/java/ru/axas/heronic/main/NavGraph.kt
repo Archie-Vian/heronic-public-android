@@ -1,6 +1,8 @@
 package ru.axas.heronic.main
 
 
+import android.os.Message
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -13,6 +15,7 @@ import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,9 +25,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.dimensionResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -75,15 +80,13 @@ fun NavGraph(
 //    PermissionsModule.launchPermissionScheduleExactAlarms(response = {})
 
     LaunchedEffect(globalData.messageSnack) {
-        scope.launch {
-            val text = globalData.messageSnack.value
-            if (!text.isNullOrEmpty()){
-                logE("Вывод снекбара")
-                snackBarHost.showSnackbar(
-                    message = text,
-                    duration = SnackbarDuration.Short
-                )
-            }
+        val text = globalData.messageSnack.value
+        if (!text.isNullOrEmpty()){
+            logE("Вывод снекбара")
+            snackBarHost.showSnackbar(
+                message = text,
+                duration = SnackbarDuration.Long
+            )
         }
     }
 
@@ -128,6 +131,49 @@ fun NavGraph(
 //            }
         }
 
+        Box(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            SnackbarHost(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(horizontal = dimensionResource(R.dimen.default_padding))
+                    .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height)),
+                hostState = snackBarHost
+            ){ snackbarData ->  
+                CustomSnackBar(message = snackbarData.visuals.message)
+            }
+        }
 
     }
 }
+
+
+@Composable
+fun CustomSnackBar(
+    message: String,
+    containerColor: Color = ThemeHeronic.colors.onPrimary.copy(alpha = .8f),
+    contentColor: Color = ThemeHeronic.colors.primary
+){
+    Snackbar(
+        containerColor = containerColor,
+        contentColor = contentColor
+    ){
+        Text(text = message)
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
