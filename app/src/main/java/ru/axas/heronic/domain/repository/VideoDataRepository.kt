@@ -7,10 +7,8 @@ import dagger.hilt.InstallIn
 import kotlinx.coroutines.flow.Flow
 import ru.axas.heronic.main.MainActivity
 import ru.axas.heronic.models.api.VideoData
+import javax.inject.Inject
 
-@Module
-@InstallIn(MainActivity::class)
 interface VideoDataRepository {
-    @Binds
     fun fetchData(): Flow<List<VideoData>>
 }

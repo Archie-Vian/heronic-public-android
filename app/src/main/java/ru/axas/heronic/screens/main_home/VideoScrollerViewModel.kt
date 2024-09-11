@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
 import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.data.repository.RedditDataRepository
 import ru.axas.heronic.domain.repository.VideoDataRepository
 import ru.axas.heronic.models.state.VideoUiState
 import ru.axas.heronic.ui.effect.AnimationEffect
@@ -28,7 +29,7 @@ import javax.inject.Named
 
 @HiltViewModel
 class VideoScrollerViewModel @Inject constructor(
-    @Named("reddit_data") private val repository: VideoDataRepository
+    private val repository: RedditDataRepository
 ): BaseViewModel() {
 
     private val _state = MutableStateFlow(VideoUiState())

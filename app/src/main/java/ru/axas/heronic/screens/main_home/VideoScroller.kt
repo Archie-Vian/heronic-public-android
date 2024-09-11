@@ -1,6 +1,7 @@
 package ru.axas.heronic.screens.main_home
 
 import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.MutableTransitionState
@@ -12,15 +13,25 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -32,11 +43,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -45,19 +60,26 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
+import androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FILL
 import androidx.media3.ui.PlayerView
 import coil.compose.rememberAsyncImagePainter
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.findActivity
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.models.api.VideoData
 import ru.axas.heronic.models.state.VideoUiState
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
+import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
 fun VideoScroller(
@@ -99,22 +121,180 @@ fun VideoPager(
             state.videos[it].id
         }
     ) { index ->
-        if (index == pagerState.currentPage) {
-            state.playMediaAt(index)
-            VideoCard(
-                player = state.player,
-                video = state.videos[index],
-                viewModel = viewModel
-            )
+        Box(
+            modifier = Modifier
+                .systemBarsPadding()
+                .fillMaxSize()
+                .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
+        ) {
+
+            if (index == pagerState.currentPage) {
+                state.playMediaAt(index)
+                VideoCard(
+                    player = state.player,
+                    video = state.videos[index],
+                    viewModel = viewModel
+                )
+            }
+            else {
+                Box {
+                    VideoThumbnail(video = state.videos[index])
+                }
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.BottomCenter)
+                    .padding(dimensionResource(R.dimen.default_padding))
+            ){
+
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.Start)
+                        .fillMaxWidth(.6f)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(ThemeHeronic.shape.smallAll)
+                            .background(ThemeHeronic.colors.onPrimary.copy(.4f))
+                    ){
+                        Text(
+                            modifier = Modifier
+                                .padding(dimensionResource(R.dimen.small_def_padding)),
+                            text = "Комментарий к видео №$index",
+                            color = ThemeHeronic.colors.primary,
+                            textAlign = TextAlign.Start
+                        )
+                    }
+                }
+
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(.6f)
+                    ){
+                        Row(
+                            modifier = Modifier
+                                .clip(ThemeHeronic.shape.largeAll)
+                                .background(ThemeHeronic.colors.onPrimary.copy(.4f)),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            /*Потом заменить на аватарку*/
+                            Box(
+                                modifier = Modifier
+                                    .padding(start = dimensionResource(R.dimen.small_def_padding))
+                                    .size(20.dp)
+                                    .clip(CircleShape)
+                                    .clickableRipple { logE("press on avatar") }
+                            ) {
+                                Icon(
+                                    modifier = Modifier
+                                        .align(Alignment.Center),
+                                    painter = painterResource(R.drawable.ic_heronic_logo),
+                                    contentDescription = stringResource(R.string.avatar),
+                                    tint = ThemeHeronic.colors.secondary
+                                )
+                            }
+
+                            Text(
+                                modifier = Modifier
+                                    .padding(dimensionResource(R.dimen.small_def_padding) / 2),
+                                text = "@никнейм автора",
+                                color = ThemeHeronic.colors.secondary
+                            )
+                        }
+                    }
+
+                    ButtonApp(
+                        modifier = Modifier,
+                        text = stringResource(R.string.button_details),
+                        contentColor = ThemeHeronic.colors.primary,
+                        shape = RoundedCornerShape(15.dp),
+                        backgroundColor = ThemeHeronic.colors.secondary,
+                        onClick = { /*TODO*/ })
+                }
+            }
         }
-        else {
-            Box {
-                VideoThumbnail(video = state.videos[index])
+    }
+
+    Box(
+        modifier = Modifier
+            .systemBarsPadding()
+            .fillMaxSize()
+    ){
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(dimensionResource(R.dimen.default_padding)),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(dimensionResource(R.dimen.scroller_icon_size))
+                    .clip(CircleShape)
+                    .background(ThemeHeronic.colors.onPrimary.copy(.7f))
+                    .clickableRipple { logE("press on notification") }
+            ) {
+                Icon(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .padding(dimensionResource(R.dimen.small_def_padding) / 2),
+                    painter = painterResource(R.drawable.ic_bell),
+                    contentDescription = stringResource(R.string.button_notification),
+                    tint = ThemeHeronic.colors.primary
+                )
+            }
+
+            Row {
+                Box(
+                    modifier = Modifier
+                        .padding(horizontal = dimensionResource(R.dimen.default_padding))
+                        .clickableRipple { logE("press on filters") }
+                        .size(dimensionResource(R.dimen.scroller_icon_size))
+                        .clip(CircleShape)
+                        .background(ThemeHeronic.colors.onPrimary.copy(.7f))
+
+                ) {
+                    Icon(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .padding(dimensionResource(R.dimen.small_def_padding) / 2),
+                        painter = painterResource(R.drawable.ic_filters),
+                        contentDescription = stringResource(R.string.button_filter),
+                        tint = ThemeHeronic.colors.primary
+                    )
+                }
+
+                Box(
+                    modifier = Modifier
+                        .size(dimensionResource(R.dimen.scroller_icon_size))
+                        .clip(CircleShape)
+                        .background(ThemeHeronic.colors.onPrimary.copy(.7f))
+                        .clickableRipple { logE("press on map") }
+                ) {
+                    Icon(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .padding(dimensionResource(R.dimen.small_def_padding) / 2),
+                        painter = painterResource(R.drawable.ic_map),
+                        contentDescription = stringResource(R.string.button_map),
+                        tint = ThemeHeronic.colors.primary
+                    )
+                }
             }
         }
     }
 }
 
+@androidx.annotation.OptIn(UnstableApi::class)
 @Composable
 fun VideoCard(
     player: Player?,
@@ -130,7 +310,8 @@ fun VideoCard(
         }
     }
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         var showPlayer by remember { mutableStateOf(false) }
@@ -263,11 +444,11 @@ fun rememberPlayerView(player: Player): PlayerView {
     val playerView = remember {
         PlayerView(context).apply {
             layoutParams = ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT)
+                MATCH_PARENT,
+                MATCH_PARENT)
             useController = false
-            resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FILL
-            setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
+            resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+            setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
             this.player = player
         }
     }

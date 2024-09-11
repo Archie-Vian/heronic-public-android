@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.dp
 object HeronicShapes {
     private val smallShapeSize: Dp = 6.dp
     private val mediumShapeSize: Dp = 20.dp
+    private val largeShapeSize: Dp = 40.dp
 
     val Shapes = ShapeScheme(
         smallTop = RoundedCornerShape(topStart = smallShapeSize,
@@ -23,5 +24,6 @@ object HeronicShapes {
             bottomStart = mediumShapeSize),
         mediumRight = RoundedCornerShape(topEnd = mediumShapeSize,
             bottomEnd = mediumShapeSize),
+        largeAll = RoundedCornerShape(largeShapeSize),
     )
 }

@@ -41,4 +41,9 @@
     <string name="button_open_camera">Открыть камеру</string>
     <string name="button_open_galery">Открыть галерею</string>
     <string name="button_cancel">Отмена</string>
+    <string name="button_notification">Уведомления</string>
+    <string name="button_filter">Фильтры</string>
+    <string name="button_map">Карта</string>
+    <string name="avatar">Аватар</string>
+    <string name="button_details">Подробнее</string>
 </resources>
