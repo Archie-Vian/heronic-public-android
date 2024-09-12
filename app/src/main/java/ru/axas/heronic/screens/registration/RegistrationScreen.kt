@@ -49,6 +49,14 @@ class RegistrationScreen (
         val avatar by model.avatar.collectAsState()
         val isVerification by model.isVerification.collectAsState()
         val gesturePhoto by model.gesturePhoto.collectAsState()
+        val nickName by model.nickName.collectAsState()
+        val firstName by model.nickName.collectAsState()
+        val lastName by model.nickName.collectAsState()
+        val middleName by model.nickName.collectAsState()
+        val aboutMyself by model.nickName.collectAsState()
+        val login by model.nickName.collectAsState()
+        val password by model.nickName.collectAsState()
+        val confirmPassword by model.nickName.collectAsState()
 
         RegistrationContent(
             avatar = avatar,
@@ -59,11 +67,19 @@ class RegistrationScreen (
             changeGesture = model::setGesture,
             uploadGesture = {/*Сделать когда будет понятно откуда брать ссылку*/},
             deleteGesture = model::clearGesture,
-            nextWithGesture = {},
-            newtWithoutGesture = {},
+            nextWithGesture = model::finishRegistration,
+            newtWithoutGesture = model::finishRegistration,
             goToVerification = model::goToVerification,
             goToStart = model::goBackStack,
-            goToPrev = model::goBackPrev
+            goToPrev = model::goBackPrev,
+            nickName = nickName,
+            firstName = firstName,
+            lastName = lastName,
+            middleName = middleName,
+            aboutMyself = aboutMyself,
+            login = login,
+            password = password,
+            confirmPassword = confirmPassword
         )
 
     }
@@ -84,7 +100,15 @@ private fun RegistrationContent(
     nextWithGesture: () -> Unit = {},
     newtWithoutGesture: () -> Unit = {},
     goToStart: () -> Unit = {},
-    goToPrev: () -> Unit = {}
+    goToPrev: () -> Unit = {},
+    nickName: String = "",
+    firstName: String = "",
+    lastName: String = "",
+    middleName: String = "",
+    aboutMyself: String = "",
+    login: String = "",
+    password: String = "",
+    confirmPassword: String = ""
 ) {
 
     AnimatedVisibility(
@@ -99,7 +123,15 @@ private fun RegistrationContent(
             onChangeAvatar = changeAvatar,
             uploadAvatar = uploadAvatar,
             onClickButton = goToVerification,
-            onClickBack = goToStart
+            onClickBack = goToStart,
+            nickName = nickName,
+            firstName = firstName,
+            lastName = lastName,
+            middleName = middleName,
+            aboutMyself = aboutMyself,
+            login = login,
+            password = password,
+            confirmPassword = confirmPassword
         )
     }
 

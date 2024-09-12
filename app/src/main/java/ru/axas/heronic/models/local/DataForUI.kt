@@ -1,5 +1,6 @@
 package ru.axas.heronic.models.local
 
+import androidx.annotation.DrawableRes
 import kotlinx.serialization.Serializable
 import ru.axas.heronic.models.api.User
 
@@ -19,4 +20,10 @@ data class LocalAppData(
     val route: Int? = null,
 //    val refusalOfPolicy: Boolean = false,
 //    val refusalOfNotifications: Boolean = false
+)
+
+data class LevelDestinationBar(
+    val route: String?,
+    @DrawableRes val iconIdOn: Int,
+    val iconText: String
 )

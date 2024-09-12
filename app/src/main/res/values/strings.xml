@@ -46,4 +46,8 @@
     <string name="button_map">Карта</string>
     <string name="avatar">Аватар</string>
     <string name="button_details">Подробнее</string>
+    <string name="nav_bar_home">Главная</string>
+    <string name="nav_bar_calendar">Календарь</string>
+    <string name="nav_bar_search">Поиск</string>
+    <string name="nav_bar_profile">Профиль</string>
 </resources>

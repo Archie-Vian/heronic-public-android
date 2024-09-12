@@ -1,6 +1,7 @@
 package ru.axas.heronic.main
 
 
+import android.content.res.Resources
 import android.os.Message
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateContentSize
@@ -38,13 +39,19 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.BottomNavBar
 import ru.axas.heronic.base.utils.logD
 import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.navigation.NavigationActionsBar
 import ru.axas.heronic.models.local.DataSingleLive
 import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.GlobalDataObserver
+import ru.axas.heronic.models.local.LevelDestinationBar
+import ru.axas.heronic.models.local.gDNavHeight
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
+import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
+import ru.axas.heronic.screens.splash.Splash
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 enum class GraphApp {
@@ -99,19 +106,19 @@ fun NavGraph(
         NavHost(
             modifier = Modifier.fillMaxSize(),
             navController = navController,
-            startDestination = AuthorizationScreen.rote,
+            startDestination = Splash.rote,
             route = GraphApp.ROOT_GRAPH.name
         ){
-//            Splash(this, navController).addRoute()
+            Splash(this, navController).addRoute()
             AuthorizationScreen(this, navController).addRoute()
             RegistrationScreen(this, navController).addRoute()
 
 
-//            navigation(
-//                startDestination = MainHome.rote,
-//                route = GraphApp.MAIN_GRAPH.name
-//            ){
-//                MainHome(this, navController).addRoute()
+            navigation(
+                startDestination = MainHomeScreen.rote,
+                route = GraphApp.MAIN_GRAPH.name
+            ){
+                MainHomeScreen(this, navController).addRoute()
 //                MainProfile(this, navController).addRoute()
 //                MainEventsScreen(this, navController).addRoute()
 //
@@ -128,7 +135,7 @@ fun NavGraph(
 //                AboutEventScreen(this, navController).addRoute()
 //                CreateEventScreen(this, navController).addRoute()
 //                AboutUser(this, navController).addRoute()
-//            }
+            }
         }
 
         Box(
@@ -143,6 +150,21 @@ fun NavGraph(
             ){ snackbarData ->  
                 CustomSnackBar(message = snackbarData.visuals.message)
             }
+        }
+
+        Box(
+            modifier = Modifier
+                .animateContentSize()
+                .onSizeChanged { intSize ->
+                    scope.launch {
+                        val newHeight = with(des) { intSize.height.toDp() }
+                        gDNavHeight(newHeight)
+                    }
+                }
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+        ) {
+            BottomNavigationBar(navController = navController)
         }
 
     }
@@ -162,6 +184,54 @@ fun CustomSnackBar(
         Text(text = message)
     }
 }
+
+@Composable
+fun BottomNavigationBar(
+    navController: NavHostController
+) {
+    val navigationActions = remember(navController) { NavigationActionsBar(navController) }
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val selectedDestination = navBackStackEntry?.destination?.route ?: return
+    val isCheck = LIST_BAR.any { it.route == selectedDestination }
+    var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
+    GlobalDataObserver { globalData = it }
+
+    BottomNavBar(
+        visible = true,
+        selectedDestination = selectedDestination,
+        listMenuBar = LIST_BAR
+    ) { replyDestination ->
+        navigationActions.navigateTo(replyDestination)
+    }
+}
+
+
+val LIST_BAR = listOf(
+    //Главный
+    LevelDestinationBar(
+        route = null,
+        iconIdOn = R.drawable.ic_heronic_logo,
+        iconText = Resources.getSystem().getString(R.string.nav_bar_home)
+    ),
+    //Календарь
+    LevelDestinationBar(
+        route = null,
+        iconIdOn = R.drawable.ic_calendar,
+        iconText = Resources.getSystem().getString(R.string.nav_bar_calendar)
+    ),
+    //Поиск
+    LevelDestinationBar(
+        route = null,
+        iconIdOn = R.drawable.ic_search,
+        iconText = Resources.getSystem().getString(R.string.nav_bar_search)
+    ),
+    //Профиль
+    LevelDestinationBar(
+        route = null,
+        iconIdOn = R.drawable.ic_profile,
+        iconText = Resources.getSystem().getString(R.string.nav_bar_profile)
+    )
+)
 
 
 

@@ -19,10 +19,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -89,7 +91,8 @@ fun VideoScroller(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(Color.Black)
+            .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height)),
         contentAlignment = Alignment.Center
     ) {
         val state by viewModel.state.collectAsState()
@@ -125,7 +128,6 @@ fun VideoPager(
             modifier = Modifier
                 .systemBarsPadding()
                 .fillMaxSize()
-                .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
         ) {
 
             if (index == pagerState.currentPage) {
@@ -213,11 +215,13 @@ fun VideoPager(
                     }
 
                     ButtonApp(
-                        modifier = Modifier,
+                        modifier = Modifier
+                            .height(dimensionResource(R.dimen.button_details_height)),
                         text = stringResource(R.string.button_details),
                         contentColor = ThemeHeronic.colors.primary,
-                        shape = RoundedCornerShape(15.dp),
+                        shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
                         backgroundColor = ThemeHeronic.colors.secondary,
+                        contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.small_def_padding) / 2, horizontal = dimensionResource(R.dimen.default_padding) ),
                         onClick = { /*TODO*/ })
                 }
             }
@@ -240,7 +244,7 @@ fun VideoPager(
                 modifier = Modifier
                     .size(dimensionResource(R.dimen.scroller_icon_size))
                     .clip(CircleShape)
-                    .background(ThemeHeronic.colors.onPrimary.copy(.7f))
+                    .background(ThemeHeronic.colors.onPrimary.copy(.4f))
                     .clickableRipple { logE("press on notification") }
             ) {
                 Icon(
@@ -260,7 +264,7 @@ fun VideoPager(
                         .clickableRipple { logE("press on filters") }
                         .size(dimensionResource(R.dimen.scroller_icon_size))
                         .clip(CircleShape)
-                        .background(ThemeHeronic.colors.onPrimary.copy(.7f))
+                        .background(ThemeHeronic.colors.onPrimary.copy(.4f))
 
                 ) {
                     Icon(
@@ -277,7 +281,7 @@ fun VideoPager(
                     modifier = Modifier
                         .size(dimensionResource(R.dimen.scroller_icon_size))
                         .clip(CircleShape)
-                        .background(ThemeHeronic.colors.onPrimary.copy(.7f))
+                        .background(ThemeHeronic.colors.onPrimary.copy(.4f))
                         .clickableRipple { logE("press on map") }
                 ) {
                     Icon(

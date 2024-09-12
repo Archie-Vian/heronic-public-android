@@ -39,7 +39,8 @@ fun ButtonApp (
     backgroundDisableColor: Color = ThemeHeronic.colors.primary,
     contentColor: Color = ThemeHeronic.colors.primary,
     contentDisableColor: Color = ThemeHeronic.colors.onPrimary,
-    textStyle: TextStyle = ThemeHeronic.typography.button
+    textStyle: TextStyle = ThemeHeronic.typography.button,
+    contentPadding: PaddingValues = ButtonDefaults.ContentPadding
 ){
     val contentColorFinal = if (enabled) contentColor else contentDisableColor
 
@@ -53,7 +54,8 @@ fun ButtonApp (
             disabledContentColor = contentDisableColor,
             containerColor = backgroundColor,
             disabledContainerColor = backgroundDisableColor),
-        onClick = onClick
+        onClick = onClick,
+        contentPadding = contentPadding
     ){
         Text(
             text = text,

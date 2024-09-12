@@ -30,7 +30,7 @@ data class DataSingleLive(
 //    val geoAddress: String = "",
 //    val chooseOrder: GettingOrderWithWinner? = null,
 //    val onInfoCategory: InfoCategory? = null,
-//    val navHeight: Dp = 0.dp,
+    val navHeight: Dp = 0.dp,
 //    val profile: GettingUser? = null,
 //    val deepLinkData: DeepLink? = null,
 //    val currentPosition: LatLng? = LatLng(38.70789, -9.136594),
@@ -80,12 +80,12 @@ data class DataSingleLive(
 //    GlobalDada.value = GlobalDada.value?.copy(geoAddress = address)
 //        ?: DataSingleLive().copy(geoAddress = address)
 //}
-//
-//fun gDNavHeight(navHeight: Dp) {
-//    GlobalDada.value = GlobalDada.value?.copy(navHeight = navHeight)
-//        ?: DataSingleLive().copy(navHeight = navHeight)
-//}
-//
+
+fun gDNavHeight(navHeight: Dp) {
+    GlobalDada.value = GlobalDada.value?.copy(navHeight = navHeight)
+        ?: DataSingleLive().copy(navHeight = navHeight)
+}
+
 //fun gDCurrentPosition(currentPosition: LatLng) {
 //    GlobalDada.value = GlobalDada.value?.copy(currentPosition = currentPosition)
 //        ?: DataSingleLive().copy(currentPosition = currentPosition)
