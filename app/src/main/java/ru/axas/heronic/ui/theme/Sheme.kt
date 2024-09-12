@@ -15,7 +15,10 @@ data class ColorsScheme(
     val onPrimaryVariant: Color,
     val secondary: Color,
     val secondaryVariant: Color,
-    val attentionContent: Color, )
+    val attentionContent: Color,
+    val lightGrey: Color,
+    val greyNotification: Color
+)
 
 
 @Immutable
@@ -42,6 +45,8 @@ data class TypographyScheme(
     val button: TextStyle,
     val caption: TextStyle,
     val caption2: TextStyle,
+    val caption3: TextStyle,
+    val span: TextStyle
 )
 
 val LocalColors = staticCompositionLocalOf { LightPalette }

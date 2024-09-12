@@ -22,15 +22,12 @@ import ru.axas.heronic.ui.theme.HeronicTheme
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    private val viewModel by viewModels<VideoScrollerViewModel>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             HeronicTheme {
-                VideoScroller(
-                    viewModel = viewModel
-                )
+                NavGraph()
             }
         }
     }

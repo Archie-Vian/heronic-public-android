@@ -50,13 +50,13 @@ class RegistrationScreen (
         val isVerification by model.isVerification.collectAsState()
         val gesturePhoto by model.gesturePhoto.collectAsState()
         val nickName by model.nickName.collectAsState()
-        val firstName by model.nickName.collectAsState()
-        val lastName by model.nickName.collectAsState()
-        val middleName by model.nickName.collectAsState()
-        val aboutMyself by model.nickName.collectAsState()
-        val login by model.nickName.collectAsState()
-        val password by model.nickName.collectAsState()
-        val confirmPassword by model.nickName.collectAsState()
+        val firstName by model.firstName.collectAsState()
+        val lastName by model.lastName.collectAsState()
+        val middleName by model.middleName.collectAsState()
+        val aboutMyself by model.aboutMyself.collectAsState()
+        val login by model.login.collectAsState()
+        val password by model.password.collectAsState()
+        val confirmPassword by model.confirmPassword.collectAsState()
 
         RegistrationContent(
             avatar = avatar,
@@ -79,13 +79,13 @@ class RegistrationScreen (
             aboutMyself = aboutMyself,
             login = login,
             password = password,
-            confirmPassword = confirmPassword
+            confirmPassword = confirmPassword,
+            onSaveInputs = model::saveInputs
         )
 
     }
 }
 
-@Preview(showBackground = true)
 @Composable
 private fun RegistrationContent(
     avatar: Any? = "",
@@ -108,7 +108,17 @@ private fun RegistrationContent(
     aboutMyself: String = "",
     login: String = "",
     password: String = "",
-    confirmPassword: String = ""
+    confirmPassword: String = "",
+    onSaveInputs: (
+        nickname: String,
+        firstName: String,
+        lastName: String,
+        middleName: String,
+        aboutMyself: String,
+        login: String,
+        password: String,
+        confirmPassword: String
+    ) -> Unit
 ) {
 
     AnimatedVisibility(
@@ -131,7 +141,8 @@ private fun RegistrationContent(
             aboutMyself = aboutMyself,
             login = login,
             password = password,
-            confirmPassword = confirmPassword
+            confirmPassword = confirmPassword,
+            onSaveInputs = onSaveInputs
         )
     }
 

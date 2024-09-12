@@ -17,6 +17,8 @@ val Black = Color(0xFF000000)
 val White = Color(0xFFFFFFFF)
 val Grey = Color(0xFF707070)
 val GreyDarker = Color(0xFF6B717B)
+val lightGrey = Color(0xFFA4AFBB)
+val GreyNotification = Color(0xFFACACAC)
 val Red100 = Color(0xFFFF4F50)
 
 
@@ -28,4 +30,6 @@ val LightPalette = ColorsScheme(
     secondary = PinkCTA,
     secondaryVariant = PinkCTATwenty,
     attentionContent = Red100,
+    lightGrey = lightGrey,
+    greyNotification =GreyNotification
 )

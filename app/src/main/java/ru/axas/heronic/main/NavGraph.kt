@@ -197,7 +197,7 @@ fun BottomNavigationBar(
     GlobalDataObserver { globalData = it }
 
     BottomNavBar(
-        visible = true,
+        visible = isCheck,
         selectedDestination = selectedDestination,
         listMenuBar = LIST_BAR
     ) { replyDestination ->
@@ -209,27 +209,27 @@ fun BottomNavigationBar(
 val LIST_BAR = listOf(
     //Главный
     LevelDestinationBar(
-        route = null,
+        route = MainHomeScreen.rote,
         iconIdOn = R.drawable.ic_heronic_logo,
-        iconText = Resources.getSystem().getString(R.string.nav_bar_home)
+        iconText = "home"
     ),
     //Календарь
     LevelDestinationBar(
         route = null,
         iconIdOn = R.drawable.ic_calendar,
-        iconText = Resources.getSystem().getString(R.string.nav_bar_calendar)
+        iconText = "calendar"
     ),
     //Поиск
     LevelDestinationBar(
         route = null,
         iconIdOn = R.drawable.ic_search,
-        iconText = Resources.getSystem().getString(R.string.nav_bar_search)
+        iconText = "search"
     ),
     //Профиль
     LevelDestinationBar(
         route = null,
         iconIdOn = R.drawable.ic_profile,
-        iconText = Resources.getSystem().getString(R.string.nav_bar_profile)
+        iconText = "profile"
     )
 )
 

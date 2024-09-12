@@ -51,7 +51,6 @@ import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-@Preview(showBackground = true)
 @Composable
 fun InterUserDataScreen(
     nickName: String = "",
@@ -66,7 +65,17 @@ fun InterUserDataScreen(
     onChangeAvatar: (Bitmap) -> Unit = {},
     uploadAvatar: (Uri) -> Unit = {},
     onClickButton: () -> Unit = {},
-    onClickBack: () -> Unit = {}
+    onClickBack: () -> Unit = {},
+    onSaveInputs: (
+            nickname: String,
+            firstName: String,
+            lastName: String,
+            middleName: String,
+            aboutMyself: String,
+            login: String,
+            password: String,
+            confirmPassword: String
+            ) -> Unit
 ){
 
     var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(nickName)) }
@@ -285,7 +294,19 @@ fun InterUserDataScreen(
                 .fillMaxWidth()
                 .padding(dimensionResource(R.dimen.default_padding)),
             text =  stringResource(R.string.button_code_continue),
-            onClick = onClickButton,
+            onClick = {
+                onSaveInputs(
+                    nickNameValue.text,
+                    firstNameValue.text,
+                    lastNameValue.text,
+                    middleNameValue.text,
+                    aboutMyselfValue.text,
+                    loginValue.text,
+                    passwordValue.text,
+                    confirmPasswordValue.text,
+                )
+                onClickButton()
+                      },
             backgroundColor = ThemeHeronic.colors.secondary,
             contentColor = ThemeHeronic.colors.primary
         )

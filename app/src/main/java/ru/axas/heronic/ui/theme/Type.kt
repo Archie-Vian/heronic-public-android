@@ -46,6 +46,15 @@ object HeronicTypography {
         caption2 = TextStyle(
             fontFamily = FontFamily(Font(R.font.roboto_bold)),
             fontSize = 12.sp,
-            fontWeight = FontWeight.W700))
+            fontWeight = FontWeight.W700),
+        caption3 = TextStyle(
+            fontFamily = FontFamily(Font(R.font.roboto_regular)),
+            fontSize = 12.sp,
+            fontWeight = FontWeight.W500),
+        span = TextStyle(
+            fontFamily = FontFamily(Font(R.font.roboto_regular)),
+            fontSize = 13.sp,
+            fontWeight = FontWeight.W400)
+    )
 
 }

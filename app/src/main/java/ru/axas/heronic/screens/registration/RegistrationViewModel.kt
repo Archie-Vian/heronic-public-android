@@ -89,6 +89,25 @@ class RegistrationViewModel @Inject constructor(
         _gesturePhoto.value = null
     }
 
+    fun saveInputs(
+        nickname: String = "",
+        firstName: String = "",
+        lastName: String = "",
+        middleName: String = "",
+        aboutMyself: String = "",
+        login: String = "",
+        password: String = "",
+        confirmPassword: String = ""){
+        _nickName.value = nickname
+        _firstName.value = firstName
+        _lastName.value = lastName
+        _middleName.value = middleName
+        _aboutMyself.value = aboutMyself
+        _login.value = login
+        _password.value = password
+        _confirmPassword.value = confirmPassword
+    }
+
     fun finishRegistration(
         avatarImageId: String = ""
     ) {

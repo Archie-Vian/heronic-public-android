@@ -50,4 +50,8 @@
     <string name="nav_bar_calendar">Календарь</string>
     <string name="nav_bar_search">Поиск</string>
     <string name="nav_bar_profile">Профиль</string>
+    <string name="button_i_will_go">Я пойду!</string>
+    <string name="button_accept">Принять</string>
+    <string name="button_refuse">Отказаться</string>
+    <string name="button_i_wont_go">Не пойду</string>
 </resources>
