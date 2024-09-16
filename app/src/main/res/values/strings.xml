@@ -17,9 +17,9 @@
     <string name="button_code_continue">Продолжить</string>
     <string name="text_title_code">Подтверждение телефона</string>
     <string name="text_code_from_sms">Введите код из СМС</string>
-    <string name="text_send_code_to">"Отправили код на номер %1$n"</string>
+    <string name="text_send_code_to">"Отправили код на номер %1$s"</string>
     <string name="text_send_code_again">"Отправить код повторно "</string>
-    <string name="text_after">"через %1$n"</string>
+    <string name="text_after">"через %1$d"</string>
     <string name="text_registration_title">Регистрация</string>
     <string name="text_user_data_title">Укажите ваши данные</string>
     <string name="text_add_avatar">добавить \n фото</string>
@@ -54,4 +54,6 @@
     <string name="button_accept">Принять</string>
     <string name="button_refuse">Отказаться</string>
     <string name="button_i_wont_go">Не пойду</string>
+    <string name="meet_short_info_time">Через %1$s дней</string>
+    <string name="meet_short_info_participants">%1$s человек из %2$s</string>
 </resources>

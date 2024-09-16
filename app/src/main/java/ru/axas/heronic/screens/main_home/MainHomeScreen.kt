@@ -31,6 +31,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.screens.main_home.maps.MapScreen
 import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
 import ru.axas.heronic.screens.main_home.video_scroller.VideoScroller
 import ru.axas.heronic.screens.main_home.video_scroller.VideoScrollerViewModel
@@ -70,6 +71,7 @@ private fun MainHomeContent(
 ){
 
     var showNotification by rememberState {false}
+    var isVideo by rememberState {true}
 
     Box(
         modifier = Modifier
@@ -84,9 +86,16 @@ private fun MainHomeContent(
                     onClickBack = {showNotification = false}
                 )
             } else{
-                VideoScroller(viewModel = scrollerViewModel)
+                if (isVideo){
+                    VideoScroller(viewModel = scrollerViewModel)
+                } else{
+                    MapScreen()
+                }
+
                 MainScreenControls(
-                    onClickNotification = {showNotification = true}
+                    onClickNotification = {showNotification = true},
+                    onClickMap = {isVideo = !isVideo},
+                    isVideo = isVideo
                 )
             }
         }
@@ -98,7 +107,8 @@ private fun MainHomeContent(
 private fun MainScreenControls(
     onClickNotification: () -> Unit = { logE("press on notification") },
     onClickFilters: () -> Unit = { logE("press on filters") },
-    onClickMap: () -> Unit = { logE("press on map") }
+    onClickMap: () -> Unit = { logE("press on map") },
+    isVideo: Boolean = true
 ){
 
     Row(
@@ -155,7 +165,7 @@ private fun MainScreenControls(
                     modifier = Modifier
                         .align(Alignment.Center)
                         .padding(dimensionResource(R.dimen.small_def_padding) / 2),
-                    painter = painterResource(R.drawable.ic_map),
+                    painter = if (isVideo) painterResource(R.drawable.ic_map) else painterResource(R.drawable.ic_video),
                     contentDescription = stringResource(R.string.button_map),
                     tint = ThemeHeronic.colors.primary
                 )

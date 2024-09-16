@@ -11,8 +11,8 @@ data class Meeting(
     val author: Author? = null,
     val startDate: String? = null,
     val opennessType: String? = null,
-    val maxParticipants: String? = null,
-    val currentParticipants: String? = null,
+    val maxParticipants: Int? = null,
+    val currentParticipants: Int? = null,
     val latitude: Double? = null,
     val longitude: Double? = null,
 )

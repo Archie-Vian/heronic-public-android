@@ -224,75 +224,6 @@ fun VideoPager(
             }
         }
     }
-
-//    Box(
-//        modifier = Modifier
-//            .systemBarsPadding()
-//            .fillMaxSize()
-//    ){
-//        Row(
-//            modifier = Modifier
-//                .fillMaxWidth()
-//                .padding(dimensionResource(R.dimen.default_padding)),
-//            horizontalArrangement = Arrangement.SpaceBetween,
-//            verticalAlignment = Alignment.CenterVertically
-//        ) {
-//            Box(
-//                modifier = Modifier
-//                    .size(dimensionResource(R.dimen.scroller_icon_size))
-//                    .clip(CircleShape)
-//                    .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-//                    .clickableRipple { logE("press on notification") }
-//            ) {
-//                Icon(
-//                    modifier = Modifier
-//                        .align(Alignment.Center)
-//                        .padding(dimensionResource(R.dimen.small_def_padding) / 2),
-//                    painter = painterResource(R.drawable.ic_bell),
-//                    contentDescription = stringResource(R.string.button_notification),
-//                    tint = ThemeHeronic.colors.primary
-//                )
-//            }
-//
-//            Row {
-//                Box(
-//                    modifier = Modifier
-//                        .padding(horizontal = dimensionResource(R.dimen.default_padding))
-//                        .clickableRipple { logE("press on filters") }
-//                        .size(dimensionResource(R.dimen.scroller_icon_size))
-//                        .clip(CircleShape)
-//                        .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-//
-//                ) {
-//                    Icon(
-//                        modifier = Modifier
-//                            .align(Alignment.Center)
-//                            .padding(dimensionResource(R.dimen.small_def_padding) / 2),
-//                        painter = painterResource(R.drawable.ic_filters),
-//                        contentDescription = stringResource(R.string.button_filter),
-//                        tint = ThemeHeronic.colors.primary
-//                    )
-//                }
-//
-//                Box(
-//                    modifier = Modifier
-//                        .size(dimensionResource(R.dimen.scroller_icon_size))
-//                        .clip(CircleShape)
-//                        .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-//                        .clickableRipple { logE("press on map") }
-//                ) {
-//                    Icon(
-//                        modifier = Modifier
-//                            .align(Alignment.Center)
-//                            .padding(dimensionResource(R.dimen.small_def_padding) / 2),
-//                        painter = painterResource(R.drawable.ic_map),
-//                        contentDescription = stringResource(R.string.button_map),
-//                        tint = ThemeHeronic.colors.primary
-//                    )
-//                }
-//            }
-//        }
-//    }
 }
 
 @androidx.annotation.OptIn(UnstableApi::class)
@@ -388,12 +319,19 @@ fun Player(
             },
         contentAlignment = Alignment.Center
     ) {
-        AndroidView(
+        DisposableEffect(key1 = AndroidView(
             factory = { playerView },
             modifier = Modifier
                 .aspectRatio(aspectRatio)
                 .align(Alignment.Center)
+        ),
+            effect = {
+                onDispose {
+                    viewModel.releasePlayer(false)
+                }
+            }
         )
+
         AnimatedVisibility(
             visibleState = iconVisibleState,
             enter = scaleIn(

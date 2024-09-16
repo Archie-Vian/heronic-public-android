@@ -17,7 +17,8 @@ data class ColorsScheme(
     val secondaryVariant: Color,
     val attentionContent: Color,
     val lightGrey: Color,
-    val greyNotification: Color
+    val greyNotification: Color,
+    val captionRed: Color
 )
 
 
