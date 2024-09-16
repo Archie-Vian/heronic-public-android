@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -21,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.input.key.Key.Companion.J
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -28,10 +31,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImagePainter.State.Empty.painter
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.models.api.Notification
 import ru.axas.heronic.models.api.NotificationType
@@ -39,13 +44,35 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
 fun NotificationScreen(
-
+    notificationList: List<Notification> = tempNotificationList,
+    onClickBack: () -> Unit = {}
 ){
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ThemeHeronic.colors.primary)
+    ) {
+        TopPanelBack(
+            modifier = Modifier
+                .padding(dimensionResource(R.dimen.default_padding)),
+            text = stringResource(R.string.button_notification),
+            onClick = onClickBack
+        )
+        /*Сделать пагинацию, если изменят бэк*/
+        LazyColumn(
+//            modifier = Modifier
+//                .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
+        ) {
+            items(notificationList, key = { item -> item.id!! }) { item ->
+                NotificationItem(item)
+            }
+        }
+    }
 
 }
 
 
-@Preview(showBackground = true)
 @Composable
 fun NotificationItem(
     notification: Notification = Notification(
@@ -86,10 +113,9 @@ fun NotificationItem(
         ){
             Box(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .align(Alignment.Center)
                     .paint(
                         painter = avatarPainter,
-                        sizeToIntrinsics = true,
                         alignment = Alignment.Center,
                         contentScale = ContentScale.Fit
                     )
@@ -99,6 +125,7 @@ fun NotificationItem(
         Column(
             modifier = Modifier
                 .padding(start = dimensionResource(R.dimen.default_padding))
+                .fillMaxWidth()
         ) {
 
            when(notification.notification_type){
@@ -202,7 +229,10 @@ fun NotificationItem(
                                contentColor = ThemeHeronic.colors.primary,
                                backgroundColor = ThemeHeronic.colors.secondary,
                                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding), vertical = dimensionResource(R.dimen.small_def_padding) / 2),
-                               onClick = { /*TODO*/ })
+                               onClick = {
+                                   isAnswered = true
+                                    /*TODO Отправка ответа на сервер*/
+                               })
 
                            ButtonApp(
                                modifier = Modifier
@@ -213,18 +243,115 @@ fun NotificationItem(
                                contentColor = ThemeHeronic.colors.primary,
                                backgroundColor = ThemeHeronic.colors.greyNotification,
                                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding), vertical = dimensionResource(R.dimen.small_def_padding) / 2),
-                               onClick = { /*TODO*/ })
+                               onClick = {
+                                   isAnswered = true
+                                   /*TODO Отправка ответа на сервер*/
+                               })
                        }
 
                    }
 
                }
-               NotificationType.INFO -> TODO()
+               NotificationType.INFO -> {
+                   //заголовок
+                   Text(
+                       modifier = Modifier
+                           .fillMaxWidth()
+                           .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
+                       text = if (notification.event_name.isNullOrBlank()) notification.user_name ?: "" else notification.event_name,
+                       color = ThemeHeronic.colors.onPrimary,
+                       style = ThemeHeronic.typography.titleSmall2
+                   )
+                   //Сообщение
+                   Text(
+                       modifier = Modifier
+                           .fillMaxWidth()
+                           .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
+                       text = notification.message ?: "",
+                       color = ThemeHeronic.colors.onPrimary,
+                       style = ThemeHeronic.typography.span
+                   )
+               }
            }
         }
 
     }
-
-
-
 }
+
+
+//@Preview(
+//    showBackground = true
+//)
+//@Composable
+//private fun NotificationScreenPreview(){
+//
+//    NotificationScreen(
+//        tempNotificationList
+//    )
+//}
+
+val tempNotificationList: List<Notification> = listOf(
+    Notification(
+        id = 1,
+        user_avatar = R.drawable.ic_avatar,
+        user_name = "@TheRealSlimShady",
+        event_name = "Собираю команду на турнир по DOTA2",
+        event_id = 2,
+        message = "приглашает вас посетить мероприятие",
+        timeStamp = 300,
+        notification_type = NotificationType.INVITE
+    ),
+    Notification(
+        id = 12,
+        user_avatar = R.drawable.ic_avatar,
+        user_name = "@ItIsNotEnd",
+        event_name = "Дегустация вин",
+        event_id = 3,
+        message = "приглашает вас стать модератором мероприятия",
+        timeStamp = 300,
+        notification_type = NotificationType.MODERATION
+    ),
+    Notification(
+        id = 122,
+        user_avatar = R.drawable.ic_avatar,
+        user_name = "@ItIsNotEnd",
+        event_name = "Дегустация вин",
+        event_id = 3,
+        message = "приглашает вас стать модератором мероприятия",
+        timeStamp = 300,
+        notification_type = NotificationType.MODERATION
+    ),
+    Notification(
+        id = 123,
+        user_avatar = R.drawable.ic_avatar,
+        user_name = "@ItIsNotEnd",
+        event_name = "Дегустация вин",
+        event_id = 3,
+        message = "приглашает вас стать модератором мероприятия",
+        timeStamp = 300,
+        notification_type = NotificationType.MODERATION
+    ),
+    Notification(
+        id = 124,
+        user_avatar = R.drawable.ic_avatar,
+        user_name = "@ItIsNotEnd",
+        event_name = "Дегустация вин",
+        event_id = 3,
+        message = "приглашает вас стать модератором мероприятия",
+        timeStamp = 300,
+        notification_type = NotificationType.MODERATION
+    ),
+    Notification(
+        id = 22,
+        event_name = "Дегустация вин",
+        event_id = 3,
+        message = "Вы больше не являетесь участником встречи",
+        notification_type = NotificationType.INFO
+    ),
+    Notification(
+        id = 21,
+        user_name = "Обновление приложения",
+        message = "Версия 1.0.12 доступа для загрузки в GooglePlay и AppStore",
+        notification_type = NotificationType.INFO
+    )
+)

@@ -1,4 +1,4 @@
-package ru.axas.heronic.screens.main_home
+package ru.axas.heronic.screens.main_home.video_scroller
 
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -13,7 +13,6 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -64,7 +63,6 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
-import androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FILL
 import androidx.media3.ui.PlayerView
 import coil.compose.rememberAsyncImagePainter
 import kotlinx.coroutines.Job
@@ -91,8 +89,7 @@ fun VideoScroller(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
-            .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height)),
+            .background(Color.Black),
         contentAlignment = Alignment.Center
     ) {
         val state by viewModel.state.collectAsState()
@@ -228,74 +225,74 @@ fun VideoPager(
         }
     }
 
-    Box(
-        modifier = Modifier
-            .systemBarsPadding()
-            .fillMaxSize()
-    ){
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.default_padding)),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(dimensionResource(R.dimen.scroller_icon_size))
-                    .clip(CircleShape)
-                    .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-                    .clickableRipple { logE("press on notification") }
-            ) {
-                Icon(
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .padding(dimensionResource(R.dimen.small_def_padding) / 2),
-                    painter = painterResource(R.drawable.ic_bell),
-                    contentDescription = stringResource(R.string.button_notification),
-                    tint = ThemeHeronic.colors.primary
-                )
-            }
-
-            Row {
-                Box(
-                    modifier = Modifier
-                        .padding(horizontal = dimensionResource(R.dimen.default_padding))
-                        .clickableRipple { logE("press on filters") }
-                        .size(dimensionResource(R.dimen.scroller_icon_size))
-                        .clip(CircleShape)
-                        .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-
-                ) {
-                    Icon(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(dimensionResource(R.dimen.small_def_padding) / 2),
-                        painter = painterResource(R.drawable.ic_filters),
-                        contentDescription = stringResource(R.string.button_filter),
-                        tint = ThemeHeronic.colors.primary
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .size(dimensionResource(R.dimen.scroller_icon_size))
-                        .clip(CircleShape)
-                        .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-                        .clickableRipple { logE("press on map") }
-                ) {
-                    Icon(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(dimensionResource(R.dimen.small_def_padding) / 2),
-                        painter = painterResource(R.drawable.ic_map),
-                        contentDescription = stringResource(R.string.button_map),
-                        tint = ThemeHeronic.colors.primary
-                    )
-                }
-            }
-        }
-    }
+//    Box(
+//        modifier = Modifier
+//            .systemBarsPadding()
+//            .fillMaxSize()
+//    ){
+//        Row(
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(dimensionResource(R.dimen.default_padding)),
+//            horizontalArrangement = Arrangement.SpaceBetween,
+//            verticalAlignment = Alignment.CenterVertically
+//        ) {
+//            Box(
+//                modifier = Modifier
+//                    .size(dimensionResource(R.dimen.scroller_icon_size))
+//                    .clip(CircleShape)
+//                    .background(ThemeHeronic.colors.onPrimary.copy(.4f))
+//                    .clickableRipple { logE("press on notification") }
+//            ) {
+//                Icon(
+//                    modifier = Modifier
+//                        .align(Alignment.Center)
+//                        .padding(dimensionResource(R.dimen.small_def_padding) / 2),
+//                    painter = painterResource(R.drawable.ic_bell),
+//                    contentDescription = stringResource(R.string.button_notification),
+//                    tint = ThemeHeronic.colors.primary
+//                )
+//            }
+//
+//            Row {
+//                Box(
+//                    modifier = Modifier
+//                        .padding(horizontal = dimensionResource(R.dimen.default_padding))
+//                        .clickableRipple { logE("press on filters") }
+//                        .size(dimensionResource(R.dimen.scroller_icon_size))
+//                        .clip(CircleShape)
+//                        .background(ThemeHeronic.colors.onPrimary.copy(.4f))
+//
+//                ) {
+//                    Icon(
+//                        modifier = Modifier
+//                            .align(Alignment.Center)
+//                            .padding(dimensionResource(R.dimen.small_def_padding) / 2),
+//                        painter = painterResource(R.drawable.ic_filters),
+//                        contentDescription = stringResource(R.string.button_filter),
+//                        tint = ThemeHeronic.colors.primary
+//                    )
+//                }
+//
+//                Box(
+//                    modifier = Modifier
+//                        .size(dimensionResource(R.dimen.scroller_icon_size))
+//                        .clip(CircleShape)
+//                        .background(ThemeHeronic.colors.onPrimary.copy(.4f))
+//                        .clickableRipple { logE("press on map") }
+//                ) {
+//                    Icon(
+//                        modifier = Modifier
+//                            .align(Alignment.Center)
+//                            .padding(dimensionResource(R.dimen.small_def_padding) / 2),
+//                        painter = painterResource(R.drawable.ic_map),
+//                        contentDescription = stringResource(R.string.button_map),
+//                        tint = ThemeHeronic.colors.primary
+//                    )
+//                }
+//            }
+//        }
+//    }
 }
 
 @androidx.annotation.OptIn(UnstableApi::class)

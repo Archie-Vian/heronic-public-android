@@ -2,6 +2,7 @@ package ru.axas.heronic.models.api
 
 
 data class Notification(
+    val id: Int? = null,
     val user_avatar: Any? = null,
     val user_name: String? = null,
     val event_name: String? = null,

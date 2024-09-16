@@ -27,13 +27,13 @@ data class DataSingleLive(
     val messageSnack: EventProject<String?> = EventProject(null),
 //    val isVisibleNavBottom: Boolean = false,
 //    val isActiveLink: Boolean = false,
-//    val geoAddress: String = "",
+    val geoAddress: String = "",
 //    val chooseOrder: GettingOrderWithWinner? = null,
 //    val onInfoCategory: InfoCategory? = null,
     val navHeight: Dp = 0.dp,
 //    val profile: GettingUser? = null,
 //    val deepLinkData: DeepLink? = null,
-//    val currentPosition: LatLng? = LatLng(38.70789, -9.136594),
+    val currentPosition: LatLng? = LatLng(60.064258, 30.465577),
 //    val selectedPosition: LatLng? = null,
 //    val userId: Int? = null,
 //    val chooseEvent: GettingEvent? = null,
@@ -73,24 +73,24 @@ data class DataSingleLive(
 //    gDNavInfoCategory(null)
 //    return cat
 //}
-//
-//fun gDSetGeo(addresses: List<Address>) {
-//    val address = addresses.getOrNull(0)?.getAddressLine(0) ?: ""
-//    logD("location setGeoLocationAddress $address")
-//    GlobalDada.value = GlobalDada.value?.copy(geoAddress = address)
-//        ?: DataSingleLive().copy(geoAddress = address)
-//}
+
+fun gDSetGeo(addresses: List<Address>) {
+    val address = addresses.getOrNull(0)?.getAddressLine(0) ?: ""
+    logD("location setGeoLocationAddress $address")
+    GlobalDada.value = GlobalDada.value?.copy(geoAddress = address)
+        ?: DataSingleLive().copy(geoAddress = address)
+}
 
 fun gDNavHeight(navHeight: Dp) {
     GlobalDada.value = GlobalDada.value?.copy(navHeight = navHeight)
         ?: DataSingleLive().copy(navHeight = navHeight)
 }
 
-//fun gDCurrentPosition(currentPosition: LatLng) {
-//    GlobalDada.value = GlobalDada.value?.copy(currentPosition = currentPosition)
-//        ?: DataSingleLive().copy(currentPosition = currentPosition)
-//}
-//
+fun gDCurrentPosition(currentPosition: LatLng) {
+    GlobalDada.value = GlobalDada.value?.copy(currentPosition = currentPosition)
+        ?: DataSingleLive().copy(currentPosition = currentPosition)
+}
+
 //fun gDSelectedPosition(selectedPosition: LatLng) {
 //    GlobalDada.value = GlobalDada.value?.copy(selectedPosition = selectedPosition)
 //        ?: DataSingleLive().copy(selectedPosition = selectedPosition)

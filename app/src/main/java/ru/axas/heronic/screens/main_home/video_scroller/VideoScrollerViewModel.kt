@@ -1,8 +1,6 @@
-package ru.axas.heronic.screens.main_home
+package ru.axas.heronic.screens.main_home.video_scroller
 
 import android.content.Context
-import android.content.res.Resources
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.media3.exoplayer.ExoPlayer
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,15 +15,12 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.repository.RedditDataRepository
-import ru.axas.heronic.domain.repository.VideoDataRepository
 import ru.axas.heronic.models.state.VideoUiState
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
 import ru.axas.heronic.ui.effect.VideoEffect
-import ru.axas.heronic.ui.theme.ThemeHeronic
 import javax.inject.Inject
-import javax.inject.Named
 
 @HiltViewModel
 class VideoScrollerViewModel @Inject constructor(

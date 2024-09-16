@@ -50,6 +50,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyAKcYO57qXN9id12mnHBvaNE2SD1IBNy3I" />
     </application>
 
 </manifest>

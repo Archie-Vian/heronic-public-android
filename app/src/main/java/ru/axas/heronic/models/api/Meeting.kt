@@ -1,0 +1,34 @@
+package ru.axas.heronic.models.api
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class Meeting(
+    val id: String? = null,
+    val name: String? = null,
+    val description: String? = null,
+    val senseTags: List<Tag>? = null,
+    val author: Author? = null,
+    val startDate: String? = null,
+    val opennessType: String? = null,
+    val maxParticipants: String? = null,
+    val currentParticipants: String? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+)
+
+@Serializable
+data class Author(
+    val id: String? = null,
+    val name: String? = null,
+    val title: String? = null,
+    val nickname: String? = null,
+    val avatarImageId: String? = null
+)
+
+@Serializable
+data class Tag(
+    val code: String? = null,
+    val name: String? = null,
+    val highlighted: Boolean? = null
+)
