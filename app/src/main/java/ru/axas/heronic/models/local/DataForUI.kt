@@ -27,3 +27,12 @@ data class LevelDestinationBar(
     @DrawableRes val iconIdOn: Int,
     val iconText: String
 )
+
+
+val regionsList: List<String> = listOf(
+    "Российская федерация",
+    "Северо-Западный федеральный округ",
+    "Ленинградская область",
+    "Новое Девяткино",
+)
+

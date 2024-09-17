@@ -56,4 +56,18 @@
     <string name="button_i_wont_go">Не пойду</string>
     <string name="meet_short_info_time">Через %1$s дней</string>
     <string name="meet_short_info_participants">%1$s человек из %2$s</string>
+    <string name="button_filters_reset">Сбросить</string>
+    <string name="text_filters_title">Фильтры</string>
+    <string name="text_filters_params">Параметры</string>
+    <string name="holder_filters_region">Регион</string>
+    <string name="holder_filters_start_date">Регион</string>
+    <string name="holder_filters_end_date">Регион</string>
+    <string name="holder_filters_start_time">Регион</string>
+    <string name="holder_filters_end_time">Регион</string>
+    <string name="holder_filters_payment_from">Регион</string>
+    <string name="holder_filters_payment_to">Регион</string>
+    <string name="text_filters_open">Открытые встречи</string>
+    <string name="text_filters_examination">Встречи с проверкой</string>
+    <string name="text_filters_values">Ценности</string>
+    <string name="button_filters_apply">Применить</string>
 </resources>

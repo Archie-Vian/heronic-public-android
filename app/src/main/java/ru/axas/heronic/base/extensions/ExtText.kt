@@ -3,6 +3,8 @@ package ru.axas.heronic.base.extensions
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import java.text.SimpleDateFormat
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Date
 import java.util.Locale
 
@@ -56,3 +58,18 @@ fun Date.toTimeStringForeFile(): String =
 
 fun Long.toTimeStringForeFile(): String =
     SimpleDateFormat("yyyyMMdd_HHmmss", LocaleRu).format(this)
+
+fun Long.getYear(): Int = SimpleDateFormat("yyyy", LocaleRu).format(this).toIntOrNull() ?: 0
+fun Long.getMonth(): Int = SimpleDateFormat("MM", LocaleRu).format(this).toIntOrNull() ?: 0
+fun Long.getDay(): Int = SimpleDateFormat("dd", LocaleRu).format(this).toIntOrNull() ?: 0
+fun LocalDate.dateForMillis(): Long = this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+fun Long.toDateString(): String = SimpleDateFormat("dd.MM.yyyy", LocaleRu).format(this)
+fun Long.unixToDateTimeString(): String = SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleRu).format(this)
+fun Int.unixToDateString(): String = SimpleDateFormat("dd.MM.yyyy", LocaleRu).format(this * 1000L)
+fun Int.unixToDateTimeString(): String = SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleRu).format(this * 1000L)
+fun Int.unixToTimeString(): String = SimpleDateFormat("HH:mm", LocaleRu).format(this * 1000L)
+fun Int.getYear(): Int = SimpleDateFormat("yyyy", LocaleRu).format(this * 1000L).toInt()
+fun Int.getMonth(): Int = SimpleDateFormat("MM", LocaleRu).format(this * 1000L).toInt()
+fun Int.getDay(): Int = SimpleDateFormat("dd", LocaleRu).format(this * 1000L).toInt()
+fun Int.unixToDateMMMMString(): String = SimpleDateFormat("MMMM yyyy", LocaleRu).format(this * 1000L)
+fun Int.unixToDateDDMMMMString(): String = SimpleDateFormat("dd MMMM", LocaleRu).format(this * 1000L)

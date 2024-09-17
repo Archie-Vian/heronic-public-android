@@ -19,4 +19,5 @@
     <dimen name="button_details_shape">10dp</dimen>
     <dimen name="notification_avatar_size">52dp</dimen>
     <dimen name="meet_short_info_button_height">45dp</dimen>
+    <dimen name="meet_short_info_avatar_size">20dp</dimen>
 </resources>

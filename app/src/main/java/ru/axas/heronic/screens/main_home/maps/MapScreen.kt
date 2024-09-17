@@ -43,16 +43,20 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.GoogleMap
+import com.google.maps.android.compose.MapProperties
+import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.MarkerInfoWindow
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.google.maps.android.compose.rememberMarkerState
+import kotlinx.serialization.json.JsonNull.content
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.compose_items.utils.bitmapDescriptorFromVector
 import ru.axas.heronic.base.compose_items.utils.getLocationDevice
 import ru.axas.heronic.base.extensions.clickableRipple
+import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.Tag
@@ -64,7 +68,10 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
 fun MapScreen(
-    meetingsList: List<Meeting> = tempMeetings
+    meetingsList: List<Meeting> = tempMeetings,
+    currentMeeting: Meeting? = null,
+    setNewInfo: (Meeting) -> Unit = {},
+    releaseInfo: () -> Unit = {}
 ){
     val context = LocalContext.current
 
@@ -78,6 +85,8 @@ fun MapScreen(
         })
     }
 
+    var isChoosed by rememberState {false}
+
     var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
     val cameraPositionState = rememberCameraPositionState()
 
@@ -86,20 +95,32 @@ fun MapScreen(
         cameraPositionState.position = CameraPosition.fromLatLngZoom(coordinates, 16f)
     }
 
+    val uiSettings by remember {
+        mutableStateOf(MapUiSettings(
+            zoomControlsEnabled = false,
+            mapToolbarEnabled = false,
+            myLocationButtonEnabled = false,
+        ))
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
     ) {
 
         GoogleMap(
-            cameraPositionState = cameraPositionState
+            cameraPositionState = cameraPositionState,
+            uiSettings = uiSettings
         ){
             meetingsList.forEach { meeting ->
                 if (meeting.latitude != null && meeting.longitude != null) {
                     val markerState = rememberMarkerState(null, position = LatLng(meeting.latitude, meeting.longitude))
                     MarkerInfoWindow(
                         state = markerState,
-                        icon = bitmapDescriptorFromVector(context, R.drawable.ic_marker),
+                        icon = if (currentMeeting == meeting)
+                            bitmapDescriptorFromVector(context, R.drawable.ic_marker, 1.5)
+                        else
+                            bitmapDescriptorFromVector(context, R.drawable.ic_marker),
                         infoWindowAnchor = Offset(0.5f,1.5f),
                         content = {
                             Column(
@@ -119,14 +140,26 @@ fun MapScreen(
                                     style = ThemeHeronic.typography.caption2
                                 )
                             }
+                        },
+                        onClick = {
+                            if (isChoosed){
+                                isChoosed = false
+                                releaseInfo()
+                            } else {
+                                isChoosed = true
+                                setNewInfo(meeting)
+                            }
+                            false
                         }
                     )
-                    markerState.showInfoWindow()
                 }
-
             }
-
         }
+
+        if (currentMeeting != null){
+            MeetingShortInfo(currentMeeting)
+        }
+
 
     }
 }
@@ -151,11 +184,12 @@ private fun BoxScope.MeetingShortInfo(
 
     Box(
         modifier = Modifier
-            .fillMaxHeight(.4f)
+            .fillMaxHeight(.5f)
             .fillMaxWidth()
             .align(Alignment.BottomCenter)
             .padding(dimensionResource(R.dimen.default_padding))
             .clip(ThemeHeronic.shape.mediumAll)
+            .background(ThemeHeronic.colors.primary)
     ){
         Row(
             modifier = Modifier
@@ -168,20 +202,22 @@ private fun BoxScope.MeetingShortInfo(
             Row(
                 modifier = Modifier
                     .clip(ThemeHeronic.shape.largeAll)
-                    .background(ThemeHeronic.colors.onPrimary.copy(alpha = .4f))
+                    .background(ThemeHeronic.colors.onPrimary.copy(alpha = .4f)),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxSize()
                         .clip(CircleShape)
                         .clickableRipple { }
-                        .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
+                        .padding(vertical = dimensionResource(R.dimen.small_def_padding) / 2)
+                        .padding(start = dimensionResource(R.dimen.small_def_padding))
+                        .background(color = ThemeHeronic.colors.secondary.copy(alpha = .4f))
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(24.dp)
+                            .size(dimensionResource(R.dimen.meet_short_info_avatar_size))
                             .paint(
-                                painter = painterResource(R.drawable.ic_photo),
+                                painter = avatarPainter,
                                 contentScale = ContentScale.Fit,
                                 colorFilter = ColorFilter.tint(ThemeHeronic.colors.secondary)
                             )
@@ -205,31 +241,40 @@ private fun BoxScope.MeetingShortInfo(
                     modifier = Modifier
                         .align(Alignment.Center),
                     painter = painterResource(R.drawable.ic_horiz),
-                    contentDescription = "")
+                    contentDescription = "",
+                    tint = ThemeHeronic.colors.primary
+                )
             }
 
         }
 
         Column(
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = dimensionResource(R.dimen.small_def_padding))
         ) {
 
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .fillMaxHeight(.3f)
-                    .paint(painterResource(R.drawable.hide_image))
+                    .fillMaxHeight(.4f)
+                    .paint(
+                        painterResource(R.drawable.hide_image),
+                        contentScale = ContentScale.FillBounds
+                    )
             )
 
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.small_def_padding))
+                    .fillMaxSize()
+                    .padding(dimensionResource(R.dimen.small_def_padding)),
+                verticalArrangement = Arrangement.SpaceBetween
             ) {
 
                 Row(
                     modifier = Modifier
-                        .fillMaxWidth(),
+                        .fillMaxWidth()
+                        .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -263,7 +308,8 @@ private fun BoxScope.MeetingShortInfo(
 
                 Text(
                     modifier = Modifier
-                        .fillMaxWidth(),
+                        .fillMaxWidth()
+                        .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                     text = meeting.name ?: "",
                     color = ThemeHeronic.colors.onPrimary,
                     style = ThemeHeronic.typography.bodyLarge
@@ -271,6 +317,9 @@ private fun BoxScope.MeetingShortInfo(
 
                 //Добавить линку на тэг когда будет понятно куда направлять
                 Text(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                     text = meetingTags,
                     color = ThemeHeronic.colors.onPrimary,
                     style = ThemeHeronic.typography.caption,
@@ -282,6 +331,7 @@ private fun BoxScope.MeetingShortInfo(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                 ) {
                     Text(
                         text = stringResource(R.string.meet_short_info_participants, meeting.currentParticipants ?: "", meeting.maxParticipants?: ""),
@@ -293,8 +343,7 @@ private fun BoxScope.MeetingShortInfo(
                 ButtonApp(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(dimensionResource(R.dimen.meet_short_info_button_height))
-                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                        .height(dimensionResource(R.dimen.meet_short_info_button_height)),
                     text = stringResource(R.string.button_i_will_go),
                     contentColor = ThemeHeronic.colors.secondary,
                     backgroundColor = ThemeHeronic.colors.secondaryVariant,

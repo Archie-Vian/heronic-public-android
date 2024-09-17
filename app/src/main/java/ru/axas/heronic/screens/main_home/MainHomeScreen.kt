@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -31,7 +32,9 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.screens.main_home.maps.MapScreen
+import ru.axas.heronic.screens.main_home.maps.MapScreenViewModel
 import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
 import ru.axas.heronic.screens.main_home.video_scroller.VideoScroller
 import ru.axas.heronic.screens.main_home.video_scroller.VideoScrollerViewModel
@@ -57,9 +60,16 @@ class MainHomeScreen(
 
     fun addRoute() = navBuilder.composable(route = rote) { entry ->
         val scrollerModel = hiltViewModelApp<VideoScrollerViewModel>(navController, entry)
+        val mapModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)
+        val currentMeeting by mapModel.meetingShortInfo.collectAsState()
 
 
-        MainHomeContent(scrollerModel)
+        MainHomeContent(
+            scrollerViewModel = scrollerModel,
+            currentMeeting = currentMeeting,
+            setNewInfo = mapModel::setNewMeetingInfo,
+            releaseInfo = mapModel::releaseMeetingInfo
+        )
 
     }
 }
@@ -67,7 +77,10 @@ class MainHomeScreen(
 
 @Composable
 private fun MainHomeContent(
-    scrollerViewModel: VideoScrollerViewModel
+    scrollerViewModel: VideoScrollerViewModel,
+    currentMeeting: Meeting?,
+    setNewInfo: (Meeting) -> Unit,
+    releaseInfo: () -> Unit
 ){
 
     var showNotification by rememberState {false}
@@ -89,7 +102,11 @@ private fun MainHomeContent(
                 if (isVideo){
                     VideoScroller(viewModel = scrollerViewModel)
                 } else{
-                    MapScreen()
+                    MapScreen(
+                        currentMeeting = currentMeeting,
+                        setNewInfo = setNewInfo,
+                        releaseInfo = releaseInfo
+                    )
                 }
 
                 MainScreenControls(

@@ -3,6 +3,7 @@ package ru.axas.heronic.base.compose_items
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Preview(showBackground = true)
@@ -65,6 +67,62 @@ fun TopPanelBack(
             color = contentColor,
             style = textStyle,
             text = text
+        )
+    }
+}
+
+@Composable
+fun TopPanelBackWithReset(
+    modifier: Modifier = Modifier,
+    titleText: String = "",
+    resetText: String = stringResource(R.string.button_filters_reset),
+    onClick: () -> Unit = {  },
+    contentColor: Color = ThemeHeronic.colors.onPrimary,
+    containerColor: Color = ThemeHeronic.colors.primary,
+    textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
+    textAlign: TextAlign = TextAlign.Start
+) {
+    val interactionSource = remember{ MutableInteractionSource() }
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick
+            )
+            .background(containerColor),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                modifier = Modifier
+                    .rotate(180f),
+                painter = painterResource(R.drawable.ic_arrow),
+                contentDescription = "Click back",
+                tint = ThemeHeronic.colors.onPrimary
+            )
+
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.CenterVertically)
+                    .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                textAlign = textAlign,
+                color = contentColor,
+                style = textStyle,
+                text = titleText
+            )
+        }
+
+        Text(
+            text = resetText,
+            color = ThemeHeronic.colors.secondary,
+            style = ThemeHeronic.typography.titleSmall
         )
     }
 }
