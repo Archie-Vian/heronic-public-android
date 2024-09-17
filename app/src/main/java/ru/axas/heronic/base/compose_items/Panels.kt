@@ -76,7 +76,8 @@ fun TopPanelBackWithReset(
     modifier: Modifier = Modifier,
     titleText: String = "",
     resetText: String = stringResource(R.string.button_filters_reset),
-    onClick: () -> Unit = {  },
+    onClickBack: () -> Unit = {},
+    onClickReset: () -> Unit = {},
     contentColor: Color = ThemeHeronic.colors.onPrimary,
     containerColor: Color = ThemeHeronic.colors.primary,
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
@@ -87,16 +88,17 @@ fun TopPanelBackWithReset(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null,
-                onClick = onClick
-            )
             .background(containerColor),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(
+            modifier = Modifier
+                .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClickBack
+            ),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -109,7 +111,6 @@ fun TopPanelBackWithReset(
 
             Text(
                 modifier = Modifier
-                    .fillMaxWidth()
                     .align(Alignment.CenterVertically)
                     .padding(horizontal = dimensionResource(R.dimen.default_padding)),
                 textAlign = textAlign,
@@ -120,6 +121,12 @@ fun TopPanelBackWithReset(
         }
 
         Text(
+            modifier = Modifier
+                .clickable(
+                    interactionSource = interactionSource,
+                    indication = null,
+                    onClick = onClickReset
+                ),
             text = resetText,
             color = ThemeHeronic.colors.secondary,
             style = ThemeHeronic.typography.titleSmall

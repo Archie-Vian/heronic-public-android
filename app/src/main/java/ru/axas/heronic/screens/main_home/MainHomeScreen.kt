@@ -59,16 +59,19 @@ class MainHomeScreen(
     }
 
     fun addRoute() = navBuilder.composable(route = rote) { entry ->
+        val mainModel = hiltViewModelApp<MainHomeScreenViewModel>(navController, entry )
         val scrollerModel = hiltViewModelApp<VideoScrollerViewModel>(navController, entry)
         val mapModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)
         val currentMeeting by mapModel.meetingShortInfo.collectAsState()
+
 
 
         MainHomeContent(
             scrollerViewModel = scrollerModel,
             currentMeeting = currentMeeting,
             setNewInfo = mapModel::setNewMeetingInfo,
-            releaseInfo = mapModel::releaseMeetingInfo
+            releaseInfo = mapModel::releaseMeetingInfo,
+            onClickFilters = mainModel::goToFilters
         )
 
     }
@@ -80,7 +83,8 @@ private fun MainHomeContent(
     scrollerViewModel: VideoScrollerViewModel,
     currentMeeting: Meeting?,
     setNewInfo: (Meeting) -> Unit,
-    releaseInfo: () -> Unit
+    releaseInfo: () -> Unit,
+    onClickFilters: () -> Unit
 ){
 
     var showNotification by rememberState {false}
@@ -112,6 +116,7 @@ private fun MainHomeContent(
                 MainScreenControls(
                     onClickNotification = {showNotification = true},
                     onClickMap = {isVideo = !isVideo},
+                    onClickFilters = onClickFilters,
                     isVideo = isVideo
                 )
             }

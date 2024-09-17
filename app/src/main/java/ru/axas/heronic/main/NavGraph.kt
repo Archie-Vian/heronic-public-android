@@ -49,6 +49,7 @@ import ru.axas.heronic.models.local.GlobalDataObserver
 import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.models.local.gDNavHeight
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
+import ru.axas.heronic.screens.filters_screen.FiltersScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
 import ru.axas.heronic.screens.splash.Splash
@@ -119,6 +120,7 @@ fun NavGraph(
                 route = GraphApp.MAIN_GRAPH.name
             ){
                 MainHomeScreen(this, navController).addRoute()
+                FiltersScreen(this, navController).addRoute()
 //                MainProfile(this, navController).addRoute()
 //                MainEventsScreen(this, navController).addRoute()
 //

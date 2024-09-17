@@ -60,14 +60,17 @@
     <string name="text_filters_title">Фильтры</string>
     <string name="text_filters_params">Параметры</string>
     <string name="holder_filters_region">Регион</string>
-    <string name="holder_filters_start_date">Регион</string>
-    <string name="holder_filters_end_date">Регион</string>
-    <string name="holder_filters_start_time">Регион</string>
-    <string name="holder_filters_end_time">Регион</string>
-    <string name="holder_filters_payment_from">Регион</string>
-    <string name="holder_filters_payment_to">Регион</string>
+    <string name="holder_filters_start_date">Дата начала</string>
+    <string name="holder_filters_end_date">Дата окончания</string>
+    <string name="holder_filters_start_time">Время начала</string>
+    <string name="holder_filters_end_time">Время окончания</string>
+    <string name="holder_filters_payment_from">Взнос от</string>
+    <string name="holder_filters_payment_to">Взнос до</string>
     <string name="text_filters_open">Открытые встречи</string>
     <string name="text_filters_examination">Встречи с проверкой</string>
     <string name="text_filters_values">Ценности</string>
-    <string name="button_filters_apply">Применить</string>
+    <string name="button_filters_apply">(%1$s) Применить</string>
+    <string name="text_empty_values">Выберите список ценностей, если хотите получить более подходящий результат</string>
+    <string name="button_add_value">Добавить ценность</string>
+    <string name="button_add">Добавить</string>
 </resources>

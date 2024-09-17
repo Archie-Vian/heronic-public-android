@@ -3,16 +3,38 @@ package ru.axas.heronic.base.compose_items
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.widget.DatePicker
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.TextFieldValue
+import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.dateForMillis
 import ru.axas.heronic.base.extensions.getDay
 import ru.axas.heronic.base.extensions.getMonth
 import ru.axas.heronic.base.extensions.getYear
+import ru.axas.heronic.base.extensions.toDateString
+import ru.axas.heronic.base.extensions.unixToDateTimeString
+import ru.axas.heronic.base.extensions.unixToTimeString
+import ru.axas.heronic.ui.theme.ThemeHeronic
 import java.time.LocalDate
 import java.util.Calendar
 
@@ -36,9 +58,63 @@ fun AlertDatePicker(
     datePicker.setOnCancelListener {
         onCancel()
     }
-    datePicker.datePicker.setMaxDate(System.currentTimeMillis())
+    datePicker.datePicker.setMinDate(System.currentTimeMillis())
     datePicker.show()
 }
+
+@Composable
+fun ItemForeInterData(
+    modifier: Modifier = Modifier,
+    textPlaceholder: String,
+    placeholderColor: Color = ThemeHeronic.colors.onPrimary.copy(alpha = .4f),
+    shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
+    dataB: Long?,
+    interDataB: (Long) -> Unit,
+    style: TextStyle = ThemeHeronic.typography.bodyLarge,
+    backgroundColor: Color = ThemeHeronic.colors.primary
+) {
+    var alertBirthdate by remember { mutableStateOf(false) }
+    val text = TextFieldValue(dataB?.toDateString() ?: "")
+    val onDismiss: () -> Unit = { alertBirthdate = false }
+    OutlinedTextFieldApp(
+        modifier = modifier,
+        value = text,
+        onValueChange = {},
+        readOnly = true,
+        onClickContainer = { alertBirthdate = true },
+        placeholder = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ){
+                Text(
+                    text = textPlaceholder,
+                    color = placeholderColor,
+                    style = style
+                )
+            }
+        },
+        containerColor = backgroundColor,
+        isPlaceholderCollapse = false,
+        singleLine = true,
+        shape = shape,
+        textStyle = style,
+        borderColor = ThemeHeronic.colors.primary,
+        noActiveBorderColor = ThemeHeronic.colors.primary.copy(.0f),
+        sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
+    )
+
+    if (alertBirthdate) {
+        AlertDatePicker(
+            dateMillis = dataB ?: System.currentTimeMillis(),
+            onCancel = onDismiss,
+            onSelect = {
+                interDataB(it)
+                onDismiss()
+            })
+    }
+}
+
 
 @Composable
 fun AlertTimePicker(
@@ -71,3 +147,58 @@ fun AlertTimePicker(
     }
     timePicker.show()
 }
+
+@Composable
+fun ItemForeInterTime(
+    modifier: Modifier = Modifier,
+    textPlaceholder: String,
+    placeholderColor: Color = ThemeHeronic.colors.onPrimary.copy(alpha = .4f),
+    shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
+    timeB: Long?,
+    interTimeB: (Long) -> Unit,
+    style: TextStyle = ThemeHeronic.typography.bodyLarge,
+    backgroundColor: Color = ThemeHeronic.colors.primary
+) {
+    var alertBirthdate by remember { mutableStateOf(false) }
+    val text = TextFieldValue(timeB?.unixToTimeString() ?: "")
+    val onDismiss: () -> Unit = { alertBirthdate = false }
+    OutlinedTextFieldApp(
+        modifier = modifier,
+        value = text,
+        onValueChange = {},
+        readOnly = true,
+        onClickContainer = { alertBirthdate = true },
+        placeholder = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ){
+                Text(
+                    text = textPlaceholder,
+                    color = placeholderColor,
+                    style = style
+                )
+            }
+        },
+        containerColor = backgroundColor,
+        isPlaceholderCollapse = false,
+        singleLine = true,
+        shape = shape,
+        textStyle = style,
+        borderColor = ThemeHeronic.colors.primary,
+        noActiveBorderColor = ThemeHeronic.colors.primary.copy(.0f),
+        sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
+    )
+
+    if (alertBirthdate) {
+        AlertTimePicker(
+            dateMillis = timeB ?: System.currentTimeMillis(),
+            onCancel = onDismiss,
+            onSelect = {
+                interTimeB(it)
+                onDismiss()
+            })
+    }
+}
+
+
