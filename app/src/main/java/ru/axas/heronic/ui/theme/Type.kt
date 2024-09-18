@@ -14,7 +14,7 @@ object HeronicTypography {
         titleLarge = TextStyle(
             fontFamily = FontFamily(Font(R.font.roboto_medium)),
             fontSize = 24.sp,
-            fontWeight = FontWeight.W500),
+            fontWeight = FontWeight.W600),
         titleMedium = TextStyle(
             fontFamily = FontFamily(Font(R.font.roboto_medium)),
             fontSize = 20.sp,

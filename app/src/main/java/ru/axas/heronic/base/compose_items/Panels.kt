@@ -4,17 +4,22 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -27,7 +32,7 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-@Preview(showBackground = true)
+
 @Composable
 fun TopPanelBack(
     modifier: Modifier = Modifier,
@@ -132,4 +137,56 @@ fun TopPanelBackWithReset(
             style = ThemeHeronic.typography.titleSmall
         )
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun TopPanelWithButton(
+    modifier: Modifier = Modifier,
+    containerColor: Color = ThemeHeronic.colors.primary,
+    onClickBack: () -> Unit = {},
+    onClickButton: () -> Unit = {},
+    icon: Painter = painterResource(R.drawable.ic_plus),
+    iconSize: Dp = dimensionResource(R.dimen.profile_plus_size)
+){
+    val interactionSource = remember{ MutableInteractionSource() }
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClickBack
+            )
+            .background(containerColor),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Icon(
+            modifier = Modifier
+                .rotate(180f),
+            painter = painterResource(R.drawable.ic_arrow),
+            contentDescription = "Click back",
+            tint = ThemeHeronic.colors.onPrimary
+        )
+
+
+        Box(
+            modifier = Modifier
+                .size(dimensionResource(R.dimen.profile_top_panel_button_size))
+                .clip(CircleShape)
+                .background(ThemeHeronic.colors.secondary)
+        ){
+            Icon(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .size(iconSize),
+                painter = icon,
+                contentDescription = "Click back",
+                tint = ThemeHeronic.colors.primary
+            )
+        }
+    }
+
 }

@@ -73,4 +73,6 @@
     <string name="text_empty_values">Выберите список ценностей, если хотите получить более подходящий результат</string>
     <string name="button_add_value">Добавить ценность</string>
     <string name="button_add">Добавить</string>
+    <string name="button_profile_see_all">Смотреть все</string>
+    <string name="tetx_profile_activity">Активность</string>
 </resources>
