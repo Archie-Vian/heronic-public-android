@@ -1,27 +1,45 @@
 package ru.axas.heronic.base.compose_items
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
+import androidx.compose.ui.window.SecureFlagPolicy
+import ru.axas.heronic.R
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
@@ -76,6 +94,82 @@ fun <T> TextDropMenu(
                     },
                     text = { itemDropMenu(item) })
             }
+        }
+    }
+}
+
+
+@Composable
+fun DropMenuProfileNotMy(
+    modifier: Modifier = Modifier,
+    expanded: Boolean,
+    onDismiss: () -> Unit,
+    onTrack: () -> Unit,
+    onAdd: () -> Unit,
+    content: @Composable() (BoxScope.() -> Unit),
+) {
+    Box(
+        modifier = Modifier
+            .then(modifier)
+    ) {
+        content.invoke(this)
+        DropdownMenu(
+            modifier = Modifier
+                .background(ThemeHeronic.colors.primary)
+                .clip(ThemeHeronic.shape.smallAll),
+            expanded = expanded,
+            onDismissRequest = onDismiss,
+            properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
+            offset = DpOffset(x = -16.dp, y = 0.dp)
+        ) {
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_bell),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = stringResource(R.string.text_profile_track_activity)
+                        )
+                    }
+                },
+                onClick = {
+                    onTrack.invoke()
+                    onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_person),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = stringResource(R.string.text_profile_add_contact)
+                        )
+                    }
+                },
+                onClick = {
+                    onAdd.invoke()
+                    onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
         }
     }
 }

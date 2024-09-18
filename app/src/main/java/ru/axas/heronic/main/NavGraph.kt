@@ -3,6 +3,7 @@ package ru.axas.heronic.main
 
 import android.content.res.Resources
 import android.os.Message
+import android.provider.ContactsContract.Profile
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -51,6 +52,7 @@ import ru.axas.heronic.models.local.gDNavHeight
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.filters_screen.FiltersScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
+import ru.axas.heronic.screens.profile_screen.ProfileScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
 import ru.axas.heronic.screens.splash.Splash
 import ru.axas.heronic.ui.theme.ThemeHeronic
@@ -121,6 +123,7 @@ fun NavGraph(
             ){
                 MainHomeScreen(this, navController).addRoute()
                 FiltersScreen(this, navController).addRoute()
+                ProfileScreen(this, navController).addRoute()
 //                MainProfile(this, navController).addRoute()
 //                MainEventsScreen(this, navController).addRoute()
 //
@@ -229,7 +232,7 @@ val LIST_BAR = listOf(
     ),
     //Профиль
     LevelDestinationBar(
-        route = null,
+        route = ProfileScreen.rote,
         iconIdOn = R.drawable.ic_profile,
         iconText = "profile"
     )

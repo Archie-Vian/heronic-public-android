@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,9 +26,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -63,6 +66,7 @@ import ru.axas.heronic.models.api.Tag
 import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo
+import ru.axas.heronic.ui.theme.HeronicShapes
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 
@@ -157,7 +161,12 @@ fun MapScreen(
         }
 
         if (currentMeeting != null){
-            MeetingShortInfo(currentMeeting)
+            MeetingShortInfo(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(dimensionResource(R.dimen.default_padding)),
+                meeting = currentMeeting
+            )
         }
 
 
@@ -166,7 +175,8 @@ fun MapScreen(
 
 
 @Composable
-private fun BoxScope.MeetingShortInfo(
+fun MeetingShortInfo(
+    modifier: Modifier = Modifier,
     meeting: Meeting = tempMeetings.first()
 ){
 
@@ -183,83 +193,24 @@ private fun BoxScope.MeetingShortInfo(
     )
 
     Box(
-        modifier = Modifier
-            .fillMaxHeight(.5f)
+        modifier = modifier
+            .height(dimensionResource(R.dimen.meeting_short_info_height))
             .fillMaxWidth()
-            .align(Alignment.BottomCenter)
-            .padding(dimensionResource(R.dimen.default_padding))
             .clip(ThemeHeronic.shape.mediumAll)
             .background(ThemeHeronic.colors.primary)
     ){
-        Row(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.small_def_padding)),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Row(
-                modifier = Modifier
-                    .clip(ThemeHeronic.shape.largeAll)
-                    .background(ThemeHeronic.colors.onPrimary.copy(alpha = .4f)),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .clickableRipple { }
-                        .padding(vertical = dimensionResource(R.dimen.small_def_padding) / 2)
-                        .padding(start = dimensionResource(R.dimen.small_def_padding))
-                        .background(color = ThemeHeronic.colors.secondary.copy(alpha = .4f))
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(dimensionResource(R.dimen.meet_short_info_avatar_size))
-                            .paint(
-                                painter = avatarPainter,
-                                contentScale = ContentScale.Fit,
-                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.secondary)
-                            )
-                    )
-                }
-                Text(
-                    modifier = Modifier
-                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                    text = meeting.author?.nickname ?: "",
-                    color = ThemeHeronic.colors.primary,
-                    style = ThemeHeronic.typography.caption
-                )
-            }
-
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-            ){
-                Icon(
-                    modifier = Modifier
-                        .align(Alignment.Center),
-                    painter = painterResource(R.drawable.ic_horiz),
-                    contentDescription = "",
-                    tint = ThemeHeronic.colors.primary
-                )
-            }
-
-        }
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = dimensionResource(R.dimen.small_def_padding))
         ) {
 
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .fillMaxHeight(.4f)
+                    .fillMaxHeight(.35f)
                     .paint(
-                        painterResource(R.drawable.hide_image),
+                        painterResource(R.drawable.dota_temp),
                         contentScale = ContentScale.FillBounds
                     )
             )
@@ -312,7 +263,7 @@ private fun BoxScope.MeetingShortInfo(
                         .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                     text = meeting.name ?: "",
                     color = ThemeHeronic.colors.onPrimary,
-                    style = ThemeHeronic.typography.bodyLarge
+                    style = ThemeHeronic.typography.titleSmall
                 )
 
                 //Добавить линку на тэг когда будет понятно куда направлять
@@ -342,15 +293,73 @@ private fun BoxScope.MeetingShortInfo(
 
                 ButtonApp(
                     modifier = Modifier
+                        .padding(dimensionResource(R.dimen.small_def_padding))
                         .fillMaxWidth()
                         .height(dimensionResource(R.dimen.meet_short_info_button_height)),
                     text = stringResource(R.string.button_i_will_go),
                     contentColor = ThemeHeronic.colors.secondary,
-                    backgroundColor = ThemeHeronic.colors.secondaryVariant,
+                    backgroundColor = ThemeHeronic.colors.secondary.copy(alpha = .15f),
                     onClick = { /*TODO*/ }
                 )
 
             }
+        }
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .padding(dimensionResource(R.dimen.small_def_padding)),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                modifier = Modifier
+                    .clip(ThemeHeronic.shape.largeAll)
+                    .background(ThemeHeronic.colors.onPrimary.copy(alpha = .4f)),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .padding(vertical = dimensionResource(R.dimen.small_def_padding) / 2)
+                        .padding(start = dimensionResource(R.dimen.small_def_padding))
+                        .clip(CircleShape)
+                        .clickableRipple { }
+                        .background(color = ThemeHeronic.colors.secondary.copy(alpha = .4f))
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(dimensionResource(R.dimen.meet_short_info_avatar_size))
+                            .paint(
+                                painter = avatarPainter,
+                                contentScale = ContentScale.Fit,
+                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.secondary)
+                            )
+                    )
+                }
+                Text(
+                    modifier = Modifier
+                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                    text = meeting.author?.nickname ?: "",
+                    color = ThemeHeronic.colors.primary,
+                    style = ThemeHeronic.typography.caption
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(ThemeHeronic.colors.onPrimary.copy(.4f))
+            ){
+                Icon(
+                    modifier = Modifier
+                        .align(Alignment.Center),
+                    painter = painterResource(R.drawable.ic_horiz),
+                    contentDescription = "",
+                    tint = ThemeHeronic.colors.primary
+                )
+            }
+
         }
     }
 }
@@ -358,6 +367,33 @@ private fun BoxScope.MeetingShortInfo(
 val tempMeetings: List<Meeting> = listOf(
     Meeting(
         id = "1",
+        name = "Куку",
+        description = "Описание",
+        author = Author("1", name= "Alex", "Gooool", nickname = "Golovach Lena"),
+        latitude = 60.064258,
+        longitude = 30.465577,
+        currentParticipants = 3,
+        maxParticipants = 25,
+        senseTags = listOf(
+            Tag(
+                code = "qwe",
+                name = "Пупупу",
+                highlighted = false
+            ),
+            Tag(
+                code = "wer",
+                name = "Тутуту",
+                highlighted = false
+            ),
+            Tag(
+                code = "ert",
+                name = "Лалала",
+                highlighted = false
+            )
+        )
+    ),
+    Meeting(
+        id = "2",
         name = "Куку",
         description = "Описание",
         author = Author("1", name= "Alex", "Gooool", nickname = "Golovach Lena"),

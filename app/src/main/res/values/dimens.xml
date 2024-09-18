@@ -24,4 +24,5 @@
     <dimen name="profile_top_panel_button_size">32dp</dimen>
     <dimen name="profile_plus_size">23dp</dimen>
     <dimen name="profile_avatar_size">150dp</dimen>
+    <dimen name="meeting_short_info_height">360dp</dimen>
 </resources>

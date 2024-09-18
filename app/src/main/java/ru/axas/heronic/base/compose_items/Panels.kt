@@ -5,12 +5,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -139,15 +143,13 @@ fun TopPanelBackWithReset(
     }
 }
 
-@Preview(showBackground = true)
+
 @Composable
-fun TopPanelWithButton(
+fun TopPanelWithDrop(
     modifier: Modifier = Modifier,
     containerColor: Color = ThemeHeronic.colors.primary,
     onClickBack: () -> Unit = {},
-    onClickButton: () -> Unit = {},
-    icon: Painter = painterResource(R.drawable.ic_plus),
-    iconSize: Dp = dimensionResource(R.dimen.profile_plus_size)
+    content: @Composable() (RowScope.() -> Unit),
 ){
     val interactionSource = remember{ MutableInteractionSource() }
 
@@ -171,22 +173,7 @@ fun TopPanelWithButton(
             tint = ThemeHeronic.colors.onPrimary
         )
 
-
-        Box(
-            modifier = Modifier
-                .size(dimensionResource(R.dimen.profile_top_panel_button_size))
-                .clip(CircleShape)
-                .background(ThemeHeronic.colors.secondary)
-        ){
-            Icon(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(iconSize),
-                painter = icon,
-                contentDescription = "Click back",
-                tint = ThemeHeronic.colors.primary
-            )
-        }
+        content.invoke(this)
     }
 
 }
