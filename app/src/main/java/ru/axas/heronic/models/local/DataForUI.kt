@@ -28,11 +28,30 @@ data class LevelDestinationBar(
     val iconText: String
 )
 
+enum class ActivitiesType{
+    CHOSEN,
+    RECENT,
+    MY
+}
+
 
 val regionsList: List<String> = listOf(
     "Российская федерация",
     "Северо-Западный федеральный округ",
     "Ленинградская область",
     "Новое Девяткино",
+)
+
+
+val tempUser: User = User(
+    id = "1243523",
+    nickname = "Путурытукрфа",
+    phoneNumber = "88005553535",
+    firstname = "ASOIKFS{I",
+    lastname = "OIASHDFio",
+    middlename = "AFIidsh[o",
+    title = "aksgsskhg dfdj ; idashf iohd af",
+    avatarImageId = null
+
 )
 

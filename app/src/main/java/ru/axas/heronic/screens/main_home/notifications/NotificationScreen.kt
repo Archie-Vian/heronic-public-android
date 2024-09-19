@@ -48,28 +48,32 @@ fun NotificationScreen(
     onClickBack: () -> Unit = {}
 ){
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ThemeHeronic.colors.primary)
-    ) {
+    Box(){
+        Column(
+            modifier = Modifier
+                .padding(top = dimensionResource(R.dimen.top_panel_height))
+                .fillMaxSize()
+                .background(ThemeHeronic.colors.primary)
+        ) {
+
+            /*Сделать пагинацию, если изменят бэк*/
+            LazyColumn(
+//            modifier = Modifier
+//                .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
+            ) {
+                items(notificationList, key = { item -> item.id!! }) { item ->
+                    NotificationItem(item)
+                }
+            }
+        }
+
         TopPanelBack(
             modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
+                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             text = stringResource(R.string.button_notification),
             onClick = onClickBack
         )
-        /*Сделать пагинацию, если изменят бэк*/
-        LazyColumn(
-//            modifier = Modifier
-//                .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
-        ) {
-            items(notificationList, key = { item -> item.id!! }) { item ->
-                NotificationItem(item)
-            }
-        }
     }
-
 }
 
 

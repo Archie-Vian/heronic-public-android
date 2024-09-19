@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -52,12 +53,14 @@ fun TopPanelBack(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .height(dimensionResource(R.dimen.top_panel_height))
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick
             )
-            .background(containerColor)
+            .background(containerColor),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             modifier = Modifier
@@ -97,6 +100,7 @@ fun TopPanelBackWithReset(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .height(dimensionResource(R.dimen.top_panel_height))
             .background(containerColor),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -156,6 +160,7 @@ fun TopPanelWithDrop(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .height(dimensionResource(R.dimen.top_panel_height))
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,

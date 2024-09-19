@@ -125,28 +125,20 @@ private fun FiltersScreenContent(
         modifier = Modifier
             .fillMaxSize()
             .background(ThemeHeronic.colors.primary)
-            .verticalScroll(
-                rememberScrollState()
-            )
     ){
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .background(ThemeHeronic.colors.primary),
+                .fillMaxWidth()
+                .padding(top = dimensionResource(R.dimen.top_panel_height))
+                .background(ThemeHeronic.colors.primary)
+                .verticalScroll(
+                    rememberScrollState()
+                )
         ){
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
             ){
-
-                TopPanelBackWithReset(
-                    modifier = Modifier
-                        .padding(dimensionResource(R.dimen.default_padding)),
-                    titleText = stringResource(R.string.text_filters_title),
-                    onClickBack = onClickBack,
-                    onClickReset = { allClear() }
-                )
-
                 Text(
                     modifier = Modifier
                         .padding(horizontal = dimensionResource(R.dimen.default_padding), vertical = dimensionResource(R.dimen.small_def_padding)),
@@ -464,6 +456,15 @@ private fun FiltersScreenContent(
                }
            }
         }
+
+        TopPanelBackWithReset(
+            modifier = Modifier
+                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+            titleText = stringResource(R.string.text_filters_title),
+            onClickBack = onClickBack,
+            onClickReset = { allClear() }
+        )
+
     }
 }
 

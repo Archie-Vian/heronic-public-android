@@ -173,3 +173,179 @@ fun DropMenuProfileNotMy(
         }
     }
 }
+
+
+@Composable
+fun DropMenuProfileMy(
+    modifier: Modifier = Modifier,
+    expanded: Boolean,
+    onDismiss: () -> Unit,
+    onNotification: () -> Unit,
+    onProfileEdit: () -> Unit,
+    onTracked: () -> Unit,
+    onStatusEdit: () -> Unit,
+    onSettings: () -> Unit,
+    onShare: () -> Unit,
+    content: @Composable() (BoxScope.() -> Unit),
+) {
+    Box(
+        modifier = Modifier
+            .then(modifier)
+    ) {
+        content.invoke(this)
+        DropdownMenu(
+            modifier = Modifier
+                .background(ThemeHeronic.colors.primary)
+                .clip(ThemeHeronic.shape.smallAll),
+            expanded = expanded,
+            onDismissRequest = onDismiss,
+            properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
+            offset = DpOffset(x = -16.dp, y = 0.dp)
+        ) {
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_bell),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = stringResource(R.string.text_profile_notifications)
+                        )
+                    }
+                },
+                onClick = {
+                    onNotification.invoke()
+                    onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_person),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = stringResource(R.string.text_profile_edit)
+                        )
+                    }
+                },
+                onClick = {
+                    onProfileEdit.invoke()
+                    onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_person),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = stringResource(R.string.text_profile_tracked)
+                        )
+                    }
+                },
+                onClick = {
+                    onTracked.invoke()
+                    onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_edit),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = stringResource(R.string.text_profile_status_edit)
+                        )
+                    }
+                },
+                onClick = {
+                    onStatusEdit.invoke()
+                    onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_settings),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = stringResource(R.string.text_profile_settings)
+                        )
+                    }
+                },
+                onClick = {
+                    onSettings.invoke()
+                    onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_share),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = stringResource(R.string.text_profile_share)
+                        )
+                    }
+                },
+                onClick = {
+                    onShare.invoke()
+                    onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+        }
+    }
+}

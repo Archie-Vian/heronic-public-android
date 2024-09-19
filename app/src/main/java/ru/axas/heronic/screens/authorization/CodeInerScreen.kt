@@ -2,6 +2,7 @@ package ru.axas.heronic.screens.authorization
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,7 +12,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -86,82 +89,86 @@ fun CodeInterScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(color = ThemeHeronic.colors.primary)
-    )
-    {
+    Box {
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = dimensionResource(R.dimen.top_panel_height))
+                .background(color = ThemeHeronic.colors.primary)
+                .verticalScroll(rememberScrollState())
+        )
+        {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .padding(top = dimensionResource(R.dimen.default_padding) * 7)
+                    .weight(1f)
+            ) {
+                Text(
+                    text = stringResource(R.string.text_code_from_sms),
+                    style = ThemeHeronic.typography.titleMedium,
+                    textAlign = TextAlign.Center
+                )
+
+                Text(
+                    modifier = Modifier
+                        .padding(dimensionResource(R.dimen.default_padding)),
+                    text = stringResource(R.string.text_send_code_to, phoneNumber),
+                    style = ThemeHeronic.typography.bodyMedium,
+                    textAlign = TextAlign.Center
+                )
+
+                FieldsForCode(
+                    modifier = Modifier
+                        .padding(dimensionResource(R.dimen.default_padding)),
+                    codeInter = codeInter,
+                    inputCodeInter = { codeInter = it },
+                    onClickSend = { if (enableButton) sendCodeUnit.invoke() },
+                    backgroundColor = ThemeHeronic.colors.primary)
+
+                Row(
+                    modifier = Modifier
+                        .padding(dimensionResource(R.dimen.default_padding)),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ButtonCounter(
+                        textPrimary = stringResource(R.string.text_send_code_again),
+                        textSecondary = stringResource(R.string.text_after, counterValue),
+                        backgroundColor = ThemeHeronic.colors.primary,
+                        contentPrimaryColor = ThemeHeronic.colors.secondary,
+                        enabled = enableCounter,
+                        onClick = {onClickButton(codeInter,statusCode)}
+                    )
+                }
+
+            }
+
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            )
+
+            ButtonApp(
+                modifier = Modifier
+                    .padding(dimensionResource(R.dimen.default_padding))
+                    .fillMaxWidth(),
+                text = stringResource(R.string.button_code_continue),
+                backgroundColor = ThemeHeronic.colors.secondaryVariant,
+                contentColor = ThemeHeronic.colors.onPrimaryVariant,
+                enabled = true,
+                onClick = sendCodeUnit)
+        }
+
         TopPanelBack(
             modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
+                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             text = stringResource(R.string.text_title_code),
             onClick = onClickBack
         )
-
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier
-                .padding(top = dimensionResource(R.dimen.default_padding)*7)
-                .weight(1f)
-        ) {
-            Text(
-                text = stringResource(R.string.text_code_from_sms),
-                style = ThemeHeronic.typography.titleMedium,
-                textAlign = TextAlign.Center
-            )
-
-            Text(
-                modifier = Modifier
-                    .padding(dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.text_send_code_to, phoneNumber),
-                style = ThemeHeronic.typography.bodyMedium,
-                textAlign = TextAlign.Center
-            )
-
-            FieldsForCode(
-                modifier = Modifier
-                    .padding(dimensionResource(R.dimen.default_padding)),
-                codeInter = codeInter,
-                inputCodeInter = { codeInter = it },
-                onClickSend = { if (enableButton) sendCodeUnit.invoke() },
-                backgroundColor = ThemeHeronic.colors.primary)
-
-            Row(
-                modifier = Modifier
-                    .padding(dimensionResource(R.dimen.default_padding)),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                ButtonCounter(
-                    textPrimary = stringResource(R.string.text_send_code_again),
-                    textSecondary = stringResource(R.string.text_after, counterValue),
-                    backgroundColor = ThemeHeronic.colors.primary,
-                    contentPrimaryColor = ThemeHeronic.colors.secondary,
-                    enabled = enableCounter,
-                    onClick = {onClickButton(codeInter,statusCode)}
-                )
-            }
-
-        }
-
-        Spacer(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-        )
-
-        ButtonApp(
-            modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding))
-                .fillMaxWidth(),
-            text = stringResource(R.string.button_code_continue),
-            backgroundColor = ThemeHeronic.colors.secondaryVariant,
-            contentColor = ThemeHeronic.colors.onPrimaryVariant,
-            enabled = true,
-            onClick = sendCodeUnit)
     }
-
     LaunchedEffect(Unit) { onClickButton("", StatusCode.NO_READY) }
 }
 

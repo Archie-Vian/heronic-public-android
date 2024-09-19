@@ -80,4 +80,21 @@
     <string name="button_profile_activity_recent">Недавнее</string>
     <string name="text_profile_track_activity">Отслеживать события</string>
     <string name="text_profile_add_contact">Добавить в контакты</string>
+    <string name="text_profile_notifications">Уведомления</string>
+    <string name="text_profile_edit">Редактировать профиль</string>
+    <string name="text_profile_tracked">Отслеживаемое</string>
+    <string name="text_profile_status_edit">Редактирвоать статус</string>
+    <string name="text_profile_settings">Настройки</string>
+    <string name="text_profile_share">Поделиться</string>
+    <string name="button_profile_activity_my">Мои</string>
+    <string name="text_settings_title">Настройки</string>
+    <string name="text_settings_verify_profile">Подтвердить профиль</string>
+    <string name="text_settings_edit_phone">Изменить номер телефона</string>
+    <string name="text_settings_about_app">О приложении</string>
+    <string name="text_settings_user_agreement">Соглашение пользователей</string>
+    <string name="text_settings_policy">Политика конфиденциальности</string>
+    <string name="text_settings_about_dev">О разработчике</string>
+    <string name="text_leave_account">Выйти из аккаунта</string>
+    <string name="text_delete_account">Удалить аккаунт</string>
+    <string name="text_edit_profile_title">Редектирование профиля</string>
 </resources>
