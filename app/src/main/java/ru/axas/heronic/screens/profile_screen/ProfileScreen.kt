@@ -87,7 +87,8 @@ class ProfileScreen(
 
         logE("asd")
         ProfileContent(
-            onClickBack = model::goBackStack
+            onClickBack = model::goBackStack,
+            onProfileEdit = model::goToEditProfile
         )
     }
 }
@@ -103,7 +104,8 @@ private fun ProfileContent(
     profileFullName: String = "Туз Бубновый Шестёрович",
     status: String = "Владимирский централ, ветер северный!",
     valueList: List<String> = listOf("Музыка", "Дети", "Спорт","Танцы","Литература","Пушкин","Пиво","Синхрофазатрон",),
-    meetingList: List<Meeting> = tempMeetings
+    meetingList: List<Meeting> = tempMeetings,
+    onProfileEdit: () -> Unit = {}
 ){
 
     var isChosen by rememberState{ActivitiesType.CHOSEN}
@@ -150,7 +152,7 @@ private fun ProfileContent(
                             expanded = isExpandDropMenu,
                             onDismiss = { isExpandDropMenu = false },
                             onNotification = { /*TODO*/ },
-                            onProfileEdit = { /*TODO*/ },
+                            onProfileEdit = onProfileEdit,
                             onTracked = { /*TODO*/ },
                             onStatusEdit = { /*TODO*/ },
                             onSettings = { isSettings = true },
@@ -414,7 +416,7 @@ private fun ProfileContent(
     } else{
         SettingsScreen(
             isNotificationOn = isNotificationOn,
-            onClickEditProfile = {},
+            onClickEditProfile = onProfileEdit,
             onClickVerifyProfile = {},
             onClickEditPhone = {},
             onClickAboutApp = {},

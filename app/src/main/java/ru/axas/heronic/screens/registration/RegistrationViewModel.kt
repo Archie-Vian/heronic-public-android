@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.registration
 
+import android.content.res.Resources
 import android.graphics.Bitmap
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.UseCaseEntry
@@ -114,31 +116,31 @@ class RegistrationViewModel @Inject constructor(
 
         val isSuccess = when{
             _nickName.value.isBlank() ->{
-                message("Введите ник")
+                message(Resources.getSystem().getString(R.string.error_empty_nick_name))
                 false
             }
             _firstName.value.isBlank() ->{
-                message("Введите имя")
+                message(Resources.getSystem().getString(R.string.error_empty_first_name))
                 false
             }
             _lastName.value.isBlank() ->{
-                message("Введите фамилию")
+                message(Resources.getSystem().getString(R.string.error_empty_last_name))
                 false
             }
             _login.value.isBlank() ->{
-                message("Введите логин")
+                message(Resources.getSystem().getString(R.string.error_empty_login))
                 false
             }
             _password.value.isBlank() ->{
-                message("Введите пароль")
+                message(Resources.getSystem().getString(R.string.error_empty_password))
                 false
             }
             _confirmPassword.value.isBlank()->{
-                message("Введите подтвердите пароль")
+                message(Resources.getSystem().getString(R.string.error_empty_confirm_password))
                 false
             }
             _confirmPassword.value != _password.value->{
-                message("Введите пароли не совпадают")
+                message(Resources.getSystem().getString(R.string.error_password_match))
                 false
             }
             else -> true

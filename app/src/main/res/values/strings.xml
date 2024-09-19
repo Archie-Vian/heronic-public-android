@@ -97,4 +97,19 @@
     <string name="text_leave_account">Выйти из аккаунта</string>
     <string name="text_delete_account">Удалить аккаунт</string>
     <string name="text_edit_profile_title">Редектирование профиля</string>
+    <string name="text_edit_profile_nickname">Никнейм</string>
+    <string name="text_edit_profile_personal">Личные данные</string>
+    <string name="text_edit_profile_change">Смена пароля</string>
+    <string name="button_save">Сохранить</string>
+    <string name="error_empty_nick_name">Введите ник</string>
+    <string name="error_empty_first_name">Введите имя</string>
+    <string name="error_empty_last_name">Введите фамилию</string>
+    <string name="error_empty_login">Введите логин</string>
+    <string name="error_empty_password">Введите пароль</string>
+    <string name="error_empty_confirm_password">Повторите пароль</string>
+    <string name="error_password_match">Пароли не совпадают</string>
+    <string name="text_application_developed">Разработано совместно с digital-студией</string>
+    <string name="text_app_version">Версия %1$s</string>,
+    <string name="button_contact_dev">Связаться с разработчиком</string>
+    <string name="button_leave_comment">Оставить отзыв</string>
 </resources>

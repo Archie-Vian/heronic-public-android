@@ -50,6 +50,7 @@ import ru.axas.heronic.models.local.GlobalDataObserver
 import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.models.local.gDNavHeight
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
+import ru.axas.heronic.screens.edit_profile_screen.EditProfileScreen
 import ru.axas.heronic.screens.filters_screen.FiltersScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.profile_screen.ProfileScreen
@@ -124,6 +125,7 @@ fun NavGraph(
                 MainHomeScreen(this, navController).addRoute()
                 FiltersScreen(this, navController).addRoute()
                 ProfileScreen(this, navController).addRoute()
+                EditProfileScreen(this, navController).addRoute()
 //                MainProfile(this, navController).addRoute()
 //                MainEventsScreen(this, navController).addRoute()
 //

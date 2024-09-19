@@ -21,6 +21,8 @@ val lightGrey = Color(0xFFA4AFBB)
 val GreyNotification = Color(0xFFACACAC)
 val Red100 = Color(0xFFFF4F50)
 val RedCaption = Color(0xFFC92626)
+val BorderWhite = Color(0xFFE8E8E8)
+val AboutDevGrey = Color (0xFF9F9F9F)
 
 
 val LightPalette = ColorsScheme(
