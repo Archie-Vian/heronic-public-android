@@ -112,4 +112,14 @@
     <string name="text_app_version">Версия %1$s</string>,
     <string name="button_contact_dev">Связаться с разработчиком</string>
     <string name="button_leave_comment">Оставить отзыв</string>
+    <string name="holder_inter_text">Введите текст</string>
+    <string name="button_ready">Готово</string>
+
+
+    <string name="intent_link_tg">tg://resolve?domain=</string>
+    <string name="intent_link_tg_https">https://t.me/</string>
+    <string name="iAXAS">iAXAS</string>
+    <string name="intent_link_market">market://details?id=</string>
+    <string name="intent_link_market_https">https://play.google.com/store/apps/details?id=</string>
+    <string name="text_profile_status_edit_tittle">Редактировать статус</string>
 </resources>

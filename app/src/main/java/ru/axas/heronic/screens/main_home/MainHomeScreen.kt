@@ -35,7 +35,6 @@ import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.screens.main_home.maps.MapScreen
 import ru.axas.heronic.screens.main_home.maps.MapScreenViewModel
-import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
 import ru.axas.heronic.screens.main_home.video_scroller.VideoScroller
 import ru.axas.heronic.screens.main_home.video_scroller.VideoScrollerViewModel
 import ru.axas.heronic.ui.theme.ThemeHeronic
@@ -59,7 +58,7 @@ class MainHomeScreen(
     }
 
     fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val mainModel = hiltViewModelApp<MainHomeScreenViewModel>(navController, entry )
+        val mainModel = hiltViewModelApp<MainHomeScreenViewModel>(navController, entry)
         val scrollerModel = hiltViewModelApp<VideoScrollerViewModel>(navController, entry)
         val mapModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)
         val currentMeeting by mapModel.meetingShortInfo.collectAsState()
@@ -71,7 +70,8 @@ class MainHomeScreen(
             currentMeeting = currentMeeting,
             setNewInfo = mapModel::setNewMeetingInfo,
             releaseInfo = mapModel::releaseMeetingInfo,
-            onClickFilters = mainModel::goToFilters
+            onClickFilters = mainModel::goToFilters,
+            onClickNotification = mainModel::goToNotification
         )
 
     }
@@ -84,11 +84,11 @@ private fun MainHomeContent(
     currentMeeting: Meeting?,
     setNewInfo: (Meeting) -> Unit,
     releaseInfo: () -> Unit,
-    onClickFilters: () -> Unit
-){
+    onClickFilters: () -> Unit,
+    onClickNotification: () -> Unit
+) {
 
-    var showNotification by rememberState {false}
-    var isVideo by rememberState {true}
+    var isVideo by rememberState { true }
 
     Box(
         modifier = Modifier
@@ -98,28 +98,23 @@ private fun MainHomeContent(
     ) {
         Box {
 
-            if (showNotification){
-                NotificationScreen(
-                    onClickBack = {showNotification = false}
-                )
-            } else{
-                if (isVideo){
-                    VideoScroller(viewModel = scrollerViewModel)
-                } else{
-                    MapScreen(
-                        currentMeeting = currentMeeting,
-                        setNewInfo = setNewInfo,
-                        releaseInfo = releaseInfo
-                    )
-                }
-
-                MainScreenControls(
-                    onClickNotification = {showNotification = true},
-                    onClickMap = {isVideo = !isVideo},
-                    onClickFilters = onClickFilters,
-                    isVideo = isVideo
+            if (isVideo) {
+                VideoScroller(viewModel = scrollerViewModel)
+            } else {
+                MapScreen(
+                    currentMeeting = currentMeeting,
+                    setNewInfo = setNewInfo,
+                    releaseInfo = releaseInfo
                 )
             }
+
+            MainScreenControls(
+                onClickNotification = onClickNotification,
+                onClickMap = { isVideo = !isVideo },
+                onClickFilters = onClickFilters,
+                isVideo = isVideo
+            )
+
         }
     }
 }
@@ -131,7 +126,7 @@ private fun MainScreenControls(
     onClickFilters: () -> Unit = { logE("press on filters") },
     onClickMap: () -> Unit = { logE("press on map") },
     isVideo: Boolean = true
-){
+) {
 
     Row(
         modifier = Modifier

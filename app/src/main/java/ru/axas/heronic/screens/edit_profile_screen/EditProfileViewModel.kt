@@ -1,12 +1,14 @@
 package ru.axas.heronic.screens.edit_profile_screen
 
 import android.content.res.Resources
+import dagger.hilt.android.lifecycle.HiltViewModel
 import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.models.api.User
 import javax.inject.Inject
 
+@HiltViewModel
 class EditProfileViewModel @Inject constructor(
     private val prefs: DataStorePrefs
 ): BaseViewModel() {

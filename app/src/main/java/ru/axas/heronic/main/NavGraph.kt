@@ -49,11 +49,14 @@ import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.GlobalDataObserver
 import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.models.local.gDNavHeight
+import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.edit_profile_screen.EditProfileScreen
 import ru.axas.heronic.screens.filters_screen.FiltersScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
+import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
 import ru.axas.heronic.screens.profile_screen.ProfileScreen
+import ru.axas.heronic.screens.profile_screen.settings_screen.SettingsScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
 import ru.axas.heronic.screens.splash.Splash
 import ru.axas.heronic.ui.theme.ThemeHeronic
@@ -126,6 +129,9 @@ fun NavGraph(
                 FiltersScreen(this, navController).addRoute()
                 ProfileScreen(this, navController).addRoute()
                 EditProfileScreen(this, navController).addRoute()
+                AboutDeveloperScreen(this, navController).addRoute()
+                SettingsScreen(this, navController).addRoute()
+                NotificationScreen(this, navController).addRoute()
 //                MainProfile(this, navController).addRoute()
 //                MainEventsScreen(this, navController).addRoute()
 //
@@ -199,7 +205,7 @@ fun BottomNavigationBar(
     val navigationActions = remember(navController) { NavigationActionsBar(navController) }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val selectedDestination = navBackStackEntry?.destination?.route ?: return
-    val isCheck = LIST_BAR.any { it.route == selectedDestination }
+    val isCheck = LIST_BAR.any { it.route?.split(".")?.get(4)  == selectedDestination.split(".")[4] }
     var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
     GlobalDataObserver { globalData = it }
 

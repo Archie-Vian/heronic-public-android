@@ -31,19 +31,46 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
 import coil.compose.AsyncImagePainter.State.Empty.painter
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.getQualifiedName
+import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Notification
 import ru.axas.heronic.models.api.NotificationType
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
+class NotificationScreen(
+    private val navBuilder: NavGraphBuilder,
+    private val navController: NavHostController
+) {
+    companion object {
+        private val keyName = object {}::class.getQualifiedName + "/"
+        val rote = keyName.setNameNavArguments()
+        fun rote(host: NavHostController?) {
+            host ?: return
+            host.navigate(rote)
+        }
+    }
+
+    fun addRoute() = navBuilder.composable(route = rote) { entry ->
+        val model = hiltViewModelApp<NotificationViewModel>(navController, entry)
+        NotificationContent(
+            onClickBack = model::goBackStack
+        )
+    }
+}
+
 @Composable
-fun NotificationScreen(
+private fun NotificationContent(
     notificationList: List<Notification> = tempNotificationList,
     onClickBack: () -> Unit = {}
 ){
@@ -51,7 +78,7 @@ fun NotificationScreen(
     Box(){
         Column(
             modifier = Modifier
-                .padding(top = dimensionResource(R.dimen.top_panel_height))
+                .padding(top = dimensionResource(R.dimen.top_panel_height), bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
                 .fillMaxSize()
                 .background(ThemeHeronic.colors.primary)
         ) {

@@ -1,9 +1,12 @@
 package ru.axas.heronic.screens.main_home
 
+import dagger.hilt.android.lifecycle.HiltViewModel
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.screens.filters_screen.FiltersScreen
+import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
 import javax.inject.Inject
 
+@HiltViewModel
 class MainHomeScreenViewModel @Inject constructor(
 
 ): BaseViewModel() {
@@ -11,5 +14,9 @@ class MainHomeScreenViewModel @Inject constructor(
 
     fun goToFilters(){
         FiltersScreen.rote(navController)
+    }
+
+    fun goToNotification(){
+        NotificationScreen.rote(navController)
     }
 }

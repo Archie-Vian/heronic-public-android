@@ -18,7 +18,9 @@ import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,16 +35,53 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.app.NotificationManagerCompat
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.utils.LifeScreen
+import ru.axas.heronic.base.compose_items.utils.rememberOpenIntentUrl
+import ru.axas.heronic.base.extensions.getQualifiedName
+import ru.axas.heronic.base.extensions.hiltViewModelApp
+import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.ui.theme.ThemeHeronic
+
+class SettingsScreen(
+    private val navBuilder: NavGraphBuilder,
+    private val navController: NavHostController
+) {
+    companion object {
+        private val keyName = object {}::class.getQualifiedName + "/"
+        val rote = keyName.setNameNavArguments()
+        fun rote(host: NavHostController?) {
+            host ?: return
+            host.navigate(rote)
+        }
+    }
+
+    fun addRoute() = navBuilder.composable(route = rote) { entry ->
+        val model = hiltViewModelApp<SettingsViewModel>(navController, entry)
+        SettingsContent(
+            onClickBack = model::goBackStack,
+            onClickEditProfile = model::goToEditProfile,
+            onClickVerifyProfile = {},
+            onClickEditPhone = {},
+            onClickAboutApp = {},
+            onClickUserAgreement = {},
+            onClickPolicy = {},
+            onClickAboutDev = model::goToAboutDeveloper,
+            onClickLeave = {},
+            onClickDelete = {},
+        )
+    }
+}
 
 @Preview(showBackground = true)
 @Composable
-fun SettingsScreen(
-    isNotificationOn: Boolean = false,
+private fun SettingsContent(
     onClickBack: () -> Unit = {},
     onClickEditProfile: () -> Unit = {},
     onClickVerifyProfile: () -> Unit = {},
@@ -60,6 +99,14 @@ fun SettingsScreen(
         putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
     }
     val notificationIntent = Intent.createChooser(sendIntent, null)
+
+    var isNotificationOn by rememberState {
+        NotificationManagerCompat.from(context).areNotificationsEnabled()
+    }
+
+    LifeScreen(
+        onResume = {isNotificationOn = NotificationManagerCompat.from(context).areNotificationsEnabled()}
+    )
 
     Box(
         modifier = Modifier

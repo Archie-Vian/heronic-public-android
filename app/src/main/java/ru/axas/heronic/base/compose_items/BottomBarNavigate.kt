@@ -85,7 +85,7 @@ fun BottomNavBar(
                 .height(dimensionResource(R.dimen.nav_bottom_bar_height))
         ) {
             listMenuBar.forEach { replyDestination ->
-                val isEnable = selectedDestination == replyDestination.route
+                val isEnable = selectedDestination.split(".")[4] == replyDestination.route?.split(".")?.get(4)
                 val paint = painterResource(id = replyDestination.iconIdOn)
                 NavBottomBarItem(
                     selected = isEnable,

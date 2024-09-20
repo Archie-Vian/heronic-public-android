@@ -170,13 +170,23 @@ fun TopPanelWithDrop(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Icon(
+
+        Box(
             modifier = Modifier
-                .rotate(180f),
-            painter = painterResource(R.drawable.ic_arrow),
-            contentDescription = "Click back",
-            tint = ThemeHeronic.colors.onPrimary
-        )
+                .size(dimensionResource(R.dimen.profile_top_panel_button_size))
+                .clip(CircleShape)
+                .background(ThemeHeronic.colors.onPrimary.copy(alpha = .05f))
+        ){
+            Icon(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .rotate(180f),
+                painter = painterResource(R.drawable.ic_arrow),
+                contentDescription = "Click back",
+                tint = ThemeHeronic.colors.onPrimary
+            )
+        }
+
 
         content.invoke(this)
     }

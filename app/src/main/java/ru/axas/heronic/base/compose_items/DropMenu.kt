@@ -127,7 +127,6 @@ fun DropMenuProfileNotMy(
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_bell),
@@ -151,7 +150,6 @@ fun DropMenuProfileNotMy(
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
@@ -207,7 +205,6 @@ fun DropMenuProfileMy(
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_bell),
@@ -231,7 +228,6 @@ fun DropMenuProfileMy(
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
@@ -255,7 +251,6 @@ fun DropMenuProfileMy(
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
@@ -279,7 +274,6 @@ fun DropMenuProfileMy(
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_edit),
@@ -303,7 +297,6 @@ fun DropMenuProfileMy(
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_settings),
@@ -327,7 +320,6 @@ fun DropMenuProfileMy(
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_share),

@@ -20,19 +20,60 @@ import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
 import ru.axas.heronic.BuildConfig
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonRowOutLine
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.compose_items.utils.rememberOpenIntentUrl
+import ru.axas.heronic.base.extensions.getQualifiedName
+import ru.axas.heronic.base.extensions.hiltViewModelApp
+import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.ui.theme.AboutDevGrey
 import ru.axas.heronic.ui.theme.BorderWhite
 import ru.axas.heronic.ui.theme.ThemeHeronic
+
+class AboutDeveloperScreen(
+    private val navBuilder: NavGraphBuilder,
+    private val navController: NavHostController
+) {
+    companion object {
+        private val keyName = object {}::class.getQualifiedName + "/"
+        val rote = keyName.setNameNavArguments()
+        fun rote(host: NavHostController?) {
+            host ?: return
+            host.navigate(rote)
+        }
+    }
+
+    fun addRoute() = navBuilder.composable(route = rote) { entry ->
+        val model = hiltViewModelApp<AboutDeveloperViewModel>(navController, entry)
+        val context = LocalContext.current
+        val uriHandler = rememberOpenIntentUrl()
+        AboutDeveloperContent(
+            clickBack = model::goBackStack,
+            clickOnContactDeveloper = {
+                if (!uriHandler.invoke(context.getString(R.string.intent_link_tg), context.getString(R.string.iAXAS))) {
+                    uriHandler.invoke(context.getString(R.string.intent_link_tg_https), context.getString(R.string.iAXAS))
+                }
+            },
+            clickOnLeaveComment = {
+//                if (!uriHandler.invoke(context.getString(R.string.intent_link_market), context.packageName))
+//                    uriHandler.invoke(context.getString(R.string.intent_link_market_https), context.packageName)
+            },
+        )
+    }
+}
 
 @Preview(showBackground = true)
 @Composable
