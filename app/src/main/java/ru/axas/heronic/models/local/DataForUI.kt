@@ -1,7 +1,9 @@
 package ru.axas.heronic.models.local
 
+import android.content.res.Resources
 import androidx.annotation.DrawableRes
 import kotlinx.serialization.Serializable
+import ru.axas.heronic.R
 import ru.axas.heronic.models.api.User
 
 enum class StatusCode {
@@ -34,6 +36,22 @@ enum class ActivitiesType{
     MY
 }
 
+class MyDayOfWeek(){
+    fun getDayText(day: String): String {
+        return when (day){
+            "MONDAY" -> Resources.getSystem().getString(R.string.holder_week_day_mon)
+            "TUESDAY" -> Resources.getSystem().getString(R.string.holder_week_day_tue)
+            "WEDNESDAY" -> Resources.getSystem().getString(R.string.holder_week_day_wed)
+            "THURSDAY" -> Resources.getSystem().getString(R.string.holder_week_day_thu)
+            "FRIDAY" -> Resources.getSystem().getString(R.string.holder_week_day_fri)
+            "SATURDAY" -> Resources.getSystem().getString(R.string.holder_week_day_sat)
+            "SUNDAY" -> Resources.getSystem().getString(R.string.holder_week_day_sun)
+            else -> ""
+        }
+    }
+
+}
+
 
 val regionsList: List<String> = listOf(
     "Российская федерация",
@@ -52,6 +70,7 @@ val tempUser: User = User(
     middlename = "AFIidsh[o",
     title = "aksgsskhg dfdj ; idashf iohd af",
     avatarImageId = null
-
 )
+
+
 

@@ -122,4 +122,11 @@
     <string name="intent_link_market">market://details?id=</string>
     <string name="intent_link_market_https">https://play.google.com/store/apps/details?id=</string>
     <string name="text_profile_status_edit_tittle">Редактировать статус</string>
+    <string name="holder_week_day_mon">пн</string>
+    <string name="holder_week_day_tue">вт</string>
+    <string name="holder_week_day_wed">ср</string>
+    <string name="holder_week_day_thu">чт</string>
+    <string name="holder_week_day_fri">пт</string>
+    <string name="holder_week_day_sat">сб</string>
+    <string name="holder_week_day_sun">вс</string>
 </resources>
