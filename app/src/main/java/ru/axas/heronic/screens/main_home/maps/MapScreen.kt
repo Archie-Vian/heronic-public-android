@@ -390,11 +390,13 @@ val tempMeetings: List<Meeting> = listOf(
                 name = "Лалала",
                 highlighted = false
             )
-        )
+        ),
+        startDate = "23.09.2024",
+        opennessType = "OPEN"
     ),
     Meeting(
         id = "2",
-        name = "Куку",
+        name = "dsoa[oifhdfoidhfaoihfoishdfoid",
         description = "Описание",
         author = Author("1", name= "Alex", "Gooool", nickname = "Golovach Lena"),
         latitude = 60.064258,
@@ -417,7 +419,9 @@ val tempMeetings: List<Meeting> = listOf(
                 name = "Лалала",
                 highlighted = false
             )
-        )
+        ),
+        startDate = "26.09.2024",
+        opennessType = "OPEN"
     )
 )
 

@@ -47,7 +47,9 @@ data class TypographyScheme(
     val caption: TextStyle,
     val caption2: TextStyle,
     val caption3: TextStyle,
-    val span: TextStyle
+    val span: TextStyle,
+    val calendarDateNumber: TextStyle,
+    val calendarDateName: TextStyle
 )
 
 val LocalColors = staticCompositionLocalOf { LightPalette }

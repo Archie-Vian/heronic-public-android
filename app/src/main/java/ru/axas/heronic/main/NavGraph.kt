@@ -51,6 +51,7 @@ import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.models.local.gDNavHeight
 import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
+import ru.axas.heronic.screens.calendar_screen.CalendarScreen
 import ru.axas.heronic.screens.edit_profile_screen.EditProfileScreen
 import ru.axas.heronic.screens.filters_screen.FiltersScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
@@ -132,6 +133,7 @@ fun NavGraph(
                 AboutDeveloperScreen(this, navController).addRoute()
                 SettingsScreen(this, navController).addRoute()
                 NotificationScreen(this, navController).addRoute()
+                CalendarScreen(this, navController).addRoute()
 //                MainProfile(this, navController).addRoute()
 //                MainEventsScreen(this, navController).addRoute()
 //
@@ -228,7 +230,7 @@ val LIST_BAR = listOf(
     ),
     //Календарь
     LevelDestinationBar(
-        route = null,
+        route = CalendarScreen.rote,
         iconIdOn = R.drawable.ic_calendar,
         iconText = "calendar"
     ),

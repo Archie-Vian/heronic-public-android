@@ -54,7 +54,16 @@ object HeronicTypography {
         span = TextStyle(
             fontFamily = FontFamily(Font(R.font.roboto_regular)),
             fontSize = 13.sp,
-            fontWeight = FontWeight.W400)
+            fontWeight = FontWeight.W400),
+        calendarDateNumber =  TextStyle(
+            fontFamily = FontFamily(Font(R.font.roboto_regular)),
+            fontSize = 10.sp,
+            fontWeight = FontWeight.W300),
+        calendarDateName =  TextStyle(
+            fontFamily = FontFamily(Font(R.font.roboto_regular)),
+            fontSize = 8.sp,
+            fontWeight = FontWeight.W200),
+
     )
 
 }

@@ -23,6 +23,8 @@ val Red100 = Color(0xFFFF4F50)
 val RedCaption = Color(0xFFC92626)
 val BorderWhite = Color(0xFFE8E8E8)
 val AboutDevGrey = Color (0xFF9F9F9F)
+val CalendarBorderWhite = Color(0xFFD1D7DF)
+val CalendarDatePurple = Color(0xFFA57DE7)
 
 
 val LightPalette = ColorsScheme(

@@ -39,13 +39,13 @@ enum class ActivitiesType{
 class MyDayOfWeek(){
     fun getDayText(day: String): String {
         return when (day){
-            "MONDAY" -> Resources.getSystem().getString(R.string.holder_week_day_mon)
-            "TUESDAY" -> Resources.getSystem().getString(R.string.holder_week_day_tue)
-            "WEDNESDAY" -> Resources.getSystem().getString(R.string.holder_week_day_wed)
-            "THURSDAY" -> Resources.getSystem().getString(R.string.holder_week_day_thu)
-            "FRIDAY" -> Resources.getSystem().getString(R.string.holder_week_day_fri)
-            "SATURDAY" -> Resources.getSystem().getString(R.string.holder_week_day_sat)
-            "SUNDAY" -> Resources.getSystem().getString(R.string.holder_week_day_sun)
+            "MONDAY" -> "пн"
+            "TUESDAY" -> "вт"
+            "WEDNESDAY" -> "ср"
+            "THURSDAY" -> "чт"
+            "FRIDAY" -> "пт"
+            "SATURDAY" -> "сб"
+            "SUNDAY" -> "вс"
             else -> ""
         }
     }

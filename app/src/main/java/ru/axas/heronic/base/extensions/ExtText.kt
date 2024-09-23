@@ -2,9 +2,11 @@ package ru.axas.heronic.base.extensions
 
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import com.kizitonwose.calendar.core.yearMonth
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
@@ -74,3 +76,5 @@ fun Int.getMonth(): Int = SimpleDateFormat("MM", LocaleRu).format(this * 1000L).
 fun Int.getDay(): Int = SimpleDateFormat("dd", LocaleRu).format(this * 1000L).toInt()
 fun Int.unixToDateMMMMString(): String = SimpleDateFormat("MMMM yyyy", LocaleRu).format(this * 1000L)
 fun Int.unixToDateDDMMMMString(): String = SimpleDateFormat("dd MMMM", LocaleRu).format(this * 1000L)
+
+fun LocalDate.transformToRu(): String = this.format(DateTimeFormatter.ofPattern("dd.MM.yy"))
