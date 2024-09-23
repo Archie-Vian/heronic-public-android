@@ -77,4 +77,4 @@ fun Int.getDay(): Int = SimpleDateFormat("dd", LocaleRu).format(this * 1000L).to
 fun Int.unixToDateMMMMString(): String = SimpleDateFormat("MMMM yyyy", LocaleRu).format(this * 1000L)
 fun Int.unixToDateDDMMMMString(): String = SimpleDateFormat("dd MMMM", LocaleRu).format(this * 1000L)
 
-fun LocalDate.transformToRu(): String = this.format(DateTimeFormatter.ofPattern("dd.MM.yy"))
+fun LocalDate.transformToRu(): String = this.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
