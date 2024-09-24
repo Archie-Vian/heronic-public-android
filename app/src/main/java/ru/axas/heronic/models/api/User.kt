@@ -27,10 +27,6 @@ data class CreatingUser(
     val title: String? = null,
     val avatarImageId: String? = null
 )
-@Serializable
-data class RequestEnterTel(
-    val phone: String
-)
 
 data class GettingHashCode(
     val code: String
@@ -39,12 +35,4 @@ data class GettingHashCode(
 data class GettingUsername(
     val username: String
 )
-data class RequestEnterTelCode(
-    val tel: String,
-    val code: String,
-)
 
-data class RequestEnterEmilePassword(
-    val email: String,
-    val password: String,
-)

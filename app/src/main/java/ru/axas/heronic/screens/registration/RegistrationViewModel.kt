@@ -129,8 +129,9 @@ class RegistrationViewModel @Inject constructor(
                             startFlow = ::gDLoaderStart,
                             messageFlow = ::message,
                             errorFlow = ::gDLoaderStop,
-                            successFlow = {
-                                prefs.UserData().update { it }
+                            successFlow = { token, user ->
+                                prefs.TokenData().putToken(token)
+                                prefs.UserData().update { user }
                                 goToMain()
                             }
                         )

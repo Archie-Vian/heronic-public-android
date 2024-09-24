@@ -11,8 +11,6 @@ import ru.axas.heronic.data.api.EntryApi
 import ru.axas.heronic.models.api.CreatingUser
 import ru.axas.heronic.models.api.GettingHashCode
 import ru.axas.heronic.models.api.GettingUsername
-import ru.axas.heronic.models.api.RequestEnterTel
-import ru.axas.heronic.models.api.RequestEnterTelCode
 import ru.axas.heronic.models.api.User
 import javax.inject.Inject
 
@@ -167,7 +165,7 @@ class UseCaseEntry @Inject constructor(
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
-        successFlow: (User) -> Unit,
+        successFlow: (String , User) -> Unit,
     ){
         startFlow.invoke()
         val response = try {
@@ -194,9 +192,8 @@ class UseCaseEntry @Inject constructor(
             errorFlow.invoke()
             messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
         } else{
-            response.body()?.data?.let{ user ->
-                successFlow.invoke(user)
-            }
+            if (response.headers()["Authorization"] != null && response.body()?.data != null)
+                successFlow.invoke(response.headers()["Authorization"]!!, response.body()?.data!!)
         }
     }
 

@@ -64,7 +64,7 @@ fun InterPhoneScreen(
 
     var isSignUp  by remember { mutableStateOf(false) }
 
-    val onClickButtonInter = remember(
+    val onClickButtonEnter = remember(
         phoneValue,
         loginValue,
         passwordValue
@@ -129,7 +129,7 @@ fun InterPhoneScreen(
                             .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                         phoneNumber = phoneValue,
                         phoneNumberChange = { phoneValue = it.getFormattedNumberRu() },
-                        onClickNext = onClickButtonInter
+                        onClickNext = onClickButtonEnter
                     )
 
                     Row(
@@ -213,11 +213,11 @@ fun InterPhoneScreen(
                     modifier = Modifier
                         .padding(vertical = dimensionResource(R.dimen.default_padding))
                         .fillMaxWidth(),
-                    text = stringResource(R.string.button_get_code),
+                    text = if (isSignUp) stringResource(R.string.button_get_code) else stringResource(R.string.button_enter),
                     enabled = true,
                     backgroundColor = ThemeHeronic.colors.secondaryVariant,
                     contentColor = ThemeHeronic.colors.onPrimaryVariant,
-                    onClick = onClickButtonInter
+                    onClick = onClickButtonEnter
                 )
 
 

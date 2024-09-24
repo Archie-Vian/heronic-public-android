@@ -62,7 +62,7 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.Meeting
-import ru.axas.heronic.models.api.Tag
+import ru.axas.heronic.models.api.TagWhenSearch
 import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo
@@ -375,17 +375,17 @@ val tempMeetings: List<Meeting> = listOf(
         currentParticipants = 3,
         maxParticipants = 25,
         senseTags = listOf(
-            Tag(
+            TagWhenSearch(
                 code = "qwe",
                 name = "Пупупу",
                 highlighted = false
             ),
-            Tag(
+            TagWhenSearch(
                 code = "wer",
                 name = "Тутуту",
                 highlighted = false
             ),
-            Tag(
+            TagWhenSearch(
                 code = "ert",
                 name = "Лалала",
                 highlighted = false
@@ -404,17 +404,17 @@ val tempMeetings: List<Meeting> = listOf(
         currentParticipants = 3,
         maxParticipants = 25,
         senseTags = listOf(
-            Tag(
+            TagWhenSearch(
                 code = "qwe",
                 name = "Пупупу",
                 highlighted = false
             ),
-            Tag(
+            TagWhenSearch(
                 code = "wer",
                 name = "Тутуту",
                 highlighted = false
             ),
-            Tag(
+            TagWhenSearch(
                 code = "ert",
                 name = "Лалала",
                 highlighted = false

@@ -19,6 +19,7 @@ import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.local.StatusCode
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
+import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
 import java.util.regex.Pattern
 import javax.inject.Inject
@@ -74,10 +75,11 @@ class AuthorizationViewModel @Inject constructor(
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
-                successFlow = { user ->
+                successFlow = {token , user ->
                     gDLoaderStop()
+                    prefs.TokenData().putToken(token)
                     prefs.UserData().update { user }
-                    //goToMain
+                    MainHomeScreen.rote(navController)
                 }
             )
         }
@@ -138,7 +140,7 @@ class AuthorizationViewModel @Inject constructor(
                 _codeSuccessForeSend.value = false
                 _phoneSuccessOld.value = ""
                 prefs.putHash(newHash.code)
-                prefs.UserData().update { User(phone) }
+                prefs.UserData().update { User(phoneNumber = phone) }
                 RegistrationScreen.rote(navController)
             })
         onCleared()

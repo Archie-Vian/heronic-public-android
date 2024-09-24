@@ -70,8 +70,10 @@ import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.navigation.sendArgs
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.models.api.TagUserRenomme
 import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.maps.MeetingShortInfo
 import ru.axas.heronic.screens.main_home.maps.tempMeetings
@@ -82,14 +84,16 @@ import kotlin.random.Random
 
 class ProfileScreen(
     private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
+    private val navController: NavHostController,
 ) {
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
+        private const val userIdName = "userId"
         val rote = keyName.setNameNavArguments()
-        fun rote(host: NavHostController?) {
+        fun rote(host: NavHostController?, userId: String) {
             host ?: return
-            host.navigate(rote)
+            val roteArg = "$keyName?${sendArgs(userIdName, userId)}"
+            host.navigate(roteArg)
         }
     }
 
@@ -104,35 +108,28 @@ class ProfileScreen(
             onSettings = model::goToSettings,
             onNotification = model::goToNotification,
             status = user?.title ?: "",
-            saveNewStatus = model::newStatus
+            saveNewStatus = model::newStatus,
+            nickname = user?.username ?: "",
+            profileFullName = "${user?.lastname} ${user?.firstname} ${user?.middlename}",
+            valueList = user?.senseTags
         )
         
         LaunchedEffect(key1 = user) {
-            model.getUser()
+            model.getUser(entry.arguments?.getString(userIdName) ?: "")
         }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
-@Preview(showBackground = true)
 @Composable
 private fun ProfileContent(
     isMy: Boolean = true,
     onClickBack: () -> Unit = {},
     avatar: Any? = null,
-    nickname: String = "БлаБлаБЛА",
-    profileFullName: String = "Туз Бубновый Шестёрович",
-    status: String = "Владимирский централ, ветер северный!",
-    valueList: List<String> = listOf(
-        "Музыка",
-        "Дети",
-        "Спорт",
-        "Танцы",
-        "Литература",
-        "Пушкин",
-        "Пиво",
-        "Синхрофазатрон",
-    ),
+    nickname: String,
+    profileFullName: String,
+    status: String = "",
+    valueList: List<TagUserRenomme>?,
     meetingList: List<Meeting> = tempMeetings,
     onProfileEdit: () -> Unit = {},
     onSettings: () -> Unit = {},
@@ -302,7 +299,7 @@ private fun ProfileContent(
 
 
             //Ценности (вставить конкретные значения вместо рандомных, когда будет понятно откуда их брать)
-            if (valueList.isNotEmpty()) {
+            if (!valueList.isNullOrEmpty()) {
                 item {
                     Text(
                         modifier = Modifier
@@ -332,7 +329,7 @@ private fun ProfileContent(
                                             horizontal = dimensionResource(R.dimen.small_def_padding),
                                             vertical = dimensionResource(R.dimen.small_def_padding) / 2
                                         ),
-                                    text = "${Random.nextInt(2, 30)} $it",
+                                    text = "${it.rating} ${it.name}",
                                     color = ThemeHeronic.colors.primary
                                 )
                             }

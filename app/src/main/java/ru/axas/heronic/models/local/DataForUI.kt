@@ -16,7 +16,7 @@ enum class StatusCode {
 data class LocalAppData(
     val user: User? = null,
     val hashCode: String? = null,
-//    val token: String? = null,
+    val token: String? = null,
 //    val tokenFirebase: String? = null,
 //    val isViewOnBoarding: Boolean = false,
     val route: Int? = null,

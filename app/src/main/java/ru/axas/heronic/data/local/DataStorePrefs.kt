@@ -24,16 +24,16 @@ class DataStorePrefs @Inject constructor(@ApplicationContext val context: Contex
     private val Context.dataStore by dataStore(fileName = "local_data_${BuildConfig.APPLICATION_ID}.json",
         serializer = UserSettingsSerializer(CryptoManager(context)))
 
-//    inner class TokenData {
-//        //Токен с сервера
-//        fun putToken(token: String) = updateLocalData { it.copy(token = token) }
-//        fun getToken() = getLocalData().token
-//
+    inner class TokenData {
+        //Токен с сервера
+        fun putToken(token: String) = updateLocalData { it.copy(token = token) }
+        fun getToken() = getLocalData().token
+
 //        //Токен Firebase
 //        fun putTokenFirebase(token: String) = updateLocalData { it.copy(tokenFirebase = token) }
 //        fun getTokenFirebase() = getLocalData().tokenFirebase
-//    }
-//
+    }
+
 //    //Переключение уведомлений
 //    inner class RefusalOfNotification{
 //        fun putFlag(flag: Boolean) = updateLocalData { it.copy(refusalOfNotifications = flag) }

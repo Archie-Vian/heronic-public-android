@@ -14,6 +14,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,7 +50,9 @@ import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.User
+import ru.axas.heronic.models.api.UserRenomme
 import ru.axas.heronic.models.local.tempUser
+import ru.axas.heronic.screens.profile_screen.ProfileScreen
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 
@@ -67,13 +71,21 @@ class EditProfileScreen(
 
     fun addRoute() = navBuilder.composable(route = rote) { entry ->
         val model = hiltViewModelApp<EditProfileViewModel>(navController, entry )
+        val user by model.user.collectAsState()
 
-        EditProfileContent(
-            onClickBack = model::goBackStack,
-            saveNickname = model::newNickname,
-            savePersonal = model::newPersonal,
-            savePassword = model::newPassword
-        )
+        LaunchedEffect(key1 = user) {
+            model.getUser()
+        }
+
+        if (user != null){
+            EditProfileContent(
+                onClickBack = model::goBackStack,
+                saveNickname = model::newNickname,
+                savePersonal = model::newPersonal,
+                savePassword = model::newPassword,
+                user = user!!
+            )
+        }
     }
 }
 
@@ -82,7 +94,7 @@ class EditProfileScreen(
 @Composable
 private fun EditProfileContent(
     onClickBack: () -> Unit = {},
-    user: User = tempUser,
+    user: UserRenomme,
     onChangeAvatar: (Bitmap) -> Unit = {},
     uploadAvatar: (Uri) -> Unit = {},
     saveNickname: (String) -> Unit = {},
@@ -99,7 +111,7 @@ private fun EditProfileContent(
 ){
 
     var alertGetImage by remember { mutableStateOf(false) }
-    var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(user.nickname ?: "")) }
+    var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(user.username ?: "")) }
     var firstNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(user.firstname ?: "")) }
     var lastNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(user.lastname ?: "")) }
     var middleNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(user.middlename ?: "")) }
@@ -131,7 +143,10 @@ private fun EditProfileContent(
             //Аватар
             Box(
                 modifier = Modifier
-                    .padding(top = dimensionResource(R.dimen.top_panel_height), bottom = dimensionResource(R.dimen.default_padding))
+                    .padding(
+                        top = dimensionResource(R.dimen.top_panel_height),
+                        bottom = dimensionResource(R.dimen.default_padding)
+                    )
                     .size(dimensionResource(R.dimen.avatar_background_size))
                     .background(ThemeHeronic.colors.primary)
             ) {

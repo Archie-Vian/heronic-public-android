@@ -337,6 +337,7 @@ private fun RegistrationContent(
             maxLines = 1
         )
 
+        //замокал строку из постмэна
         ButtonApp(
             modifier = Modifier
                 .fillMaxWidth()
@@ -344,7 +345,7 @@ private fun RegistrationContent(
             text =  stringResource(R.string.button_code_continue),
             onClick = {
                 onSendData(
-                    "",
+                    "f5122fd4-274b-42c7-8708-02415bdceaa2",
                     nickNameValue.text,
                     firstNameValue.text,
                     lastNameValue.text,

@@ -10,8 +10,6 @@ import retrofit2.http.Query
 import ru.axas.heronic.models.api.CreatingUser
 import ru.axas.heronic.models.api.GettingHashCode
 import ru.axas.heronic.models.api.GettingUsername
-import ru.axas.heronic.models.api.RequestEnterTel
-import ru.axas.heronic.models.api.RequestEnterTelCode
 import ru.axas.heronic.models.api.RudApi
 import ru.axas.heronic.models.api.User
 
@@ -33,14 +31,14 @@ interface EntryApi {
     ): Response<RudApi<GettingHashCode>>
 
     /**  Создание пользователя (завершение регистрации)*/
-    @POST("user/registration/proceed")
+    @POST("user/registration/complete")
     suspend fun creatingUser(
         @Body body: CreatingUser
     ): Response<RudApi<GettingUsername>>
 
 
     /**  Войти По Email И Постоянному Паролю*/
-    @POST("auth/")
+    @POST("auth/login")
     suspend fun logIn(
        @Query("username") username: String?,
        @Query("password") password: String?,

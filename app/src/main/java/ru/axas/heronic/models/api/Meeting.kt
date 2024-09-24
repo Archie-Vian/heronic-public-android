@@ -7,7 +7,7 @@ data class Meeting(
     val id: String? = null,
     val name: String? = null,
     val description: String? = null,
-    val senseTags: List<Tag>? = null,
+    val senseTags: List<TagWhenSearch>? = null,
     val author: Author? = null,
     val startDate: String? = null,
     val opennessType: String? = null,
@@ -27,7 +27,7 @@ data class Author(
 )
 
 @Serializable
-data class Tag(
+data class TagWhenSearch(
     val code: String? = null,
     val name: String? = null,
     val highlighted: Boolean? = null

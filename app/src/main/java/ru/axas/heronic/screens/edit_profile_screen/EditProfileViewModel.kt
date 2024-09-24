@@ -1,41 +1,54 @@
 package ru.axas.heronic.screens.edit_profile_screen
 
 import android.content.res.Resources
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
+import ru.axas.heronic.domain.use_case.UseCaseProfile
 import ru.axas.heronic.models.api.User
+import ru.axas.heronic.models.api.UserRenomme
+import ru.axas.heronic.models.local.gDLoaderStart
+import ru.axas.heronic.models.local.gDLoaderStop
 import javax.inject.Inject
 
 @HiltViewModel
 class EditProfileViewModel @Inject constructor(
-    private val prefs: DataStorePrefs
+    private val prefs: DataStorePrefs,
+    private val profileApi: UseCaseProfile
 ): BaseViewModel() {
 
-    //Сделать загрузку аватарки когда будет бэк для этого
-    val user = prefs.UserData().get()
+    private var _viewModelScope: CoroutineScope? = null
 
-    fun newNickname(new: String){
-        //сделать отправку на сервер, когда будет бэк
-        if (new.isNotBlank()){
-            prefs.UserData().update{
-                User(
-                    id = user.id,
-                    nickname = new,
-                    phoneNumber = user.phoneNumber,
-                    firstname = user.firstname,
-                    lastname = user.lastname,
-                    middlename = user.middlename,
-                    title =  user.title,
-                    avatarImageId = user.avatarImageId
-                )
-            }
-        } else{
-            message(Resources.getSystem().getString(R.string.error_empty_nick_name))
+    private var _user = MutableStateFlow<UserRenomme?>(null)
+    val user = _user.asStateFlow()
+
+    private fun getViewModelScope(): CoroutineScope {
+        if (_viewModelScope == null) {
+            _viewModelScope = viewModelScope
         }
-
+        return _viewModelScope!!
     }
+
+    fun newNickname (new: String){
+        getViewModelScope().launch {
+            profileApi.newNickname(
+                nickname = new,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    getUser()
+                }
+            )
+        }
+    }
+
 
     fun newPersonal(newFirst: String, newLast: String, newMiddle: String){
         //сделать отправку на сервер, когда будет бэк
@@ -52,16 +65,17 @@ class EditProfileViewModel @Inject constructor(
             else -> true
         }
         if (isSuccess){
-            prefs.UserData().update{
-                User(
-                    id = user.id,
-                    nickname = user.nickname,
-                    phoneNumber = user.phoneNumber,
+            getViewModelScope().launch {
+                profileApi.newNames(
                     firstname = newFirst,
                     lastname = newLast,
                     middlename = newMiddle,
-                    title =  user.title,
-                    avatarImageId = user.avatarImageId
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = {
+                        getUser()
+                    }
                 )
             }
         }
@@ -89,10 +103,36 @@ class EditProfileViewModel @Inject constructor(
             else -> true
         }
         if (isSuccess){
-            message("Как-будто пароль обновлён")
+            getViewModelScope().launch {
+                profileApi.newPassword(
+                    username = login,
+                    password = newPassword,
+                    passwordConfirmation = confirmPassword,
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = {
+                        getUser()
+                    }
+                )
+            }
         }
     }
 
+
+    fun getUser(){
+        getViewModelScope().launch{
+            profileApi.getRenomme(
+                prefs.UserData().get().id ?: "",
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    _user.value= it
+                }
+            )
+        }
+    }
 
 }
 
