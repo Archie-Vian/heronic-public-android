@@ -34,8 +34,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
@@ -89,6 +91,7 @@ fun InputTextField(
     onValueChange:(TextFieldValue) -> Unit,
     onClickNext: () -> Unit = {},
     placeholder: String = "",
+    supportingText: String = "",
     placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant ,
     unfocusedTextColor: Color = ThemeHeronic.colors.onPrimaryVariant,
     disabledTextColor: Color = ThemeHeronic.colors.onPrimaryVariant,
@@ -99,6 +102,9 @@ fun InputTextField(
     focusedIndicatorColor: Color = Color.Transparent,
     unfocusedIndicatorColor: Color = Color.Transparent,
     disabledIndicatorColor: Color = Color.Transparent,
+    supportingColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    supportingStyle: TextStyle = ThemeHeronic.typography.caption,
+    textStyle: TextStyle = ThemeHeronic.typography.bodyMedium,
     keyboardType: KeyboardType = KeyboardType.Text
 ){
     val imeHelp = LocalFocusManager.current
@@ -109,10 +115,23 @@ fun InputTextField(
             .clip(shape = RoundedCornerShape(percent = 8)),
         value = value,
         onValueChange = onValueChange,
-        placeholder = { if(placeholder.isNotBlank()) Text(
+        placeholder = { if(placeholder.isNotBlank())
+            Text(
                 color = placeholderColor,
-                text = placeholder)
+                text = placeholder,
+                style = textStyle
+            )
                       },
+        supportingText = { if (supportingText.isNotBlank())
+            Text(
+                modifier = Modifier.fillMaxWidth(),
+                text = supportingText,
+                color = supportingColor,
+                style = supportingStyle,
+                textAlign = TextAlign.End
+            )
+
+        },
         keyboardOptions = KeyboardOptions(
             imeAction = ImeAction.Next,
             keyboardType = keyboardType),
@@ -120,8 +139,9 @@ fun InputTextField(
             if (value.text.isNotBlank()) onClickNext()
             imeHelp.clearFocus()
         }),
+
         singleLine = true,
-        textStyle = ThemeHeronic.typography.bodyMedium,
+        textStyle = textStyle,
         colors = TextFieldDefaults.colors(
             unfocusedTextColor = unfocusedTextColor,
             disabledTextColor = disabledTextColor,

@@ -19,7 +19,7 @@
     <string name="text_code_from_sms">Введите код из СМС</string>
     <string name="text_send_code_to">"Отправили код на номер %1$s"</string>
     <string name="text_send_code_again">"Отправить код повторно "</string>
-    <string name="text_after">"через %1$d"</string>
+    <string name="text_after">"через %1$s"</string>
     <string name="text_registration_title">Регистрация</string>
     <string name="text_user_data_title">Укажите ваши данные</string>
     <string name="text_add_avatar">добавить \n фото</string>
@@ -114,8 +114,6 @@
     <string name="button_leave_comment">Оставить отзыв</string>
     <string name="holder_inter_text">Введите текст</string>
     <string name="button_ready">Готово</string>
-
-
     <string name="intent_link_tg">tg://resolve?domain=</string>
     <string name="intent_link_tg_https">https://t.me/</string>
     <string name="iAXAS">iAXAS</string>
@@ -129,4 +127,9 @@
     <string name="holder_week_day_fri">пт</string>
     <string name="holder_week_day_sat">сб</string>
     <string name="holder_week_day_sun">вс</string>
+    <string name="title_new_meeting_desc">Придумайте заголовок и описание мероприятия</string>
+    <string name="holder_title">Заголовок</string>
+    <string name="holder_description">Описание</string>,
+    <string name="holder_symbol_limit">Вы превысили лимит символов</string>
+    <string name="text_card_header">Добавить шапку карточки</string>
 </resources>

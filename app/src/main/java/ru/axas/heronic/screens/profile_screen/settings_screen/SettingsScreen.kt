@@ -73,7 +73,7 @@ class SettingsScreen(
             onClickUserAgreement = {},
             onClickPolicy = {},
             onClickAboutDev = model::goToAboutDeveloper,
-            onClickLeave = {},
+            onClickLeave = model::executeExitUser,
             onClickDelete = {},
         )
     }

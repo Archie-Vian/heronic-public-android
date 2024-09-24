@@ -1,0 +1,177 @@
+package ru.axas.heronic.screens.new_meeting_screen
+
+import android.content.res.Resources
+import android.graphics.Bitmap
+import android.net.Uri
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.paint
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import coil.compose.rememberAsyncImagePainter
+import coil.request.ImageRequest
+import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.DialogGetImageNew
+import ru.axas.heronic.base.compose_items.InputTextField
+import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
+import ru.axas.heronic.ui.theme.ThemeHeronic
+
+
+@Preview(showBackground = true)
+@Composable
+private fun MeetingDescriptionScreen(
+    modifier: Modifier = Modifier,
+    titleValue: TextFieldValue = TextFieldValue(),
+    onTitleChange: (TextFieldValue) -> Unit = {},
+    descriptionValue: TextFieldValue = TextFieldValue(),
+    onDescriptionChange: (TextFieldValue) -> Unit = {},
+    makeMessage: (String) -> Unit = {},
+    imageHeader: Any? = null,
+    onDeleteHeader: () -> Unit = {},
+    changeHeader: (Bitmap) -> Unit = {},
+    uploadHeader: (Uri) -> Unit = {}
+){
+
+    val descriptionLimiter = 500
+
+    var alertGetImage by remember { mutableStateOf(false) }
+
+    val headerPainter = rememberAsyncImagePainter(
+        model = ImageRequest.Builder(LocalContext.current)
+            .data(imageHeader)
+            .crossfade(true)
+            .build()
+    )
+    
+    Column(
+        modifier = modifier
+            .verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+        Text(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = dimensionResource(R.dimen.default_padding)),
+            text = stringResource(R.string.title_new_meeting_desc),
+            textAlign = TextAlign.Center,
+            style = ThemeHeronic.typography.titleMedium
+        )
+
+        InputTextField(
+            value = titleValue,
+            onValueChange = onTitleChange,
+            placeholder = stringResource(R.string.holder_title),
+            placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+            textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
+        )
+
+        InputTextField(
+            value = descriptionValue,
+            onValueChange = {
+                if (it.text.length <= descriptionLimiter)
+                    onDescriptionChange(it)
+                else
+                    makeMessage(Resources.getSystem().getString(R.string.holder_symbol_limit))
+                            },
+            supportingText = "${titleValue.text.length}/$descriptionLimiter",
+            placeholder = stringResource(R.string.holder_description),
+            placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+            textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
+        )
+
+        if (imageHeader != null && imageHeader != "") {
+            Box(
+                modifier = Modifier
+                    .height(dimensionResource(R.dimen.gesture_photo_height))
+                    .fillMaxWidth()
+                    .clip(ThemeHeronic.shape.smallAll)
+                    .border(
+                        dimensionResource(R.dimen.line_height),
+                        color = ThemeHeronic.colors.secondary,
+                        ThemeHeronic.shape.smallAll
+                    )
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .paint(
+                            painter = headerPainter,
+                            sizeToIntrinsics = true,
+                            alignment = Alignment.Center,
+                            contentScale = ContentScale.Crop,
+                        )
+                )
+                Icon(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(dimensionResource(R.dimen.default_padding) / 2)
+                        .clickable(onClick = { onDeleteHeader() }),
+                    painter = painterResource(R.drawable.ic_cross),
+                    tint = ThemeHeronic.colors.onPrimaryVariant,
+                    contentDescription = "remove gesture photo")
+            }
+
+        } else{
+            Column(
+                modifier = Modifier
+                    .padding(dimensionResource(R.dimen.default_padding))
+                    .fillMaxWidth()
+                    .clickable { alertGetImage = true },
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+
+                Icon(
+                    painter = painterResource(R.drawable.ic_image),
+                    contentDescription = "add photo",
+                    tint = ThemeHeronic.colors.secondary
+                )
+
+                Text(
+                    modifier = Modifier
+                        .padding(dimensionResource(R.dimen.default_padding) / 2),
+                    text = stringResource(R.string.text_card_header),
+                    style = ThemeHeronic.typography.button,
+                    color = ThemeHeronic.colors.secondary
+                )
+            }
+        }
+    }
+
+    if (alertGetImage) {
+        DialogGetImageNew(
+            onDismiss = { alertGetImage = false },
+            uploadPhoto = { bitmap, uri ->
+                changeHeader(bitmap)
+                uploadHeader(uri)
+            }
+        )
+    }
+
+
+}

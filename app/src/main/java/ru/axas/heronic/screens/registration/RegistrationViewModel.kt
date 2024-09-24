@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.registration
 
+import android.content.Context
 import android.content.res.Resources
 import android.graphics.Bitmap
 import androidx.compose.runtime.getValue
@@ -34,35 +35,6 @@ class RegistrationViewModel @Inject constructor(
     private var _avatar = MutableStateFlow<Bitmap?>(null)
     val avatar = _avatar.asStateFlow()
 
-    private var _nickName = MutableStateFlow("")
-    val nickName = _nickName.asStateFlow()
-
-    private var _firstName = MutableStateFlow("")
-    val firstName = _firstName.asStateFlow()
-
-    private var _lastName = MutableStateFlow("")
-    val lastName = _lastName.asStateFlow()
-
-    private var _middleName = MutableStateFlow("")
-    val middleName = _middleName.asStateFlow()
-
-    private var _aboutMyself = MutableStateFlow("")
-    val aboutMyself = _aboutMyself.asStateFlow()
-
-    private var _login = MutableStateFlow("")
-    val login = _login.asStateFlow()
-
-    private var _password = MutableStateFlow("")
-    val password = _password.asStateFlow()
-
-    private var _confirmPassword = MutableStateFlow("")
-    val confirmPassword = _confirmPassword.asStateFlow()
-
-    private var _isVerification = MutableStateFlow(false)
-    val isVerification = _isVerification.asStateFlow()
-
-    private var _gesturePhoto = MutableStateFlow<Bitmap?>(null)
-    val gesturePhoto = _gesturePhoto.asStateFlow()
 
     private fun getViewModelScope(): CoroutineScope {
         if (_viewModelScope == null) {
@@ -71,27 +43,12 @@ class RegistrationViewModel @Inject constructor(
         return _viewModelScope!!
     }
 
-    fun goToVerification(){
-        _isVerification.value = true
-    }
-
-    fun goBackPrev(){
-        _isVerification.value = false
-    }
-
     fun setAvatar(newAvatar: Bitmap){
         _avatar.value = newAvatar
     }
 
-    fun setGesture(newGesture: Bitmap){
-        _gesturePhoto.value = newGesture
-    }
-
-    fun clearGesture(){
-        _gesturePhoto.value = null
-    }
-
-    fun saveInputs(
+    fun finishRegistration(
+        avatarImageId: String = "",
         nickname: String = "",
         firstName: String = "",
         lastName: String = "",
@@ -99,88 +56,87 @@ class RegistrationViewModel @Inject constructor(
         aboutMyself: String = "",
         login: String = "",
         password: String = "",
-        confirmPassword: String = ""){
-        _nickName.value = nickname
-        _firstName.value = firstName
-        _lastName.value = lastName
-        _middleName.value = middleName
-        _aboutMyself.value = aboutMyself
-        _login.value = login
-        _password.value = password
-        _confirmPassword.value = confirmPassword
-    }
-
-    fun finishRegistration(
-        avatarImageId: String = ""
+        confirmPassword: String = "",
+        context: Context
     ) {
 
         val isSuccess = when{
-            _nickName.value.isBlank() ->{
-                message(Resources.getSystem().getString(R.string.error_empty_nick_name))
+            nickname.isBlank() ->{
+                message(context.getString(R.string.error_empty_nick_name))
                 false
             }
-            _firstName.value.isBlank() ->{
-                message(Resources.getSystem().getString(R.string.error_empty_first_name))
+            firstName.isBlank() ->{
+                message(context.getString(R.string.error_empty_first_name))
                 false
             }
-            _lastName.value.isBlank() ->{
-                message(Resources.getSystem().getString(R.string.error_empty_last_name))
+            lastName.isBlank() ->{
+                message(context.getString(R.string.error_empty_last_name))
                 false
             }
-            _login.value.isBlank() ->{
-                message(Resources.getSystem().getString(R.string.error_empty_login))
+            login.isBlank() ->{
+                message(context.getString(R.string.error_empty_login))
                 false
             }
-            _password.value.isBlank() ->{
-                message(Resources.getSystem().getString(R.string.error_empty_password))
+            password.isBlank() ->{
+                message(context.getString(R.string.error_empty_password))
                 false
             }
-            _confirmPassword.value.isBlank()->{
-                message(Resources.getSystem().getString(R.string.error_empty_confirm_password))
+            confirmPassword.isBlank() ->{
+                message(context.getString(R.string.error_empty_confirm_password))
                 false
             }
-            _confirmPassword.value != _password.value->{
-                message(Resources.getSystem().getString(R.string.error_password_match))
+            password != confirmPassword ->{
+                message(context.getString(R.string.error_password_match))
                 false
             }
             else -> true
         }
         val phone = prefs.UserData().get().phoneNumber
         val hash = prefs.getHash()
-        /*Пока нет норм запросов*/
         if (isSuccess) getViewModelScope().launch{
-            prefs.UserData().update{
-                User(
-                    id = "1",
-                    nickname = _nickName.value,
-                    phoneNumber = phone,
-                    firstname = _firstName.value,
-                    lastname = _lastName.value,
-                    middlename = _middleName.value,
-                    title =  _aboutMyself.value,
-                    avatarImageId = avatarImageId
-                )
-            }
-            goToMain()
-//            api.creatingUser(
-//                phoneNumber = phone!!,
-//                hashCode = hash!!,
-//                login =login,
-//                nickname = nickName,
-//                password = password,
-//                firstName = firstName,
-//                lastName = lastName,
-//                middleName = middleName,
-//                title = title,
-//                avatarImageId = avatarImageId,
-//                startFlow = ::gDLoaderStart,
-//                messageFlow = ::message,
-//                errorFlow = ::gDLoaderStop,
-//                successFlow = {
-//                    gDLoaderStop()
-//                    /*Что-то сделать с логином*/
-//                }
-//            )
+//            prefs.UserData().update{
+//                User(
+//                    id = "1",
+//                    nickname = _nickName.value,
+//                    phoneNumber = phone,
+//                    firstname = _firstName.value,
+//                    lastname = _lastName.value,
+//                    middlename = _middleName.value,
+//                    title =  _aboutMyself.value,
+//                    avatarImageId = avatarImageId
+//                )
+//            }
+            api.creatingUser(
+                phoneNumber = phone!!,
+                hashCode = hash!!,
+                login =login,
+                nickname = nickname,
+                password = password,
+                firstName = firstName,
+                lastName = lastName,
+                middleName = middleName,
+                title = aboutMyself,
+                avatarImageId = avatarImageId,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    gDLoaderStop()
+                    getViewModelScope().launch{
+                        api.logIn(
+                            login = login,
+                            password = password,
+                            startFlow = ::gDLoaderStart,
+                            messageFlow = ::message,
+                            errorFlow = ::gDLoaderStop,
+                            successFlow = {
+                                prefs.UserData().update { it }
+                                goToMain()
+                            }
+                        )
+                    }
+                }
+            )
         }
     }
 

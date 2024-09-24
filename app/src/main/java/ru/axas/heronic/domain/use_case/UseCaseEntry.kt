@@ -1,6 +1,9 @@
 package ru.axas.heronic.domain.use_case
 
 import android.content.res.Resources
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
 import ru.axas.heronic.base.utils.logE
@@ -27,7 +30,7 @@ class UseCaseEntry @Inject constructor(
     ){
         startFlow.invoke()
         val response = try{
-            api.smsRequest(body = RequestEnterTel(phone =  tel))
+            api.smsRequest(tel.toRequestBody("text/plain".toMediaTypeOrNull()))
         } catch (e: Exception){
             logE("sms request 1 ${e.message.toString()}")
             e.printStackTrace()
@@ -65,7 +68,10 @@ class UseCaseEntry @Inject constructor(
     ){
         startFlow.invoke()
         val response = try {
-            api.smsCodeInput(body = RequestEnterTelCode(tel = tel, code = code))
+            api.smsCodeInput(
+                phone = tel.toRequestBody("text/plain".toMediaTypeOrNull()),
+                code = code.toRequestBody("text/plain".toMediaTypeOrNull())
+            )
         } catch (e: Exception) {
             logE("smsCodeInput 1 ${e.message.toString()}")
             e.printStackTrace()

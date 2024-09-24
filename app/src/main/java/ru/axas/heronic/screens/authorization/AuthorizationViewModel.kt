@@ -90,21 +90,21 @@ class AuthorizationViewModel @Inject constructor(
         } else if (!_isCheekedTerms.value){
             message("Подтвердите согласие на обработку данных")
         } else{
-//            api.smsRequest(
-//            tel = phone,
-//            startFlow = ::gDLoaderStart,
-//            messageFlow = ::message,
-//            errorFlow = ::gDLoaderStop,
-//            successFlow = {
-//                gDLoaderStop()
-//                _phoneSuccessForeSend.value = phone
-//                _phoneSuccessOld.value = phone
-//                _codeSuccessForeSend.value = true
-//            }
-//        )
-            _phoneSuccessForeSend.value = phone
-            _phoneSuccessOld.value = phone
-            _codeSuccessForeSend.value = true
+            api.smsRequest(
+            tel = phone,
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = {
+                gDLoaderStop()
+                _phoneSuccessForeSend.value = phone
+                _phoneSuccessOld.value = phone
+                _codeSuccessForeSend.value = true
+            }
+        )
+//            _phoneSuccessForeSend.value = phone
+//            _phoneSuccessOld.value = phone
+//            _codeSuccessForeSend.value = true
         }
     }
 
@@ -126,35 +126,33 @@ class AuthorizationViewModel @Inject constructor(
 
     private fun sendCode(code: String) = getViewModelScope().launch {
         val phone = _phoneSuccessForeSend.value
-//        if (phone.isEmpty()) return@launch
-//        api.smsCodeInput(
-//            tel = phone,
-//            code = code,
-//            startFlow = {},
-//            messageFlow = ::message,
-//            errorFlow = {},
-//            successFlow = { newHash ->
-//                _phoneSuccessForeSend.value = ""
-//                _codeSuccessForeSend.value = false
-//                _phoneSuccessOld.value = ""
-//                prefs.putHash(newHash.hashCode)
-//                prefs.UserData().update { User(phone) }
-////                RegistrationAccount.rote(navController)
-//            })
+        if (phone.isEmpty()) return@launch
+        api.smsCodeInput(
+            tel = phone,
+            code = code,
+            startFlow = {},
+            messageFlow = ::message,
+            errorFlow = {},
+            successFlow = { newHash ->
+                _phoneSuccessForeSend.value = ""
+                _codeSuccessForeSend.value = false
+                _phoneSuccessOld.value = ""
+                prefs.putHash(newHash.code)
+                prefs.UserData().update { User(phone) }
+                RegistrationScreen.rote(navController)
+            })
         onCleared()
-        if (code == "9999"){
-            RegistrationScreen.rote(navController)
-        }
     }
 
     private fun sendPhone() = getViewModelScope().launch {
         val phone = _phoneSuccessForeSend.value
-        if (phone.isNotEmpty()) api.smsRequest(
-            tel = phone,
-            startFlow = {},
-            messageFlow = ::message,
-            errorFlow = {},
-            successFlow = {}
+        if (phone.isNotEmpty())
+            api.smsRequest(
+                tel = phone,
+                startFlow = {},
+                messageFlow = ::message,
+                errorFlow = {},
+                successFlow = {}
         )
     }
 

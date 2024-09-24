@@ -1,4 +1,4 @@
-package ru.axas.heronic.screens.registration
+package ru.axas.heronic.screens.verification_screen
 
 import android.graphics.Bitmap
 import android.net.Uri
@@ -11,12 +11,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,18 +30,55 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import coil.compose.AsyncImagePainter.State.Empty.painter
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.getQualifiedName
+import ru.axas.heronic.base.extensions.hiltViewModelApp
+import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.ui.theme.ThemeHeronic
+
+
+class VerificationScreen(
+    private val navBuilder: NavGraphBuilder,
+    private val navController: NavHostController
+) {
+    companion object {
+        private val keyName = object {}::class.getQualifiedName + "/"
+        val rote = keyName.setNameNavArguments()
+        fun rote(host: NavHostController?) {
+            host ?: return
+            host.navigate(rote)
+        }
+    }
+
+    fun addRoute() = navBuilder.composable(route = rote) { entry ->
+        val model = hiltViewModelApp<VerificationViewModel>(navController, entry)
+        val gesturePhoto by model.gesturePhoto.collectAsState()
+
+        VerificationContent(
+            gesturePhoto = gesturePhoto,
+            onDeleteGesture = model::clearGesture,
+            changeGesture = model::setGesture,
+            uploadGesture = {/*TODO*/},
+            nextWithGesture = {/*TODO*/},
+            newtWithoutGesture = {/*TODO*/},
+            onClickBack = model::goBackStack
+
+        )
+
+    }
+}
 
 @Preview(showBackground = true)
 @Composable
-fun VerificationScreen(
+private fun VerificationContent(
     gesturePhoto: Any? = "",
     onDeleteGesture: () -> Unit = {},
     changeGesture: (Bitmap) -> Unit = {},
@@ -195,7 +230,6 @@ fun VerificationScreen(
                 )
             }
         }
-
 
         TopPanelBack(
             modifier = Modifier

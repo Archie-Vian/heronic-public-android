@@ -60,6 +60,7 @@ import ru.axas.heronic.screens.profile_screen.ProfileScreen
 import ru.axas.heronic.screens.profile_screen.settings_screen.SettingsScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
 import ru.axas.heronic.screens.splash.Splash
+import ru.axas.heronic.screens.verification_screen.VerificationScreen
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 enum class GraphApp {
@@ -134,6 +135,7 @@ fun NavGraph(
                 SettingsScreen(this, navController).addRoute()
                 NotificationScreen(this, navController).addRoute()
                 CalendarScreen(this, navController).addRoute()
+                VerificationScreen(this, navController).addRoute()
 //                MainProfile(this, navController).addRoute()
 //                MainEventsScreen(this, navController).addRoute()
 //

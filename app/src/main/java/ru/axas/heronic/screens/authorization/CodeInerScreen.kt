@@ -135,7 +135,7 @@ fun CodeInterScreen(
                 ) {
                     ButtonCounter(
                         textPrimary = stringResource(R.string.text_send_code_again),
-                        textSecondary = stringResource(R.string.text_after, counterValue),
+                        textSecondary = if (counterValue == "00") "" else stringResource(R.string.text_after, counterValue),
                         backgroundColor = ThemeHeronic.colors.primary,
                         contentPrimaryColor = ThemeHeronic.colors.secondary,
                         enabled = enableCounter,
