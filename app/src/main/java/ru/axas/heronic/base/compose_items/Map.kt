@@ -1,0 +1,197 @@
+package ru.axas.heronic.base.compose_items
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImagePainter.State.Empty.painter
+import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
+import com.google.maps.android.compose.GoogleMap
+import com.google.maps.android.compose.Marker
+import com.google.maps.android.compose.MarkerState
+import com.google.maps.android.compose.rememberCameraPositionState
+import ru.axas.heronic.R
+import ru.axas.heronic.models.local.GlobalDada
+import ru.axas.heronic.ui.theme.ThemeHeronic
+
+@Composable
+fun MapAddress(
+    modifier: Modifier = Modifier,
+    markerAddressDetail: String,
+    onLatLng: (LatLng) -> Unit,
+    onNext: () -> Unit,
+    onClickBack: () -> Unit = {}
+) {
+    var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
+    val cameraPositionState = rememberCameraPositionState()
+
+    LaunchedEffect(key1 = Unit) {
+        GlobalDada.value?.currentPosition?.let { coordinates = it }
+        cameraPositionState.position = CameraPosition.fromLatLngZoom(coordinates, 18f)
+    }
+
+    LaunchedEffect(key1 = cameraPositionState.isMoving) {
+        onLatLng(
+            LatLng(
+                cameraPositionState.position.target.latitude,
+                cameraPositionState.position.target.longitude,
+            )
+        )
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+    ) {
+        GoogleMap(
+            modifier = modifier.fillMaxWidth(),
+            cameraPositionState = cameraPositionState,
+        ) {
+            Marker(
+                state = MarkerState(
+                    position = cameraPositionState.position.target
+                )
+            )
+        }
+        Box(
+            modifier = modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        startY = 0f,
+                        colorStops = arrayOf(
+                            Pair(0f, Color.White),
+                            Pair(1f, Color.Transparent),
+                        )
+                    )
+                ),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color.Transparent),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .background(ThemeHeronic.colors.primary)
+                        .clickable(onClick = onClickBack)
+                ) {
+                    Icon(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .padding(dimensionResource(R.dimen.default_padding))
+                            .rotate(180f),
+                        painter = painterResource(R.drawable.ic_arrow),
+                        contentDescription = ""
+                    )
+                }
+                Text(
+                    text = markerAddressDetail,
+                    modifier = modifier
+                        .padding(dimensionResource(R.dimen.default_padding))
+                        .fillMaxWidth(),
+                    textAlign = TextAlign.Center
+                )
+            }
+
+        }
+        ButtonApp(
+            text = stringResource(R.string.button_ready),
+            onClick = onNext,
+            contentColor = ThemeHeronic.colors.primary,
+            backgroundColor = ThemeHeronic.colors.secondary,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(dimensionResource(R.dimen.default_padding))
+        )
+    }
+}
+
+@Composable
+fun ItemInterMap(
+    modifier: Modifier = Modifier,
+    textPlaceholder: String = "",
+    placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
+    textValue: TextFieldValue,
+    onClick: () -> Unit,
+    style: TextStyle = ThemeHeronic.typography.bodyLarge,
+    backgroundColor: Color = ThemeHeronic.colors.primary
+) {
+    OutlinedTextFieldApp(
+        modifier = modifier,
+        value = textValue,
+        onValueChange = {},
+        readOnly = true,
+        onClickContainer = onClick,
+        placeholder = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ){
+                Text(
+                    text = textPlaceholder,
+                    color = placeholderColor,
+                    style = style
+                )
+            }
+        },
+        minLinesForeHeight = 2,
+        containerColor = backgroundColor,
+        trailingIcon = {
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+            ) {
+                Icon(
+                    modifier = Modifier
+                        .size(dimensionResource(R.dimen.date_trailing_size))
+                        .align(Alignment.Center),
+                    painter = painterResource(R.drawable.ic_arrow),
+                    contentDescription = "",
+                    tint = ThemeHeronic.colors.onPrimaryVariant
+                )
+            }
+        },
+        isPlaceholderCollapse = false,
+        singleLine = true,
+        shape = shape,
+        textStyle = style,
+        borderColor = ThemeHeronic.colors.primary,
+        noActiveBorderColor = ThemeHeronic.colors.primary.copy(.0f),
+        sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
+    )
+}

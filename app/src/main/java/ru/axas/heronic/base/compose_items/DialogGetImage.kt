@@ -155,10 +155,6 @@ fun DialogGetImageNew(
         }
     }
 
-    PickSingleVideo {
-
-    }
-
 
 
     LaunchedEffect(key1 = Unit, block = {
@@ -191,7 +187,7 @@ fun DialogGetImageNew(
                         .fillMaxWidth(),
                     onClick = {
 //                        gallerySecondStep.invoke()
-                        pickSingleVideo()
+                        pickSingleImage()
                     },
                     text = stringResource(R.string.button_open_galery)
                 )

@@ -18,10 +18,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -102,9 +105,7 @@ private fun FiltersScreenContent(
     var priceTo by rememberState {TextFieldValue()}
     var isOpenMeetings by rememberState { false }
     var isExamMeetings by rememberState { false }
-    var valuesList by rememberState<List<TextFieldValue>?> { listOf(
-        TextFieldValue("sadq"),
-        TextFieldValue("123")) }
+    var valuesList = remember{ mutableStateListOf(TextFieldValue("sadq"),TextFieldValue("1234")) }
 
 //    var tempValue by rememberState {TextFieldValue()}
 //
@@ -120,7 +121,7 @@ private fun FiltersScreenContent(
         priceTo = TextFieldValue()
         isOpenMeetings = false
         isExamMeetings = false
-        valuesList = listOf()
+        valuesList = mutableStateListOf<TextFieldValue>()
     }
 
     Box(
@@ -210,7 +211,7 @@ private fun FiltersScreenContent(
                         modifier = Modifier
                             .padding(end = dimensionResource(R.dimen.small_def_padding))
                             .weight(1f),
-                        textPlaceholder = stringResource(R.string.holder_filters_start_date),
+                        textPlaceholder = stringResource(R.string.holder_filters_end_date),
                         dataB = dateEnd,
                         interDataB = {dateEnd = it}
                     )
@@ -333,7 +334,7 @@ private fun FiltersScreenContent(
                     )
 
                     if (!valuesList.isNullOrEmpty()){
-                        valuesList!!.forEach { it ->
+                        valuesList.forEach { it ->
                             var value = it
                             Row(
                                 modifier = Modifier
@@ -349,30 +350,27 @@ private fun FiltersScreenContent(
                                     modifier = Modifier
                                         .fillMaxWidth(),
                                     value = value,
-                                    onValueChange = {currentValue -> value = currentValue},
+                                    onValueChange = {currentValue ->
+                                        val index = valuesList.indexOf(value)
+                                        if (index in (0..<valuesList.size)){
+                                            valuesList[index] = currentValue
+                                        }
+                                                    },
                                     isEnabledBorder = false,
                                     minLinesForeHeight = 2,
-//                                    trailingIcon = painterResource(R.drawable.ic_cross)
-                                )
-//                                Text(
-//                                    modifier = Modifier
-//                                        .fillMaxWidth(.9f),
-//                                    text = it.text,
-//                                    color = ThemeHeronic.colors.onPrimaryVariant,
-//                                    style = ThemeHeronic.typography.bodyLarge,
-//                                    maxLines = 1,
-//                                    overflow = TextOverflow.Ellipsis
-//                                )
-
-                                Icon(
-                                    modifier = Modifier
-                                        .size(dimensionResource(R.dimen.values_cross_size))
-                                        .clickableRipple {
-                                            valuesList = valuesList!!.minusElement(it)
-                                        },
-                                    painter = painterResource(R.drawable.ic_cross),
-                                    contentDescription = "",
-                                    tint = ThemeHeronic.colors.onPrimaryVariant
+                                    textColor = ThemeHeronic.colors.onPrimaryVariant,
+                                    trailingIcon ={
+                                        Icon(
+                                            modifier = Modifier
+                                                .size(dimensionResource(R.dimen.trailing_cross_size))
+                                                .clickableRipple {
+                                                    valuesList.remove(value)
+                                                },
+                                            painter = painterResource(R.drawable.ic_cross),
+                                            contentDescription = "",
+                                            tint = ThemeHeronic.colors.onPrimaryVariant
+                                        )
+                                    },
                                 )
                             }
                         }
@@ -394,7 +392,9 @@ private fun FiltersScreenContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.default_padding))
-                        .clickableRipple { }
+                        .clickableRipple {
+                             valuesList.add( TextFieldValue())
+                        }
                     ,
                     verticalAlignment = Alignment.CenterVertically
                 ) {

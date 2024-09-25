@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
+import ru.axas.heronic.ui.theme.SwitchBackColor
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Preview(showBackground = true)
@@ -29,8 +30,8 @@ fun SwitchApp(
         colors = SwitchDefaults.colors(
             checkedThumbColor = ThemeHeronic.colors.primary,
             checkedTrackColor = ThemeHeronic.colors.secondary,
-            uncheckedThumbColor = ThemeHeronic.colors.primary,
-            uncheckedTrackColor = ThemeHeronic.colors.onPrimaryVariant,
+            uncheckedThumbColor = ThemeHeronic.colors.onPrimaryVariant,
+            uncheckedTrackColor = SwitchBackColor,
             disabledCheckedThumbColor = ThemeHeronic.colors.primary.copy(.5f),
             disabledCheckedTrackColor = ThemeHeronic.colors.onPrimaryVariant,
             disabledUncheckedThumbColor = ThemeHeronic.colors.primaryVariant.copy(.5f),
