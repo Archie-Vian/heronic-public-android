@@ -41,7 +41,7 @@ import ru.axas.heronic.base.extensions.getFormattedNumberRu
 import ru.axas.heronic.base.extensions.onlyDigit
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-@Preview(showBackground = true)
+
 @Composable
 fun InterPhoneScreen(
     phoneSuccessOld: String = "",
@@ -128,7 +128,7 @@ fun InterPhoneScreen(
                         modifier = Modifier
                             .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                         phoneNumber = phoneValue,
-                        phoneNumberChange = { phoneValue = it.getFormattedNumberRu() },
+                        phoneNumberChange = {if (it.text.onlyDigit().length<12) phoneValue = it.getFormattedNumberRu() },
                         onClickNext = onClickButtonEnter
                     )
 
