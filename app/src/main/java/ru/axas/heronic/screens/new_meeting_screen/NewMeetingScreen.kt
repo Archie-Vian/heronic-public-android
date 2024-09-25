@@ -8,10 +8,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -25,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -40,16 +43,26 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.InputTextField
+import ru.axas.heronic.base.compose_items.ItemForeInterData
+import ru.axas.heronic.base.compose_items.ItemForeInterTime
 import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.clickableRipple
+import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 
-@Preview(showBackground = true)
+
 @Composable
 private fun NewMeetingContent(
     onClickBack: () -> Unit = {}
 ){
+
+//    val isReadyToRecord by remember(
+//
+//    ) {
+//
+//    }
 
     Column(
         modifier = Modifier
@@ -72,9 +85,10 @@ private fun NewMeetingContent(
         ButtonApp(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(),
+                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             text = stringResource(R.string.button_record_promo),
-            onClick = { /*TODO*/ }
+            backgroundColor = ThemeHeronic.colors.secondary,
+            onClick = {  }
         )
 
     }
@@ -212,6 +226,126 @@ private fun MeetingDescriptionScreen(
             }
         )
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun MeetingDetailsScreen(
+    modifier: Modifier = Modifier
+){
+    var dateStart by rememberState<Long?> { null }
+    var dateEnd by rememberState<Long?> { null }
+    var timeStart by rememberState<Long?> { null }
+    var timeEnd by rememberState<Long?> { null }
+
+    var valuesList by rememberState<List<String>?> { listOf() }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(ThemeHeronic.colors.primary)
+    ) {
+
+
+        /*Начало*/
+//        Text(
+//
+//        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+        ) {
+            ItemForeInterData(
+                modifier = Modifier
+                    .padding(end = dimensionResource(R.dimen.small_def_padding))
+                    .weight(1f),
+                textPlaceholder = stringResource(R.string.holder_filters_start_date),
+                dataB = dateStart,
+                interDataB = {dateStart = it},
+                trailingIcon = painterResource(R.drawable.ic_arrow)
+            )
+            ItemForeInterTime(
+                modifier = Modifier
+                    .padding(end = dimensionResource(R.dimen.small_def_padding))
+                    .weight(1f),
+                textPlaceholder = stringResource(R.string.holder_filters_start_time),
+                timeB = timeStart,
+                interTimeB = {timeStart = it},
+                trailingIcon = painterResource(R.drawable.ic_arrow)
+            )
+
+
+        }
+
+        /*Окончание*/
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+        ) {
+            ItemForeInterData(
+                modifier = Modifier
+                    .padding(end = dimensionResource(R.dimen.small_def_padding))
+                    .weight(1f),
+                textPlaceholder = stringResource(R.string.holder_filters_start_date),
+                dataB = dateEnd,
+                interDataB = {dateEnd = it},
+                trailingIcon = painterResource(R.drawable.ic_arrow)
+            )
+
+            ItemForeInterTime(
+                modifier = Modifier
+                    .padding(end = dimensionResource(R.dimen.small_def_padding))
+                    .weight(1f),
+                textPlaceholder = stringResource(R.string.holder_filters_end_time),
+                timeB = timeEnd,
+                interTimeB = {timeEnd = it},
+                trailingIcon = painterResource(R.drawable.ic_arrow)
+            )
+        }
+
+        /*Добавить ценность. Пока поставил размер списка в 10*/
+        if ((valuesList?.size ?: 0) < 10){
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.default_padding))
+                    .clickableRipple {  }
+                ,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    modifier = Modifier
+                        .size(dimensionResource(R.dimen.values_cross_size))
+                        .rotate(45f),
+                    painter = painterResource(R.drawable.ic_cross),
+                    contentDescription = "",
+                    tint = ThemeHeronic.colors.secondary
+                )
+
+                Text(
+                    modifier = Modifier
+                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                    text = stringResource(R.string.button_add_value),
+                    color = ThemeHeronic.colors.secondary,
+                    style = ThemeHeronic.typography.button
+                )
+            }
+        }
+
+    }
 
 
 }
+
+
+
+
+
+
+
+
+
+
+

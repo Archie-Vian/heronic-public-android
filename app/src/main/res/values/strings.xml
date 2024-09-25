@@ -122,6 +122,17 @@
     <string name="text_card_header">Добавить шапку карточки</string>
     <string name="button_enter">Войти</string>
     <string name="button_record_promo">Записать промо</string>
+    <string name="title_event_dates_start">Начало</string>
+    <string name="title_event_dates_end">Окончание</string>
+    <string name="title_event_location">Локация</string>
+    <string name="holder_address">Адрес</string>
+    <string name="holder_place">Место</string>
+    <string name="text_event_check">Мероприятие с проверкой</string>
+    <string name="text_event_contr">Мероприятие со взносом</string>
+    <string name="title_event_contribution">Взнос для участия</string>
+    <string name="holder_sum">Сумма</string>
+
+
 
 
     <string name="intent_link_tg">tg://resolve?domain=</string>

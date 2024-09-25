@@ -102,10 +102,13 @@ private fun FiltersScreenContent(
     var priceTo by rememberState {TextFieldValue()}
     var isOpenMeetings by rememberState { false }
     var isExamMeetings by rememberState { false }
-    var valuesList by rememberState<List<String>?> { listOf("sad","sad","sad","sad","sad","sad","sad","sad") }
-    var tempValue by rememberState {TextFieldValue()}
+    var valuesList by rememberState<List<TextFieldValue>?> { listOf(
+        TextFieldValue("sadq"),
+        TextFieldValue("123")) }
 
-    var showValueDialog by rememberState {false}
+//    var tempValue by rememberState {TextFieldValue()}
+//
+//    var showValueDialog by rememberState {false}
 
     fun allClear(){
         region = TextFieldValue()
@@ -118,7 +121,6 @@ private fun FiltersScreenContent(
         isOpenMeetings = false
         isExamMeetings = false
         valuesList = listOf()
-        tempValue = TextFieldValue()
     }
 
     Box(
@@ -331,26 +333,36 @@ private fun FiltersScreenContent(
                     )
 
                     if (!valuesList.isNullOrEmpty()){
-                        valuesList!!.forEach {
+                        valuesList!!.forEach { it ->
+                            var value = it
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(
-                                        horizontal = dimensionResource(R.dimen.default_padding),
-                                        vertical = dimensionResource(R.dimen.default_padding)
+                                        vertical = dimensionResource(R.dimen.small_def_padding)
                                     ),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text(
+
+                                OutlinedTextFieldApp(
                                     modifier = Modifier
-                                        .fillMaxWidth(.9f),
-                                    text = it,
-                                    color = ThemeHeronic.colors.onPrimaryVariant,
-                                    style = ThemeHeronic.typography.bodyLarge,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                        .fillMaxWidth(),
+                                    value = value,
+                                    onValueChange = {currentValue -> value = currentValue},
+                                    isEnabledBorder = false,
+                                    minLinesForeHeight = 2,
+//                                    trailingIcon = painterResource(R.drawable.ic_cross)
                                 )
+//                                Text(
+//                                    modifier = Modifier
+//                                        .fillMaxWidth(.9f),
+//                                    text = it.text,
+//                                    color = ThemeHeronic.colors.onPrimaryVariant,
+//                                    style = ThemeHeronic.typography.bodyLarge,
+//                                    maxLines = 1,
+//                                    overflow = TextOverflow.Ellipsis
+//                                )
 
                                 Icon(
                                     modifier = Modifier
@@ -377,34 +389,33 @@ private fun FiltersScreenContent(
                     }
                 }
 
-                /*Добавить ценность. Пока поставил размер списка в 10*/
-                if ((valuesList?.size ?: 0) < 10){
-                    Row(
+                /*Добавить ценность.*/
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(dimensionResource(R.dimen.default_padding))
+                        .clickableRipple { }
+                    ,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(dimensionResource(R.dimen.default_padding))
-                            .clickableRipple { showValueDialog = true }
-                        ,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            modifier = Modifier
-                                .size(dimensionResource(R.dimen.values_cross_size))
-                                .rotate(45f),
-                            painter = painterResource(R.drawable.ic_cross),
-                            contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
-                        )
+                            .size(dimensionResource(R.dimen.values_cross_size))
+                            .rotate(45f),
+                        painter = painterResource(R.drawable.ic_cross),
+                        contentDescription = "",
+                        tint = ThemeHeronic.colors.secondary
+                    )
 
-                        Text(
-                            modifier = Modifier
-                                .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                            text = stringResource(R.string.button_add_value),
-                            color = ThemeHeronic.colors.secondary,
-                            style = ThemeHeronic.typography.button
-                        )
-                    }
+                    Text(
+                        modifier = Modifier
+                            .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                        text = stringResource(R.string.button_add_value),
+                        color = ThemeHeronic.colors.secondary,
+                        style = ThemeHeronic.typography.button
+                    )
                 }
+
             }
 
             ButtonApp(
@@ -417,45 +428,45 @@ private fun FiltersScreenContent(
             )
         }
 
-        if (showValueDialog){
-           Dialog(
-               properties = DialogProperties(
-                   dismissOnBackPress = true,
-                   dismissOnClickOutside = true
-               ),
-               onDismissRequest = {
-                   showValueDialog = false
-                   tempValue = TextFieldValue()
-               }
-           ) {
-               Column(
-                   modifier = Modifier
-                       .padding(horizontal = dimensionResource(R.dimen.default_padding))
-               ) {
-                   InputTextField(
-                       modifier = Modifier
-                           .fillMaxWidth(.6f)
-                           .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                       value = tempValue,
-                       onValueChange = {tempValue = it},
-                       onClickNext = {
-                           imeHelp.clearFocus()
-                       }
-                   )
-                   ButtonApp(
-                       modifier = Modifier
-                           .fillMaxWidth(.6f)
-                           .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                       text = stringResource(R.string.button_add),
-                       onClick = {
-                           valuesList = valuesList?.plusElement(tempValue.text)
-                           showValueDialog = false
-                           tempValue = TextFieldValue()
-                       }
-                   )
-               }
-           }
-        }
+//        if (showValueDialog){
+//           Dialog(
+//               properties = DialogProperties(
+//                   dismissOnBackPress = true,
+//                   dismissOnClickOutside = true
+//               ),
+//               onDismissRequest = {
+//                   showValueDialog = false
+//                   tempValue = TextFieldValue()
+//               }
+//           ) {
+//               Column(
+//                   modifier = Modifier
+//                       .padding(horizontal = dimensionResource(R.dimen.default_padding))
+//               ) {
+//                   InputTextField(
+//                       modifier = Modifier
+//                           .fillMaxWidth(.6f)
+//                           .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+//                       value = tempValue,
+//                       onValueChange = {tempValue = it},
+//                       onClickNext = {
+//                           imeHelp.clearFocus()
+//                       }
+//                   )
+//                   ButtonApp(
+//                       modifier = Modifier
+//                           .fillMaxWidth(.6f)
+//                           .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+//                       text = stringResource(R.string.button_add),
+//                       onClick = {
+//                           valuesList = valuesList?.plusElement(tempValue.text)
+//                           showValueDialog = false
+//                           tempValue = TextFieldValue()
+//                       }
+//                   )
+//               }
+//           }
+//        }
 
         TopPanelBackWithReset(
             modifier = Modifier

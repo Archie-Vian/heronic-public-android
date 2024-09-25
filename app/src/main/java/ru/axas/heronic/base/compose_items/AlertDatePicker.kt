@@ -7,8 +7,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,13 +22,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImagePainter.State.Empty.painter
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.dateForMillis
 import ru.axas.heronic.base.extensions.getDay
@@ -71,7 +78,10 @@ fun ItemForeInterData(
     dataB: Long?,
     interDataB: (Long) -> Unit,
     style: TextStyle = ThemeHeronic.typography.bodyLarge,
-    backgroundColor: Color = ThemeHeronic.colors.primary
+    backgroundColor: Color = ThemeHeronic.colors.primary,
+    trailingIcon: Painter? = null,
+    trailingIconColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    trailingIconRotation: Float = 90f
 ) {
     var alertBirthdate by remember { mutableStateOf(false) }
     val text = TextFieldValue(dataB?.toDateString() ?: "")
@@ -93,6 +103,19 @@ fun ItemForeInterData(
                     style = style
                 )
             }
+        },
+        trailingIcon = {
+                       if (trailingIcon != null){
+                           Icon(
+                               modifier = Modifier
+                                   .padding(bottom = dimensionResource(R.dimen.date_trailing_size))
+                                   .size(dimensionResource(R.dimen.date_trailing_size))
+                                   .rotate(trailingIconRotation),
+                               painter = trailingIcon,
+                               contentDescription = "",
+                               tint = trailingIconColor
+                           )
+                       }
         },
         containerColor = backgroundColor,
         isPlaceholderCollapse = false,
@@ -157,7 +180,10 @@ fun ItemForeInterTime(
     timeB: Long?,
     interTimeB: (Long) -> Unit,
     style: TextStyle = ThemeHeronic.typography.bodyLarge,
-    backgroundColor: Color = ThemeHeronic.colors.primary
+    backgroundColor: Color = ThemeHeronic.colors.primary,
+    trailingIcon: Painter? = null,
+    trailingIconColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    trailingIconRotation: Float = 90f
 ) {
     var alertBirthdate by remember { mutableStateOf(false) }
     val text = TextFieldValue(timeB?.unixToTimeString() ?: "")
@@ -177,6 +203,19 @@ fun ItemForeInterTime(
                     text = textPlaceholder,
                     color = placeholderColor,
                     style = style
+                )
+            }
+        },
+        trailingIcon = {
+            if (trailingIcon != null){
+                Icon(
+                    modifier = Modifier
+                        .padding(bottom = dimensionResource(R.dimen.date_trailing_size))
+                        .size(dimensionResource(R.dimen.date_trailing_size))
+                        .rotate(trailingIconRotation),
+                    painter = trailingIcon,
+                    contentDescription = "",
+                    tint = trailingIconColor
                 )
             }
         },

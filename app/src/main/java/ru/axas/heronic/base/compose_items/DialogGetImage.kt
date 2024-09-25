@@ -30,9 +30,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.nicos.imagepickerandroid.image_picker.PickMultipleImages
 import com.nicos.imagepickerandroid.image_picker.PickSingleImage
+import com.nicos.imagepickerandroid.image_picker.PickSingleVideo
 import com.nicos.imagepickerandroid.image_picker.TakeSingleCameraImage
 import com.nicos.imagepickerandroid.image_picker.pickMultipleImages
 import com.nicos.imagepickerandroid.image_picker.pickSingleImage
+import com.nicos.imagepickerandroid.image_picker.pickSingleVideo
 import com.nicos.imagepickerandroid.image_picker.takeSingleCameraImage
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
@@ -153,6 +155,11 @@ fun DialogGetImageNew(
         }
     }
 
+    PickSingleVideo {
+
+    }
+
+
 
     LaunchedEffect(key1 = Unit, block = {
         permission.invoke()
@@ -184,7 +191,7 @@ fun DialogGetImageNew(
                         .fillMaxWidth(),
                     onClick = {
 //                        gallerySecondStep.invoke()
-                        pickSingleImage()
+                        pickSingleVideo()
                     },
                     text = stringResource(R.string.button_open_galery)
                 )
