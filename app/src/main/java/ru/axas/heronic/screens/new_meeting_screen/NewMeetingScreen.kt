@@ -3,6 +3,7 @@ package ru.axas.heronic.screens.new_meeting_screen
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -36,13 +37,52 @@ import androidx.compose.ui.tooling.preview.Preview
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
+import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 
 @Preview(showBackground = true)
+@Composable
+private fun NewMeetingContent(
+    onClickBack: () -> Unit = {}
+){
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(ThemeHeronic.colors.primary)
+    ) {
+
+        TopPanelBack(
+            modifier = Modifier
+                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+            text = stringResource(R.string.title_new_meeting),
+            textStyle = ThemeHeronic.typography.titleSmall
+        )
+
+        MeetingDescriptionScreen(
+            modifier = Modifier
+                .padding(horizontal = dimensionResource(R.dimen.default_padding))
+        )
+
+        ButtonApp(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(),
+            text = stringResource(R.string.button_record_promo),
+            onClick = { /*TODO*/ }
+        )
+
+    }
+
+
+}
+
+
 @Composable
 private fun MeetingDescriptionScreen(
     modifier: Modifier = Modifier,
