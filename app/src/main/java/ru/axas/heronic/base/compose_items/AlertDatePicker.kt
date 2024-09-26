@@ -185,15 +185,15 @@ fun ItemForeInterTime(
     trailingIconColor: Color = ThemeHeronic.colors.onPrimaryVariant,
     trailingIconRotation: Float = 90f
 ) {
-    var alertBirthdate by remember { mutableStateOf(false) }
+    var alertTime by remember { mutableStateOf(false) }
     val text = TextFieldValue(timeB?.unixToTimeString() ?: "")
-    val onDismiss: () -> Unit = { alertBirthdate = false }
+    val onDismiss: () -> Unit = { alertTime = false }
     OutlinedTextFieldApp(
         modifier = modifier,
         value = text,
         onValueChange = {},
         readOnly = true,
-        onClickContainer = { alertBirthdate = true },
+        onClickContainer = { alertTime = true },
         placeholder = {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -229,7 +229,7 @@ fun ItemForeInterTime(
         sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
     )
 
-    if (alertBirthdate) {
+    if (alertTime) {
         AlertTimePicker(
             dateMillis = timeB ?: System.currentTimeMillis(),
             onCancel = onDismiss,

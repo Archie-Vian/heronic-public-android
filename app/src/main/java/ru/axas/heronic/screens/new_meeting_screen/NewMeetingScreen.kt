@@ -96,7 +96,7 @@ private fun NewMeetingContent(
 
 }
 
-
+@Preview(showBackground = true)
 @Composable
 private fun MeetingDescriptionScreen(
     modifier: Modifier = Modifier,
@@ -121,100 +121,123 @@ private fun MeetingDescriptionScreen(
             .crossfade(true)
             .build()
     )
-    
-    Column(
-        modifier = modifier
-            .verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ThemeHeronic.colors.primary)
+            .padding(horizontal = dimensionResource(R.dimen.default_padding))
     ) {
-
-        Text(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.title_new_meeting_desc),
-            textAlign = TextAlign.Center,
-            style = ThemeHeronic.typography.titleMedium
+        TopPanelBack(
+            modifier = Modifier,
+            text = stringResource(R.string.title_new_meeting),
+            textStyle = ThemeHeronic.typography.titleSmall
         )
 
-        InputTextField(
-            value = titleValue,
-            onValueChange = onTitleChange,
-            placeholder = stringResource(R.string.holder_title),
-            placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-            textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
-        )
+        Column(
+            modifier = modifier
+                .padding(top = dimensionResource(R.dimen.top_panel_height))
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
 
-        InputTextField(
-            value = descriptionValue,
-            onValueChange = {
-                if (it.text.length <= descriptionLimiter)
-                    onDescriptionChange(it)
-                else
-                    makeMessage(Resources.getSystem().getString(R.string.holder_symbol_limit))
-                            },
-            supportingText = "${titleValue.text.length}/$descriptionLimiter",
-            placeholder = stringResource(R.string.holder_description),
-            placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-            textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
-        )
-
-        if (imageHeader != null && imageHeader != "") {
-            Box(
+            Text(
                 modifier = Modifier
-                    .height(dimensionResource(R.dimen.gesture_photo_height))
                     .fillMaxWidth()
-                    .clip(ThemeHeronic.shape.smallAll)
-                    .border(
-                        dimensionResource(R.dimen.line_height),
-                        color = ThemeHeronic.colors.secondary,
-                        ThemeHeronic.shape.smallAll
-                    )
-            ) {
+                    .padding(vertical = dimensionResource(R.dimen.default_padding)),
+                text = stringResource(R.string.title_new_meeting_desc),
+                textAlign = TextAlign.Center,
+                style = ThemeHeronic.typography.titleMedium
+            )
+
+            InputTextField(
+                value = titleValue,
+                onValueChange = onTitleChange,
+                placeholder = stringResource(R.string.holder_title),
+                placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+                textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
+            )
+
+            InputTextField(
+                value = descriptionValue,
+                onValueChange = {
+                    if (it.text.length <= descriptionLimiter)
+                        onDescriptionChange(it)
+                    else
+                        makeMessage(Resources.getSystem().getString(R.string.holder_symbol_limit))
+                },
+                supportingText = "${titleValue.text.length}/$descriptionLimiter",
+                placeholder = stringResource(R.string.holder_description),
+                placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+                textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
+            )
+
+            if (imageHeader != null && imageHeader != "") {
                 Box(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .paint(
-                            painter = headerPainter,
-                            sizeToIntrinsics = true,
-                            alignment = Alignment.Center,
-                            contentScale = ContentScale.Crop,
+                        .height(dimensionResource(R.dimen.gesture_photo_height))
+                        .fillMaxWidth()
+                        .clip(ThemeHeronic.shape.smallAll)
+                        .border(
+                            dimensionResource(R.dimen.line_height),
+                            color = ThemeHeronic.colors.secondary,
+                            ThemeHeronic.shape.smallAll
                         )
-                )
-                Icon(
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .paint(
+                                painter = headerPainter,
+                                sizeToIntrinsics = true,
+                                alignment = Alignment.Center,
+                                contentScale = ContentScale.Crop,
+                            )
+                    )
+                    Icon(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(dimensionResource(R.dimen.default_padding) / 2)
+                            .clickable(onClick = { onDeleteHeader() }),
+                        painter = painterResource(R.drawable.ic_cross),
+                        tint = ThemeHeronic.colors.onPrimaryVariant,
+                        contentDescription = "remove gesture photo")
+                }
+
+            } else{
+                Column(
                     modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(dimensionResource(R.dimen.default_padding) / 2)
-                        .clickable(onClick = { onDeleteHeader() }),
-                    painter = painterResource(R.drawable.ic_cross),
-                    tint = ThemeHeronic.colors.onPrimaryVariant,
-                    contentDescription = "remove gesture photo")
-            }
+                        .padding(dimensionResource(R.dimen.default_padding))
+                        .fillMaxWidth()
+                        .clickable { alertGetImage = true },
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
 
-        } else{
-            Column(
-                modifier = Modifier
-                    .padding(dimensionResource(R.dimen.default_padding))
-                    .fillMaxWidth()
-                    .clickable { alertGetImage = true },
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_image),
+                        contentDescription = "add photo",
+                        tint = ThemeHeronic.colors.secondary
+                    )
 
-                Icon(
-                    painter = painterResource(R.drawable.ic_image),
-                    contentDescription = "add photo",
-                    tint = ThemeHeronic.colors.secondary
-                )
-
-                Text(
-                    modifier = Modifier
-                        .padding(dimensionResource(R.dimen.default_padding) / 2),
-                    text = stringResource(R.string.text_card_header),
-                    style = ThemeHeronic.typography.button,
-                    color = ThemeHeronic.colors.secondary
-                )
+                    Text(
+                        modifier = Modifier
+                            .padding(dimensionResource(R.dimen.default_padding) / 2),
+                        text = stringResource(R.string.text_card_header),
+                        style = ThemeHeronic.typography.button,
+                        color = ThemeHeronic.colors.secondary
+                    )
+                }
             }
         }
+
+        ButtonApp(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter)
+                .padding(vertical = dimensionResource(R.dimen.default_padding)),
+            text = stringResource(R.string.button_record_promo),
+            backgroundColor = ThemeHeronic.colors.secondary,
+            onClick = {  }
+        )
     }
 
     if (alertGetImage) {
@@ -228,7 +251,7 @@ private fun MeetingDescriptionScreen(
     }
 }
 
-@Preview(showBackground = true)
+
 @Composable
 private fun MeetingDetailsScreen(
     modifier: Modifier = Modifier
@@ -311,7 +334,7 @@ private fun MeetingDetailsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding))
-                    .clickableRipple {  }
+                    .clickableRipple { }
                 ,
                 verticalAlignment = Alignment.CenterVertically
             ) {
