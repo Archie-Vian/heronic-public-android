@@ -55,51 +55,6 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
 private fun NewMeetingContent(
-    onClickBack: () -> Unit = {}
-){
-
-//    val isReadyToRecord by remember(
-//
-//    ) {
-//
-//    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(ThemeHeronic.colors.primary)
-    ) {
-
-        TopPanelBack(
-            modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.title_new_meeting),
-            textStyle = ThemeHeronic.typography.titleSmall
-        )
-
-        MeetingDescriptionScreen(
-            modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.default_padding))
-        )
-
-        ButtonApp(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.button_record_promo),
-            backgroundColor = ThemeHeronic.colors.secondary,
-            onClick = {  }
-        )
-
-    }
-
-
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun MeetingDescriptionScreen(
-    modifier: Modifier = Modifier,
     titleValue: TextFieldValue = TextFieldValue(),
     onTitleChange: (TextFieldValue) -> Unit = {},
     descriptionValue: TextFieldValue = TextFieldValue(),
@@ -108,7 +63,45 @@ private fun MeetingDescriptionScreen(
     imageHeader: Any? = null,
     onDeleteHeader: () -> Unit = {},
     changeHeader: (Bitmap) -> Unit = {},
-    uploadHeader: (Uri) -> Unit = {}
+    uploadHeader: (Uri) -> Unit = {},
+    onClickBack: () -> Unit = {},
+
+){
+
+    var isDescription by rememberState {false}
+
+    if (isDescription){
+        MeetingDescriptionScreen(
+            titleValue = titleValue,
+            onTitleChange = onTitleChange,
+            descriptionValue = descriptionValue,
+            onDescriptionChange = onDescriptionChange,
+            makeMessage = makeMessage,
+            imageHeader = imageHeader,
+            onDeleteHeader = onDeleteHeader,
+            changeHeader = changeHeader,
+            uploadHeader = uploadHeader,
+            onClickBack = onClickBack,
+            onClickNext = {isDescription = false}
+        )
+    }
+
+
+}
+
+@Composable
+private fun MeetingDescriptionScreen(
+    titleValue: TextFieldValue = TextFieldValue(),
+    onTitleChange: (TextFieldValue) -> Unit = {},
+    descriptionValue: TextFieldValue = TextFieldValue(),
+    onDescriptionChange: (TextFieldValue) -> Unit = {},
+    makeMessage: (String) -> Unit = {},
+    imageHeader: Any? = null,
+    onDeleteHeader: () -> Unit = {},
+    changeHeader: (Bitmap) -> Unit = {},
+    uploadHeader: (Uri) -> Unit = {},
+    onClickBack: () -> Unit = {},
+    onClickNext: () -> Unit = {}
 ){
 
     val descriptionLimiter = 500
@@ -130,11 +123,12 @@ private fun MeetingDescriptionScreen(
         TopPanelBack(
             modifier = Modifier,
             text = stringResource(R.string.title_new_meeting),
-            textStyle = ThemeHeronic.typography.titleSmall
+            textStyle = ThemeHeronic.typography.titleSmall,
+            onClick = onClickBack
         )
 
         Column(
-            modifier = modifier
+            modifier = Modifier
                 .padding(top = dimensionResource(R.dimen.top_panel_height))
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -236,7 +230,7 @@ private fun MeetingDescriptionScreen(
                 .padding(vertical = dimensionResource(R.dimen.default_padding)),
             text = stringResource(R.string.button_record_promo),
             backgroundColor = ThemeHeronic.colors.secondary,
-            onClick = {  }
+            onClick = onClickNext
         )
     }
 
@@ -251,10 +245,11 @@ private fun MeetingDescriptionScreen(
     }
 }
 
-
+@Preview(showBackground = true)
 @Composable
 private fun MeetingDetailsScreen(
-    modifier: Modifier = Modifier
+    onClickBack: () -> Unit = {},
+    onClickNext: () -> Unit = {}
 ){
     var dateStart by rememberState<Long?> { null }
     var dateEnd by rememberState<Long?> { null }
@@ -263,100 +258,126 @@ private fun MeetingDetailsScreen(
 
     var valuesList by rememberState<List<String>?> { listOf() }
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
             .background(ThemeHeronic.colors.primary)
+            .padding(horizontal = dimensionResource(R.dimen.default_padding))
     ) {
+        TopPanelBack(
+            modifier = Modifier,
+            text = stringResource(R.string.title_new_meeting),
+            textStyle = ThemeHeronic.typography.titleSmall,
+            onClick = onClickBack
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = dimensionResource(R.dimen.top_panel_height))
+                .background(ThemeHeronic.colors.primary)
+        ) {
 
 
-        /*Начало*/
+            /*Начало*/
 //        Text(
 //
 //        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-        ) {
-            ItemForeInterData(
-                modifier = Modifier
-                    .padding(end = dimensionResource(R.dimen.small_def_padding))
-                    .weight(1f),
-                textPlaceholder = stringResource(R.string.holder_filters_start_date),
-                dataB = dateStart,
-                interDataB = {dateStart = it},
-                trailingIcon = painterResource(R.drawable.ic_arrow)
-            )
-            ItemForeInterTime(
-                modifier = Modifier
-                    .padding(end = dimensionResource(R.dimen.small_def_padding))
-                    .weight(1f),
-                textPlaceholder = stringResource(R.string.holder_filters_start_time),
-                timeB = timeStart,
-                interTimeB = {timeStart = it},
-                trailingIcon = painterResource(R.drawable.ic_arrow)
-            )
-
-
-        }
-
-        /*Окончание*/
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-        ) {
-            ItemForeInterData(
-                modifier = Modifier
-                    .padding(end = dimensionResource(R.dimen.small_def_padding))
-                    .weight(1f),
-                textPlaceholder = stringResource(R.string.holder_filters_start_date),
-                dataB = dateEnd,
-                interDataB = {dateEnd = it},
-                trailingIcon = painterResource(R.drawable.ic_arrow)
-            )
-
-            ItemForeInterTime(
-                modifier = Modifier
-                    .padding(end = dimensionResource(R.dimen.small_def_padding))
-                    .weight(1f),
-                textPlaceholder = stringResource(R.string.holder_filters_end_time),
-                timeB = timeEnd,
-                interTimeB = {timeEnd = it},
-                trailingIcon = painterResource(R.drawable.ic_arrow)
-            )
-        }
-
-        /*Добавить ценность. Пока поставил размер списка в 10*/
-        if ((valuesList?.size ?: 0) < 10){
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.default_padding))
-                    .clickableRipple { }
-                ,
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             ) {
-                Icon(
+                ItemForeInterData(
                     modifier = Modifier
-                        .size(dimensionResource(R.dimen.values_cross_size))
-                        .rotate(45f),
-                    painter = painterResource(R.drawable.ic_cross),
-                    contentDescription = "",
-                    tint = ThemeHeronic.colors.secondary
+                        .padding(end = dimensionResource(R.dimen.small_def_padding))
+                        .weight(1f),
+                    textPlaceholder = stringResource(R.string.holder_filters_start_date),
+                    dataB = dateStart,
+                    interDataB = {dateStart = it},
+                    trailingIcon = painterResource(R.drawable.ic_arrow)
+                )
+                ItemForeInterTime(
+                    modifier = Modifier
+                        .padding(end = dimensionResource(R.dimen.small_def_padding))
+                        .weight(1f),
+                    textPlaceholder = stringResource(R.string.holder_filters_start_time),
+                    timeB = timeStart,
+                    interTimeB = {timeStart = it},
+                    trailingIcon = painterResource(R.drawable.ic_arrow)
                 )
 
-                Text(
+
+            }
+
+            /*Окончание*/
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+            ) {
+                ItemForeInterData(
                     modifier = Modifier
-                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                    text = stringResource(R.string.button_add_value),
-                    color = ThemeHeronic.colors.secondary,
-                    style = ThemeHeronic.typography.button
+                        .padding(end = dimensionResource(R.dimen.small_def_padding))
+                        .weight(1f),
+                    textPlaceholder = stringResource(R.string.holder_filters_start_date),
+                    dataB = dateEnd,
+                    interDataB = {dateEnd = it},
+                    trailingIcon = painterResource(R.drawable.ic_arrow)
+                )
+
+                ItemForeInterTime(
+                    modifier = Modifier
+                        .padding(end = dimensionResource(R.dimen.small_def_padding))
+                        .weight(1f),
+                    textPlaceholder = stringResource(R.string.holder_filters_end_time),
+                    timeB = timeEnd,
+                    interTimeB = {timeEnd = it},
+                    trailingIcon = painterResource(R.drawable.ic_arrow)
                 )
             }
+
+            /*Добавить ценность. Пока поставил размер списка в 10*/
+            if ((valuesList?.size ?: 0) < 10){
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(dimensionResource(R.dimen.default_padding))
+                        .clickableRipple { }
+                    ,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        modifier = Modifier
+                            .size(dimensionResource(R.dimen.values_cross_size))
+                            .rotate(45f),
+                        painter = painterResource(R.drawable.ic_cross),
+                        contentDescription = "",
+                        tint = ThemeHeronic.colors.secondary
+                    )
+
+                    Text(
+                        modifier = Modifier
+                            .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                        text = stringResource(R.string.button_add_value),
+                        color = ThemeHeronic.colors.secondary,
+                        style = ThemeHeronic.typography.button
+                    )
+                }
+            }
+
         }
 
+        ButtonApp(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter)
+                .padding(vertical = dimensionResource(R.dimen.default_padding)),
+            text = stringResource(R.string.button_record_promo),
+            backgroundColor = ThemeHeronic.colors.secondary,
+            onClick = onClickNext
+        )
     }
 
 
