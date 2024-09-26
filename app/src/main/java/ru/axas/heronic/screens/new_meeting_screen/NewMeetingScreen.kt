@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.new_meeting_screen
 
+import android.Manifest
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.net.Uri
@@ -7,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,7 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -39,6 +43,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import com.google.android.gms.maps.model.LatLng
@@ -51,43 +58,102 @@ import ru.axas.heronic.base.compose_items.ItemForeInterTime
 import ru.axas.heronic.base.compose_items.ItemInterMap
 import ru.axas.heronic.base.compose_items.MapAddress
 import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
+import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
+import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.compose_items.utils.PermissionsModule
+import ru.axas.heronic.base.compose_items.utils.getLocationDevice
 import ru.axas.heronic.base.extensions.clickableRipple
+import ru.axas.heronic.base.extensions.getQualifiedName
+import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.models.local.gDCurrentPosition
+import ru.axas.heronic.models.local.gDSetGeo
+import ru.axas.heronic.screens.filters_screen.FiltersScreenViewModel
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
+class NewMeetingScreen(
+    private val navBuilder: NavGraphBuilder,
+    private val navController: NavHostController
+) {
+    companion object {
+        private val keyName = object {}::class.getQualifiedName + "/"
+        val rote = keyName.setNameNavArguments()
+        fun rote(host: NavHostController?) {
+            host ?: return
+            host.navigate(rote)
+        }
+    }
 
+    fun addRoute() = navBuilder.composable(route = rote) { entry ->
+        val model = hiltViewModelApp<NewMeetingViewModel>(navController, entry )
+
+        val meetingTitle by model.meetingTitle.collectAsState()
+        val meetingDescription by model.meetingDescription.collectAsState()
+        val markerAddressDetail by model.markerAddressDetail.collectAsState()
+
+        val context = LocalContext.current
+
+        NewMeetingContent(
+            title = meetingTitle ?: "",
+            description = meetingDescription ?: "",
+            makeMessage = model::makeMessage,
+            imageHeader = null,
+            onDeleteHeader = {},
+            changeHeader = {},
+            uploadHeader = {},
+            onClickBack = {},
+            onLatLng = {model.getMarkerAddress(
+                    lat = it.latitude,
+                    long = it.longitude,
+                    context = context)
+                       },
+            markerAddressDetail = markerAddressDetail,
+            saveDescription = model::saveMeetingDescription
+        )
+    }
+}
 
 @Composable
 private fun NewMeetingContent(
-    titleValue: TextFieldValue = TextFieldValue(),
-    onTitleChange: (TextFieldValue) -> Unit = {},
-    descriptionValue: TextFieldValue = TextFieldValue(),
-    onDescriptionChange: (TextFieldValue) -> Unit = {},
+    title: String = "",
+    description: String = "",
     makeMessage: (String) -> Unit = {},
     imageHeader: Any? = null,
     onDeleteHeader: () -> Unit = {},
     changeHeader: (Bitmap) -> Unit = {},
     uploadHeader: (Uri) -> Unit = {},
     onClickBack: () -> Unit = {},
-
+    onLatLng: (LatLng) -> Unit = {},
+    markerAddressDetail: String = "",
+    saveDescription: (String, String) -> Unit,
 ){
 
     var isDescription by rememberState {false}
 
     if (isDescription){
         MeetingDescriptionScreen(
-            titleValue = titleValue,
-            onTitleChange = onTitleChange,
-            descriptionValue = descriptionValue,
-            onDescriptionChange = onDescriptionChange,
+            titleValue = title,
+            descriptionValue = description,
             makeMessage = makeMessage,
             imageHeader = imageHeader,
             onDeleteHeader = onDeleteHeader,
             changeHeader = changeHeader,
             uploadHeader = uploadHeader,
             onClickBack = onClickBack,
-            onClickNext = {isDescription = false}
+            onClickNext = {tempTitle, tempDescription ->
+                saveDescription(tempTitle, tempDescription)
+                isDescription = false
+            }
+        )
+    } else{
+        MeetingDetailsScreen(
+            onClickBack = {isDescription = true},
+            onClickNext = {},
+            onLatLng = onLatLng,
+            markerAddressDetail = markerAddressDetail,
+            makeMessage = makeMessage
         )
     }
 
@@ -96,22 +162,23 @@ private fun NewMeetingContent(
 
 @Composable
 private fun MeetingDescriptionScreen(
-    titleValue: TextFieldValue = TextFieldValue(),
-    onTitleChange: (TextFieldValue) -> Unit = {},
-    descriptionValue: TextFieldValue = TextFieldValue(),
-    onDescriptionChange: (TextFieldValue) -> Unit = {},
+    titleValue: String = "",
+    descriptionValue: String = "",
     makeMessage: (String) -> Unit = {},
     imageHeader: Any? = null,
     onDeleteHeader: () -> Unit = {},
     changeHeader: (Bitmap) -> Unit = {},
     uploadHeader: (Uri) -> Unit = {},
     onClickBack: () -> Unit = {},
-    onClickNext: () -> Unit = {}
+    onClickNext: (String, String) -> Unit = {_,_ ->}
 ){
 
     val descriptionLimiter = 500
 
     var alertGetImage by remember { mutableStateOf(false) }
+
+    var tempTitle by rememberState {TextFieldValue(titleValue)}
+    var tempDescription by rememberState {TextFieldValue(descriptionValue)}
 
     val headerPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
@@ -149,22 +216,23 @@ private fun MeetingDescriptionScreen(
             )
 
             InputTextField(
-                value = titleValue,
-                onValueChange = onTitleChange,
+                value = tempTitle,
+                onValueChange = {tempTitle = it},
                 placeholder = stringResource(R.string.holder_title),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 
             InputTextField(
-                value = descriptionValue,
+                value = tempDescription,
                 onValueChange = {
-                    if (it.text.length <= descriptionLimiter)
-                        onDescriptionChange(it)
+                    if (it.text.length <= descriptionLimiter) {
+                        tempDescription = it
+                    }
                     else
                         makeMessage(Resources.getSystem().getString(R.string.holder_symbol_limit))
                 },
-                supportingText = "${titleValue.text.length}/$descriptionLimiter",
+                supportingText = "${tempDescription.text.length}/$descriptionLimiter",
                 placeholder = stringResource(R.string.holder_description),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
@@ -235,7 +303,7 @@ private fun MeetingDescriptionScreen(
                 .padding(vertical = dimensionResource(R.dimen.default_padding)),
             text = stringResource(R.string.button_record_promo),
             backgroundColor = ThemeHeronic.colors.secondary,
-            onClick = onClickNext
+            onClick = {onClickNext(tempTitle.text, tempDescription.text)}
         )
     }
 
@@ -257,13 +325,17 @@ private fun MeetingDetailsScreen(
     onClickNext: () -> Unit = {},
     onLatLng: (LatLng) -> Unit = {},
     markerAddressDetail: String = "",
+    makeMessage: (String) -> Unit = {}
 ){
     var dateStart by rememberState<Long?> { null }
     var dateEnd by rememberState<Long?> { null }
     var timeStart by rememberState<Long?> { null }
     var timeEnd by rememberState<Long?> { null }
 
-    var valuesList by rememberState<List<String>?> { listOf() }
+    var valuesList = remember{ mutableStateListOf(TextFieldValue("sadq"),TextFieldValue("1234")) }
+
+    var isEventCheck by rememberState { false }
+    var isEventContr by rememberState { false }
 
     var address by rememberState { TextFieldValue() }
     var place by rememberState {TextFieldValue()}
@@ -292,6 +364,8 @@ private fun MeetingDetailsScreen(
 
             /*Начало*/
             Text(
+                modifier = Modifier
+                    .padding(top = dimensionResource(R.dimen.small_def_padding)),
                 text = stringResource(R.string.title_event_dates_start),
                 color = ThemeHeronic.colors.onPrimaryVariant,
                 style = ThemeHeronic.typography.bodyMedium
@@ -366,7 +440,7 @@ private fun MeetingDetailsScreen(
 
             ItemInterMap(
                 textValue = address,
-                onClick = { /*TODO*/ },
+                onClick = { isOpenMap = true },
                 textPlaceholder = stringResource(R.string.holder_address),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                 style = ThemeHeronic.typography.bodyLarge
@@ -379,35 +453,133 @@ private fun MeetingDetailsScreen(
                 textStyle = ThemeHeronic.typography.bodyLarge
             )
 
+            /*Мероприятие с проверкой*/
+            SwitchRow(
+                modifier = Modifier
+                    .padding(
+                        bottom = dimensionResource(R.dimen.small_def_padding)
+                    ),
+                isCheck = isEventCheck,
+                onSwitch = {isEventCheck = it},
+                text = stringResource(R.string.text_filters_open),
+                style =ThemeHeronic.typography.bodyLarge
+            )
+
+            /*Мероприятие со взносом*/
+            SwitchRow(
+                modifier = Modifier
+                    .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
+                isCheck = isEventContr,
+                onSwitch = {isEventContr = it},
+                text = stringResource(R.string.text_filters_examination),
+                style =ThemeHeronic.typography.bodyLarge
+            )
+
+            Text(
+                text = stringResource(R.string.title_event_contribution),
+                color = ThemeHeronic.colors.onPrimaryVariant,
+                style = ThemeHeronic.typography.bodyMedium
+            )
+            InputTextField(
+                value = place,
+                onValueChange = {place = it},
+                placeholder = stringResource(R.string.holder_sum),
+                textStyle = ThemeHeronic.typography.bodyLarge
+            )
 
 
-            /*Добавить ценность. Пока поставил размер списка в 10*/
-            if ((valuesList?.size ?: 0) < 10){
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.default_padding))
-                        .clickableRipple { }
-                    ,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        modifier = Modifier
-                            .size(dimensionResource(R.dimen.values_cross_size))
-                            .rotate(45f),
-                        painter = painterResource(R.drawable.ic_cross),
-                        contentDescription = "",
-                        tint = ThemeHeronic.colors.secondary
-                    )
+            /*Ценности*/
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+            ) {
+                Text(
+                    text = stringResource(R.string.text_filters_values),
+                    color = ThemeHeronic.colors.onPrimary,
+                    style = ThemeHeronic.typography.titleMedium
+                )
 
+                if (!valuesList.isNullOrEmpty()){
+                    valuesList.forEach { it ->
+                        var value = it
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    vertical = dimensionResource(R.dimen.small_def_padding)
+                                ),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+
+                            OutlinedTextFieldApp(
+                                modifier = Modifier
+                                    .fillMaxWidth(),
+                                value = value,
+                                onValueChange = {currentValue ->
+                                    val index = valuesList.indexOf(value)
+                                    if (index in (0..<valuesList.size)){
+                                        valuesList[index] = currentValue
+                                    }
+                                },
+                                isEnabledBorder = false,
+                                minLinesForeHeight = 2,
+                                textColor = ThemeHeronic.colors.onPrimaryVariant,
+                                trailingIcon ={
+                                    Icon(
+                                        modifier = Modifier
+                                            .size(dimensionResource(R.dimen.trailing_cross_size))
+                                            .clickableRipple {
+                                                valuesList.remove(value)
+                                            },
+                                        painter = painterResource(R.drawable.ic_cross),
+                                        contentDescription = "",
+                                        tint = ThemeHeronic.colors.onPrimaryVariant
+                                    )
+                                },
+                            )
+                        }
+                    }
+                } else {
                     Text(
                         modifier = Modifier
-                            .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                        text = stringResource(R.string.button_add_value),
-                        color = ThemeHeronic.colors.secondary,
-                        style = ThemeHeronic.typography.button
+                            .fillMaxWidth()
+                            .padding(dimensionResource(R.dimen.default_padding)),
+                        text = stringResource(R.string.text_empty_values),
+                        textAlign = TextAlign.Center,
+                        color = ThemeHeronic.colors.onPrimaryVariant,
+                        style = ThemeHeronic.typography.bodyLarge
                     )
                 }
+            }
+
+            /*Добавить ценность.*/
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.default_padding))
+                    .clickableRipple {
+                        valuesList.add(TextFieldValue())
+                    }
+                ,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    modifier = Modifier
+                        .size(dimensionResource(R.dimen.values_cross_size))
+                        .rotate(45f),
+                    painter = painterResource(R.drawable.ic_cross),
+                    contentDescription = "",
+                    tint = ThemeHeronic.colors.secondary
+                )
+
+                Text(
+                    modifier = Modifier
+                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                    text = stringResource(R.string.button_add_value),
+                    color = ThemeHeronic.colors.secondary,
+                    style = ThemeHeronic.typography.button
+                )
             }
 
         }
@@ -430,17 +602,26 @@ private fun MeetingDetailsScreen(
             modifier = Modifier
                 .fillMaxSize()
         ){
-            MapAddress(
-                modifier = Modifier
-                    .fillMaxSize(),
-                markerAddressDetail = markerAddressDetail,
-                onLatLng = onLatLng,
-                onClickBack = {isOpenMap = false},
-                onNext = {
-                    address = TextFieldValue(markerAddressDetail)
-                    isOpenMap = false
-                }
-            )
+            val courseLoc = PermissionsModule(context = LocalContext.current).checkPermission(
+                Manifest.permission.ACCESS_COARSE_LOCATION)
+            if (courseLoc == 0){
+                MapAddress(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    markerAddressDetail = markerAddressDetail,
+                    onLatLng = onLatLng,
+                    onClickBack = {isOpenMap = false},
+                    onNext = {
+                        address = TextFieldValue(markerAddressDetail)
+                        isOpenMap = false
+                    },
+                )
+            } else {
+                makeMessage("Нет прав для этого")
+                isOpenMap = false
+            }
+
+
         }
     }
 

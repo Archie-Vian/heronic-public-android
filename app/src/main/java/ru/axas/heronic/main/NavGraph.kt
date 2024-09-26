@@ -56,6 +56,7 @@ import ru.axas.heronic.screens.edit_profile_screen.EditProfileScreen
 import ru.axas.heronic.screens.filters_screen.FiltersScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
+import ru.axas.heronic.screens.new_meeting_screen.NewMeetingScreen
 import ru.axas.heronic.screens.profile_screen.ProfileScreen
 import ru.axas.heronic.screens.profile_screen.settings_screen.SettingsScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
@@ -98,7 +99,7 @@ fun NavGraph(
     LaunchedEffect(globalData.messageSnack) {
         val text = globalData.messageSnack.value
         if (!text.isNullOrEmpty()){
-            logE("Вывод снекбара")
+            logE(text)
             snackBarHost.showSnackbar(
                 message = text,
                 duration = SnackbarDuration.Long
@@ -136,6 +137,7 @@ fun NavGraph(
                 NotificationScreen(this, navController).addRoute()
                 CalendarScreen(this, navController).addRoute()
                 VerificationScreen(this, navController).addRoute()
+                NewMeetingScreen(this, navController).addRoute()
 //                MainProfile(this, navController).addRoute()
 //                MainEventsScreen(this, navController).addRoute()
 //

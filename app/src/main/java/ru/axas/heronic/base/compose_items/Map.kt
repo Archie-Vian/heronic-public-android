@@ -1,11 +1,14 @@
 package ru.axas.heronic.base.compose_items
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -31,16 +34,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImagePainter.State.Empty.painter
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.GoogleMap
+import com.google.maps.android.compose.MapProperties
+import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.utils.PermissionsModule
+import ru.axas.heronic.base.compose_items.utils.getLocationDevice
 import ru.axas.heronic.models.local.GlobalDada
+import ru.axas.heronic.models.local.gDCurrentPosition
+import ru.axas.heronic.models.local.gDSetGeo
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
@@ -49,7 +59,7 @@ fun MapAddress(
     markerAddressDetail: String,
     onLatLng: (LatLng) -> Unit,
     onNext: () -> Unit,
-    onClickBack: () -> Unit = {}
+    onClickBack: () -> Unit = {},
 ) {
     var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
     val cameraPositionState = rememberCameraPositionState()
@@ -68,13 +78,26 @@ fun MapAddress(
         )
     }
 
+    val uiSettings by remember { mutableStateOf(MapUiSettings(
+        myLocationButtonEnabled = true,
+        zoomControlsEnabled = false
+    ))
+    }
+
+    val properties by remember { mutableStateOf(MapProperties(
+        isMyLocationEnabled = true
+    ))
+    }
+
     Box(
         modifier = modifier
-            .fillMaxWidth()
+            .fillMaxSize()
     ) {
         GoogleMap(
             modifier = modifier.fillMaxWidth(),
             cameraPositionState = cameraPositionState,
+            uiSettings = uiSettings,
+            properties = properties
         ) {
             Marker(
                 state = MarkerState(
@@ -86,25 +109,22 @@ fun MapAddress(
             modifier = modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        startY = 0f,
-                        colorStops = arrayOf(
-                            Pair(0f, Color.White),
-                            Pair(1f, Color.Transparent),
-                        )
-                    )
-                ),
+                .background(Color.Transparent),
         ) {
             Row(
                 modifier = Modifier
+                    .align(Alignment.TopCenter)
                     .fillMaxWidth()
                     .background(Color.Transparent),
-                verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier
+                        .padding(
+                            start = dimensionResource(R.dimen.default_padding),
+                            top = dimensionResource(R.dimen.default_padding),
+                        )
                         .size(56.dp)
+                        .clip(ThemeHeronic.shape.mediumAll)
                         .background(ThemeHeronic.colors.primary)
                         .clickable(onClick = onClickBack)
                 ) {
@@ -117,13 +137,25 @@ fun MapAddress(
                         contentDescription = ""
                     )
                 }
-                Text(
-                    text = markerAddressDetail,
-                    modifier = modifier
+
+                Box(
+                    modifier = Modifier
                         .padding(dimensionResource(R.dimen.default_padding))
-                        .fillMaxWidth(),
-                    textAlign = TextAlign.Center
-                )
+                        .height(56.dp)
+                        .clip(ThemeHeronic.shape.mediumAll)
+                        .background(ThemeHeronic.colors.primary)
+                ) {
+                    Text(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                        text = markerAddressDetail,
+                        style = ThemeHeronic.typography.bodyLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
             }
 
         }

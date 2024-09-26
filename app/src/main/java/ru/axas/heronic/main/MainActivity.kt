@@ -1,9 +1,13 @@
 package ru.axas.heronic.main
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import dagger.hilt.android.AndroidEntryPoint
 import ru.axas.heronic.ui.theme.HeronicTheme
 
@@ -15,7 +19,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             HeronicTheme {
-                NavGraph()
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 1.1f)) {
+                    NavGraph()
+                }
             }
         }
     }

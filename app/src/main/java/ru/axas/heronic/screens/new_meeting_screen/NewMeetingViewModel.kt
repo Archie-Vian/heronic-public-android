@@ -24,8 +24,8 @@ class NewMeetingViewModel@Inject constructor(
     val meetingTitle = _meetingTitle.asStateFlow()
 
     //Описание мероприятия
-    private var _meetingDescr = MutableStateFlow<String?>(null)
-    val meetingDescr= _meetingDescr.asStateFlow()
+    private var _meetingDescription = MutableStateFlow<String?>(null)
+    val meetingDescription= _meetingDescription.asStateFlow()
 
     //Шапка мероприятия
     private var _meetingHeader = MutableStateFlow<Bitmap?>(null)
@@ -45,5 +45,14 @@ class NewMeetingViewModel@Inject constructor(
             isSuccess = { address ->
                 _markerAddressDetail.value = address.getAddressLine(0)
             })
+    }
+
+    fun saveMeetingDescription(title: String, description: String){
+        _meetingTitle.value = title
+        _meetingDescription.value = description
+    }
+
+    fun makeMessage (message:String){
+        message(message)
     }
 }

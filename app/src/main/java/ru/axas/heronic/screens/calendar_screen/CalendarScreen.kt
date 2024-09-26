@@ -112,7 +112,8 @@ class CalendarScreen(
 
         CalendarContent(
             meetingsList = meetings ?: listOf(),
-            onDelete = model::deleteMeeting
+            onDelete = model::deleteMeeting,
+            goToNew = model::goToNewMeeting
         )
     }
 }
@@ -121,11 +122,13 @@ class CalendarScreen(
 @Composable
 private fun CalendarContent(
     meetingsList: List<Meeting>,
-    onDelete: (String) -> Unit = {}
+    onDelete: (String) -> Unit = {},
+    goToNew: () -> Unit
 ){
     Week(
         meetingsList,
-        onDelete = onDelete
+        onDelete = onDelete,
+        goToNew = goToNew
     )
 }
 
@@ -134,7 +137,8 @@ private fun CalendarContent(
 @Composable
 private fun Week(
     meetingsList: List<Meeting> = listOf(),
-    onDelete: (String) -> Unit = {}
+    onDelete: (String) -> Unit = {},
+    goToNew: () -> Unit = {}
 ){
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
@@ -193,7 +197,8 @@ private fun Week(
             Icon(
                 modifier = Modifier
                     .padding(bottom = dimensionResource(R.dimen.default_padding))
-                    .size(25.dp),
+                    .size(25.dp)
+                    .clickable(onClick = goToNew),
                 painter = painterResource(R.drawable.ic_new_meeting),
                 contentDescription = "",
                 tint = ThemeHeronic.colors.secondary

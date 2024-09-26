@@ -9,6 +9,7 @@ import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.User
 import ru.axas.heronic.screens.main_home.maps.tempMeetings
+import ru.axas.heronic.screens.new_meeting_screen.NewMeetingScreen
 import javax.inject.Inject
 
 @HiltViewModel
@@ -22,5 +23,9 @@ class CalendarViewModel @Inject constructor(
 
     fun deleteMeeting(meetingId: String){
         _meetingList.value = _meetingList.value?.filter { it.id != meetingId}
+    }
+
+    fun goToNewMeeting(){
+        NewMeetingScreen.rote(navController)
     }
 }

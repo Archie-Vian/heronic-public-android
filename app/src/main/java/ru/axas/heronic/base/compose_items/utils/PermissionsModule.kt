@@ -38,7 +38,7 @@ import java.util.Locale
 
 
 class PermissionsModule(val context: Context) {
-    private fun checkPermission(namePermission: String): Int {
+    fun checkPermission(namePermission: String): Int {
         val inPermission = ContextCompat.checkSelfPermission(context, namePermission)
         logIRRealise("permission checkPermission", namePermission, inPermission == GRANTED)
         return inPermission
