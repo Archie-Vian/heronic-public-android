@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -39,12 +41,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
+import com.google.android.gms.maps.model.LatLng
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
+import ru.axas.heronic.base.compose_items.ItemInterMap
+import ru.axas.heronic.base.compose_items.MapAddress
 import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.clickableRipple
@@ -249,7 +254,9 @@ private fun MeetingDescriptionScreen(
 @Composable
 private fun MeetingDetailsScreen(
     onClickBack: () -> Unit = {},
-    onClickNext: () -> Unit = {}
+    onClickNext: () -> Unit = {},
+    onLatLng: (LatLng) -> Unit = {},
+    markerAddressDetail: String = "",
 ){
     var dateStart by rememberState<Long?> { null }
     var dateEnd by rememberState<Long?> { null }
@@ -258,6 +265,10 @@ private fun MeetingDetailsScreen(
 
     var valuesList by rememberState<List<String>?> { listOf() }
 
+    var address by rememberState { TextFieldValue() }
+    var place by rememberState {TextFieldValue()}
+
+    var isOpenMap by rememberState { false }
 
     Box(
         modifier = Modifier
@@ -279,21 +290,22 @@ private fun MeetingDetailsScreen(
                 .background(ThemeHeronic.colors.primary)
         ) {
 
-
             /*Начало*/
-//        Text(
-//
-//        )
+            Text(
+                text = stringResource(R.string.title_event_dates_start),
+                color = ThemeHeronic.colors.onPrimaryVariant,
+                style = ThemeHeronic.typography.bodyMedium
+            )
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             ) {
                 ItemForeInterData(
                     modifier = Modifier
                         .padding(end = dimensionResource(R.dimen.small_def_padding))
                         .weight(1f),
                     textPlaceholder = stringResource(R.string.holder_filters_start_date),
+                    placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                     dataB = dateStart,
                     interDataB = {dateStart = it},
                     trailingIcon = painterResource(R.drawable.ic_arrow)
@@ -303,6 +315,7 @@ private fun MeetingDetailsScreen(
                         .padding(end = dimensionResource(R.dimen.small_def_padding))
                         .weight(1f),
                     textPlaceholder = stringResource(R.string.holder_filters_start_time),
+                    placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                     timeB = timeStart,
                     interTimeB = {timeStart = it},
                     trailingIcon = painterResource(R.drawable.ic_arrow)
@@ -312,16 +325,21 @@ private fun MeetingDetailsScreen(
             }
 
             /*Окончание*/
+            Text(
+                text = stringResource(R.string.title_event_dates_end),
+                color = ThemeHeronic.colors.onPrimaryVariant,
+                style = ThemeHeronic.typography.bodyMedium
+            )
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             ) {
                 ItemForeInterData(
                     modifier = Modifier
                         .padding(end = dimensionResource(R.dimen.small_def_padding))
                         .weight(1f),
                     textPlaceholder = stringResource(R.string.holder_filters_start_date),
+                    placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                     dataB = dateEnd,
                     interDataB = {dateEnd = it},
                     trailingIcon = painterResource(R.drawable.ic_arrow)
@@ -332,11 +350,36 @@ private fun MeetingDetailsScreen(
                         .padding(end = dimensionResource(R.dimen.small_def_padding))
                         .weight(1f),
                     textPlaceholder = stringResource(R.string.holder_filters_end_time),
+                    placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                     timeB = timeEnd,
                     interTimeB = {timeEnd = it},
                     trailingIcon = painterResource(R.drawable.ic_arrow)
                 )
             }
+
+            //Локация
+            Text(
+                text = stringResource(R.string.title_event_location),
+                color = ThemeHeronic.colors.onPrimaryVariant,
+                style = ThemeHeronic.typography.bodyMedium
+            )
+
+            ItemInterMap(
+                textValue = address,
+                onClick = { /*TODO*/ },
+                textPlaceholder = stringResource(R.string.holder_address),
+                placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+                style = ThemeHeronic.typography.bodyLarge
+            )
+
+            InputTextField(
+                value = place,
+                onValueChange = {place = it},
+                placeholder = stringResource(R.string.holder_place),
+                textStyle = ThemeHeronic.typography.bodyLarge
+            )
+
+
 
             /*Добавить ценность. Пока поставил размер списка в 10*/
             if ((valuesList?.size ?: 0) < 10){
@@ -378,6 +421,27 @@ private fun MeetingDetailsScreen(
             backgroundColor = ThemeHeronic.colors.secondary,
             onClick = onClickNext
         )
+    }
+
+
+
+    if (isOpenMap) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+        ){
+            MapAddress(
+                modifier = Modifier
+                    .fillMaxSize(),
+                markerAddressDetail = markerAddressDetail,
+                onLatLng = onLatLng,
+                onClickBack = {isOpenMap = false},
+                onNext = {
+                    address = TextFieldValue(markerAddressDetail)
+                    isOpenMap = false
+                }
+            )
+        }
     }
 
 
