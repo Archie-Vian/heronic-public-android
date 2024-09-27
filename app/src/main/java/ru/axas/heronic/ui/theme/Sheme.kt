@@ -32,7 +32,8 @@ data class ShapeScheme(
     val mediumLeft: CornerBasedShape,
     val mediumRight: CornerBasedShape,
     val mediumAll: CornerBasedShape,
-    val largeAll: CornerBasedShape
+    val largeAll: CornerBasedShape,
+    val mapControlsAll: CornerBasedShape
 )
 
 @Immutable

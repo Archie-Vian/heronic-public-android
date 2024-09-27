@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -40,6 +41,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -130,7 +132,7 @@ private fun NewMeetingContent(
     saveDescription: (String, String) -> Unit,
 ){
 
-    var isDescription by rememberState {false}
+    var isDescription by rememberState {true}
 
     if (isDescription){
         MeetingDescriptionScreen(
@@ -339,6 +341,7 @@ private fun MeetingDetailsScreen(
 
     var address by rememberState { TextFieldValue() }
     var place by rememberState {TextFieldValue()}
+    var contribution by rememberState {TextFieldValue()}
 
     var isOpenMap by rememberState { false }
 
@@ -358,8 +361,13 @@ private fun MeetingDetailsScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = dimensionResource(R.dimen.top_panel_height))
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    top = dimensionResource(R.dimen.top_panel_height),
+                    bottom = dimensionResource(R.dimen.default_padding) * 3
+                )
                 .background(ThemeHeronic.colors.primary)
+
         ) {
 
             /*Начало*/
@@ -450,7 +458,9 @@ private fun MeetingDetailsScreen(
                 value = place,
                 onValueChange = {place = it},
                 placeholder = stringResource(R.string.holder_place),
-                textStyle = ThemeHeronic.typography.bodyLarge
+                textStyle = ThemeHeronic.typography.bodyLarge,
+                focusedTextColor = ThemeHeronic.colors.onPrimary,
+                unfocusedTextColor = ThemeHeronic.colors.onPrimary
             )
 
             /*Мероприятие с проверкой*/
@@ -481,10 +491,13 @@ private fun MeetingDetailsScreen(
                 style = ThemeHeronic.typography.bodyMedium
             )
             InputTextField(
-                value = place,
-                onValueChange = {place = it},
+                value = contribution,
+                onValueChange = {contribution = it},
                 placeholder = stringResource(R.string.holder_sum),
-                textStyle = ThemeHeronic.typography.bodyLarge
+                textStyle = ThemeHeronic.typography.bodyLarge,
+                focusedTextColor = ThemeHeronic.colors.onPrimary,
+                unfocusedTextColor = ThemeHeronic.colors.onPrimary,
+                keyboardType = KeyboardType.Number
             )
 
 
@@ -554,45 +567,62 @@ private fun MeetingDetailsScreen(
             }
 
             /*Добавить ценность.*/
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.default_padding))
-                    .clickableRipple {
-                        valuesList.add(TextFieldValue())
-                    }
-                ,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
+            if(valuesList.size < 11){
+                Row(
                     modifier = Modifier
-                        .size(dimensionResource(R.dimen.values_cross_size))
-                        .rotate(45f),
-                    painter = painterResource(R.drawable.ic_cross),
-                    contentDescription = "",
-                    tint = ThemeHeronic.colors.secondary
-                )
+                        .fillMaxWidth()
+                        .padding(dimensionResource(R.dimen.default_padding))
+                        .clickableRipple {
+                            valuesList.add(TextFieldValue())
+                        }
+                    ,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        modifier = Modifier
+                            .size(dimensionResource(R.dimen.values_cross_size))
+                            .rotate(45f),
+                        painter = painterResource(R.drawable.ic_cross),
+                        contentDescription = "",
+                        tint = ThemeHeronic.colors.secondary
+                    )
 
-                Text(
-                    modifier = Modifier
-                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                    text = stringResource(R.string.button_add_value),
-                    color = ThemeHeronic.colors.secondary,
-                    style = ThemeHeronic.typography.button
-                )
+                    Text(
+                        modifier = Modifier
+                            .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                        text = stringResource(R.string.button_add_value),
+                        color = ThemeHeronic.colors.secondary,
+                        style = ThemeHeronic.typography.button
+                    )
+                }
             }
+
+            Spacer(
+                modifier = Modifier
+                    .height(dimensionResource(R.dimen.default_padding)*3)
+                    .fillMaxWidth()
+            )
 
         }
 
-        ButtonApp(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(bottom = dimensionResource(R.dimen.default_padding))
                 .align(Alignment.BottomCenter)
-                .padding(vertical = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.button_record_promo),
-            backgroundColor = ThemeHeronic.colors.secondary,
-            onClick = onClickNext
-        )
+                .background(ThemeHeronic.colors.primary)
+        ){
+            ButtonApp(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.Center)
+                    .padding(vertical = dimensionResource(R.dimen.default_padding)),
+                text = stringResource(R.string.button_record_promo),
+                backgroundColor = ThemeHeronic.colors.secondary,
+                onClick = onClickNext
+            )
+        }
+
     }
 
 

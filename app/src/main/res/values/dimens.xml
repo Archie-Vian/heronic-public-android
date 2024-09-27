@@ -35,5 +35,6 @@
     <dimen name="calendar_week_cell_height">45dp</dimen>
     <dimen name="calendar_week_hour_height">16dp</dimen>
     <dimen name="date_trailing_size">20dp</dimen>
-    <dimen name="trailing_cross_size">13.dp</dimen>
+    <dimen name="trailing_cross_size">13dp</dimen>
+    <dimen name="map_contorls_size">48dp</dimen>
 </resources>

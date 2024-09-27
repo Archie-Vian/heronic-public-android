@@ -6,6 +6,7 @@ import androidx.compose.ui.unit.dp
 
 object HeronicShapes {
     private val smallShapeSize: Dp = 6.dp
+    private val mapControlsShapeSize: Dp = 15.dp
     private val mediumShapeSize: Dp = 20.dp
     private val largeShapeSize: Dp = 40.dp
 
@@ -25,5 +26,6 @@ object HeronicShapes {
         mediumRight = RoundedCornerShape(topEnd = mediumShapeSize,
             bottomEnd = mediumShapeSize),
         largeAll = RoundedCornerShape(largeShapeSize),
+        mapControlsAll = RoundedCornerShape(mapControlsShapeSize),
     )
 }
