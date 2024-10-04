@@ -88,6 +88,8 @@ fun ItemForeInterData(
     val onDismiss: () -> Unit = { alertBirthdate = false }
     OutlinedTextFieldApp(
         modifier = modifier,
+        alignmentPlaceholder = Alignment.Center,
+        alignmentText = Alignment.CenterVertically,
         value = text,
         onValueChange = {},
         readOnly = true,
@@ -96,7 +98,7 @@ fun ItemForeInterData(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
-            ){
+            ) {
                 Text(
                     text = textPlaceholder,
                     color = placeholderColor,
@@ -105,17 +107,17 @@ fun ItemForeInterData(
             }
         },
         trailingIcon = {
-                       if (trailingIcon != null){
-                           Icon(
-                               modifier = Modifier
-                                   .padding(bottom = dimensionResource(R.dimen.date_trailing_size))
-                                   .size(dimensionResource(R.dimen.date_trailing_size))
-                                   .rotate(trailingIconRotation),
-                               painter = trailingIcon,
-                               contentDescription = "",
-                               tint = trailingIconColor
-                           )
-                       }
+            if (trailingIcon != null) {
+                Icon(
+                    modifier = Modifier
+                        .padding(bottom = dimensionResource(R.dimen.date_trailing_size))
+                        .size(dimensionResource(R.dimen.date_trailing_size))
+                        .rotate(trailingIconRotation),
+                    painter = trailingIcon,
+                    contentDescription = "",
+                    tint = trailingIconColor
+                )
+            }
         },
         containerColor = backgroundColor,
         isPlaceholderCollapse = false,
@@ -165,7 +167,7 @@ fun AlertTimePicker(
             onSelect(calendar.timeInMillis.div(1000))
         }, hour, minute, true
     )
-    timePicker.setOnCancelListener{
+    timePicker.setOnCancelListener {
         onCancel()
     }
     timePicker.show()
@@ -190,6 +192,8 @@ fun ItemForeInterTime(
     val onDismiss: () -> Unit = { alertTime = false }
     OutlinedTextFieldApp(
         modifier = modifier,
+        alignmentPlaceholder = Alignment.Center,
+        alignmentText = Alignment.CenterVertically,
         value = text,
         onValueChange = {},
         readOnly = true,
@@ -198,7 +202,7 @@ fun ItemForeInterTime(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
-            ){
+            ) {
                 Text(
                     text = textPlaceholder,
                     color = placeholderColor,
@@ -207,7 +211,7 @@ fun ItemForeInterTime(
             }
         },
         trailingIcon = {
-            if (trailingIcon != null){
+            if (trailingIcon != null) {
                 Icon(
                     modifier = Modifier
                         .padding(bottom = dimensionResource(R.dimen.date_trailing_size))
@@ -236,7 +240,8 @@ fun ItemForeInterTime(
             onSelect = {
                 interTimeB(it)
                 onDismiss()
-            })
+            }
+        )
     }
 }
 

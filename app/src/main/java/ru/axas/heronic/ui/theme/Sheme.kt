@@ -18,7 +18,11 @@ data class ColorsScheme(
     val attentionContent: Color,
     val lightGrey: Color,
     val greyNotification: Color,
-    val captionRed: Color
+    val captionRed: Color,
+    val textFieldColor: Color,
+    val notificationsBackground: Color,
+    val arrowIconBackground: Color,
+    val calendarGrey: Color
 )
 
 
@@ -58,7 +62,7 @@ val LocalTypography = staticCompositionLocalOf { HeronicTypography.Typography }
 val LocalShape = staticCompositionLocalOf { HeronicShapes.Shapes }
 
 
-object ThemeHeronic{
+object ThemeHeronic {
     val colors: ColorsScheme
         @Composable
         get() = LocalColors.current

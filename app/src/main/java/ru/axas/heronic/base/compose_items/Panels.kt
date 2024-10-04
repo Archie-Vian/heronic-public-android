@@ -5,7 +5,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,9 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -24,17 +21,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
-import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 
@@ -42,13 +35,13 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 fun TopPanelBack(
     modifier: Modifier = Modifier,
     text: String = "",
-    onClick: () -> Unit = {  },
+    onClick: () -> Unit = { },
     contentColor: Color = ThemeHeronic.colors.onPrimary,
     containerColor: Color = ThemeHeronic.colors.primary,
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
-    val interactionSource = remember{ MutableInteractionSource() }
+    val interactionSource = remember { MutableInteractionSource() }
 
     Row(
         modifier = modifier
@@ -59,16 +52,22 @@ fun TopPanelBack(
                 indication = null,
                 onClick = onClick
             )
-            .background(containerColor),
+            .background(containerColor)
+            .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             modifier = Modifier
+                .background(
+                    color = ThemeHeronic.colors.arrowIconBackground,
+                    shape = CircleShape
+                )
+                .padding(8.dp)
                 .rotate(180f),
             painter = painterResource(R.drawable.ic_arrow),
             contentDescription = "Click back",
             tint = ThemeHeronic.colors.onPrimary
-            )
+        )
 
         Text(
             modifier = Modifier
@@ -95,7 +94,7 @@ fun TopPanelBackWithReset(
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
-    val interactionSource = remember{ MutableInteractionSource() }
+    val interactionSource = remember { MutableInteractionSource() }
 
     Row(
         modifier = modifier
@@ -108,14 +107,19 @@ fun TopPanelBackWithReset(
         Row(
             modifier = Modifier
                 .clickable(
-                interactionSource = interactionSource,
-                indication = null,
-                onClick = onClickBack
-            ),
+                    interactionSource = interactionSource,
+                    indication = null,
+                    onClick = onClickBack
+                ),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
                 modifier = Modifier
+                    .background(
+                        color = ThemeHeronic.colors.arrowIconBackground,
+                        shape = CircleShape
+                    )
+                    .padding(8.dp)
                     .rotate(180f),
                 painter = painterResource(R.drawable.ic_arrow),
                 contentDescription = "Click back",
@@ -154,8 +158,8 @@ fun TopPanelWithDrop(
     containerColor: Color = ThemeHeronic.colors.primary,
     onClickBack: () -> Unit = {},
     content: @Composable() (RowScope.() -> Unit),
-){
-    val interactionSource = remember{ MutableInteractionSource() }
+) {
+    val interactionSource = remember { MutableInteractionSource() }
 
     Row(
         modifier = modifier
@@ -176,10 +180,14 @@ fun TopPanelWithDrop(
                 .size(dimensionResource(R.dimen.profile_top_panel_button_size))
                 .clip(CircleShape)
                 .background(ThemeHeronic.colors.onPrimary.copy(alpha = .05f))
-        ){
+        ) {
             Icon(
                 modifier = Modifier
-                    .align(Alignment.Center)
+                    .background(
+                        color = ThemeHeronic.colors.arrowIconBackground,
+                        shape = CircleShape
+                    )
+                    .padding(8.dp)
                     .rotate(180f),
                 painter = painterResource(R.drawable.ic_arrow),
                 contentDescription = "Click back",
@@ -187,8 +195,6 @@ fun TopPanelWithDrop(
             )
         }
 
-
         content.invoke(this)
     }
-
 }

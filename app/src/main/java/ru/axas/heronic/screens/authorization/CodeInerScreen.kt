@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
@@ -24,7 +22,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
@@ -32,8 +29,6 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.ButtonCounter
@@ -47,12 +42,12 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 @Preview(showBackground = true)
 @Composable()
 fun CodeInterScreen(
-    phoneNumber:String = "",
+    phoneNumber: String = "",
     counterValue: String = "",
     onClickBack: () -> Unit = {},
-    onClickButton: (String, StatusCode) -> Unit = { _, _ ->},
+    onClickButton: (String, StatusCode) -> Unit = { _, _ -> },
     triggerLightText: Int = 4
-){
+) {
     var imeVisible by rememberState { false }
     BackPressHandler(onBackPressed = {
         if (imeVisible) imeVisible = false else onClickBack()
@@ -68,7 +63,6 @@ fun CodeInterScreen(
             StatusCode.SEND -> true
         }
     }
-
 
     val enableCode = codeInter.length == triggerLightText
     val enableCounter = counterValue == "00"
@@ -90,15 +84,13 @@ fun CodeInterScreen(
     }
 
     Box {
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = dimensionResource(R.dimen.top_panel_height))
                 .background(color = ThemeHeronic.colors.primary)
                 .verticalScroll(rememberScrollState())
-        )
-        {
+        ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
@@ -126,7 +118,8 @@ fun CodeInterScreen(
                     codeInter = codeInter,
                     inputCodeInter = { codeInter = it },
                     onClickSend = { if (enableButton) sendCodeUnit.invoke() },
-                    backgroundColor = ThemeHeronic.colors.primary)
+                    backgroundColor = ThemeHeronic.colors.textFieldColor
+                )
 
                 Row(
                     modifier = Modifier
@@ -135,11 +128,14 @@ fun CodeInterScreen(
                 ) {
                     ButtonCounter(
                         textPrimary = stringResource(R.string.text_send_code_again),
-                        textSecondary = if (counterValue == "00") "" else stringResource(R.string.text_after, counterValue),
+                        textSecondary = if (counterValue == "00") "" else stringResource(
+                            R.string.text_after,
+                            counterValue
+                        ),
                         backgroundColor = ThemeHeronic.colors.primary,
                         contentPrimaryColor = ThemeHeronic.colors.secondary,
                         enabled = enableCounter,
-                        onClick = {onClickButton(codeInter,statusCode)}
+                        onClick = { onClickButton(codeInter, statusCode) }
                     )
                 }
 
@@ -156,10 +152,11 @@ fun CodeInterScreen(
                     .padding(dimensionResource(R.dimen.default_padding))
                     .fillMaxWidth(),
                 text = stringResource(R.string.button_code_continue),
-                backgroundColor = ThemeHeronic.colors.secondaryVariant,
-                contentColor = ThemeHeronic.colors.onPrimaryVariant,
                 enabled = true,
-                onClick = sendCodeUnit)
+                backgroundColor = ThemeHeronic.colors.secondary,
+                contentColor = ThemeHeronic.colors.primary,
+                onClick = sendCodeUnit
+            )
         }
 
         TopPanelBack(
@@ -179,7 +176,7 @@ fun FieldsForCode(
     inputCodeInter: (String) -> Unit,
     onClickSend: () -> Unit,
     backgroundColor: Color
-){
+) {
     val imeHelp = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
 
@@ -193,7 +190,8 @@ fun FieldsForCode(
             Modifier
                 .focusRequester(focusRequester)
                 .width(dimensionResource(R.dimen.aut_code_frame_width))
-                .height(dimensionResource(R.dimen.aut_code_height)),
+//                .height(dimensionResource(R.dimen.aut_code_height))
+            ,
             otpText = codeInter,
             background = backgroundColor,
             otpCount = 4,

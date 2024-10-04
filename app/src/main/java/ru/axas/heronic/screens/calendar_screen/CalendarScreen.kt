@@ -8,7 +8,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -28,7 +26,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,29 +42,18 @@ import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter.Configuration
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import coil.compose.AsyncImagePainter.State.Empty.painter
 import com.kizitonwose.calendar.compose.WeekCalendar
 import com.kizitonwose.calendar.compose.weekcalendar.rememberWeekCalendarState
-import com.kizitonwose.calendar.core.CalendarDay
 import com.kizitonwose.calendar.core.WeekDay
 import com.kizitonwose.calendar.core.atStartOfMonth
 import com.kizitonwose.calendar.core.firstDayOfWeekFromLocale
@@ -77,7 +63,6 @@ import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.transformToRu
-import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.local.MyDayOfWeek
@@ -85,10 +70,8 @@ import ru.axas.heronic.screens.main_home.maps.tempMeetings
 import ru.axas.heronic.ui.theme.CalendarBorderWhite
 import ru.axas.heronic.ui.theme.CalendarDatePurple
 import ru.axas.heronic.ui.theme.ThemeHeronic
-import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
-import java.util.Locale
 import kotlin.math.roundToInt
 import kotlin.random.Random
 
@@ -118,13 +101,13 @@ class CalendarScreen(
     }
 }
 
-
+@Preview
 @Composable
 private fun CalendarContent(
-    meetingsList: List<Meeting>,
+    meetingsList: List<Meeting> = emptyList(),
     onDelete: (String) -> Unit = {},
-    goToNew: () -> Unit
-){
+    goToNew: () -> Unit = {}
+) {
     Week(
         meetingsList,
         onDelete = onDelete,
@@ -139,7 +122,7 @@ private fun Week(
     meetingsList: List<Meeting> = listOf(),
     onDelete: (String) -> Unit = {},
     goToNew: () -> Unit = {}
-){
+) {
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
     val startDate = remember { currentMonth.minusMonths(100).atStartOfMonth() } // Adjust as needed
@@ -154,12 +137,12 @@ private fun Week(
     )
 
     val scope = rememberCoroutineScope()
-    var isDragStart by rememberState {false}
+    var isDragStart by rememberState { false }
 
     val callback = remember {
-        object: DragAndDropTarget{
+        object : DragAndDropTarget {
             override fun onDrop(event: DragAndDropEvent): Boolean {
-                onDelete(event.toAndroidDragEvent().clipData.getItemAt(0).text.toString() )
+                onDelete(event.toAndroidDragEvent().clipData.getItemAt(0).text.toString())
                 isDragStart = false
                 return true
             }
@@ -184,7 +167,7 @@ private fun Week(
             .verticalScroll(rememberScrollState())
             .background(ThemeHeronic.colors.primary),
         horizontalAlignment = Alignment.CenterHorizontally
-    ){
+    ) {
         Row(
             modifier = Modifier
                 .padding(horizontal = dimensionResource(R.dimen.small_def_padding))
@@ -211,13 +194,17 @@ private fun Week(
                     modifier = Modifier
                         .padding(horizontal = dimensionResource(R.dimen.default_padding)),
                     verticalAlignment = Alignment.CenterVertically
-                ){
+                ) {
                     Icon(
                         modifier = Modifier
                             .size(18.dp)
                             .clickable {
                                 scope.launch {
-                                    state.animateScrollToWeek(state.firstVisibleWeek.days.first().date.minusWeeks(1))
+                                    state.animateScrollToWeek(
+                                        state.firstVisibleWeek.days.first().date.minusWeeks(
+                                            1
+                                        )
+                                    )
                                 }
                             },
                         painter = painterResource(R.drawable.ic_arrow_long),
@@ -228,7 +215,7 @@ private fun Week(
                     Text(
                         modifier = Modifier
                             .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-                        text = "${state.firstVisibleWeek.days.first().date.transformToRu()} - ${state.firstVisibleWeek .days.last().date.transformToRu()}",
+                        text = "${state.firstVisibleWeek.days.first().date.transformToRu()} - ${state.firstVisibleWeek.days.last().date.transformToRu()}",
                         color = ThemeHeronic.colors.secondary,
                         style = ThemeHeronic.typography.titleSmall2
                     )
@@ -239,7 +226,11 @@ private fun Week(
                             .size(18.dp)
                             .clickable {
                                 scope.launch {
-                                    state.animateScrollToWeek(state.firstVisibleWeek.days.first().date.plusWeeks(1))
+                                    state.animateScrollToWeek(
+                                        state.firstVisibleWeek.days.first().date.plusWeeks(
+                                            1
+                                        )
+                                    )
                                 }
                             },
                         painter = painterResource(R.drawable.ic_arrow_long),
@@ -253,47 +244,35 @@ private fun Week(
                 Row(
                     modifier = Modifier
                         .padding(dimensionResource(R.dimen.small_def_padding) / 2)
-                        .width(130.dp)
-                        .height(20.dp)
+                        .width(142.dp)
+                        .height(24.dp)
                 ) {
-                    Box(
+                    Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.primary)
-                    ) {
-                        Text(
-                            modifier = Modifier
-                                .align(Alignment.Center),
-                            text = "Д",
-                            color = ThemeHeronic.colors.onPrimary
-                        )
-                    }
+                            .background(ThemeHeronic.colors.calendarGrey),
+                        text = "Д",
+                        textAlign = TextAlign.Center,
+                        color = ThemeHeronic.colors.onPrimary
+                    )
 
-                    Box(
+                    Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.secondary)
-                    ) {
-                        Text(
-                            modifier = Modifier
-                                .align(Alignment.Center),
-                            text = "Н",
-                            color = ThemeHeronic.colors.primary
-                        )
-                    }
+                            .background(ThemeHeronic.colors.secondary),
+                        text = "Н",
+                        textAlign = TextAlign.Center,
+                        color = ThemeHeronic.colors.primary
+                    )
 
-                    Box(
+                    Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.primary)
-                    ) {
-                        Text(
-                            modifier = Modifier
-                                .align(Alignment.Center),
-                            text = "M",
-                            color = ThemeHeronic.colors.onPrimary
-                        )
-                    }
+                            .background(ThemeHeronic.colors.calendarGrey),
+                        text = "M",
+                        textAlign = TextAlign.Center,
+                        color = ThemeHeronic.colors.onPrimary
+                    )
                 }
             }
 
@@ -320,7 +299,7 @@ private fun Week(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-        ){
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth(.1f)
@@ -329,12 +308,12 @@ private fun Week(
                     .padding(top = dimensionResource(R.dimen.calendar_week_days_height)),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                for (i in 2..24 step 2){
+                for (i in 2..24 step 2) {
                     Text(
                         modifier = Modifier
                             .padding(top = dimensionResource(R.dimen.calendar_week_cell_height))
                             .height(dimensionResource(R.dimen.calendar_week_hour_height)),
-                        text = if (i<10) "0$i" else i.toString(),
+                        text = if (i < 10) "0$i" else i.toString(),
                         color = CalendarDatePurple,
                         style = ThemeHeronic.typography.caption
                     )
@@ -367,21 +346,21 @@ private fun Week(
 private fun BoxScope.CustomWeekDay(
     day: WeekDay,
     meetingsList: List<Meeting> = tempMeetings
-){
-    var offsetX by remember { mutableStateOf(0f)}
-    var offsetY by remember { mutableStateOf(0f)}
+) {
+    var offsetX by remember { mutableStateOf(0f) }
+    var offsetY by remember { mutableStateOf(0f) }
 
     Column(
         modifier = Modifier.align(Alignment.TopCenter),
         horizontalAlignment = Alignment.CenterHorizontally
-    ){
+    ) {
         val borderSize = dimensionResource(R.dimen.line_height)
         Column(
             modifier = Modifier
                 .height(dimensionResource(R.dimen.calendar_week_days_height)),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
-        ){
+        ) {
             Text(
                 text = day.date.dayOfMonth.toString(),
                 color = CalendarDatePurple,
@@ -425,7 +404,7 @@ private fun BoxScope.CustomWeekDay(
                 }
         ) {
             meetingsList
-                .filter{
+                .filter {
                     (it.startDate == day.date.transformToRu())
                 }
                 .forEach {
@@ -459,13 +438,13 @@ private fun BoxScope.CustomWeekDay(
                                 color = ThemeHeronic.colors.secondary,
                                 shape = ThemeHeronic.shape.smallAll
                             )
-                    ){
+                    ) {
                         Text(
                             modifier = Modifier
                                 .padding(
                                     horizontal = dimensionResource(R.dimen.line_height) * 2
                                 )
-                                .padding(top = dimensionResource(R.dimen.small_def_padding) / 2,)
+                                .padding(top = dimensionResource(R.dimen.small_def_padding) / 2)
                                 .weight(1f)
                                 .fillMaxWidth(),
                             text = it.name ?: "",
@@ -479,7 +458,7 @@ private fun BoxScope.CustomWeekDay(
                                 .padding(
                                     horizontal = dimensionResource(R.dimen.line_height) * 2
                                 )
-                                .padding(bottom = dimensionResource(R.dimen.small_def_padding) / 2,)
+                                .padding(bottom = dimensionResource(R.dimen.small_def_padding) / 2)
                                 .fillMaxWidth(),
                             text = Random.nextInt(5, 60).toString(),
                             color = CalendarDatePurple,
@@ -488,10 +467,8 @@ private fun BoxScope.CustomWeekDay(
                         )
                     }
                 }
-
         }
     }
-
 }
 
 

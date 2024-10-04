@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -42,27 +44,40 @@ import ru.axas.heronic.base.extensions.onlyDigit
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 
+@Preview
 @Composable
 fun InterPhoneScreen(
     phoneSuccessOld: String = "",
     onClickSignUp: (String) -> Unit = {},
-    onClickSignIn: (String, String) -> Unit = {_,_ ->},
-    isChooseTerms: Boolean,
-    checkTerms: () -> Unit
-){
+    onClickSignIn: (String, String) -> Unit = { _, _ -> },
+    isChooseTerms: Boolean = false,
+    checkTerms: () -> Unit = {}
+) {
     val focusManager = LocalFocusManager.current
 
-    var phoneValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(text = phoneSuccessOld))}
+    var phoneValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue(text = phoneSuccessOld)
+        )
+    }
 
-    var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-    var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
+    var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
     //Отключение кнопки
 //    val enabled = remember(phoneValue, isChooseTerms) {
 //        phoneValue.text.isNotBlank() && phoneValue.text.onlyDigit().length == 11 && isChooseTerms
 //    }
 
-    var isSignUp  by remember { mutableStateOf(false) }
+    var isSignUp by remember { mutableStateOf(false) }
 
     val onClickButtonEnter = remember(
         phoneValue,
@@ -70,15 +85,15 @@ fun InterPhoneScreen(
         passwordValue
     ) {
         {
-            if (isSignUp){
+            if (isSignUp) {
                 onClickSignUp(phoneValue.text.onlyDigit())
-            } else{
-                onClickSignIn(loginValue.text,passwordValue.text)
+            } else {
+                onClickSignIn(loginValue.text, passwordValue.text)
             }
         }
     }
 
-    val interactionSource = remember{ MutableInteractionSource() }
+    val interactionSource = remember { MutableInteractionSource() }
 
 
     Column(
@@ -98,7 +113,7 @@ fun InterPhoneScreen(
                 painter = painterResource(R.drawable.ic_heronic_logo),
                 contentDescription = "heronic logo",
                 tint = ThemeHeronic.colors.primary
-                )
+            )
         }
         Box(
             modifier = Modifier
@@ -107,7 +122,6 @@ fun InterPhoneScreen(
                 .clip(ThemeHeronic.shape.mediumTop)
                 .background(ThemeHeronic.colors.primary),
         ) {
-
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -117,28 +131,33 @@ fun InterPhoneScreen(
             ) {
                 Text(
                     modifier = Modifier
-                        .padding(top = dimensionResource(R.dimen.default_padding)),
-                    text = if (isSignUp) stringResource(R.string.text_signUp_title) else stringResource(R.string.text_signIn_title),
+                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
+                    text = if (isSignUp) stringResource(R.string.text_signUp_title) else stringResource(
+                        R.string.text_signIn_title
+                    ),
                     color = ThemeHeronic.colors.onPrimary,
                     style = ThemeHeronic.typography.titleMedium
                 )
 
-                if (isSignUp){
+                if (isSignUp) {
                     PhoneTextField(
                         modifier = Modifier
-                            .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                            .padding(top = dimensionResource(R.dimen.small_def_padding)),
                         phoneNumber = phoneValue,
-                        phoneNumberChange = {if (it.text.onlyDigit().length<12) phoneValue = it.getFormattedNumberRu() },
+                        phoneNumberChange = {
+                            if (it.text.onlyDigit().length < 12) phoneValue =
+                                it.getFormattedNumberRu()
+                        },
                         onClickNext = onClickButtonEnter
                     )
 
                     Row(
                         modifier = Modifier
-                            .padding(vertical = dimensionResource(R.dimen.default_padding))
+                            .padding(top = dimensionResource(R.dimen.default_padding))
                             .fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Start
-                    ){
+                    ) {
                         CheckerApp(
                             modifier = Modifier,
                             checked = isChooseTerms,
@@ -154,22 +173,22 @@ fun InterPhoneScreen(
                                 .padding(start = dimensionResource(R.dimen.small_def_padding))
                         )
                     }
-                } else{
+                } else {
                     Column(
                         modifier = Modifier
-                            .padding(vertical = dimensionResource(R.dimen.small_def_padding))
+                            .padding(top = dimensionResource(R.dimen.small_def_padding))
                     ) {
                         InputTextField(
                             value = loginValue,
-                            onValueChange = { loginValue = it},
+                            onValueChange = { loginValue = it },
                             placeholder = stringResource(R.string.placeholder_login),
                             keyboardType = KeyboardType.Text
                         )
                         PasswordInputTextField(
                             modifier = Modifier
-                                .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                                .padding(top = dimensionResource(R.dimen.small_def_padding)),
                             value = passwordValue,
-                            onValueChange = { passwordValue = it},
+                            onValueChange = { passwordValue = it },
                             placeholder = stringResource(R.string.placeholder_password),
                             keyboardType = KeyboardType.Password
                         )
@@ -190,7 +209,9 @@ fun InterPhoneScreen(
                         .padding(dimensionResource(R.dimen.default_padding))
                 ) {
                     Text(
-                        text = if (isSignUp) stringResource(R.string.text_signUp_check) else stringResource(R.string.text_signIn_check),
+                        text = if (isSignUp) stringResource(R.string.text_signUp_check) else stringResource(
+                            R.string.text_signIn_check
+                        ),
                         color = ThemeHeronic.colors.onPrimaryVariant,
                         style = ThemeHeronic.typography.bodyMedium
                     )
@@ -203,7 +224,9 @@ fun InterPhoneScreen(
                                 indication = null,
                                 onClick = { isSignUp = !isSignUp }
                             ),
-                        text = if (isSignUp) stringResource(R.string.text_signUp_login) else stringResource(R.string.text_signIn_signUp),
+                        text = if (isSignUp) stringResource(R.string.text_signUp_login) else stringResource(
+                            R.string.text_signIn_signUp
+                        ),
                         color = ThemeHeronic.colors.secondary,
                         style = ThemeHeronic.typography.button
                     )
@@ -213,17 +236,15 @@ fun InterPhoneScreen(
                     modifier = Modifier
                         .padding(vertical = dimensionResource(R.dimen.default_padding))
                         .fillMaxWidth(),
-                    text = if (isSignUp) stringResource(R.string.button_get_code) else stringResource(R.string.button_enter),
+                    text = if (isSignUp) stringResource(R.string.button_get_code) else stringResource(
+                        R.string.button_enter
+                    ),
                     enabled = true,
-                    backgroundColor = ThemeHeronic.colors.secondaryVariant,
-                    contentColor = ThemeHeronic.colors.onPrimaryVariant,
+                    backgroundColor = ThemeHeronic.colors.secondary,
+                    contentColor = ThemeHeronic.colors.primary,
                     onClick = onClickButtonEnter
                 )
-
-
             }
-
         }
     }
-
 }

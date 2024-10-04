@@ -11,21 +11,33 @@ object HeronicShapes {
     private val largeShapeSize: Dp = 40.dp
 
     val Shapes = ShapeScheme(
-        smallTop = RoundedCornerShape(topStart = smallShapeSize,
-            topEnd = smallShapeSize),
+        smallTop = RoundedCornerShape(
+            topStart = smallShapeSize,
+            topEnd = smallShapeSize
+        ),
         smallAll = RoundedCornerShape(smallShapeSize),
-        smallRight = RoundedCornerShape(topEnd = smallShapeSize,
-            bottomEnd = smallShapeSize),
-        mediumTop = RoundedCornerShape(topStart = mediumShapeSize,
-            topEnd = mediumShapeSize),
-        mediumBottom = RoundedCornerShape(bottomStart = mediumShapeSize,
-            bottomEnd = mediumShapeSize),
+        smallRight = RoundedCornerShape(
+            topEnd = smallShapeSize,
+            bottomEnd = smallShapeSize
+        ),
+        mediumTop = RoundedCornerShape(
+            topStart = mediumShapeSize,
+            topEnd = mediumShapeSize
+        ),
+        mediumBottom = RoundedCornerShape(
+            bottomStart = mediumShapeSize,
+            bottomEnd = mediumShapeSize
+        ),
         mediumAll = RoundedCornerShape(mediumShapeSize),
-        mediumLeft = RoundedCornerShape(topStart = mediumShapeSize,
-            bottomStart = mediumShapeSize),
-        mediumRight = RoundedCornerShape(topEnd = mediumShapeSize,
-            bottomEnd = mediumShapeSize),
+        mediumLeft = RoundedCornerShape(
+            topStart = mediumShapeSize,
+            bottomStart = mediumShapeSize
+        ),
+        mediumRight = RoundedCornerShape(
+            topEnd = mediumShapeSize,
+            bottomEnd = mediumShapeSize
+        ),
         largeAll = RoundedCornerShape(largeShapeSize),
-        mapControlsAll = RoundedCornerShape(mapControlsShapeSize),
+        mapControlsAll = RoundedCornerShape(mapControlsShapeSize)
     )
 }

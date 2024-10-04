@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -39,6 +41,7 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
@@ -66,13 +69,11 @@ class VerificationScreen(
             gesturePhoto = gesturePhoto,
             onDeleteGesture = model::clearGesture,
             changeGesture = model::setGesture,
-            uploadGesture = {/*TODO*/},
-            nextWithGesture = {/*TODO*/},
-            newtWithoutGesture = {/*TODO*/},
+            uploadGesture = {/*TODO*/ },
+            nextWithGesture = {/*TODO*/ },
+            newtWithoutGesture = {/*TODO*/ },
             onClickBack = model::goBackStack
-
         )
-
     }
 }
 
@@ -86,7 +87,7 @@ private fun VerificationContent(
     nextWithGesture: () -> Unit = {},
     newtWithoutGesture: () -> Unit = {},
     onClickBack: () -> Unit = {}
-){
+) {
     var alertGetImage by remember { mutableStateOf(false) }
 
     val gesturePainter = rememberAsyncImagePainter(
@@ -95,25 +96,21 @@ private fun VerificationContent(
             .crossfade(true)
             .build()
     )
-    Box(){
+    Box {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = dimensionResource(R.dimen.top_panel_height))
                 .background(ThemeHeronic.colors.primary)
         ) {
-
-
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f)
                     .padding(
                         vertical = dimensionResource(R.dimen.default_padding),
                         horizontal = dimensionResource(R.dimen.default_padding) * 2
                     )
             ) {
-
                 Text(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -141,8 +138,14 @@ private fun VerificationContent(
                     style = ThemeHeronic.typography.titleSmall2,
                     textAlign = TextAlign.Center
                 )
+            }
 
-
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .padding(horizontal = 16.dp)
+            ) {
                 if (gesturePhoto != null && gesturePhoto != "") {
                     Box(
                         modifier = Modifier
@@ -172,18 +175,23 @@ private fun VerificationContent(
                                 .clickable(onClick = { onDeleteGesture() }),
                             painter = painterResource(R.drawable.ic_cross),
                             tint = ThemeHeronic.colors.onPrimaryVariant,
-                            contentDescription = "remove gesture photo")
+                            contentDescription = "remove gesture photo"
+                        )
                     }
-
-                } else{
+                } else {
                     Column(
                         modifier = Modifier
-                            .padding(dimensionResource(R.dimen.default_padding))
+//                            .padding(dimensionResource(R.dimen.default_padding))
                             .fillMaxWidth()
-                            .clickable { alertGetImage = true },
+                            .background(
+                                color = ThemeHeronic.colors.notificationsBackground,
+                                shape = RoundedCornerShape(8.dp)
+                            )
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickableRipple { alertGetImage = true }
+                            .padding(vertical = 12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-
                         Icon(
                             painter = painterResource(R.drawable.ic_image),
                             contentDescription = "add photo",
@@ -192,7 +200,7 @@ private fun VerificationContent(
 
                         Text(
                             modifier = Modifier
-                                .padding(dimensionResource(R.dimen.default_padding) / 2),
+                                .padding(top = dimensionResource(R.dimen.default_padding) / 2),
                             text = stringResource(R.string.text_add_photo),
                             style = ThemeHeronic.typography.button,
                             color = ThemeHeronic.colors.secondary
@@ -201,11 +209,7 @@ private fun VerificationContent(
                 }
             }
 
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-            ) {
-
+            Column(modifier = Modifier.fillMaxWidth()) {
                 ButtonApp(
                     modifier = Modifier
                         .fillMaxWidth()

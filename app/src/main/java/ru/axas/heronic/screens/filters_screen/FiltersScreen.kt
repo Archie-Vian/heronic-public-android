@@ -1,35 +1,33 @@
 package ru.axas.heronic.screens.filters_screen
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -37,17 +35,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
-import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
@@ -60,10 +54,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.local.regionsList
-import ru.axas.heronic.screens.main_home.MainHomeScreenViewModel
-
 import ru.axas.heronic.ui.theme.ThemeHeronic
-
 
 class FiltersScreen(
     private val navBuilder: NavGraphBuilder,
@@ -79,7 +70,7 @@ class FiltersScreen(
     }
 
     fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<FiltersScreenViewModel>(navController, entry )
+        val model = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
 
         FiltersScreenContent(
             onClickBack = model::goBackStack
@@ -92,26 +83,25 @@ class FiltersScreen(
 private fun FiltersScreenContent(
     matchCounter: Int = 10,
     onClickBack: () -> Unit = {}
-){
-
+) {
     val imeHelp = LocalFocusManager.current
 
-    var region by rememberState {TextFieldValue()}
+    var region by rememberState { TextFieldValue() }
     var dateStart by rememberState<Long?> { null }
     var dateEnd by rememberState<Long?> { null }
     var timeStart by rememberState<Long?> { null }
     var timeEnd by rememberState<Long?> { null }
-    var priceFrom by rememberState {TextFieldValue()}
-    var priceTo by rememberState {TextFieldValue()}
+    var priceFrom by rememberState { TextFieldValue() }
+    var priceTo by rememberState { TextFieldValue() }
     var isOpenMeetings by rememberState { false }
     var isExamMeetings by rememberState { false }
-    var valuesList = remember{ mutableStateListOf(TextFieldValue("sadq"),TextFieldValue("1234")) }
+    var valuesList = remember { mutableStateListOf(TextFieldValue("sadq"), TextFieldValue("1234")) }
 
 //    var tempValue by rememberState {TextFieldValue()}
 //
 //    var showValueDialog by rememberState {false}
 
-    fun allClear(){
+    fun allClear() {
         region = TextFieldValue()
         dateStart = null
         dateEnd = null
@@ -124,27 +114,51 @@ private fun FiltersScreenContent(
         valuesList = mutableStateListOf<TextFieldValue>()
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ThemeHeronic.colors.primary)
-    ){
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = ThemeHeronic.colors.primary,
+        topBar = {
+            TopPanelBackWithReset(
+                modifier = Modifier
+                    .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                titleText = stringResource(R.string.text_filters_title),
+                onClickBack = onClickBack,
+                onClickReset = { allClear() }
+            )
+        },
+        bottomBar = {
+            ButtonApp(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.default_padding)),
+                text = stringResource(R.string.button_filters_apply, matchCounter),
+                onClick = { /*TODO*/ },
+                backgroundColor = ThemeHeronic.colors.secondary
+            )
+        }
+    ) { innerPadding ->
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = dimensionResource(R.dimen.top_panel_height))
-                .background(ThemeHeronic.colors.primary)
+                .fillMaxSize()
+                .padding(
+                    top = innerPadding.calculateTopPadding(),
+                    bottom = innerPadding.calculateBottomPadding()
+                )
+                .background(ThemeHeronic.colors.notificationsBackground)
                 .verticalScroll(
                     rememberScrollState()
                 )
-        ){
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-            ){
+            ) {
                 Text(
                     modifier = Modifier
-                        .padding(horizontal = dimensionResource(R.dimen.default_padding), vertical = dimensionResource(R.dimen.small_def_padding)),
+                        .padding(
+                            horizontal = dimensionResource(R.dimen.default_padding),
+                            vertical = dimensionResource(R.dimen.small_def_padding)
+                        ),
                     text = stringResource(R.string.text_filters_params),
                     color = ThemeHeronic.colors.onPrimary,
                     style = ThemeHeronic.typography.titleMedium
@@ -179,7 +193,7 @@ private fun FiltersScreenContent(
                             sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
                         )
                     },
-                    checkItem = {region = TextFieldValue(it ?: "")},
+                    checkItem = { region = TextFieldValue(it ?: "") },
                     itemDropMenu = {
                         Text(
                             modifier = Modifier.fillMaxWidth(),
@@ -197,23 +211,20 @@ private fun FiltersScreenContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     ItemForeInterData(
-                        modifier = Modifier
-                            .padding(end = dimensionResource(R.dimen.small_def_padding))
-                            .weight(1f),
+                        modifier = Modifier.weight(1f),
                         textPlaceholder = stringResource(R.string.holder_filters_start_date),
                         dataB = dateStart,
-                        interDataB = {dateStart = it}
+                        interDataB = { dateStart = it }
                     )
 
                     ItemForeInterData(
-                        modifier = Modifier
-                            .padding(end = dimensionResource(R.dimen.small_def_padding))
-                            .weight(1f),
+                        modifier = Modifier.weight(1f),
                         textPlaceholder = stringResource(R.string.holder_filters_end_date),
                         dataB = dateEnd,
-                        interDataB = {dateEnd = it}
+                        interDataB = { dateEnd = it }
                     )
                 }
 
@@ -222,23 +233,20 @@ private fun FiltersScreenContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     ItemForeInterTime(
-                        modifier = Modifier
-                            .padding(end = dimensionResource(R.dimen.small_def_padding))
-                            .weight(1f),
+                        modifier = Modifier.weight(1f),
                         textPlaceholder = stringResource(R.string.holder_filters_start_time),
                         timeB = timeStart,
-                        interTimeB = {timeStart = it}
+                        interTimeB = { timeStart = it }
                     )
 
                     ItemForeInterTime(
-                        modifier = Modifier
-                            .padding(end = dimensionResource(R.dimen.small_def_padding))
-                            .weight(1f),
+                        modifier = Modifier.weight(1f),
                         textPlaceholder = stringResource(R.string.holder_filters_end_time),
                         timeB = timeEnd,
-                        interTimeB = {timeEnd = it}
+                        interTimeB = { timeEnd = it }
                     )
                 }
 
@@ -247,13 +255,13 @@ private fun FiltersScreenContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     OutlinedTextFieldApp(
-                        modifier = Modifier
-                            .padding(end = dimensionResource(R.dimen.small_def_padding))
-                            .weight(1f),
+                        modifier = Modifier.weight(1f),
+                        containerColor = ThemeHeronic.colors.primary,
                         value = priceFrom,
-                        onValueChange = {priceFrom = it},
+                        onValueChange = { priceFrom = it },
                         placeholder = {
                             Text(
                                 text = stringResource(R.string.holder_filters_payment_from),
@@ -271,11 +279,10 @@ private fun FiltersScreenContent(
                     )
 
                     OutlinedTextFieldApp(
-                        modifier = Modifier
-                            .padding(end = dimensionResource(R.dimen.small_def_padding))
-                            .weight(1f),
+                        modifier = Modifier.weight(1f),
+                        containerColor = ThemeHeronic.colors.primary,
                         value = priceTo,
-                        onValueChange = {priceTo = it},
+                        onValueChange = { priceTo = it },
                         placeholder = {
                             Text(
                                 text = stringResource(R.string.holder_filters_payment_to),
@@ -302,9 +309,9 @@ private fun FiltersScreenContent(
                             bottom = dimensionResource(R.dimen.small_def_padding)
                         ),
                     isCheck = isOpenMeetings,
-                    onSwitch = {isOpenMeetings = it},
+                    onSwitch = { isOpenMeetings = it },
                     text = stringResource(R.string.text_filters_open),
-                    style =ThemeHeronic.typography.bodyLarge
+                    style = ThemeHeronic.typography.bodyLarge
                 )
 
                 /*Встречи с проверкой*/
@@ -313,9 +320,9 @@ private fun FiltersScreenContent(
                         .padding(horizontal = dimensionResource(R.dimen.default_padding))
                         .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                     isCheck = isExamMeetings,
-                    onSwitch = {isExamMeetings = it},
+                    onSwitch = { isExamMeetings = it },
                     text = stringResource(R.string.text_filters_examination),
-                    style =ThemeHeronic.typography.bodyLarge
+                    style = ThemeHeronic.typography.bodyLarge
                 )
 
                 /*Ценности*/
@@ -326,6 +333,7 @@ private fun FiltersScreenContent(
                             horizontal = dimensionResource(R.dimen.default_padding),
                             vertical = dimensionResource(R.dimen.small_def_padding)
                         ),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
                         text = stringResource(R.string.text_filters_values),
@@ -333,39 +341,36 @@ private fun FiltersScreenContent(
                         style = ThemeHeronic.typography.titleMedium
                     )
 
-                    if (!valuesList.isNullOrEmpty()){
-                        valuesList.forEach { it ->
-                            var value = it
+                    if (valuesList.isNotEmpty()) {
+                        valuesList.forEachIndexed { index, value ->
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(
-                                        vertical = dimensionResource(R.dimen.small_def_padding)
-                                    ),
+                                modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-
                                 OutlinedTextFieldApp(
-                                    modifier = Modifier
-                                        .fillMaxWidth(),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    containerColor = ThemeHeronic.colors.primary,
                                     value = value,
-                                    onValueChange = {currentValue ->
-                                        val index = valuesList.indexOf(value)
-                                        if (index in (0..<valuesList.size)){
-                                            valuesList[index] = currentValue
-                                        }
-                                                    },
+                                    onValueChange = { currentValue ->
+                                        valuesList[index] = currentValue
+                                    },
                                     isEnabledBorder = false,
                                     minLinesForeHeight = 2,
                                     textColor = ThemeHeronic.colors.onPrimaryVariant,
-                                    trailingIcon ={
+                                    trailingIcon = {
                                         Icon(
                                             modifier = Modifier
-                                                .size(dimensionResource(R.dimen.trailing_cross_size))
+                                                .background(
+                                                    color = ThemeHeronic.colors.arrowIconBackground,
+                                                    shape = CircleShape
+                                                )
+                                                .clip(CircleShape)
                                                 .clickableRipple {
                                                     valuesList.remove(value)
-                                                },
+                                                }
+                                                .padding(8.dp)
+                                                .size(16.dp),
                                             painter = painterResource(R.drawable.ic_cross),
                                             contentDescription = "",
                                             tint = ThemeHeronic.colors.onPrimaryVariant
@@ -392,10 +397,11 @@ private fun FiltersScreenContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.default_padding))
+                        .clip(RoundedCornerShape(8.dp))
                         .clickableRipple {
-                             valuesList.add( TextFieldValue())
+                            valuesList.add(TextFieldValue())
                         }
-                    ,
+                        .padding(vertical = 12.dp, horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
@@ -415,67 +421,8 @@ private fun FiltersScreenContent(
                         style = ThemeHeronic.typography.button
                     )
                 }
-
             }
-
-            ButtonApp(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_filters_apply, matchCounter),
-                onClick = { /*TODO*/ },
-                backgroundColor = ThemeHeronic.colors.secondary
-            )
         }
-
-//        if (showValueDialog){
-//           Dialog(
-//               properties = DialogProperties(
-//                   dismissOnBackPress = true,
-//                   dismissOnClickOutside = true
-//               ),
-//               onDismissRequest = {
-//                   showValueDialog = false
-//                   tempValue = TextFieldValue()
-//               }
-//           ) {
-//               Column(
-//                   modifier = Modifier
-//                       .padding(horizontal = dimensionResource(R.dimen.default_padding))
-//               ) {
-//                   InputTextField(
-//                       modifier = Modifier
-//                           .fillMaxWidth(.6f)
-//                           .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-//                       value = tempValue,
-//                       onValueChange = {tempValue = it},
-//                       onClickNext = {
-//                           imeHelp.clearFocus()
-//                       }
-//                   )
-//                   ButtonApp(
-//                       modifier = Modifier
-//                           .fillMaxWidth(.6f)
-//                           .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-//                       text = stringResource(R.string.button_add),
-//                       onClick = {
-//                           valuesList = valuesList?.plusElement(tempValue.text)
-//                           showValueDialog = false
-//                           tempValue = TextFieldValue()
-//                       }
-//                   )
-//               }
-//           }
-//        }
-
-        TopPanelBackWithReset(
-            modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-            titleText = stringResource(R.string.text_filters_title),
-            onClickBack = onClickBack,
-            onClickReset = { allClear() }
-        )
-
     }
 }
 

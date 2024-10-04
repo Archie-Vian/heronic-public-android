@@ -66,7 +66,7 @@ fun OtpTextField(
     background: Color = ThemeHeronic.colors.primary,
     contentColor: Color = ThemeHeronic.colors.onPrimary,
     border: Dp = 0.dp,
-    shape: Shape = RoundedCornerShape(percent = 8),
+    shape: Shape = RoundedCornerShape(8.dp),
     indicatorUnFocusedColor: Color = ThemeHeronic.colors.secondary.copy(.8f),
     indicatorFocusedColor: Color = ThemeHeronic.colors.secondary,
 ) {
@@ -95,6 +95,8 @@ fun OtpTextField(
             ) {
                 repeat(otpCount) { index ->
                     CodeFieldBoxChar(
+                        modifier = Modifier
+                            .clip(ThemeHeronic.shape.smallAll),
                         index = index,
                         text = otpText,
                         background = background,
@@ -144,16 +146,17 @@ private fun CodeFieldBoxChar(
 
     Box(
         modifier = modifier
-            .size(
-                width = sizeBoxHeight,
-                height = sizeBoxWidth
-            )
+            .width(sizeBoxHeight)
+//            .size(
+//                width = sizeBoxHeight,
+//                height = sizeBoxWidth
+//            )
             .clip(shape)
             .border(
                 border = BorderStroke(border, ThemeHeronic.colors.primary)
             )
             .background(background)
-            .padding(border * 3),
+            .padding(vertical = 8.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -193,8 +196,8 @@ fun OutlinedTextFieldApp(
     alignmentTrailingIcon: Alignment = Alignment.CenterEnd,
     alignmentLeadingIcon: Alignment = Alignment.CenterStart,
     alignmentText: Alignment.Vertical = Alignment.Top,
-    paddingVerticalForeText: Dp = 8.dp,
-    paddingHorizontalForeText: Dp = 12.dp,
+    paddingVerticalForeText: Dp = 12.dp,
+    paddingHorizontalForeText: Dp = 16.dp,
     textColor: Color = ThemeHeronic.colors.onPrimary,
     borderColor: Color = ThemeHeronic.colors.onPrimary,
     noActiveColor: Color = ThemeHeronic.colors.onPrimaryVariant,
@@ -203,8 +206,8 @@ fun OutlinedTextFieldApp(
     placeholderContainerColor: Color = ThemeHeronic.colors.primary,
     attentionColor: Color = ThemeHeronic.colors.attentionContent,
     shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
-    containerColorCommon: Color = ThemeHeronic.colors.primary.copy(0F),
-    containerColor: Color = ThemeHeronic.colors.primary,
+    containerColor: Color = ThemeHeronic.colors.textFieldColor,
+    containerColorCommon: Color = containerColor.copy(0F),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     paddingForePlaceholderTextInput: Dp = 20.dp,
     paddingForeTopTextPlaceHolder: Dp = 8.dp,
@@ -264,26 +267,15 @@ fun OutlinedTextFieldApp(
                 )
             else Modifier
 
-
             val borderModifier = if (isEnabledBorder) Modifier.border(
                 width = indicatorLineSize,
                 color = indicatorColorFinal.value,
                 shape = shape
             )
             else Modifier
-            Box(
-                modifier = Modifier
-                    .background(containerColorCommon)
-            ) {
-
-                Column(
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-
-                    Box(
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-
+            Box(modifier = Modifier.background(containerColorCommon)) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Box(modifier = Modifier.fillMaxWidth()) {
                         Row(
                             modifier = Modifier
                                 .padding(top = paddingForeTopTextPlaceHolder)

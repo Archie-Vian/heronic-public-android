@@ -3,14 +3,14 @@ package ru.axas.heronic.screens.registration
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -36,6 +36,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
@@ -54,7 +55,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-class RegistrationScreen (
+class RegistrationScreen(
     private val navBuilder: NavGraphBuilder,
     private val navController: NavHostController
 ) {
@@ -80,7 +81,7 @@ class RegistrationScreen (
         RegistrationContent(
             avatar = avatar,
             onChangeAvatar = model::setAvatar,
-            uploadAvatar = {/*Сделать когда будет понятно откуда брать ссылку*/},
+            uploadAvatar = { /*Сделать когда будет понятно откуда брать ссылку*/ },
 //            gesturePhoto = gesturePhoto,
 //            changeGesture = model::setGesture,
 //            uploadGesture = {/*Сделать когда будет понятно откуда брать ссылку*/},
@@ -113,23 +114,55 @@ private fun RegistrationContent(
         confirmPassword: String,
         context: Context
     ) -> Unit
-){
+) {
 
-    var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
-    var firstNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var firstNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
-    var lastNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var lastNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
-    var middleNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var middleNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
-    var aboutMyselfValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var aboutMyselfValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
-    var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
-    var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
-    var confirmPasswordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var confirmPasswordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
     var alertGetImage by remember { mutableStateOf(false) }
 
@@ -187,7 +220,7 @@ private fun RegistrationContent(
                             contentScale = ContentScale.Crop,
                         )
                 )
-                if(avatar == null){
+                if (avatar == null) {
                     Column(
                         modifier = Modifier
                             .align(Alignment.Center),
@@ -212,137 +245,127 @@ private fun RegistrationContent(
                         )
                     }
                 }
-
             }
         }
 
-        //Ник
-        OutlinedTextFieldApp(
-            modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
-            value = nickNameValue,
-            onValueChange = {nickNameValue = it},
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_nickname))
-            },
-            minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.primary,
-            borderColor = ThemeHeronic.colors.secondary,
-            maxLines = 1
-        )
+        Spacer(Modifier.height(16.dp))
 
-        //Имя
-        OutlinedTextFieldApp(
-            modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
-            value = firstNameValue,
-            onValueChange = {firstNameValue = it},
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_first_name))
-            },
-            minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.primary,
-            borderColor = ThemeHeronic.colors.secondary,
-            maxLines = 1
-        )
+        Column(
+            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            //Ник
+            OutlinedTextFieldApp(
+                value = nickNameValue,
+                onValueChange = { nickNameValue = it },
+                placeholder = {
+                    Text(text = stringResource(R.string.placeholder_nickname))
+                },
+                minLinesForeHeight = 2,
+                noActiveBorderColor = ThemeHeronic.colors.primary,
+                borderColor = ThemeHeronic.colors.secondary,
+                maxLines = 1
+            )
 
-        //Фамилия
-        OutlinedTextFieldApp(
-            modifier = Modifier
-                .padding(vertical = dimensionResource(R.dimen.default_padding) / 2, horizontal = dimensionResource(
-                    R.dimen.default_padding)
-                ),
-            value = lastNameValue,
-            onValueChange = {lastNameValue = it},
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_last_name))
-            },
-            minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.primary,
-            borderColor = ThemeHeronic.colors.secondary,
-            maxLines = 1
-        )
+            //Имя
+            OutlinedTextFieldApp(
+                value = firstNameValue,
+                onValueChange = { firstNameValue = it },
+                placeholder = {
+                    Text(text = stringResource(R.string.placeholder_first_name))
+                },
+                minLinesForeHeight = 2,
+                noActiveBorderColor = ThemeHeronic.colors.primary,
+                borderColor = ThemeHeronic.colors.secondary,
+                maxLines = 1
+            )
 
-        //Отчество
-        OutlinedTextFieldApp(
-            modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
-            value = middleNameValue,
-            onValueChange = {middleNameValue = it},
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_middle_name))
-            },
-            minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.primary,
-            borderColor = ThemeHeronic.colors.secondary,
-            maxLines = 1
-        )
+            //Фамилия
+            OutlinedTextFieldApp(
+                value = lastNameValue,
+                onValueChange = { lastNameValue = it },
+                placeholder = {
+                    Text(text = stringResource(R.string.placeholder_last_name))
+                },
+                minLinesForeHeight = 2,
+                noActiveBorderColor = ThemeHeronic.colors.primary,
+                borderColor = ThemeHeronic.colors.secondary,
+                maxLines = 1
+            )
 
-        //Расскажите о себе
-        OutlinedTextFieldApp(
-            modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
-            value = aboutMyselfValue,
-            onValueChange = {aboutMyselfValue = it},
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_tell_about_yourself))
-            },
-            minLinesForeHeight = 6,
-            noActiveBorderColor = ThemeHeronic.colors.primary,
-            borderColor = ThemeHeronic.colors.secondary
-        )
+            //Отчество
+            OutlinedTextFieldApp(
+                value = middleNameValue,
+                onValueChange = { middleNameValue = it },
+                placeholder = {
+                    Text(text = stringResource(R.string.placeholder_middle_name))
+                },
+                minLinesForeHeight = 2,
+                noActiveBorderColor = ThemeHeronic.colors.primary,
+                borderColor = ThemeHeronic.colors.secondary,
+                maxLines = 1
+            )
 
-        //Логин
-        OutlinedTextFieldApp(
-            modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
-            value = loginValue,
-            onValueChange = {loginValue = it},
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_login))
-            },
-            minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.primary,
-            borderColor = ThemeHeronic.colors.secondary,
-            maxLines = 1
-        )
+            //Расскажите о себе
+            OutlinedTextFieldApp(
+                value = aboutMyselfValue,
+                onValueChange = { aboutMyselfValue = it },
+                placeholder = {
+                    Text(text = stringResource(R.string.placeholder_tell_about_yourself))
+                },
+                minLinesForeHeight = 6,
+                noActiveBorderColor = ThemeHeronic.colors.primary,
+                borderColor = ThemeHeronic.colors.secondary
+            )
 
-        //Пароль
-        OutlinedTextFieldApp(
-            modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
-            value = passwordValue,
-            onValueChange = {passwordValue = it},
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_password))
-            },
-            minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.primary,
-            borderColor = ThemeHeronic.colors.secondary,
-            maxLines = 1
-        )
+            //Логин
+            OutlinedTextFieldApp(
+                value = loginValue,
+                onValueChange = { loginValue = it },
+                placeholder = {
+                    Text(text = stringResource(R.string.placeholder_login))
+                },
+                minLinesForeHeight = 2,
+                noActiveBorderColor = ThemeHeronic.colors.primary,
+                borderColor = ThemeHeronic.colors.secondary,
+                maxLines = 1
+            )
 
-        //Подтвердить пароль
-        OutlinedTextFieldApp(
-            modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
-            value = confirmPasswordValue,
-            onValueChange = {confirmPasswordValue = it},
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_confirm_password))
-            },
-            minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.primary,
-            borderColor = ThemeHeronic.colors.secondary,
-            maxLines = 1
-        )
+            //Пароль
+            OutlinedTextFieldApp(
+                value = passwordValue,
+                onValueChange = { passwordValue = it },
+                placeholder = {
+                    Text(text = stringResource(R.string.placeholder_password))
+                },
+                minLinesForeHeight = 2,
+                noActiveBorderColor = ThemeHeronic.colors.primary,
+                borderColor = ThemeHeronic.colors.secondary,
+                maxLines = 1
+            )
+
+            //Подтвердить пароль
+            OutlinedTextFieldApp(
+                value = confirmPasswordValue,
+                onValueChange = { confirmPasswordValue = it },
+                placeholder = {
+                    Text(text = stringResource(R.string.placeholder_confirm_password))
+                },
+                minLinesForeHeight = 2,
+                noActiveBorderColor = ThemeHeronic.colors.primary,
+                borderColor = ThemeHeronic.colors.secondary,
+                maxLines = 1
+            )
+        }
+
+        Spacer(Modifier.height(16.dp))
 
         //замокал строку из постмэна
         ButtonApp(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(dimensionResource(R.dimen.default_padding)),
-            text =  stringResource(R.string.button_code_continue),
+            text = stringResource(R.string.button_code_continue),
             onClick = {
                 onSendData(
                     "f5122fd4-274b-42c7-8708-02415bdceaa2",
@@ -358,7 +381,7 @@ private fun RegistrationContent(
                 )
             },
             backgroundColor = ThemeHeronic.colors.secondary,
-            contentColor = ThemeHeronic.colors.primary
+            contentColor = ThemeHeronic.colors.primary,
         )
     }
 
