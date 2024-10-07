@@ -2,7 +2,6 @@ package ru.axas.heronic.domain.use_case
 
 import android.content.res.Resources
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
-import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
@@ -17,7 +16,6 @@ import javax.inject.Inject
 class UseCaseEntry @Inject constructor(
     private val api: EntryApi
 ) {
-
     /**  Запросить смс с кодом*/
     suspend fun smsRequest(
         tel: String,
@@ -25,11 +23,11 @@ class UseCaseEntry @Inject constructor(
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
         successFlow: () -> Unit,
-    ){
+    ) {
         startFlow.invoke()
-        val response = try{
+        val response = try {
             api.smsRequest(tel.toRequestBody("text/plain".toMediaTypeOrNull()))
-        } catch (e: Exception){
+        } catch (e: Exception) {
             logE("sms request 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
@@ -37,7 +35,7 @@ class UseCaseEntry @Inject constructor(
             return
         }
 
-        if (!response.isSuccessful){
+        if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
             logE("sms request 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
@@ -46,11 +44,14 @@ class UseCaseEntry @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("sms request 3", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
             successFlow.invoke()
         }
     }
@@ -63,7 +64,7 @@ class UseCaseEntry @Inject constructor(
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
         successFlow: (GettingHashCode) -> Unit,
-    ){
+    ) {
         startFlow.invoke()
         val response = try {
             api.smsCodeInput(
@@ -87,17 +88,19 @@ class UseCaseEntry @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("smsCodeInput 3", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
-            response.body()?.data?.let{hashCode ->
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
+            response.body()?.data?.let { hashCode ->
                 successFlow.invoke(hashCode)
             }
         }
     }
-
 
     /**  Создание пользователя (завершение регистрации)*/
     suspend fun creatingUser(
@@ -115,20 +118,22 @@ class UseCaseEntry @Inject constructor(
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
         successFlow: (GettingUsername) -> Unit,
-    ){
+    ) {
         startFlow.invoke()
         val response = try {
-            api.creatingUser(body = CreatingUser(
-                phoneNumber = phoneNumber,
-                hashKey = hashCode,
-                login =login,
-                nickname = nickname,
-                password = password,
-                firstname = firstName,
-                lastname = lastName,
-                middlename = middleName,
-                title = title,
-                avatarImageId = avatarImageId)
+            api.creatingUser(
+                body = CreatingUser(
+                    phoneNumber = phoneNumber,
+                    hashKey = hashCode,
+                    login = login,
+                    nickname = nickname,
+                    password = password,
+                    firstname = firstName,
+                    lastname = lastName,
+                    middlename = middleName,
+                    title = title,
+                    avatarImageId = avatarImageId
+                )
             )
         } catch (e: Exception) {
             logE("creating User ${e.message.toString()}")
@@ -147,12 +152,15 @@ class UseCaseEntry @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("creating User", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
-            response.body()?.data?.let{ username ->
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
+            response.body()?.data?.let { username ->
                 successFlow.invoke(username)
             }
         }
@@ -165,8 +173,8 @@ class UseCaseEntry @Inject constructor(
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
-        successFlow: (String , User) -> Unit,
-    ){
+        successFlow: (String, User) -> Unit,
+    ) {
         startFlow.invoke()
         val response = try {
             api.logIn(login, password)
@@ -187,16 +195,16 @@ class UseCaseEntry @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("logIn 3", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
             if (response.headers()["Authorization"] != null && response.body()?.data != null)
                 successFlow.invoke(response.headers()["Authorization"]!!, response.body()?.data!!)
         }
     }
-
-
-
 }

@@ -1,8 +1,6 @@
 package ru.axas.heronic.domain.use_case
 
 import android.content.res.Resources
-import okhttp3.MediaType.Companion.toMediaTypeOrNull
-import okhttp3.RequestBody.Companion.toRequestBody
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
 import ru.axas.heronic.base.utils.logE
@@ -18,7 +16,6 @@ import javax.inject.Inject
 class UseCaseProfile @Inject constructor(
     private val api: ProfileApi
 ) {
-
     //Реноме
     suspend fun getRenomme(
         userId: String,
@@ -26,11 +23,11 @@ class UseCaseProfile @Inject constructor(
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
         successFlow: (UserRenomme) -> Unit,
-    ){
+    ) {
         startFlow.invoke()
-        val response = try{
+        val response = try {
             api.getRenomme(userId)
-        } catch (e: Exception){
+        } catch (e: Exception) {
             logE("user renomme 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
@@ -38,7 +35,7 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (!response.isSuccessful){
+        if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
             logE("user renomme 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
@@ -47,11 +44,14 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("user renomme 3", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
             response.body()?.data.let {
                 successFlow(it!!)
             }
@@ -65,13 +65,13 @@ class UseCaseProfile @Inject constructor(
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
         successFlow: () -> Unit,
-    ){
+    ) {
         startFlow.invoke()
-        val response = try{
+        val response = try {
             api.newNickname(
                 body = NewNickname(nickname)
             )
-        } catch (e: Exception){
+        } catch (e: Exception) {
             logE("newNickname 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
@@ -79,7 +79,7 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (!response.isSuccessful){
+        if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
             logE("newNickname 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
@@ -88,11 +88,14 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("newNickname 3", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
             successFlow()
         }
     }
@@ -104,13 +107,13 @@ class UseCaseProfile @Inject constructor(
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
         successFlow: () -> Unit,
-    ){
+    ) {
         startFlow.invoke()
-        val response = try{
+        val response = try {
             api.newTitle(
                 body = NewTitle(title)
             )
-        } catch (e: Exception){
+        } catch (e: Exception) {
             logE("newTitle 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
@@ -118,7 +121,7 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (!response.isSuccessful){
+        if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
             logE("newTitle 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
@@ -127,11 +130,14 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("newTitle 3", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
             successFlow()
         }
     }
@@ -143,13 +149,13 @@ class UseCaseProfile @Inject constructor(
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
         successFlow: () -> Unit,
-    ){
+    ) {
         startFlow.invoke()
-        val response = try{
+        val response = try {
             api.newAvatar(
                 body = NewAvatar(avatarId)
             )
-        } catch (e: Exception){
+        } catch (e: Exception) {
             logE("newAvatar 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
@@ -157,7 +163,7 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (!response.isSuccessful){
+        if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
             logE("newAvatar 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
@@ -166,11 +172,14 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("newAvatar 3", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
             successFlow()
         }
     }
@@ -184,9 +193,9 @@ class UseCaseProfile @Inject constructor(
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
         successFlow: () -> Unit,
-    ){
+    ) {
         startFlow.invoke()
-        val response = try{
+        val response = try {
             api.newNames(
                 body = NewNames(
                     firstname = firstname,
@@ -194,7 +203,7 @@ class UseCaseProfile @Inject constructor(
                     middlename = middlename
                 )
             )
-        } catch (e: Exception){
+        } catch (e: Exception) {
             logE("newNames 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
@@ -202,7 +211,7 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (!response.isSuccessful){
+        if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
             logE("newNames 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
@@ -211,11 +220,14 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("newNames 3", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
             successFlow()
         }
     }
@@ -229,9 +241,9 @@ class UseCaseProfile @Inject constructor(
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
         successFlow: () -> Unit,
-    ){
+    ) {
         startFlow.invoke()
-        val response = try{
+        val response = try {
             api.newPassword(
                 body = NewPassword(
                     username = username,
@@ -239,7 +251,7 @@ class UseCaseProfile @Inject constructor(
                     passwordConfirmation = passwordConfirmation
                 )
             )
-        } catch (e: Exception){
+        } catch (e: Exception) {
             logE("newPassword 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
@@ -247,7 +259,7 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (!response.isSuccessful){
+        if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
             logE("newPassword 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
@@ -256,13 +268,15 @@ class UseCaseProfile @Inject constructor(
             return
         }
 
-        if (response.body()?.status != "SUCCESS"){
+        if (response.body()?.status != "SUCCESS") {
             logE("newPassword 3", response.body()?.description)
             errorFlow.invoke()
-            messageFlow.invoke(response.body()?.description ?: Resources.getSystem().getString(R.string.text_something_wrong))
-        } else{
+            messageFlow.invoke(
+                response.body()?.description ?: Resources.getSystem()
+                    .getString(R.string.text_something_wrong)
+            )
+        } else {
             successFlow()
         }
     }
-
 }

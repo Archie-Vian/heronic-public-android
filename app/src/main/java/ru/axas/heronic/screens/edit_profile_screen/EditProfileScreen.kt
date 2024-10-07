@@ -83,13 +83,13 @@ class EditProfileScreen(
             model.getUser()
         }
 
-        if (user != null) {
+        user?.let {
             EditProfileContent(
                 onClickBack = model::goBackStack,
                 saveNickname = model::newNickname,
                 savePersonal = model::newPersonal,
                 savePassword = model::newPassword,
-                user = user!!
+                user = it
             )
         }
     }

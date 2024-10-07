@@ -1,10 +1,9 @@
 package ru.axas.heronic.models.api
 
-import android.icu.text.CaseMap.Title
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class  User(
+data class User(
     val id: String? = null,
     val nickname: String? = null,
     val phoneNumber: String? = null,
@@ -14,6 +13,7 @@ data class  User(
     val title: String? = null,
     val avatarImageId: String? = null,
 )
+
 @Serializable
 data class CreatingUser(
     val phoneNumber: String? = null,
@@ -35,4 +35,3 @@ data class GettingHashCode(
 data class GettingUsername(
     val username: String
 )
-

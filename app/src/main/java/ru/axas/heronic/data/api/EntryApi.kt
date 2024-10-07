@@ -14,7 +14,6 @@ import ru.axas.heronic.models.api.RudApi
 import ru.axas.heronic.models.api.User
 
 interface EntryApi {
-
     /**  Запросить смс с кодом*/
     @Multipart
     @POST("user/registration/init")
@@ -36,15 +35,10 @@ interface EntryApi {
         @Body body: CreatingUser
     ): Response<RudApi<GettingUsername>>
 
-
     /**  Войти По Email И Постоянному Паролю*/
     @POST("auth/login")
     suspend fun logIn(
        @Query("username") username: String?,
        @Query("password") password: String?,
     ): Response<RudApi<User>>
-
-
-
-
 }
