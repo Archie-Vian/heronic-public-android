@@ -50,7 +50,6 @@ fun SwitchRow(
     onSwitch: (Boolean) -> Unit,
     text: String,
 ) {
-
     val contentColor = ThemeHeronic.colors.onPrimary
     Row(
         modifier = modifier,

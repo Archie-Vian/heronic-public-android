@@ -138,7 +138,6 @@ private fun ProfileContent(
     onNotification: () -> Unit = {},
     saveNewStatus: (String) -> Unit = {}
 ) {
-
     var isChosen by rememberState { ActivitiesType.CHOSEN }
 
     val avatarPainter = rememberAsyncImagePainter(
@@ -232,7 +231,7 @@ private fun ProfileContent(
                     top = dimensionResource(R.dimen.top_panel_height),
                     bottom = dimensionResource(R.dimen.nav_bottom_bar_height)
                 )
-                .padding(dimensionResource(R.dimen.default_padding)),
+                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             //Аватар

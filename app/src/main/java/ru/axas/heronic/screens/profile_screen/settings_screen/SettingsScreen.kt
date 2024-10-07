@@ -2,6 +2,7 @@ package ru.axas.heronic.screens.profile_screen.settings_screen
 
 import android.content.Intent
 import android.provider.Settings
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -15,7 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.ripple.rememberRipple
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -42,7 +46,6 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.utils.LifeScreen
-import ru.axas.heronic.base.compose_items.utils.rememberOpenIntentUrl
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
@@ -92,7 +95,7 @@ private fun SettingsContent(
     onClickAboutDev: () -> Unit = {},
     onClickLeave: () -> Unit = {},
     onClickDelete: () -> Unit = {},
-){
+) {
     val context = LocalContext.current
     val sendIntent: Intent = Intent().apply {
         action = Settings.ACTION_APP_NOTIFICATION_SETTINGS
@@ -105,150 +108,112 @@ private fun SettingsContent(
     }
 
     LifeScreen(
-        onResume = {isNotificationOn = NotificationManagerCompat.from(context).areNotificationsEnabled()}
+        onResume = {
+            isNotificationOn = NotificationManagerCompat.from(context).areNotificationsEnabled()
+        }
     )
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ThemeHeronic.colors.primary)
-            .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
-    ) {
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = ThemeHeronic.colors.notificationsBackground,
+        topBar = {
+            TopPanelBack(
+                text = stringResource(R.string.text_settings_title),
+                onClick = onClickBack
+            )
+        }
+    ) { innerPadding ->
         Column(
             modifier = Modifier
-                .padding(top = dimensionResource(R.dimen.top_panel_height))
-                .align(Alignment.TopCenter)
+                .padding(
+                    top = innerPadding.calculateTopPadding(),
+                    bottom = innerPadding.calculateBottomPadding()
+                )
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
+            RowButtonSetting(
+                text = stringResource(R.string.text_profile_edit),
+                onClick = onClickEditProfile,
+            )
 
-            Column(
+            RowButtonSetting(
+                text = stringResource(R.string.text_settings_verify_profile),
+                onClick = onClickVerifyProfile,
+            )
+
+            RowButtonSetting(
+                text = stringResource(R.string.text_settings_edit_phone),
+                onClick = onClickEditPhone,
+            )
+
+            RowButtonSetting(
+                text = stringResource(R.string.text_settings_about_app),
+                onClick = onClickAboutApp,
+            )
+
+            RowButtonSetting(
+                text = stringResource(R.string.text_settings_user_agreement),
+                onClick = onClickUserAgreement,
+            )
+
+            RowButtonSetting(
+                text = stringResource(R.string.text_settings_policy),
+                onClick = onClickPolicy,
+            )
+
+            RowButtonSetting(
+                text = stringResource(R.string.text_settings_about_dev),
+                onClick = onClickAboutDev,
+            )
+
+            SwitchRow(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(R.dimen.default_padding))
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.SpaceEvenly
-            ) {
+                    .background(ThemeHeronic.colors.primary)
+                    .padding(16.dp),
+                isCheck = isNotificationOn,
+                text = stringResource(R.string.button_notification),
+                onSwitch = { context.startActivity(notificationIntent) },
+                style = ThemeHeronic.typography.bodyMedium
+            )
 
-                RowButtonSetting(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_profile_edit),
-                    onClick = onClickEditProfile,
-                )
+            DestructAccountSetting(
+                textResId = R.string.text_leave_account,
+                onClick = onClickLeave
+            )
 
-                RowButtonSetting(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_settings_verify_profile),
-                    onClick = onClickVerifyProfile,
-                )
-
-                RowButtonSetting(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_settings_edit_phone),
-                    onClick = onClickEditPhone,
-                )
-
-                RowButtonSetting(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_settings_about_app),
-                    onClick = onClickAboutApp,
-                )
-
-                RowButtonSetting(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_settings_user_agreement),
-                    onClick = onClickUserAgreement,
-                )
-
-                RowButtonSetting(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_settings_policy),
-                    onClick = onClickPolicy,
-                )
-
-                RowButtonSetting(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_settings_about_dev),
-                    onClick = onClickAboutDev,
-                )
-
-
-                SwitchRow(
-                    modifier = Modifier,
-                    isCheck = isNotificationOn,
-                    text = stringResource(R.string.button_notification),
-                    onSwitch = {
-                        context.startActivity(notificationIntent)
-                    },
-                    style = ThemeHeronic.typography.bodyMedium
-                )
-
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = dimensionResource(R.dimen.default_padding))
-                        .clickable(
-                            onClick = onClickLeave
-                        ),
-                    text = stringResource(R.string.text_leave_account),
-                    style = ThemeHeronic.typography.bodyMedium,
-                    color = ThemeHeronic.colors.secondary
-                )
-
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = dimensionResource(R.dimen.default_padding))
-                        .clickable(
-                            onClick = onClickDelete
-                        ),
-                    text = stringResource(R.string.text_delete_account),
-                    style = ThemeHeronic.typography.bodyMedium,
-                    color = ThemeHeronic.colors.secondary
-                )
-            }
+            DestructAccountSetting(
+                textResId = R.string.text_delete_account,
+                onClick = onClickDelete
+            )
         }
-
-        TopPanelBack(
-            modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.text_settings_title),
-            onClick = onClickBack
-        )
     }
 }
-
 
 @Composable
 private fun RowButtonSetting(
     modifier: Modifier = Modifier,
-    text: String ,
+    text: String,
     onClick: () -> Unit,
     contentColor: Color = ThemeHeronic.colors.onPrimary,
     containerColor: Color = ThemeHeronic.colors.primary,
     shape: Shape = RectangleShape,
     styleContent: TextStyle = ThemeHeronic.typography.bodyMedium,
 ) {
-
     Row(
         modifier = modifier
             .clip(shape)
             .background(containerColor)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = null,
+                indication = rememberRipple(),
                 role = Role.Button,
                 onClick = onClick
-            ),
+            )
+            .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-
         Text(
             modifier = Modifier
                 .fillMaxWidth()
@@ -259,10 +224,31 @@ private fun RowButtonSetting(
         )
 
         Icon(
-            modifier = Modifier
-                .padding(start = dimensionResource(R.dimen.small_def_padding)),
+            modifier = Modifier.padding(start = dimensionResource(R.dimen.small_def_padding)),
             painter = painterResource(id = R.drawable.ic_arrow),
-            contentDescription = "")
-
+            contentDescription = ""
+        )
     }
+}
+
+@Composable
+fun DestructAccountSetting(
+    @StringRes textResId: Int,
+    onClick: () -> Unit
+) {
+    Text(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = rememberRipple(),
+                role = Role.Button,
+                onClick = onClick
+            )
+            .background(ThemeHeronic.colors.primary)
+            .padding(16.dp),
+        text = stringResource(textResId),
+        style = ThemeHeronic.typography.bodyMedium,
+        color = ThemeHeronic.colors.secondary
+    )
 }
