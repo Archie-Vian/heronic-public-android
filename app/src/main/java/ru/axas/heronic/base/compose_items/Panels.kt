@@ -170,11 +170,11 @@ fun TopPanelWithDrop(
                 indication = null,
                 onClick = onClickBack
             )
-            .background(containerColor),
+            .background(containerColor)
+            .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-
         Box(
             modifier = Modifier
                 .size(dimensionResource(R.dimen.profile_top_panel_button_size))

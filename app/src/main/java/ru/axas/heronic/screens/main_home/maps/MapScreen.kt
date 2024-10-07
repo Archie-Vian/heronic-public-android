@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,6 +37,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import com.google.android.gms.maps.model.CameraPosition
@@ -66,7 +70,7 @@ fun MapScreen(
     currentMeeting: Meeting? = null,
     setNewInfo: (Meeting) -> Unit = {},
     releaseInfo: () -> Unit = {}
-){
+) {
     val context = LocalContext.current
 
     PermissionsModule.SetLocation(
@@ -79,7 +83,7 @@ fun MapScreen(
         })
     }
 
-    var isChoosed by rememberState {false}
+    var isChoosed by rememberState { false }
 
     var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
     val cameraPositionState = rememberCameraPositionState()
@@ -90,11 +94,13 @@ fun MapScreen(
     }
 
     val uiSettings by remember {
-        mutableStateOf(MapUiSettings(
-            zoomControlsEnabled = false,
-            mapToolbarEnabled = false,
-            myLocationButtonEnabled = false,
-        ))
+        mutableStateOf(
+            MapUiSettings(
+                zoomControlsEnabled = false,
+                mapToolbarEnabled = false,
+                myLocationButtonEnabled = false,
+            )
+        )
     }
 
     Box(
@@ -105,17 +111,20 @@ fun MapScreen(
         GoogleMap(
             cameraPositionState = cameraPositionState,
             uiSettings = uiSettings
-        ){
+        ) {
             meetingsList.forEach { meeting ->
                 if (meeting.latitude != null && meeting.longitude != null) {
-                    val markerState = rememberMarkerState(null, position = LatLng(meeting.latitude, meeting.longitude))
+                    val markerState = rememberMarkerState(
+                        null,
+                        position = LatLng(meeting.latitude, meeting.longitude)
+                    )
                     MarkerInfoWindow(
                         state = markerState,
                         icon = if (currentMeeting == meeting)
                             bitmapDescriptorFromVector(context, R.drawable.ic_marker, 1.5)
                         else
                             bitmapDescriptorFromVector(context, R.drawable.ic_marker),
-                        infoWindowAnchor = Offset(0.5f,1.5f),
+                        infoWindowAnchor = Offset(0.5f, 1.5f),
                         content = {
                             Column(
                                 modifier = Modifier
@@ -136,7 +145,7 @@ fun MapScreen(
                             }
                         },
                         onClick = {
-                            if (isChoosed){
+                            if (isChoosed) {
                                 isChoosed = false
                                 releaseInfo()
                             } else {
@@ -150,7 +159,7 @@ fun MapScreen(
             }
         }
 
-        if (currentMeeting != null){
+        if (currentMeeting != null) {
             MeetingShortInfo(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -164,15 +173,15 @@ fun MapScreen(
 }
 
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MeetingShortInfo(
     modifier: Modifier = Modifier,
     meeting: Meeting = tempMeetings.first()
-){
-
+) {
     var meetingTags: String = ""
     meeting.senseTags?.forEach {
-        meetingTags += if (meetingTags.isBlank()) it.name else  "  " + it.name
+        meetingTags += if (meetingTags.isBlank()) it.name else "  " + it.name
     }
 
     val avatarPainter = rememberAsyncImagePainter(
@@ -188,13 +197,8 @@ fun MeetingShortInfo(
             .fillMaxWidth()
             .clip(ThemeHeronic.shape.mediumAll)
             .background(ThemeHeronic.colors.primary)
-    ){
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-        ) {
-
+    ) {
+        Column(modifier = Modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -208,10 +212,9 @@ fun MeetingShortInfo(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(dimensionResource(R.dimen.small_def_padding)),
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -227,13 +230,11 @@ fun MeetingShortInfo(
                     )
 
                     Row(
-                        modifier = Modifier
-                            .padding(end = dimensionResource(R.dimen.small_def_padding)),
+                        modifier = Modifier.padding(end = dimensionResource(R.dimen.small_def_padding)),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            modifier = Modifier
-                                .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
                             painter = painterResource(R.drawable.ic_eye),
                             contentDescription = "don't know",
                             tint = ThemeHeronic.colors.secondary
@@ -253,20 +254,33 @@ fun MeetingShortInfo(
                         .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                     text = meeting.name ?: "",
                     color = ThemeHeronic.colors.onPrimary,
-                    style = ThemeHeronic.typography.titleSmall
+                    style = ThemeHeronic.typography.titleMedium
                 )
 
                 //Добавить линку на тэг когда будет понятно куда направлять
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                    text = meetingTags,
-                    color = ThemeHeronic.colors.onPrimary,
-                    style = ThemeHeronic.typography.caption,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis
-                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    meeting.senseTags?.forEach { tag ->
+                        Text(
+                            modifier = Modifier
+                                .background(
+                                    color = ThemeHeronic.colors.notificationsBackground,
+                                    shape = CircleShape
+                                )
+                                .padding(
+                                    vertical = 4.dp,
+                                    horizontal = 12.dp
+                                ),
+                            text = tag.name ?: "null", // Имя тега не должно быть null
+                            color = ThemeHeronic.colors.onPrimary,
+                            style = ThemeHeronic.typography.caption,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
 
                 //Добавить аватарки участников, когда их можно будет получать
                 Row(
@@ -275,7 +289,11 @@ fun MeetingShortInfo(
                         .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                 ) {
                     Text(
-                        text = stringResource(R.string.meet_short_info_participants, meeting.currentParticipants ?: "", meeting.maxParticipants?: ""),
+                        text = stringResource(
+                            R.string.meet_short_info_participants,
+                            meeting.currentParticipants ?: "",
+                            meeting.maxParticipants ?: ""
+                        ),
                         color = ThemeHeronic.colors.onPrimary.copy(alpha = .5f),
                         style = ThemeHeronic.typography.caption
                     )
@@ -283,7 +301,6 @@ fun MeetingShortInfo(
 
                 ButtonApp(
                     modifier = Modifier
-                        .padding(dimensionResource(R.dimen.small_def_padding))
                         .fillMaxWidth()
                         .height(dimensionResource(R.dimen.meet_short_info_button_height)),
                     text = stringResource(R.string.button_i_will_go),
@@ -291,7 +308,6 @@ fun MeetingShortInfo(
                     backgroundColor = ThemeHeronic.colors.secondary.copy(alpha = .15f),
                     onClick = { /*TODO*/ }
                 )
-
             }
         }
 
@@ -299,7 +315,7 @@ fun MeetingShortInfo(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.small_def_padding)),
+                .padding(8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -328,8 +344,7 @@ fun MeetingShortInfo(
                     )
                 }
                 Text(
-                    modifier = Modifier
-                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                    modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
                     text = meeting.author?.nickname ?: "",
                     color = ThemeHeronic.colors.primary,
                     style = ThemeHeronic.typography.caption
@@ -340,16 +355,14 @@ fun MeetingShortInfo(
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-            ){
+            ) {
                 Icon(
-                    modifier = Modifier
-                        .align(Alignment.Center),
+                    modifier = Modifier.align(Alignment.Center),
                     painter = painterResource(R.drawable.ic_horiz),
                     contentDescription = "",
                     tint = ThemeHeronic.colors.primary
                 )
             }
-
         }
     }
 }
@@ -359,7 +372,7 @@ val tempMeetings: List<Meeting> = listOf(
         id = "1",
         name = "Куку",
         description = "Описание",
-        author = Author("1", name= "Alex", "Gooool", nickname = "Golovach Lena"),
+        author = Author("1", name = "Alex", "Gooool", nickname = "Golovach Lena"),
         latitude = 60.064258,
         longitude = 30.465577,
         currentParticipants = 3,
@@ -388,7 +401,7 @@ val tempMeetings: List<Meeting> = listOf(
         id = "2",
         name = "dsoa[oifhdfoidhfaoihfoishdfoid",
         description = "Описание",
-        author = Author("1", name= "Alex", "Gooool", nickname = "Golovach Lena"),
+        author = Author("1", name = "Alex", "Gooool", nickname = "Golovach Lena"),
         latitude = 60.064258,
         longitude = 30.465577,
         currentParticipants = 3,

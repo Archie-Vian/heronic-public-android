@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.profile_screen
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -10,11 +11,13 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -77,9 +80,7 @@ import ru.axas.heronic.models.api.TagUserRenomme
 import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.maps.MeetingShortInfo
 import ru.axas.heronic.screens.main_home.maps.tempMeetings
-import ru.axas.heronic.screens.profile_screen.settings_screen.SettingsViewModel
 import ru.axas.heronic.ui.theme.ThemeHeronic
-import kotlin.random.Random
 
 
 class ProfileScreen(
@@ -113,23 +114,24 @@ class ProfileScreen(
             profileFullName = "${user?.lastname} ${user?.firstname} ${user?.middlename}",
             valueList = user?.senseTags
         )
-        
+
         LaunchedEffect(key1 = user) {
             model.getUser(entry.arguments?.getString(userIdName) ?: "")
         }
     }
 }
 
+@Preview
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun ProfileContent(
     isMy: Boolean = true,
     onClickBack: () -> Unit = {},
     avatar: Any? = null,
-    nickname: String,
-    profileFullName: String,
+    nickname: String = "TestNickname",
+    profileFullName: String = "ProfileFullName",
     status: String = "",
-    valueList: List<TagUserRenomme>?,
+    valueList: List<TagUserRenomme>? = null,
     meetingList: List<Meeting> = tempMeetings,
     onProfileEdit: () -> Unit = {},
     onSettings: () -> Unit = {},
@@ -161,14 +163,11 @@ private fun ProfileContent(
             .background(ThemeHeronic.colors.primary)
     ) {
         TopPanelWithDrop(
-            modifier = Modifier
-                .padding(dimensionResource(R.dimen.default_padding)),
             onClickBack = onClickBack,
             content = {
                 if (isMy) {
                     DropMenuProfileMy(
-                        modifier = Modifier
-                            .clip(ThemeHeronic.shape.mediumAll),
+                        modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
                         expanded = isExpandDropMenu,
                         onDismiss = { isExpandDropMenu = false },
                         onNotification = onNotification,
@@ -198,8 +197,7 @@ private fun ProfileContent(
                     )
                 } else {
                     DropMenuProfileNotMy(
-                        modifier = Modifier
-                            .clip(ThemeHeronic.shape.mediumAll),
+                        modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
                         expanded = isExpandDropMenu,
                         onDismiss = { isExpandDropMenu = false },
                         onTrack = {/*TODO*/ },
@@ -237,7 +235,6 @@ private fun ProfileContent(
                 .padding(dimensionResource(R.dimen.default_padding)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
             //Аватар
             item {
                 Box(
@@ -359,7 +356,7 @@ private fun ProfileContent(
                 Text(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = dimensionResource(R.dimen.default_padding)),
+                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
                     text = stringResource(R.string.text_profile_activity),
                     color = ThemeHeronic.colors.onPrimary,
                     style = ThemeHeronic.typography.titleMedium
@@ -370,41 +367,59 @@ private fun ProfileContent(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .background(
+                            color = ThemeHeronic.colors.profileTabsBackground,
+                            shape = RoundedCornerShape(8.dp)
+                        ),
+                    horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
-                    ButtonApp(
-                        modifier = Modifier
-                            .weight(1f),
-                        text = stringResource(R.string.button_profile_activity_chosen),
-                        onClick = { isChosen = ActivitiesType.CHOSEN },
-                        backgroundColor = ThemeHeronic.colors.primary,
-                        contentColor = if (isChosen == ActivitiesType.CHOSEN) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant,
-                        textStyle = ThemeHeronic.typography.bodyLarge,
-                        contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.small_def_padding))
-                    )
+                    @Composable
+                    fun RowTab(
+                        @StringRes textResId: Int,
+                        type: ActivitiesType,
+                    ) {
+                        val getBackgroundColor =
+                            @Composable { expected: ActivitiesType, actual: ActivitiesType ->
+                                if (expected == actual) ThemeHeronic.colors.primary else ThemeHeronic.colors.profileTabsBackground
+                            }
+                        val getContentColor =
+                            @Composable { expected: ActivitiesType, actual: ActivitiesType ->
+                                if (expected == actual) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant
+                            }
 
-                    ButtonApp(
-                        modifier = Modifier
-                            .weight(1f),
-                        text = stringResource(R.string.button_profile_activity_recent),
-                        onClick = { isChosen = ActivitiesType.RECENT },
-                        backgroundColor = ThemeHeronic.colors.primary,
-                        contentColor = if (isChosen == ActivitiesType.RECENT) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant,
-                        textStyle = ThemeHeronic.typography.bodyLarge,
-                        contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.small_def_padding))
-                    )
-
-                    if (isMy) {
                         ButtonApp(
                             modifier = Modifier
-                                .weight(1f),
-                            text = stringResource(R.string.button_profile_activity_my),
-                            onClick = { isChosen = ActivitiesType.MY },
-                            backgroundColor = ThemeHeronic.colors.primary,
-                            contentColor = if (isChosen == ActivitiesType.MY) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant,
+                                .weight(1f)
+                                .padding(4.dp),
+                            text = stringResource(textResId),
+                            onClick = { isChosen = type },
+                            backgroundColor = getBackgroundColor(isChosen, type),
+                            contentColor = getContentColor(isChosen, type),
                             textStyle = ThemeHeronic.typography.bodyLarge,
                             contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.small_def_padding))
                         )
                     }
+
+                    Spacer(Modifier.width(4.dp))
+
+                    RowTab(
+                        textResId = R.string.button_profile_activity_chosen,
+                        type = ActivitiesType.CHOSEN
+                    )
+
+                    RowTab(
+                        textResId = R.string.button_profile_activity_recent,
+                        type = ActivitiesType.RECENT
+                    )
+
+                    if (isMy) {
+                        RowTab(
+                            textResId = R.string.button_profile_activity_my,
+                            type = ActivitiesType.MY
+                        )
+                    }
+
+                    Spacer(Modifier.width(4.dp))
                 }
             }
 
@@ -430,10 +445,9 @@ private fun ProfileContent(
                     )
                 }
             }
-
         }
 
-        if (showBottomSheet){
+        if (showBottomSheet) {
             ModalBottomSheet(
                 modifier = Modifier.fillMaxHeight(0.5f),
                 onDismissRequest = { showBottomSheet = false },
@@ -450,7 +464,8 @@ private fun ProfileContent(
                 ) {
                     Column(
                         modifier = Modifier
-                            .fillMaxWidth())
+                            .fillMaxWidth()
+                    )
                     {
                         Row(
                             modifier = Modifier
@@ -458,7 +473,7 @@ private fun ProfileContent(
                                 .padding(vertical = dimensionResource(R.dimen.default_padding)),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
-                        ){
+                        ) {
                             Text(
                                 text = stringResource(R.string.text_profile_status_edit_tittle),
                                 style = ThemeHeronic.typography.titleLarge,
@@ -470,7 +485,7 @@ private fun ProfileContent(
                                     .clickable {
                                         showBottomSheet = false
                                         newStatus = TextFieldValue()
-                                               },
+                                    },
                                 painter = painterResource(R.drawable.ic_cross),
                                 contentDescription = "",
                                 tint = ThemeHeronic.colors.onPrimary
@@ -536,5 +551,4 @@ private fun ProfileContent(
             }
         }
     }
-
 }

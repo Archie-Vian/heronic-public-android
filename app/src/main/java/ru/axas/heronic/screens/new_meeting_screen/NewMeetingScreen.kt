@@ -64,7 +64,6 @@ import ru.axas.heronic.base.compose_items.MapAddress
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
-import ru.axas.heronic.base.compose_items.TopPanelBackWithReset
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName

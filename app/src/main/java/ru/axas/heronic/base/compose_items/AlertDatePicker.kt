@@ -110,7 +110,6 @@ fun ItemForeInterData(
             if (trailingIcon != null) {
                 Icon(
                     modifier = Modifier
-                        .padding(bottom = dimensionResource(R.dimen.date_trailing_size))
                         .size(dimensionResource(R.dimen.date_trailing_size))
                         .rotate(trailingIconRotation),
                     painter = trailingIcon,
@@ -214,7 +213,6 @@ fun ItemForeInterTime(
             if (trailingIcon != null) {
                 Icon(
                     modifier = Modifier
-                        .padding(bottom = dimensionResource(R.dimen.date_trailing_size))
                         .size(dimensionResource(R.dimen.date_trailing_size))
                         .rotate(trailingIconRotation),
                     painter = trailingIcon,

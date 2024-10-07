@@ -22,7 +22,8 @@ data class ColorsScheme(
     val textFieldColor: Color,
     val notificationsBackground: Color,
     val arrowIconBackground: Color,
-    val calendarGrey: Color
+    val calendarGrey: Color,
+    val profileTabsBackground: Color
 )
 
 

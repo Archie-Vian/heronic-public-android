@@ -30,6 +30,7 @@ val TextFieldColor = Color(0xFFF6F6F6)
 val NotificationsBackground = Color(0xFFF8F8FB)
 val ArrowIconBackground = Color(0xFF000000).copy(alpha = 0.05f)
 val CalendarGrey = Color(0xFFF0F0F0)
+val ProfileTabsBackground = Color(0xFFF2F2F8)
 
 
 val LightPalette = ColorsScheme(
@@ -46,5 +47,6 @@ val LightPalette = ColorsScheme(
     textFieldColor = TextFieldColor,
     notificationsBackground = NotificationsBackground,
     arrowIconBackground = ArrowIconBackground,
-    calendarGrey = CalendarGrey
+    calendarGrey = CalendarGrey,
+    profileTabsBackground = ProfileTabsBackground
 )
