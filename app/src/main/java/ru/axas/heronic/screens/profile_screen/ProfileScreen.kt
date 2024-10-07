@@ -298,8 +298,7 @@ private fun ProfileContent(
             if (!valueList.isNullOrEmpty()) {
                 item {
                     Text(
-                        modifier = Modifier
-                            .fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         text = stringResource(R.string.text_filters_values),
                         style = ThemeHeronic.typography.titleMedium
                     )
@@ -346,7 +345,6 @@ private fun ProfileContent(
                             style = ThemeHeronic.typography.button
                         )
                     }
-
                 }
             }
 
@@ -455,17 +453,12 @@ private fun ProfileContent(
             ) {
                 Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight()
+                        .fillMaxSize()
                         .padding(horizontal = dimensionResource(R.dimen.default_padding))
                         .background(ThemeHeronic.colors.primary),
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                    )
-                    {
+                    Column(modifier = Modifier.fillMaxWidth()) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -490,8 +483,6 @@ private fun ProfileContent(
                                 tint = ThemeHeronic.colors.onPrimary
                             )
                         }
-
-
 
                         OutlinedTextFieldApp(
                             modifier = Modifier

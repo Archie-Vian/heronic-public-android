@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,6 +51,8 @@ import com.google.maps.android.compose.rememberCameraPositionState
 import com.google.maps.android.compose.rememberMarkerState
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.DropMenuDeleteActivity
+import ru.axas.heronic.base.compose_items.DropMenuProfileMy
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.compose_items.utils.bitmapDescriptorFromVector
 import ru.axas.heronic.base.compose_items.utils.getLocationDevice
@@ -103,11 +107,7 @@ fun MapScreen(
         )
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-    ) {
-
+    Box(modifier = Modifier.fillMaxSize()) {
         GoogleMap(
             cameraPositionState = cameraPositionState,
             uiSettings = uiSettings
@@ -167,11 +167,8 @@ fun MapScreen(
                 meeting = currentMeeting
             )
         }
-
-
     }
 }
-
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -179,17 +176,14 @@ fun MeetingShortInfo(
     modifier: Modifier = Modifier,
     meeting: Meeting = tempMeetings.first()
 ) {
-    var meetingTags: String = ""
-    meeting.senseTags?.forEach {
-        meetingTags += if (meetingTags.isBlank()) it.name else "  " + it.name
-    }
-
     val avatarPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
             .data(meeting.author?.avatarImageId ?: R.drawable.ic_avatar)
             .crossfade(true)
             .build()
     )
+
+    var isExpandDropMenu by remember { mutableStateOf(false) }
 
     Box(
         modifier = modifier
@@ -351,18 +345,28 @@ fun MeetingShortInfo(
                 )
             }
 
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-            ) {
-                Icon(
-                    modifier = Modifier.align(Alignment.Center),
-                    painter = painterResource(R.drawable.ic_horiz),
-                    contentDescription = "",
-                    tint = ThemeHeronic.colors.primary
-                )
-            }
+            DropMenuDeleteActivity(
+                modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+                expanded = isExpandDropMenu,
+                onDismiss = { isExpandDropMenu = false },
+                onDelete = { /* TODO */ },
+                content = {
+                    FilledTonalIconButton(
+                        modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
+                        colors = IconButtonDefaults.iconButtonColors(
+                            containerColor = ThemeHeronic.colors.onPrimary.copy(.4f),
+                            contentColor = ThemeHeronic.colors.primary
+                        ),
+                        onClick = { isExpandDropMenu = !isExpandDropMenu }
+                    ) {
+                        Icon(
+                            modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
+                            painter = painterResource(R.drawable.ic_horiz),
+                            contentDescription = ""
+                        )
+                    }
+                }
+            )
         }
     }
 }
@@ -427,6 +431,3 @@ val tempMeetings: List<Meeting> = listOf(
         opennessType = "OPEN"
     )
 )
-
-
-

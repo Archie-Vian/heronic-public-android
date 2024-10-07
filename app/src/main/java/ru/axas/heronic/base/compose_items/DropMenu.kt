@@ -341,3 +341,49 @@ fun DropMenuProfileMy(
         }
     }
 }
+
+@Composable
+fun DropMenuDeleteActivity(
+    modifier: Modifier = Modifier,
+    expanded: Boolean,
+    onDismiss: () -> Unit,
+    onDelete: () -> Unit,
+    content: @Composable() (BoxScope.() -> Unit),
+) {
+    Box(modifier = modifier) {
+        content.invoke(this)
+        DropdownMenu(
+            modifier = Modifier
+                .background(ThemeHeronic.colors.primary)
+                .clip(ThemeHeronic.shape.smallAll),
+            expanded = expanded,
+            onDismissRequest = onDismiss,
+            properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
+            offset = DpOffset(x = -16.dp, y = 0.dp)
+        ) {
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_person),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
+                        Text(
+                            modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = stringResource(R.string.text_delete_activity)
+                        )
+                    }
+                },
+                onClick = {
+                    onDelete.invoke()
+                    onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+        }
+    }
+}

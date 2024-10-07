@@ -148,4 +148,5 @@
     <string name="holder_week_day_fri">пт</string>
     <string name="holder_week_day_sat">сб</string>
     <string name="holder_week_day_sun">вс</string>
+    <string name="text_delete_activity">Удалить</string>
 </resources>
