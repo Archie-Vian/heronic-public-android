@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -72,36 +73,31 @@ private fun NotificationContent(
     notificationList: List<Notification> = tempNotificationList,
     onClickBack: () -> Unit = {}
 ) {
-    Box {
-        Column(
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = ThemeHeronic.colors.notificationsBackground,
+        topBar = {
+            TopPanelBack(
+                text = stringResource(R.string.button_notification),
+                onClick = onClickBack
+            )
+        }
+    ) { innerPadding ->
+        /*Сделать пагинацию, если изменят бэк*/
+        LazyColumn(
             modifier = Modifier
-                .padding(
-                    top = dimensionResource(R.dimen.top_panel_height),
-                    bottom = dimensionResource(R.dimen.nav_bottom_bar_height)
-                )
                 .fillMaxSize()
-                .background(ThemeHeronic.colors.notificationsBackground)
+                .padding(
+                    top = innerPadding.calculateTopPadding(),
+                    bottom = innerPadding.calculateBottomPadding()
+                ),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(vertical = 12.dp)
         ) {
-
-            /*Сделать пагинацию, если изменят бэк*/
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(vertical = 12.dp)
-//                    .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
-            ) {
-                items(notificationList, key = { item -> item.id!! }) { item ->
-                    NotificationItem(item)
-                }
+            items(notificationList, key = { item -> item.id!! }) { item ->
+                NotificationItem(item)
             }
         }
-
-        TopPanelBack(
-            modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.button_notification),
-            onClick = onClickBack
-        )
     }
 }
 
@@ -333,18 +329,6 @@ fun NotificationItem(
 
     }
 }
-
-
-//@Preview(
-//    showBackground = true
-//)
-//@Composable
-//private fun NotificationScreenPreview(){
-//
-//    NotificationScreen(
-//        tempNotificationList
-//    )
-//}
 
 val tempNotificationList: List<Notification> = listOf(
     Notification(

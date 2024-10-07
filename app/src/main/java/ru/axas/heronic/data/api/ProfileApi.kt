@@ -6,19 +6,15 @@ import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.PUT
 import retrofit2.http.Path
-import retrofit2.http.Query
-import ru.axas.heronic.models.api.CreatingUser
 import ru.axas.heronic.models.api.NewAvatar
 import ru.axas.heronic.models.api.NewNames
 import ru.axas.heronic.models.api.NewNickname
 import ru.axas.heronic.models.api.NewPassword
 import ru.axas.heronic.models.api.NewTitle
-import ru.axas.heronic.models.api.RedditResponse
 import ru.axas.heronic.models.api.RudApi
 import ru.axas.heronic.models.api.UserRenomme
 
 interface ProfileApi {
-
     /**Реноме*/
     @GET("user/{userId}/renomme")
     suspend fun getRenomme(
@@ -54,7 +50,4 @@ interface ProfileApi {
     suspend fun newPassword(
         @Body body: NewPassword
     ): Response<RudApi<NewPassword>>
-
-
-
 }

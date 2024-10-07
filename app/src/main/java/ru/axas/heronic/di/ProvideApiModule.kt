@@ -9,24 +9,24 @@ import retrofit2.Retrofit
 import ru.axas.heronic.data.api.EntryApi
 import ru.axas.heronic.data.api.ProfileApi
 import ru.axas.heronic.data.api.RedditApi
+import ru.axas.heronic.data.api.RegionApi
 
 @Module
 @InstallIn(ViewModelComponent::class)
 class ProvideApiModule {
+    @Provides
+    @ViewModelScoped
+    fun provideEntryApi(retrofit: Retrofit): EntryApi = retrofit.create(EntryApi::class.java)
 
     @Provides
     @ViewModelScoped
-    fun provideEntryApi(retrofit: Retrofit)
-            : EntryApi = retrofit.create(EntryApi::class.java)
+    fun provideRedditApi(retrofit: Retrofit): RedditApi = retrofit.create(RedditApi::class.java)
 
     @Provides
     @ViewModelScoped
-    fun provideRedditApi(retrofit: Retrofit)
-            : RedditApi = retrofit.create(RedditApi::class.java)
+    fun provideProfileApi(retrofit: Retrofit): ProfileApi = retrofit.create(ProfileApi::class.java)
+
     @Provides
     @ViewModelScoped
-    fun provideProfileApi(retrofit: Retrofit)
-            : ProfileApi = retrofit.create(ProfileApi::class.java)
-
-
+    fun provideRegionApi(retrofit: Retrofit): RegionApi = retrofit.create(RegionApi::class.java)
 }

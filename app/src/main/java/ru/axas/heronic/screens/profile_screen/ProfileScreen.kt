@@ -102,7 +102,6 @@ class ProfileScreen(
         val model = hiltViewModelApp<ProfileScreenViewModel>(navController, entry)
         val user by model.user.collectAsState()
 
-        logE("asd")
         ProfileContent(
             onClickBack = model::goBackStack,
             onProfileEdit = model::goToEditProfile,

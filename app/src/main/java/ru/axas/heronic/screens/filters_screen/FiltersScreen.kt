@@ -1,9 +1,7 @@
 package ru.axas.heronic.screens.filters_screen
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,6 +18,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
@@ -35,7 +35,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -53,7 +52,7 @@ import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.models.local.regionsList
+import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class FiltersScreen(
@@ -70,19 +69,31 @@ class FiltersScreen(
     }
 
     fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
+        val viewState by viewModel.viewState.collectAsState()
 
-        FiltersScreenContent(
-            onClickBack = model::goBackStack
-        )
+        when (val state = viewState) {
+            FiltersScreenState.Init -> {}
+            is FiltersScreenState.Success -> {
+                FiltersScreenContent(
+                    onClickBack = viewModel::goBackStack,
+                    regions = state.regions
+                )
+            }
+        }
+
+        LaunchedEffect(key1 = viewState) {
+            viewModel.getRegions()
+        }
     }
 }
 
-@Preview(showBackground = true)
+//@Preview(showBackground = true)
 @Composable
 private fun FiltersScreenContent(
     matchCounter: Int = 10,
-    onClickBack: () -> Unit = {}
+    onClickBack: () -> Unit = {},
+    regions: List<Region>
 ) {
     val imeHelp = LocalFocusManager.current
 
@@ -119,8 +130,7 @@ private fun FiltersScreenContent(
         containerColor = ThemeHeronic.colors.primary,
         topBar = {
             TopPanelBackWithReset(
-                modifier = Modifier
-                    .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
                 titleText = stringResource(R.string.text_filters_title),
                 onClickBack = onClickBack,
                 onClickReset = { allClear() }
@@ -145,14 +155,9 @@ private fun FiltersScreenContent(
                     bottom = innerPadding.calculateBottomPadding()
                 )
                 .background(ThemeHeronic.colors.notificationsBackground)
-                .verticalScroll(
-                    rememberScrollState()
-                )
+                .verticalScroll(rememberScrollState())
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-            ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     modifier = Modifier
                         .padding(
@@ -166,11 +171,10 @@ private fun FiltersScreenContent(
 
                 /*Регионы*/
                 TextDropMenu(
-                    items = regionsList,
+                    items = regions.map { it.name },
                     fieldHolder = { item, expanded ->
                         OutlinedTextFieldApp(
-                            modifier = Modifier
-                                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
                             value = region,
                             onValueChange = {},
                             readOnly = true,
@@ -193,7 +197,7 @@ private fun FiltersScreenContent(
                             sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
                         )
                     },
-                    checkItem = { region = TextFieldValue(it ?: "") },
+                    checkItem = { region = TextFieldValue(it) },
                     itemDropMenu = {
                         Text(
                             modifier = Modifier.fillMaxWidth(),
@@ -425,5 +429,3 @@ private fun FiltersScreenContent(
         }
     }
 }
-
-

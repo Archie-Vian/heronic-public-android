@@ -1,23 +1,16 @@
 package ru.axas.heronic.di
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import okhttp3.Interceptor
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import ru.axas.heronic.base.extensions.objectToJson
 import ru.axas.heronic.data.local.DataStorePrefs
-import ru.axas.heronic.models.api.RudApi
-import ru.axas.heronic.base.extensions.objectToJson
-import ru.axas.heronic.base.extensions.objectToJson
 import ru.axas.heronic.models.api.ErrorApi
+import ru.axas.heronic.models.api.RudApi
 import java.net.SocketTimeoutException
 
 class RequestInterceptor(private val prefs: DataStorePrefs) : Interceptor {
-
-
-
     override fun intercept(chain: Interceptor.Chain): Response {
         val token = prefs.TokenData().getToken()
         val newRequest = chain.request()

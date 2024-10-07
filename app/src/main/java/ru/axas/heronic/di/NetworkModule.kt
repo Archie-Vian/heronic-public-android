@@ -20,13 +20,12 @@ import java.util.concurrent.TimeUnit
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-
     private const val CONNECT_TIMEOUT = 20L
     private const val READ_TIMEOUT = 20L
     private const val WRITE_TIMEOUT = 20L
     private val IS_DEBUG = BuildConfig.DEBUG
 
-    const val BASE_URL = "http://api.heronic.io/api/"
+    private const val BASE_URL = "http://api.heronic.io/api/"
 
     @Provides
     @Singleton
@@ -75,8 +74,7 @@ private class ApiLogger : HttpLoggingInterceptor.Logger {
             } catch (m: JsonSyntaxException) {
                 Log.i(logName, message)
             }
-        }
-        else {
+        } else {
             Log.i(logName, message)
             return
         }
