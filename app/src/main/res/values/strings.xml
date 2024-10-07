@@ -96,7 +96,7 @@
     <string name="text_settings_about_dev">О разработчике</string>
     <string name="text_leave_account">Выйти из аккаунта</string>
     <string name="text_delete_account">Удалить аккаунт</string>
-    <string name="text_edit_profile_title">Редектирование профиля</string>
+    <string name="text_edit_profile_title">Редактирование профиля</string>
     <string name="text_edit_profile_nickname">Никнейм</string>
     <string name="text_edit_profile_personal">Личные данные</string>
     <string name="text_edit_profile_change">Смена пароля</string>

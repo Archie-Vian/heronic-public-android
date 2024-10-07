@@ -249,30 +249,36 @@ fun OutlinedTextFieldApp(
         singleLine = singleLine,
         maxLines = maxLines,
         decorationBox = @Composable { innerTextField ->
-
             val localDensity = LocalDensity.current
             val leadingIconHeightDp = remember { mutableStateOf(0.dp) }
             val leadingIconWidthDp = remember { mutableStateOf(0.dp) }
 
             val trailingIconHeightDp = remember { mutableStateOf(0.dp) }
             val trailingIconWidthDp = remember { mutableStateOf(0.dp) }
-            val clickModifier = if (onClickContainer != null) Modifier
-                .clickable(
-                    onClick = onClickContainer,
-                    role = Role.Button,
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = rememberRipple(
-                        bounded = true,
+            val clickModifier = if (onClickContainer != null) {
+                Modifier
+                    .clickable(
+                        onClick = onClickContainer,
+                        role = Role.Button,
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = rememberRipple(
+                            bounded = true,
+                        )
                     )
-                )
-            else Modifier
+            } else {
+                Modifier
+            }
 
-            val borderModifier = if (isEnabledBorder) Modifier.border(
-                width = indicatorLineSize,
-                color = indicatorColorFinal.value,
-                shape = shape
-            )
-            else Modifier
+            val borderModifier = if (isEnabledBorder) {
+                Modifier.border(
+                    width = indicatorLineSize,
+                    color = indicatorColorFinal.value,
+                    shape = shape
+                )
+            } else {
+                Modifier
+            }
+
             Box(modifier = Modifier.background(containerColorCommon)) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Box(modifier = Modifier.fillMaxWidth()) {
@@ -301,7 +307,6 @@ fun OutlinedTextFieldApp(
                             innerTextField()
                         }
 
-
                         if (leadingIcon != null) {
                             Box(
                                 modifier = Modifier
@@ -316,7 +321,7 @@ fun OutlinedTextFieldApp(
                                         leadingIconWidthDp.value =
                                             with(localDensity) { coordinates.size.width.toDp() }
                                     },
-                                contentAlignment = Alignment.Center
+                                contentAlignment = Alignment.Center,
                             ) {
                                 leadingIcon()
                             }
@@ -343,11 +348,7 @@ fun OutlinedTextFieldApp(
 
                         if (placeholder != null) {
                             if (value.text.isBlank()) {
-                                val colorText = if (enabled) {
-                                    noActiveColor
-                                } else {
-                                    disabledColor
-                                }
+                                val colorText = if (enabled) noActiveColor else disabledColor
                                 Box(
                                     modifier = Modifier
                                         .align(alignmentPlaceholder)
@@ -369,14 +370,9 @@ fun OutlinedTextFieldApp(
                                     ) {
                                         placeholder()
                                     }
-
                                 }
-                            } else if (isPlaceholderCollapse) {
-                                val colorText = if (enabled) {
-                                    indicatorColorFinal.value
-                                } else {
-                                    noActiveColor
-                                }
+                            } else if (isPlaceholderCollapse && focused) {
+                                val colorText = indicatorColorFinal.value
                                 Box(
                                     modifier = Modifier
                                         .padding(horizontal = paddingForePlaceholderTextInput)
@@ -416,6 +412,7 @@ fun OutlinedTextFieldApp(
                     }
                 }
             }
-        })
+        }
+    )
 }
 

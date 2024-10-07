@@ -3,6 +3,7 @@ package ru.axas.heronic.screens.edit_profile_screen
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,7 +27,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -49,6 +53,8 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.models.api.NewNickname
+import ru.axas.heronic.models.api.TagUserRenomme
 import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.api.UserRenomme
 import ru.axas.heronic.models.local.tempUser
@@ -70,14 +76,14 @@ class EditProfileScreen(
     }
 
     fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<EditProfileViewModel>(navController, entry )
+        val model = hiltViewModelApp<EditProfileViewModel>(navController, entry)
         val user by model.user.collectAsState()
 
         LaunchedEffect(key1 = user) {
             model.getUser()
         }
 
-        if (user != null){
+        if (user != null) {
             EditProfileContent(
                 onClickBack = model::goBackStack,
                 saveNickname = model::newNickname,
@@ -89,35 +95,69 @@ class EditProfileScreen(
     }
 }
 
-
-
+@Preview
 @Composable
 private fun EditProfileContent(
     onClickBack: () -> Unit = {},
-    user: UserRenomme,
+    user: UserRenomme = UserRenomme(
+        username = "TestUsername",
+        firstname = "TestFirstname",
+        lastname = "TestLastname",
+        senseTags = List(10) {
+            TagUserRenomme(name = "tag $it")
+        }
+    ),
     onChangeAvatar: (Bitmap) -> Unit = {},
     uploadAvatar: (Uri) -> Unit = {},
     saveNickname: (String) -> Unit = {},
     savePersonal: (
-            firstName: String,
-            lastName: String,
-            middleName: String
-            ) -> Unit,
+        firstName: String,
+        lastName: String,
+        middleName: String
+    ) -> Unit = { _, _, _ -> },
     savePassword: (
         login: String,
         password: String,
         confirmPassword: String
-            ) -> Unit
-){
+    ) -> Unit = { _, _, _ -> }
+) {
 
     var alertGetImage by remember { mutableStateOf(false) }
-    var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(user.username ?: "")) }
-    var firstNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(user.firstname ?: "")) }
-    var lastNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(user.lastname ?: "")) }
-    var middleNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(user.middlename ?: "")) }
-    var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-    var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-    var confirmPasswordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue(user.username ?: "")
+        )
+    }
+    var firstNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue(user.firstname ?: "")
+        )
+    }
+    var lastNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue(user.lastname ?: "")
+        )
+    }
+    var middleNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue(user.middlename ?: "")
+        )
+    }
+    var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
+    var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
+    var confirmPasswordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(
+            TextFieldValue()
+        )
+    }
 
     val avatarPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
@@ -126,254 +166,308 @@ private fun EditProfileContent(
             .build()
     )
 
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(ThemeHeronic.colors.primary)
-    ){
-
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = ThemeHeronic.colors.notificationsBackground,
+        topBar = {
+            TopPanelBack(
+                text = stringResource(R.string.text_edit_profile_title),
+                onClick = onClickBack
+            )
+        }
+    ) { innerPadding ->
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = dimensionResource(R.dimen.default_padding))
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(
+                    top = innerPadding.calculateTopPadding(),
+                    bottom = innerPadding.calculateBottomPadding()
+                )
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(dimensionResource(R.dimen.default_padding)),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(32.dp)
         ) {
-
             //Аватар
-            Box(
-                modifier = Modifier
-                    .padding(
-                        top = dimensionResource(R.dimen.top_panel_height),
-                        bottom = dimensionResource(R.dimen.default_padding)
-                    )
-                    .size(dimensionResource(R.dimen.avatar_background_size))
-                    .background(ThemeHeronic.colors.primary)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(CircleShape)
-                        .clickableRipple { alertGetImage = true }
-                        .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .align(Alignment.Center)
-                            .paint(
-                                painter = avatarPainter,
-                                sizeToIntrinsics = true,
-                                alignment = Alignment.Center,
-                                contentScale = ContentScale.Crop,
-                            )
-                    )
-                    if(user.avatarImageId == null){
-                        Column(
-                            modifier = Modifier
-                                .align(Alignment.Center),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(24.dp)
-                                    .paint(
-                                        painter = painterResource(R.drawable.ic_photo),
-                                        contentScale = ContentScale.Fit,
-                                        colorFilter = ColorFilter.tint(ThemeHeronic.colors.secondary)
-                                    )
-                            )
-                            Text(
-                                modifier = Modifier
-                                    .padding(top = dimensionResource(R.dimen.default_padding) / 2),
-                                text = stringResource(R.string.text_add_avatar),
-                                color = ThemeHeronic.colors.secondary,
-                                textAlign = TextAlign.Center,
-                                style = ThemeHeronic.typography.caption
-                            )
-                        }
-                    }
-
-                }
-            }
+            AvatarSection(
+                onClick = { alertGetImage = true },
+                avatarPainter = avatarPainter,
+                user = user
+            )
 
             //Ник
-            Text(
-                modifier = Modifier
-                    .padding(top = dimensionResource(R.dimen.default_padding))
-                    .fillMaxWidth(),
-                text = stringResource(R.string.text_edit_profile_nickname),
-                color = ThemeHeronic.colors.onPrimary,
-                style = ThemeHeronic.typography.titleMedium
-            )
-
-            OutlinedTextFieldApp(
-                modifier = Modifier
-                    .padding(bottom = dimensionResource(R.dimen.default_padding), top = dimensionResource(R.dimen.small_def_padding)),
-                value = nickNameValue,
-                onValueChange = {nickNameValue = it},
-                placeholder = {
-                    Text(text = stringResource(R.string.placeholder_nickname))
-                },
-                minLinesForeHeight = 2,
-                noActiveBorderColor = ThemeHeronic.colors.primary,
-                borderColor = ThemeHeronic.colors.secondary,
-                maxLines = 1
-            )
-
-            ButtonApp(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_save),
-                onClick = {saveNickname(nickNameValue.text)},
-                backgroundColor = ThemeHeronic.colors.secondary
+            NicknameSection(
+                nickNameValue = nickNameValue,
+                onValueChange = { nickNameValue = it },
+                onButtonClick = { saveNickname(nickNameValue.text) }
             )
 
             //Личные данные
-            Text(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        top = dimensionResource(R.dimen.default_padding),
-                        bottom = dimensionResource(R.dimen.small_def_padding)
-                    ),
-                text = stringResource(R.string.text_edit_profile_personal),
-                color = ThemeHeronic.colors.onPrimary,
-                style = ThemeHeronic.typography.titleMedium
-            )
-
-            OutlinedTextFieldApp(
-                modifier = Modifier
-                    .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                value = firstNameValue,
-                onValueChange = {firstNameValue = it},
-                placeholder = {
-                    Text(text = stringResource(R.string.placeholder_first_name))
-                },
-                minLinesForeHeight = 2,
-                noActiveBorderColor = ThemeHeronic.colors.primary,
-                borderColor = ThemeHeronic.colors.secondary,
-                maxLines = 1
-            )
-
-            OutlinedTextFieldApp(
-                modifier = Modifier
-                    .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                value = lastNameValue,
-                onValueChange = {lastNameValue = it},
-                placeholder = {
-                    Text(text = stringResource(R.string.placeholder_last_name))
-                },
-                minLinesForeHeight = 2,
-                noActiveBorderColor = ThemeHeronic.colors.primary,
-                borderColor = ThemeHeronic.colors.secondary,
-                maxLines = 1
-            )
-
-            OutlinedTextFieldApp(
-                modifier = Modifier
-                    .padding(bottom = dimensionResource(R.dimen.default_padding), top = dimensionResource(R.dimen.small_def_padding)),
-                value = middleNameValue,
-                onValueChange = {middleNameValue = it},
-                placeholder = {
-                    Text(text = stringResource(R.string.placeholder_middle_name))
-                },
-                minLinesForeHeight = 2,
-                noActiveBorderColor = ThemeHeronic.colors.primary,
-                borderColor = ThemeHeronic.colors.secondary,
-                maxLines = 1
-            )
-
-            ButtonApp(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_save),
-                onClick = { savePersonal(firstNameValue.text, lastNameValue.text, middleNameValue.text) },
-                backgroundColor = ThemeHeronic.colors.secondary
+            FioSection(
+                firstNameValue = firstNameValue,
+                lastNameValue = lastNameValue,
+                middleNameValue = middleNameValue,
+                onFirstNameValueChange = { firstNameValue = it },
+                onLastNameValueChange = { lastNameValue = it },
+                onMiddleNameValueChange = { middleNameValue = it },
+                onButtonClick = {
+                    savePersonal(
+                        firstNameValue.text,
+                        lastNameValue.text,
+                        middleNameValue.text
+                    )
+                }
             )
 
             //Смена пароля
-            Text(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        top = dimensionResource(R.dimen.default_padding),
-                        bottom = dimensionResource(R.dimen.small_def_padding)
-                    ),
-                text = stringResource(R.string.text_edit_profile_change),
-                color = ThemeHeronic.colors.onPrimary,
-                style = ThemeHeronic.typography.titleMedium
-            )
-
-            OutlinedTextFieldApp(
-                modifier = Modifier
-                    .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                value = loginValue,
-                onValueChange = {loginValue = it},
-                placeholder = {
-                    Text(text = stringResource(R.string.placeholder_login))
-                },
-                minLinesForeHeight = 2,
-                noActiveBorderColor = ThemeHeronic.colors.primary,
-                borderColor = ThemeHeronic.colors.secondary,
-                maxLines = 1
-            )
-
-            OutlinedTextFieldApp(
-                modifier = Modifier
-                    .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                value = passwordValue,
-                onValueChange = {passwordValue = it},
-                placeholder = {
-                    Text(text = stringResource(R.string.placeholder_password))
-                },
-                minLinesForeHeight = 2,
-                noActiveBorderColor = ThemeHeronic.colors.primary,
-                borderColor = ThemeHeronic.colors.secondary,
-                maxLines = 1
-            )
-
-            OutlinedTextFieldApp(
-                modifier = Modifier
-                    .padding(bottom = dimensionResource(R.dimen.default_padding), top = dimensionResource(R.dimen.small_def_padding)),
-                value = confirmPasswordValue,
-                onValueChange = {confirmPasswordValue = it},
-                placeholder = {
-                    Text(text = stringResource(R.string.placeholder_confirm_password))
-                },
-                minLinesForeHeight = 2,
-                noActiveBorderColor = ThemeHeronic.colors.primary,
-                borderColor = ThemeHeronic.colors.secondary,
-                maxLines = 1
-            )
-
-            ButtonApp(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_save),
-                onClick = { savePassword(loginValue.text, passwordValue.text, confirmPasswordValue.text) },
-                backgroundColor = ThemeHeronic.colors.secondary
-            )
-        }
-
-        TopPanelBack(
-            modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.text_edit_profile_title),
-            onClick = onClickBack
-        )
-
-        if (alertGetImage) {
-            DialogGetImageNew(
-                onDismiss = { alertGetImage = false },
-                uploadPhoto = { bitmap, uri ->
-                    onChangeAvatar(bitmap)
-                    uploadAvatar(uri)
+            PasswordSection(
+                loginValue = loginValue,
+                passwordValue = passwordValue,
+                confirmPasswordValue = confirmPasswordValue,
+                onLoginValueChange = { loginValue = it },
+                onPasswordValueChange = { passwordValue = it },
+                onConfirmPasswordValueChange = { confirmPasswordValue = it },
+                onButtonClick = {
+                    savePassword(
+                        loginValue.text,
+                        passwordValue.text,
+                        confirmPasswordValue.text
+                    )
                 }
             )
         }
+    }
+
+    if (alertGetImage) {
+        DialogGetImageNew(
+            onDismiss = { alertGetImage = false },
+            uploadPhoto = { bitmap, uri ->
+                onChangeAvatar(bitmap)
+                uploadAvatar(uri)
+            }
+        )
+    }
+}
+
+@Composable
+private fun AvatarSection(
+    onClick: () -> Unit,
+    avatarPainter: Painter,
+    user: UserRenomme
+) {
+    Box(
+        modifier = Modifier
+            .size(dimensionResource(R.dimen.avatar_background_size))
+            .clip(CircleShape)
+            .clickableRipple { onClick() }
+            .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .align(Alignment.Center)
+                .paint(
+                    painter = avatarPainter,
+                    sizeToIntrinsics = true,
+                    alignment = Alignment.Center,
+                    contentScale = ContentScale.Crop,
+                )
+        )
+        if (user.avatarImageId == null) {
+            Column(
+                modifier = Modifier.align(Alignment.Center),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .paint(
+                            painter = painterResource(R.drawable.ic_photo),
+                            contentScale = ContentScale.Fit,
+                            colorFilter = ColorFilter.tint(ThemeHeronic.colors.secondary)
+                        )
+                )
+                Text(
+                    modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
+                    text = stringResource(R.string.text_add_avatar),
+                    color = ThemeHeronic.colors.secondary,
+                    textAlign = TextAlign.Center,
+                    style = ThemeHeronic.typography.caption
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun NicknameSection(
+    nickNameValue: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    onButtonClick: () -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(R.string.text_edit_profile_nickname),
+            color = ThemeHeronic.colors.onPrimary,
+            style = ThemeHeronic.typography.titleMedium
+        )
+
+        OutlinedTextFieldApp(
+            containerColor = ThemeHeronic.colors.primary,
+            value = nickNameValue,
+            onValueChange = onValueChange,
+            placeholder = { Text(text = stringResource(R.string.placeholder_nickname)) },
+            minLinesForeHeight = 2,
+            noActiveBorderColor = ThemeHeronic.colors.primary,
+            borderColor = ThemeHeronic.colors.secondary,
+            maxLines = 1,
+            placeholderContainerColor = ThemeHeronic.colors.notificationsBackground
+        )
+
+        ButtonApp(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(R.string.button_save),
+            onClick = onButtonClick,
+            backgroundColor = ThemeHeronic.colors.secondary
+        )
+    }
+}
+
+@Composable
+private fun FioSection(
+    firstNameValue: TextFieldValue,
+    lastNameValue: TextFieldValue,
+    middleNameValue: TextFieldValue,
+    onFirstNameValueChange: (TextFieldValue) -> Unit,
+    onLastNameValueChange: (TextFieldValue) -> Unit,
+    onMiddleNameValueChange: (TextFieldValue) -> Unit,
+    onButtonClick: () -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(R.string.text_edit_profile_personal),
+            color = ThemeHeronic.colors.onPrimary,
+            style = ThemeHeronic.typography.titleMedium
+        )
+
+        OutlinedTextFieldApp(
+            containerColor = ThemeHeronic.colors.primary,
+            value = firstNameValue,
+            onValueChange = onFirstNameValueChange,
+            placeholder = {
+                Text(text = stringResource(R.string.placeholder_first_name))
+            },
+            minLinesForeHeight = 2,
+            noActiveBorderColor = ThemeHeronic.colors.primary,
+            borderColor = ThemeHeronic.colors.secondary,
+            maxLines = 1,
+            placeholderContainerColor = ThemeHeronic.colors.notificationsBackground
+        )
+
+        OutlinedTextFieldApp(
+            containerColor = ThemeHeronic.colors.primary,
+            value = lastNameValue,
+            onValueChange = onLastNameValueChange,
+            placeholder = {
+                Text(text = stringResource(R.string.placeholder_last_name))
+            },
+            minLinesForeHeight = 2,
+            noActiveBorderColor = ThemeHeronic.colors.primary,
+            borderColor = ThemeHeronic.colors.secondary,
+            maxLines = 1,
+            placeholderContainerColor = ThemeHeronic.colors.notificationsBackground
+        )
+
+        OutlinedTextFieldApp(
+            containerColor = ThemeHeronic.colors.primary,
+            value = middleNameValue,
+            onValueChange = onMiddleNameValueChange,
+            placeholder = {
+                Text(text = stringResource(R.string.placeholder_middle_name))
+            },
+            minLinesForeHeight = 2,
+            noActiveBorderColor = ThemeHeronic.colors.primary,
+            borderColor = ThemeHeronic.colors.secondary,
+            maxLines = 1,
+            placeholderContainerColor = ThemeHeronic.colors.notificationsBackground
+        )
+
+        ButtonApp(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(R.string.button_save),
+            onClick = onButtonClick,
+            backgroundColor = ThemeHeronic.colors.secondary
+        )
+    }
+}
+
+@Composable
+private fun PasswordSection(
+    loginValue: TextFieldValue,
+    passwordValue: TextFieldValue,
+    confirmPasswordValue: TextFieldValue,
+    onLoginValueChange: (TextFieldValue) -> Unit,
+    onPasswordValueChange: (TextFieldValue) -> Unit,
+    onConfirmPasswordValueChange: (TextFieldValue) -> Unit,
+    onButtonClick: () -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(R.string.text_edit_profile_change),
+            color = ThemeHeronic.colors.onPrimary,
+            style = ThemeHeronic.typography.titleMedium
+        )
+
+        OutlinedTextFieldApp(
+            containerColor = ThemeHeronic.colors.primary,
+            value = loginValue,
+            onValueChange = onLoginValueChange,
+            placeholder = {
+                Text(text = stringResource(R.string.placeholder_login))
+            },
+            minLinesForeHeight = 2,
+            noActiveBorderColor = ThemeHeronic.colors.primary,
+            borderColor = ThemeHeronic.colors.secondary,
+            maxLines = 1,
+            placeholderContainerColor = ThemeHeronic.colors.notificationsBackground
+        )
+
+        OutlinedTextFieldApp(
+            containerColor = ThemeHeronic.colors.primary,
+            value = passwordValue,
+            onValueChange = onPasswordValueChange,
+            placeholder = {
+                Text(text = stringResource(R.string.placeholder_password))
+            },
+            minLinesForeHeight = 2,
+            noActiveBorderColor = ThemeHeronic.colors.primary,
+            borderColor = ThemeHeronic.colors.secondary,
+            maxLines = 1,
+            placeholderContainerColor = ThemeHeronic.colors.notificationsBackground
+        )
+
+        OutlinedTextFieldApp(
+            containerColor = ThemeHeronic.colors.primary,
+            value = confirmPasswordValue,
+            onValueChange = onConfirmPasswordValueChange,
+            placeholder = {
+                Text(text = stringResource(R.string.placeholder_confirm_password))
+            },
+            minLinesForeHeight = 2,
+            noActiveBorderColor = ThemeHeronic.colors.primary,
+            borderColor = ThemeHeronic.colors.secondary,
+            maxLines = 1,
+            placeholderContainerColor = ThemeHeronic.colors.notificationsBackground
+        )
+
+        ButtonApp(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(R.string.button_save),
+            onClick = onButtonClick,
+            backgroundColor = ThemeHeronic.colors.secondary
+        )
     }
 }
