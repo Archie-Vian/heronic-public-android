@@ -72,7 +72,6 @@ import ru.axas.heronic.base.compose_items.TopPanelWithDrop
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.sendArgs
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
@@ -81,7 +80,6 @@ import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.maps.MeetingShortInfo
 import ru.axas.heronic.screens.main_home.maps.tempMeetings
 import ru.axas.heronic.ui.theme.ThemeHeronic
-
 
 class ProfileScreen(
     private val navBuilder: NavGraphBuilder,
@@ -176,8 +174,7 @@ private fun ProfileContent(
                         onShare = { /*TODO*/ },
                         content = {
                             FilledTonalIconButton(
-                                modifier = Modifier
-                                    .size(dimensionResource(R.dimen.profile_top_panel_button_size)),
+                                modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
                                 colors = IconButtonDefaults.iconButtonColors(
                                     containerColor = ThemeHeronic.colors.secondary,
                                     contentColor = ThemeHeronic.colors.primary
@@ -185,8 +182,7 @@ private fun ProfileContent(
                                 onClick = { isExpandDropMenu = !isExpandDropMenu }
                             ) {
                                 Icon(
-                                    modifier = Modifier
-                                        .size(dimensionResource(R.dimen.profile_plus_size)),
+                                    modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
                                     painter = painterResource(R.drawable.ic_horiz),
                                     contentDescription = ""
                                 )
@@ -202,8 +198,7 @@ private fun ProfileContent(
                         onAdd = {/*TODO*/ },
                         content = {
                             FilledTonalIconButton(
-                                modifier = Modifier
-                                    .size(dimensionResource(R.dimen.profile_top_panel_button_size)),
+                                modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
                                 colors = IconButtonDefaults.iconButtonColors(
                                     containerColor = ThemeHeronic.colors.secondary,
                                     contentColor = ThemeHeronic.colors.primary
@@ -211,8 +206,7 @@ private fun ProfileContent(
                                 onClick = { isExpandDropMenu = !isExpandDropMenu }
                             ) {
                                 Icon(
-                                    modifier = Modifier
-                                        .size(dimensionResource(R.dimen.profile_plus_size)),
+                                    modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
                                     painter = painterResource(R.drawable.ic_plus),
                                     contentDescription = ""
                                 )
@@ -264,8 +258,7 @@ private fun ProfileContent(
                 ) {
 
                     Text(
-                        modifier = Modifier
-                            .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
+                        modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = "@$nickname",
                         color = ThemeHeronic.colors.secondary,
                         style = ThemeHeronic.typography.titleLarge,
@@ -273,8 +266,7 @@ private fun ProfileContent(
                     )
 
                     Text(
-                        modifier = Modifier
-                            .padding(bottom = dimensionResource(R.dimen.default_padding)),
+                        modifier = Modifier.padding(bottom = dimensionResource(R.dimen.default_padding)),
                         text = profileFullName,
                         color = ThemeHeronic.colors.onPrimary.copy(alpha = .5f),
                         style = ThemeHeronic.typography.bodyLarge,
@@ -282,8 +274,7 @@ private fun ProfileContent(
                     )
 
                     Text(
-                        modifier = Modifier
-                            .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
+                        modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = status,
                         color = ThemeHeronic.colors.onPrimary.copy(alpha = .5f),
                         style = ThemeHeronic.typography.titleSmall,
@@ -484,8 +475,7 @@ private fun ProfileContent(
                         }
 
                         OutlinedTextFieldApp(
-                            modifier = Modifier
-                                .fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth(),
                             value = newStatus,
                             isEnabledBorder = false,
                             onValueChange = { newStatus = it },

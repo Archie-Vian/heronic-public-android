@@ -32,20 +32,25 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
+
     kotlinOptions {
         jvmTarget = "1.8"
     }
+
     buildFeatures {
         buildConfig = true
         compose = true
     }
+
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.1"
     }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -90,6 +95,9 @@ dependencies {
     implementation ("androidx.media3:media3-exoplayer:$mediaVersion")
     implementation ("androidx.media3:media3-exoplayer-hls:$mediaVersion")
     implementation ("androidx.media3:media3-ui:$mediaVersion")
+
+    // Image Cropper
+    implementation("io.github.mr0xf00:easycrop:0.1.1")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

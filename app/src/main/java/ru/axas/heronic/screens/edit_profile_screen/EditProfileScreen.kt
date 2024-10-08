@@ -2,6 +2,7 @@ package ru.axas.heronic.screens.edit_profile_screen
 
 import android.graphics.Bitmap
 import android.net.Uri
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,18 +18,20 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -44,6 +47,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
+import com.mr0xf00.easycrop.CropResult
+import com.mr0xf00.easycrop.crop
+import com.mr0xf00.easycrop.rememberImageCropper
+import com.mr0xf00.easycrop.ui.ImageCropperDialog
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.DialogGetImageNew
@@ -53,14 +62,9 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.models.api.NewNickname
 import ru.axas.heronic.models.api.TagUserRenomme
-import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.api.UserRenomme
-import ru.axas.heronic.models.local.tempUser
-import ru.axas.heronic.screens.profile_screen.ProfileScreen
 import ru.axas.heronic.ui.theme.ThemeHeronic
-
 
 class EditProfileScreen(
     private val navBuilder: NavGraphBuilder,
@@ -107,8 +111,8 @@ private fun EditProfileContent(
             TagUserRenomme(name = "tag $it")
         }
     ),
-    onChangeAvatar: (Bitmap) -> Unit = {},
-    uploadAvatar: (Uri) -> Unit = {},
+//    onChangeAvatar: (Bitmap) -> Unit = {},
+//    uploadAvatar: (Uri) -> Unit = {},
     saveNickname: (String) -> Unit = {},
     savePersonal: (
         firstName: String,
@@ -121,7 +125,6 @@ private fun EditProfileContent(
         confirmPassword: String
     ) -> Unit = { _, _, _ -> }
 ) {
-
     var alertGetImage by remember { mutableStateOf(false) }
     var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(
@@ -159,12 +162,20 @@ private fun EditProfileContent(
         )
     }
 
-    val avatarPainter = rememberAsyncImagePainter(
+    val avatarPainter: Painter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
             .data(user.avatarImageId)
             .crossfade(true)
             .build()
     )
+
+    var pickedPainter: Painter? by remember { mutableStateOf(null) }
+
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val imageCropper = rememberImageCropper()
+    val cropState = imageCropper.cropState
+    if (cropState != null) ImageCropperDialog(state = cropState)
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -192,6 +203,7 @@ private fun EditProfileContent(
             AvatarSection(
                 onClick = { alertGetImage = true },
                 avatarPainter = avatarPainter,
+                pickedPainter = pickedPainter,
                 user = user
             )
 
@@ -242,8 +254,15 @@ private fun EditProfileContent(
         DialogGetImageNew(
             onDismiss = { alertGetImage = false },
             uploadPhoto = { bitmap, uri ->
-                onChangeAvatar(bitmap)
-                uploadAvatar(uri)
+//                onChangeAvatar(bitmap)
+//                uploadAvatar(uri)
+                scope.launch {
+                    val result = imageCropper.crop(uri, context)
+                    if (result is CropResult.Success) {
+                        Log.d("EditProfileScreen", "Произошел успешный вызов")
+                        pickedPainter = BitmapPainter(result.bitmap)
+                    }
+                }
             }
         )
     }
@@ -253,6 +272,7 @@ private fun EditProfileContent(
 private fun AvatarSection(
     onClick: () -> Unit,
     avatarPainter: Painter,
+    pickedPainter: Painter? = null,
     user: UserRenomme
 ) {
     Box(
@@ -267,7 +287,7 @@ private fun AvatarSection(
                 .fillMaxSize()
                 .align(Alignment.Center)
                 .paint(
-                    painter = avatarPainter,
+                    painter = pickedPainter ?: avatarPainter,
                     sizeToIntrinsics = true,
                     alignment = Alignment.Center,
                     contentScale = ContentScale.Crop,
