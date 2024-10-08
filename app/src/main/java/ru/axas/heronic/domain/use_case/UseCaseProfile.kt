@@ -4,7 +4,7 @@ import android.content.res.Resources
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
 import ru.axas.heronic.base.utils.logE
-import ru.axas.heronic.data.api.ProfileApi
+import ru.axas.heronic.data.api.user.renomme.ProfileApi
 import ru.axas.heronic.models.api.NewAvatar
 import ru.axas.heronic.models.api.NewNames
 import ru.axas.heronic.models.api.NewNickname

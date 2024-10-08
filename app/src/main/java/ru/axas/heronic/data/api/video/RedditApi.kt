@@ -1,4 +1,4 @@
-package ru.axas.heronic.data.api
+package ru.axas.heronic.data.api.video
 
 import retrofit2.http.GET
 import retrofit2.http.Path

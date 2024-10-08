@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -52,7 +51,6 @@ import com.google.maps.android.compose.rememberMarkerState
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.DropMenuDeleteActivity
-import ru.axas.heronic.base.compose_items.DropMenuProfileMy
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.compose_items.utils.bitmapDescriptorFromVector
 import ru.axas.heronic.base.compose_items.utils.getLocationDevice

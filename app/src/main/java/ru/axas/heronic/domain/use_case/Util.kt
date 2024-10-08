@@ -88,3 +88,43 @@ suspend fun <T> patchRequest(
         successFlow()
     }
 }
+
+suspend fun <T> postRequest(
+    tag: String,
+    context: Context,
+    result: suspend () -> Response<RudApi<T>>,
+    startFlow: () -> Unit,
+    messageFlow: (String) -> Unit,
+    errorFlow: () -> Unit,
+    successFlow: () -> Unit,
+) {
+    startFlow.invoke()
+    val response = try {
+        result()
+    } catch (e: Exception) {
+        logE(tag, e.message.toString())
+        e.printStackTrace()
+        errorFlow.invoke()
+        messageFlow.invoke(context.getString(R.string.text_something_wrong))
+        return
+    }
+
+    if (!response.isSuccessful) {
+        val errorMessage = response.errorBodyToMap()
+        logE(tag, errorMessage.toString())
+        val errorFlowMessage = errorMessage.description ?: response.code().toString()
+        errorFlow.invoke()
+        messageFlow.invoke(errorFlowMessage)
+        return
+    }
+
+    if (response.body()?.status != "SUCCESS") {
+        logE(tag, response.body()?.description)
+        errorFlow.invoke()
+        messageFlow.invoke(
+            response.body()?.description ?: context.getString(R.string.text_something_wrong)
+        )
+    } else {
+        successFlow()
+    }
+}

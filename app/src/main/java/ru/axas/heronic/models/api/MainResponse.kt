@@ -11,7 +11,6 @@ data class RudApi<T>(
     val errors: List<ErrorApi>? = null,
     val meta: MetaApi? = null,
 ) {
-
     companion object {
         fun <T> getError(
             description: String? = null,

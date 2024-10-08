@@ -92,7 +92,7 @@ class FiltersScreen(
             }
         }
 
-        LaunchedEffect(key1 = viewState) {
+        LaunchedEffect(key1 = viewState) { // viewState.regions
             viewModel.getRegions()
         }
     }

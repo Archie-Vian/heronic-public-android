@@ -1,4 +1,4 @@
-package ru.axas.heronic.data.api
+package ru.axas.heronic.data.api.notification
 
 import retrofit2.Response
 import retrofit2.http.GET

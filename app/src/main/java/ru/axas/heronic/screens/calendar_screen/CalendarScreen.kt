@@ -2,6 +2,7 @@ package ru.axas.heronic.screens.calendar_screen
 
 import android.content.ClipData
 import android.content.ClipDescription
+import android.util.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -23,9 +25,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,9 +68,8 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.transformToRu
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.local.MyDayOfWeek
-import ru.axas.heronic.screens.main_home.maps.tempMeetings
 import ru.axas.heronic.ui.theme.CalendarBorderWhite
 import ru.axas.heronic.ui.theme.CalendarDatePurple
 import ru.axas.heronic.ui.theme.ThemeHeronic
@@ -89,27 +92,45 @@ class CalendarScreen(
     }
 
     fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<CalendarViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<CalendarViewModel>(navController, entry)
+        val viewState by viewModel.viewState.collectAsState()
 
-        val meetings by model.meetingList.collectAsState()
+        when (val state = viewState) {
+            CalendarScreenState.Init -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
 
-        CalendarContent(
-            meetingsList = meetings ?: listOf(),
-            onDelete = model::deleteMeeting,
-            goToNew = model::goToNewMeeting
-        )
+            is CalendarScreenState.Success -> {
+                CalendarContent(
+                    meetings = state.meetings,
+                    onDelete = viewModel::deleteMeeting,
+                    goToNew = viewModel::goToNewMeeting
+                )
+
+                Log.d("CalendarViewModel", "${state.meetings}")
+            }
+        }
+
+        LaunchedEffect(key1 = Unit) { // viewState.meetings
+            viewModel.getMeetings()
+        }
     }
 }
 
 @Preview
 @Composable
 private fun CalendarContent(
-    meetingsList: List<Meeting> = emptyList(),
+    meetings: List<CalendarMeeting> = emptyList(),
     onDelete: (String) -> Unit = {},
     goToNew: () -> Unit = {}
 ) {
     Week(
-        meetingsList,
+        meetings = meetings,
         onDelete = onDelete,
         goToNew = goToNew
     )
@@ -119,7 +140,7 @@ private fun CalendarContent(
 @Preview(showBackground = true)
 @Composable
 private fun Week(
-    meetingsList: List<Meeting> = listOf(),
+    meetings: List<CalendarMeeting> = emptyList(),
     onDelete: (String) -> Unit = {},
     goToNew: () -> Unit = {}
 ) {
@@ -159,7 +180,6 @@ private fun Week(
         }
     }
 
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -187,12 +207,9 @@ private fun Week(
                 tint = ThemeHeronic.colors.secondary
             )
 
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(
-                    modifier = Modifier
-                        .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                    modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
@@ -213,8 +230,7 @@ private fun Week(
                     )
 
                     Text(
-                        modifier = Modifier
-                            .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
                         text = "${state.firstVisibleWeek.days.first().date.transformToRu()} - ${state.firstVisibleWeek.days.last().date.transformToRu()}",
                         color = ThemeHeronic.colors.secondary,
                         style = ThemeHeronic.typography.titleSmall2
@@ -237,8 +253,6 @@ private fun Week(
                         contentDescription = "",
                         tint = CalendarDatePurple
                     )
-
-
                 }
 
                 Row(
@@ -276,7 +290,6 @@ private fun Week(
                 }
             }
 
-
             Icon(
                 modifier = Modifier
                     .padding(bottom = dimensionResource(R.dimen.default_padding))
@@ -293,13 +306,8 @@ private fun Week(
                 contentDescription = "",
                 tint = if (isDragStart) ThemeHeronic.colors.secondary else CalendarDatePurple
             )
-
-
         }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
+        Box(modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth(.1f)
@@ -318,7 +326,6 @@ private fun Week(
                         style = ThemeHeronic.typography.caption
                     )
                 }
-
             }
 
             WeekCalendar(
@@ -326,11 +333,10 @@ private fun Week(
                     .fillMaxWidth(.9f)
                     .align(Alignment.TopEnd),
                 state = state,
-                dayContent = { CustomWeekDay(it, meetingsList = meetingsList) },
+                dayContent = { day -> CustomWeekDay(day = day, meetings = meetings) },
                 userScrollEnabled = false
             )
         }
-
     }
 
 //    if (isDragStart)
@@ -345,7 +351,7 @@ private fun Week(
 @Composable
 private fun BoxScope.CustomWeekDay(
     day: WeekDay,
-    meetingsList: List<Meeting> = tempMeetings
+    meetings: List<CalendarMeeting>
 ) {
     var offsetX by remember { mutableStateOf(0f) }
     var offsetY by remember { mutableStateOf(0f) }
@@ -356,8 +362,7 @@ private fun BoxScope.CustomWeekDay(
     ) {
         val borderSize = dimensionResource(R.dimen.line_height)
         Column(
-            modifier = Modifier
-                .height(dimensionResource(R.dimen.calendar_week_days_height)),
+            modifier = Modifier.height(dimensionResource(R.dimen.calendar_week_days_height)),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
@@ -376,7 +381,9 @@ private fun BoxScope.CustomWeekDay(
         Box(
             modifier = Modifier
                 .height(
-                    dimensionResource(R.dimen.calendar_week_cell_height) * 12 + dimensionResource(R.dimen.calendar_week_hour_height) * 12
+                    dimensionResource(R.dimen.calendar_week_cell_height) * 12 + dimensionResource(
+                        R.dimen.calendar_week_hour_height
+                    ) * 12
                 )
                 .fillMaxWidth()
                 .drawBehind {
@@ -403,10 +410,8 @@ private fun BoxScope.CustomWeekDay(
                     )
                 }
         ) {
-            meetingsList
-                .filter {
-                    (it.startDate == day.date.transformToRu())
-                }
+            meetings
+                .filter { (it.startDate == day.date.transformToRu()) }
                 .forEach {
                     val meetingId = it.id
                     Column(
@@ -441,9 +446,7 @@ private fun BoxScope.CustomWeekDay(
                     ) {
                         Text(
                             modifier = Modifier
-                                .padding(
-                                    horizontal = dimensionResource(R.dimen.line_height) * 2
-                                )
+                                .padding(horizontal = dimensionResource(R.dimen.line_height) * 2)
                                 .padding(top = dimensionResource(R.dimen.small_def_padding) / 2)
                                 .weight(1f)
                                 .fillMaxWidth(),
@@ -455,9 +458,7 @@ private fun BoxScope.CustomWeekDay(
 
                         Text(
                             modifier = Modifier
-                                .padding(
-                                    horizontal = dimensionResource(R.dimen.line_height) * 2
-                                )
+                                .padding(horizontal = dimensionResource(R.dimen.line_height) * 2)
                                 .padding(bottom = dimensionResource(R.dimen.small_def_padding) / 2)
                                 .fillMaxWidth(),
                             text = Random.nextInt(5, 60).toString(),
@@ -470,16 +471,3 @@ private fun BoxScope.CustomWeekDay(
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

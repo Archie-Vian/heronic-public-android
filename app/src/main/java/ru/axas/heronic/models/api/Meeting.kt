@@ -3,6 +3,15 @@ package ru.axas.heronic.models.api
 import kotlinx.serialization.Serializable
 
 @Serializable
+data class CalendarMeeting(
+    val id: String,
+    val name: String,
+    val description: String,
+    val startDate: String,
+    val endDate: String
+)
+
+@Serializable
 data class Meeting(
     val id: String? = null,
     val name: String? = null,

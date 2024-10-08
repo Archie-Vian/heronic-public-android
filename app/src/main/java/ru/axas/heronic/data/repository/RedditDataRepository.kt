@@ -3,7 +3,7 @@ package ru.axas.heronic.data.repository
 import android.util.Log
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import ru.axas.heronic.data.api.RedditApi
+import ru.axas.heronic.data.api.video.RedditApi
 import ru.axas.heronic.domain.repository.VideoDataRepository
 import ru.axas.heronic.models.api.VideoData
 import java.util.concurrent.CancellationException

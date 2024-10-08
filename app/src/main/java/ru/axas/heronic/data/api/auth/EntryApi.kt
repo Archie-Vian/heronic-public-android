@@ -1,4 +1,4 @@
-package ru.axas.heronic.data.api
+package ru.axas.heronic.data.api.auth
 
 import okhttp3.RequestBody
 import retrofit2.Response

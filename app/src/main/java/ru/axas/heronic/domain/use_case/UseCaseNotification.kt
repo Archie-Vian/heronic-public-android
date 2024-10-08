@@ -2,7 +2,7 @@ package ru.axas.heronic.domain.use_case
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import ru.axas.heronic.data.api.NotificationApi
+import ru.axas.heronic.data.api.notification.NotificationApi
 import ru.axas.heronic.models.api.Notification.NotificationInfo
 import ru.axas.heronic.models.api.Notification.NotificationInvite
 import javax.inject.Inject
