@@ -2,12 +2,13 @@ package ru.axas.heronic.domain.use_case
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import ru.axas.heronic.data.api.meeting.calendar.CalendarApi
+import ru.axas.heronic.data.api.meeting.MeetingApi
 import ru.axas.heronic.models.api.CalendarMeeting
+import ru.axas.heronic.models.api.FilterMeetingBody
 import javax.inject.Inject
 
-class UseCaseCalendar @Inject constructor(
-    private val api: CalendarApi,
+class UseCaseMeeting @Inject constructor(
+    private val api: MeetingApi,
     @ApplicationContext private val context: Context
 ) {
     private val TAG = javaClass.simpleName
@@ -40,6 +41,24 @@ class UseCaseCalendar @Inject constructor(
             tag = TAG,
             context = context,
             result = { api.leaveMeeting(meetingId) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun filterMeetings(
+        filterBody: FilterMeetingBody,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: () -> Unit,
+    ) {
+        postRequest(
+            tag = TAG,
+            context = context,
+            result = { api.filterMeetings(filterBody) },
             startFlow = startFlow,
             messageFlow = messageFlow,
             errorFlow = errorFlow,

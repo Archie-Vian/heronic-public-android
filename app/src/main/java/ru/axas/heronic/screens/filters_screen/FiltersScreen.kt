@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -98,12 +99,12 @@ class FiltersScreen(
     }
 }
 
-//@Preview(showBackground = true)
+@Preview(showBackground = true)
 @Composable
 private fun FiltersScreenContent(
     matchCounter: Int = 10,
     onClickBack: () -> Unit = {},
-    regions: List<Region>
+    regions: List<Region> = emptyList()
 ) {
     val imeHelp = LocalFocusManager.current
 
@@ -357,41 +358,35 @@ private fun FiltersScreenContent(
 
                     if (valuesList.isNotEmpty()) {
                         valuesList.forEachIndexed { index, value ->
-                            Row(
+                            OutlinedTextFieldApp(
                                 modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                OutlinedTextFieldApp(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    containerColor = ThemeHeronic.colors.primary,
-                                    value = value,
-                                    onValueChange = { currentValue ->
-                                        valuesList[index] = currentValue
-                                    },
-                                    isEnabledBorder = false,
-                                    minLinesForeHeight = 2,
-                                    textColor = ThemeHeronic.colors.onPrimaryVariant,
-                                    trailingIcon = {
-                                        Icon(
-                                            modifier = Modifier
-                                                .background(
-                                                    color = ThemeHeronic.colors.arrowIconBackground,
-                                                    shape = CircleShape
-                                                )
-                                                .clip(CircleShape)
-                                                .clickableRipple {
-                                                    valuesList.remove(value)
-                                                }
-                                                .padding(8.dp)
-                                                .size(16.dp),
-                                            painter = painterResource(R.drawable.ic_cross),
-                                            contentDescription = "",
-                                            tint = ThemeHeronic.colors.onPrimaryVariant
-                                        )
-                                    },
-                                )
-                            }
+                                containerColor = ThemeHeronic.colors.primary,
+                                value = value,
+                                onValueChange = { currentValue ->
+                                    valuesList[index] = currentValue
+                                },
+                                isEnabledBorder = false,
+                                minLinesForeHeight = 2,
+                                textColor = ThemeHeronic.colors.onPrimaryVariant,
+                                trailingIcon = {
+                                    Icon(
+                                        modifier = Modifier
+                                            .background(
+                                                color = ThemeHeronic.colors.arrowIconBackground,
+                                                shape = CircleShape
+                                            )
+                                            .clip(CircleShape)
+                                            .clickableRipple {
+                                                valuesList.remove(value)
+                                            }
+                                            .padding(8.dp)
+                                            .size(16.dp),
+                                        painter = painterResource(R.drawable.ic_cross),
+                                        contentDescription = "",
+                                        tint = ThemeHeronic.colors.onPrimaryVariant
+                                    )
+                                },
+                            )
                         }
                     } else {
                         Text(
@@ -404,36 +399,34 @@ private fun FiltersScreenContent(
                             style = ThemeHeronic.typography.bodyLarge
                         )
                     }
-                }
 
-                /*Добавить ценность.*/
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.default_padding))
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickableRipple {
-                            valuesList.add(TextFieldValue())
-                        }
-                        .padding(vertical = 12.dp, horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
+                    /*Добавить ценность.*/
+                    Row(
                         modifier = Modifier
-                            .size(dimensionResource(R.dimen.values_cross_size))
-                            .rotate(45f),
-                        painter = painterResource(R.drawable.ic_cross),
-                        contentDescription = "",
-                        tint = ThemeHeronic.colors.secondary
-                    )
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickableRipple {
+                                valuesList.add(TextFieldValue())
+                            }
+                            .padding(vertical = 12.dp, horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            modifier = Modifier
+                                .size(dimensionResource(R.dimen.values_cross_size))
+                                .rotate(45f),
+                            painter = painterResource(R.drawable.ic_cross),
+                            contentDescription = "",
+                            tint = ThemeHeronic.colors.secondary
+                        )
 
-                    Text(
-                        modifier = Modifier
-                            .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                        text = stringResource(R.string.button_add_value),
-                        color = ThemeHeronic.colors.secondary,
-                        style = ThemeHeronic.typography.button
-                    )
+                        Text(
+                            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                            text = stringResource(R.string.button_add_value),
+                            color = ThemeHeronic.colors.secondary,
+                            style = ThemeHeronic.typography.button
+                        )
+                    }
                 }
             }
         }

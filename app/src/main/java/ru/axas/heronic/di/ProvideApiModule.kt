@@ -6,12 +6,12 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.components.ViewModelComponent
 import dagger.hilt.android.scopes.ViewModelScoped
 import retrofit2.Retrofit
-import ru.axas.heronic.data.api.meeting.calendar.CalendarApi
 import ru.axas.heronic.data.api.auth.EntryApi
+import ru.axas.heronic.data.api.meeting.MeetingApi
 import ru.axas.heronic.data.api.notification.NotificationApi
-import ru.axas.heronic.data.api.user.renomme.ProfileApi
 import ru.axas.heronic.data.api.video.RedditApi
 import ru.axas.heronic.data.api.region.RegionApi
+import ru.axas.heronic.data.api.user.ProfileApi
 
 @Module
 @InstallIn(ViewModelComponent::class)
@@ -39,6 +39,6 @@ class ProvideApiModule {
 
     @Provides
     @ViewModelScoped
-    fun provideCalendarApi(retrofit: Retrofit): CalendarApi =
-        retrofit.create(CalendarApi::class.java)
+    fun provideMeetingApi(retrofit: Retrofit): MeetingApi =
+        retrofit.create(MeetingApi::class.java)
 }

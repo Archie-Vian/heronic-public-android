@@ -1,4 +1,4 @@
-package ru.axas.heronic.data.api.user.edit
+package ru.axas.heronic.data.api.user
 
 import retrofit2.Response
 import retrofit2.http.Body
@@ -50,4 +50,22 @@ interface ProfileApi {
     suspend fun newPassword(
         @Body body: NewPassword
     ): Response<RudApi<NewPassword>>
+
+    // Добавить/удалить контакт
+    @GET("user/{userId}/memorize")
+    suspend fun addOrRemoveContact(
+        @Path("userId") userId: String
+    ): Response<RudApi<Unit>> // наверное не Unit
+
+    // Отслеживать/не отслеживать контакт
+    @GET("user/{userId}/watch")
+    suspend fun watchOrNoContact(
+        @Path("userId") userId: String
+    ): Response<RudApi<Unit>>
+
+    // Контакты (пагинация)
+    @GET("user/contacts")
+    suspend fun getContacts(
+        @Path("userId") userId: String
+    ): Response<RudApi<Unit>>
 }

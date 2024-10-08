@@ -7,10 +7,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.domain.use_case.UseCaseCalendar
+import ru.axas.heronic.domain.use_case.UseCaseMeeting
 import ru.axas.heronic.models.api.CalendarMeeting
-import ru.axas.heronic.models.local.gDLoaderStart
-import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.main_home.maps.tempMeetings
 import ru.axas.heronic.screens.new_meeting_screen.NewMeetingScreen
 import javax.inject.Inject
@@ -22,7 +20,7 @@ sealed class CalendarScreenState {
 
 @HiltViewModel
 class CalendarViewModel @Inject constructor(
-    private val calendarUseCase: UseCaseCalendar
+    private val calendarUseCase: UseCaseMeeting
 ) : BaseViewModel() {
     private var _viewState = MutableStateFlow<CalendarScreenState>(CalendarScreenState.Init)
     val viewState = _viewState.asStateFlow()
