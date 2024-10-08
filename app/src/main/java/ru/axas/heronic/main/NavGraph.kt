@@ -1,18 +1,12 @@
 package ru.axas.heronic.main
 
-
-import android.content.res.Resources
-import android.os.Message
-import android.provider.ContactsContract.Profile
-import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -25,23 +19,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.BottomNavBar
-import ru.axas.heronic.base.utils.logD
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.NavigationActionsBar
 import ru.axas.heronic.models.local.DataSingleLive
@@ -72,8 +63,7 @@ enum class GraphApp {
 @Composable
 fun NavGraph(
     navController: NavHostController = rememberNavController()
-){
-
+) {
     val snackBarHost = remember { SnackbarHostState() }
 
     val context = LocalContext.current.applicationContext
@@ -98,7 +88,7 @@ fun NavGraph(
 
     LaunchedEffect(globalData.messageSnack) {
         val text = globalData.messageSnack.value
-        if (!text.isNullOrEmpty()){
+        if (!text.isNullOrEmpty()) {
             logE(text)
             snackBarHost.showSnackbar(
                 message = text,
@@ -107,27 +97,51 @@ fun NavGraph(
         }
     }
 
-    Box(
+    Scaffold(
         modifier = Modifier
             .systemBarsPadding()
-            .background(ThemeHeronic.colors.primary)
-            .fillMaxSize()
-    ){
+            .fillMaxSize(),
+        containerColor = ThemeHeronic.colors.primary,
+        bottomBar = {
+            Box(
+                modifier = Modifier
+                    .animateContentSize()
+                    .onSizeChanged { intSize ->
+                        scope.launch {
+                            val newHeight = with(des) { intSize.height.toDp() }
+                            gDNavHeight(newHeight)
+                        }
+                    }
+                    .fillMaxWidth()
+            ) {
+                BottomNavigationBar(navController = navController)
+            }
+        },
+        snackbarHost = {
+            SnackbarHost(
+                modifier = Modifier.padding(16.dp),
+                hostState = snackBarHost
+            ) { snackbarData ->
+                CustomSnackBar(message = snackbarData.visuals.message)
+            }
+        }
+    ) { innerPadding ->
         NavHost(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = innerPadding.calculateBottomPadding()),
             navController = navController,
             startDestination = Splash.rote,
             route = GraphApp.ROOT_GRAPH.name
-        ){
+        ) {
             Splash(this, navController).addRoute()
             AuthorizationScreen(this, navController).addRoute()
             RegistrationScreen(this, navController).addRoute()
 
-
             navigation(
                 startDestination = MainHomeScreen.rote,
                 route = GraphApp.MAIN_GRAPH.name
-            ){
+            ) {
                 MainHomeScreen(this, navController).addRoute()
                 FiltersScreen(this, navController).addRoute()
                 ProfileScreen(this, navController).addRoute()
@@ -156,62 +170,36 @@ fun NavGraph(
 //                AboutUser(this, navController).addRoute()
             }
         }
-
-        Box(
-            modifier = Modifier.fillMaxSize()
-        ) {
-            SnackbarHost(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(horizontal = dimensionResource(R.dimen.default_padding))
-                    .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height)),
-                hostState = snackBarHost
-            ){ snackbarData ->  
-                CustomSnackBar(message = snackbarData.visuals.message)
-            }
-        }
-
-        Box(
-            modifier = Modifier
-                .animateContentSize()
-                .onSizeChanged { intSize ->
-                    scope.launch {
-                        val newHeight = with(des) { intSize.height.toDp() }
-                        gDNavHeight(newHeight)
-                    }
-                }
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-        ) {
-            BottomNavigationBar(navController = navController)
-        }
-
     }
+//    Box(
+//        modifier = Modifier
+//            .systemBarsPadding()
+//            .background(ThemeHeronic.colors.primary)
+//            .fillMaxSize()
+//    ) {
+//    }
 }
-
 
 @Composable
 fun CustomSnackBar(
     message: String,
     containerColor: Color = ThemeHeronic.colors.onPrimary.copy(alpha = .8f),
     contentColor: Color = ThemeHeronic.colors.primary
-){
+) {
     Snackbar(
         containerColor = containerColor,
         contentColor = contentColor
-    ){
+    ) {
         Text(text = message)
     }
 }
 
 @Composable
-fun BottomNavigationBar(
-    navController: NavHostController
-) {
+fun BottomNavigationBar(navController: NavHostController) {
     val navigationActions = remember(navController) { NavigationActionsBar(navController) }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val selectedDestination = navBackStackEntry?.destination?.route ?: return
-    val isCheck = LIST_BAR.any { it.route?.split(".")?.get(4)  == selectedDestination.split(".")[4] }
+    val isCheck = LIST_BAR.any { it.route?.split(".")?.get(4) == selectedDestination.split(".")[4] }
     var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
     GlobalDataObserver { globalData = it }
 
@@ -223,7 +211,6 @@ fun BottomNavigationBar(
         navigationActions.navigateTo(replyDestination)
     }
 }
-
 
 val LIST_BAR = listOf(
     //Главный
@@ -251,18 +238,3 @@ val LIST_BAR = listOf(
         iconText = "profile"
     )
 )
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

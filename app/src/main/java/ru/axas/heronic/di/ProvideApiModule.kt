@@ -7,6 +7,7 @@ import dagger.hilt.android.components.ViewModelComponent
 import dagger.hilt.android.scopes.ViewModelScoped
 import retrofit2.Retrofit
 import ru.axas.heronic.data.api.EntryApi
+import ru.axas.heronic.data.api.NotificationApi
 import ru.axas.heronic.data.api.ProfileApi
 import ru.axas.heronic.data.api.RedditApi
 import ru.axas.heronic.data.api.RegionApi
@@ -29,4 +30,9 @@ class ProvideApiModule {
     @Provides
     @ViewModelScoped
     fun provideRegionApi(retrofit: Retrofit): RegionApi = retrofit.create(RegionApi::class.java)
+
+    @Provides
+    @ViewModelScoped
+    fun provideNotificationApi(retrofit: Retrofit): NotificationApi =
+        retrofit.create(NotificationApi::class.java)
 }

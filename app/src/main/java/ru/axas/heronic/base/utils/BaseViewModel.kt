@@ -19,7 +19,7 @@ abstract class BaseViewModel : ViewModel() {
     }
 
     companion object {
-        private  val keyName = object {}::class.getQualifiedName
+        private val keyName = object {}::class.getQualifiedName
     }
 
     fun goBackStack() {

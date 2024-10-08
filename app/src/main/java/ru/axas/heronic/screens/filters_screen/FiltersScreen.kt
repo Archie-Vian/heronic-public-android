@@ -2,6 +2,7 @@ package ru.axas.heronic.screens.filters_screen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -73,7 +75,15 @@ class FiltersScreen(
         val viewState by viewModel.viewState.collectAsState()
 
         when (val state = viewState) {
-            FiltersScreenState.Init -> {}
+            FiltersScreenState.Init -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
             is FiltersScreenState.Success -> {
                 FiltersScreenContent(
                     onClickBack = viewModel::goBackStack,
