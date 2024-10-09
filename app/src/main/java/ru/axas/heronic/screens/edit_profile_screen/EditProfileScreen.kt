@@ -63,6 +63,7 @@ import com.canhub.cropper.CropImageContractOptions
 import com.canhub.cropper.CropImageOptions
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.CropCamera
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.clickableRipple
@@ -248,44 +249,6 @@ private fun EditProfileContent(
             onCropResult = { avatarBitmap = it },
             onDismiss = { alertGetImage = false }
         )
-    }
-}
-
-@Composable
-fun CropCamera(
-    onCropResult: (ImageBitmap?) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var bitmap: Bitmap? by remember { mutableStateOf(null) }
-    val context = LocalContext.current
-
-    val imageCropLauncher =
-        rememberLauncherForActivityResult(contract = CropImageContract()) { result ->
-            if (result.isSuccessful) {
-                result.uriContent?.let { uri ->
-                    //getBitmap method is deprecated in Android SDK 29 or above so we need to do this check here
-                    bitmap = if (Build.VERSION.SDK_INT < 28) {
-                        MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
-                    } else {
-                        val source = ImageDecoder.createSource(context.contentResolver, uri)
-                        ImageDecoder.decodeBitmap(source)
-                    }
-                    onCropResult(bitmap?.asImageBitmap())
-                    onDismiss()
-                }
-            } else {
-                //If something went wrong you can handle the error here
-                logE("EditProfileScreen", "${result.error}")
-                onDismiss()
-            }
-        }
-
-    SideEffect {
-        val cropOptions = CropImageContractOptions(
-            null,
-            CropImageOptions(imageSourceIncludeGallery = false)
-        )
-        imageCropLauncher.launch(cropOptions)
     }
 }
 

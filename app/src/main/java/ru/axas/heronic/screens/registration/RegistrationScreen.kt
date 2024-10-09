@@ -3,6 +3,7 @@ package ru.axas.heronic.screens.registration
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -46,6 +48,7 @@ import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.CropCamera
 import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
@@ -95,6 +98,7 @@ class RegistrationScreen(
     }
 }
 
+@Preview
 @Composable
 private fun RegistrationContent(
     avatar: Any? = "",
@@ -113,68 +117,36 @@ private fun RegistrationContent(
         password: String,
         confirmPassword: String,
         context: Context
-    ) -> Unit
+    ) -> Unit = { _, _, _, _, _, _, _, _, _, _ -> }
 ) {
-
     var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
-
     var firstNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
-
     var lastNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
-
     var middleNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
-
     var aboutMyselfValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
-
     var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
-
     var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
-
     var confirmPasswordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
-
     var alertGetImage by remember { mutableStateOf(false) }
-
     val context = LocalContext.current
-
-    val avatarPainter = rememberAsyncImagePainter(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(avatar)
-            .crossfade(true)
-            .build()
-    )
     val scrollState = rememberScrollState()
+    var avatarBitmap: ImageBitmap? by remember { mutableStateOf(null) }
 
     Column(
         modifier = Modifier
@@ -210,16 +182,14 @@ private fun RegistrationContent(
                     .clickableRipple { alertGetImage = true }
                     .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .paint(
-                            painter = avatarPainter,
-                            sizeToIntrinsics = true,
-                            alignment = Alignment.Center,
-                            contentScale = ContentScale.Crop,
-                        )
-                )
+                avatarBitmap?.let {
+                    Image(
+                        modifier = Modifier.fillMaxSize(),
+                        bitmap = it,
+                        contentDescription = "Cropping image",
+                        contentScale = ContentScale.Crop
+                    )
+                }
                 if (avatar == null) {
                     Column(
                         modifier = Modifier
@@ -386,12 +356,9 @@ private fun RegistrationContent(
     }
 
     if (alertGetImage) {
-        DialogGetImageNew(
-            onDismiss = { alertGetImage = false },
-            uploadPhoto = { bitmap, uri ->
-                onChangeAvatar(bitmap)
-                uploadAvatar(uri)
-            }
+        CropCamera(
+            onCropResult = { avatarBitmap = it },
+            onDismiss = { alertGetImage = false }
         )
     }
 }

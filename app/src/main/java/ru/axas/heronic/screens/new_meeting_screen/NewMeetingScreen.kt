@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -36,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -55,6 +57,7 @@ import coil.request.ImageRequest
 import com.google.android.gms.maps.model.LatLng
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.CropCamera
 import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemForeInterData
@@ -173,18 +176,10 @@ private fun MeetingDescriptionScreen(
     onClickNext: (String, String) -> Unit = { _, _ -> }
 ) {
     val descriptionLimiter = 500
-
     var alertGetImage by remember { mutableStateOf(false) }
-
     var tempTitle by rememberState { TextFieldValue(titleValue) }
     var tempDescription by rememberState { TextFieldValue(descriptionValue) }
-
-    val headerPainter = rememberAsyncImagePainter(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(imageHeader)
-            .crossfade(true)
-            .build()
-    )
+    var headerBitmap: ImageBitmap? by remember { mutableStateOf(null) }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -258,39 +253,46 @@ private fun MeetingDescriptionScreen(
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 
-            if (imageHeader != null && imageHeader != "") {
+            if (headerBitmap != null) {
                 Box(
                     modifier = Modifier
                         .height(dimensionResource(R.dimen.gesture_photo_height))
                         .fillMaxWidth()
                         .clip(ThemeHeronic.shape.smallAll)
                         .border(
-                            dimensionResource(R.dimen.line_height),
+                            width = dimensionResource(R.dimen.line_height),
                             color = ThemeHeronic.colors.secondary,
-                            ThemeHeronic.shape.smallAll
+                            shape = ThemeHeronic.shape.smallAll
                         )
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .paint(
-                                painter = headerPainter,
-                                sizeToIntrinsics = true,
-                                alignment = Alignment.Center,
-                                contentScale = ContentScale.Crop,
-                            )
-                    )
+                    headerBitmap?.let {
+                        Image(
+                            modifier = Modifier.fillMaxSize(),
+                            bitmap = it,
+                            contentDescription = "Cropping image",
+                            contentScale = ContentScale.Crop
+                        )
+                    }
                     Icon(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .padding(dimensionResource(R.dimen.default_padding) / 2)
-                            .clickable(onClick = { onDeleteHeader() }),
+                            .size(20.dp)
+                            .background(
+                                color = ThemeHeronic.colors.primary.copy(alpha = 0.8f),
+                                shape = CircleShape
+                            )
+                            .clip(CircleShape)
+                            .clickable {
+                                onDeleteHeader()
+                                headerBitmap = null
+                            }
+                            .padding(4.dp),
                         painter = painterResource(R.drawable.ic_cross),
                         tint = ThemeHeronic.colors.onPrimaryVariant,
                         contentDescription = "remove gesture photo"
                     )
                 }
-
             } else {
                 Column(
                     modifier = Modifier
@@ -311,8 +313,7 @@ private fun MeetingDescriptionScreen(
                     )
 
                     Text(
-                        modifier = Modifier
-                            .padding(top = dimensionResource(R.dimen.default_padding) / 2),
+                        modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
                         text = stringResource(R.string.text_card_header),
                         style = ThemeHeronic.typography.button,
                         color = ThemeHeronic.colors.secondary
@@ -320,16 +321,12 @@ private fun MeetingDescriptionScreen(
                 }
             }
         }
-
     }
 
     if (alertGetImage) {
-        DialogGetImageNew(
-            onDismiss = { alertGetImage = false },
-            uploadPhoto = { bitmap, uri ->
-                changeHeader(bitmap)
-                uploadHeader(uri)
-            }
+        CropCamera(
+            onCropResult = { headerBitmap = it },
+            onDismiss = { alertGetImage = false }
         )
     }
 }
