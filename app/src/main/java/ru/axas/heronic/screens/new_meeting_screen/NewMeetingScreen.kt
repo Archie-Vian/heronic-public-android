@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -52,13 +51,10 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import coil.compose.rememberAsyncImagePainter
-import coil.request.ImageRequest
 import com.google.android.gms.maps.model.LatLng
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CropCamera
-import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
@@ -67,6 +63,7 @@ import ru.axas.heronic.base.compose_items.MapAddress
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.compose_items.TrimVideo
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
@@ -119,6 +116,10 @@ class NewMeetingScreen(
     }
 }
 
+private enum class NewMeetingContentState {
+    DESCRIPTION, PROMO, DETAILS
+}
+
 @Preview
 @Composable
 private fun NewMeetingContent(
@@ -134,31 +135,43 @@ private fun NewMeetingContent(
     markerAddressDetail: String = "",
     saveDescription: (String, String) -> Unit = { a, b -> },
 ) {
-    var isDescription by rememberState { true }
+    var contentState by rememberState { NewMeetingContentState.DESCRIPTION }
 
-    if (isDescription) {
-        MeetingDescriptionScreen(
-            titleValue = title,
-            descriptionValue = description,
-            makeMessage = makeMessage,
-            imageHeader = imageHeader,
-            onDeleteHeader = onDeleteHeader,
-            changeHeader = changeHeader,
-            uploadHeader = uploadHeader,
-            onClickBack = onClickBack,
-            onClickNext = { tempTitle, tempDescription ->
-                saveDescription(tempTitle, tempDescription)
-                isDescription = false
-            }
-        )
-    } else {
-        MeetingDetailsScreen(
-            onClickBack = { isDescription = true },
-            onClickNext = {},
-            onLatLng = onLatLng,
-            markerAddressDetail = markerAddressDetail,
-            makeMessage = makeMessage
-        )
+    when (contentState) {
+        NewMeetingContentState.DESCRIPTION -> {
+            MeetingDescriptionScreen(
+                titleValue = title,
+                descriptionValue = description,
+                makeMessage = makeMessage,
+                imageHeader = imageHeader,
+                onDeleteHeader = onDeleteHeader,
+                changeHeader = changeHeader,
+                uploadHeader = uploadHeader,
+                onClickBack = onClickBack,
+                onClickNext = { tempTitle, tempDescription ->
+                    saveDescription(tempTitle, tempDescription)
+                    contentState = NewMeetingContentState.PROMO
+                }
+            )
+        }
+
+        NewMeetingContentState.PROMO -> {
+            MeetingPromoScreen(
+                onNext = {
+                    contentState = NewMeetingContentState.DETAILS
+                }
+            )
+        }
+
+        NewMeetingContentState.DETAILS -> {
+            MeetingDetailsScreen(
+                onClickBack = { contentState = NewMeetingContentState.PROMO },
+                onClickNext = { },
+                onLatLng = onLatLng,
+                markerAddressDetail = markerAddressDetail,
+                makeMessage = makeMessage
+            )
+        }
     }
 }
 
@@ -331,6 +344,14 @@ private fun MeetingDescriptionScreen(
     }
 }
 
+@Preview
+@Composable
+private fun MeetingPromoScreen(
+    onNext: () -> Unit = { }
+) {
+    TrimVideo(onNext = onNext)
+}
+
 @Preview(showBackground = true)
 @Composable
 private fun MeetingDetailsScreen(
@@ -345,7 +366,7 @@ private fun MeetingDetailsScreen(
     var timeStart by rememberState<Long?> { null }
     var timeEnd by rememberState<Long?> { null }
 
-    var valuesList = remember { mutableStateListOf(TextFieldValue("sadq"), TextFieldValue("1234")) }
+    val valuesList = remember { mutableStateListOf(TextFieldValue("sadq"), TextFieldValue("1234")) }
 
     var isEventCheck by rememberState { false }
     var isEventContr by rememberState { false }
@@ -627,10 +648,7 @@ private fun MeetingDetailsScreen(
     }
 
     if (isOpenMap) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-        ) {
+        Box(modifier = Modifier.fillMaxSize()) {
             val courseLoc = PermissionsModule(context = LocalContext.current).checkPermission(
                 Manifest.permission.ACCESS_COARSE_LOCATION
             )

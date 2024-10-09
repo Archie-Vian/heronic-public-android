@@ -99,6 +99,9 @@ dependencies {
     // Image Cropper
     implementation("com.vanniktech:android-image-cropper:4.5.0")
 
+    // Video Trimmer
+    implementation("com.github.realOxy:touchbar:1.6")
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

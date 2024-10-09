@@ -61,6 +61,16 @@
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyAKcYO57qXN9id12mnHBvaNE2SD1IBNy3I" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="ru.axas.heronic.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>
