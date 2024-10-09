@@ -97,7 +97,7 @@ dependencies {
     implementation ("androidx.media3:media3-ui:$mediaVersion")
 
     // Image Cropper
-    implementation("io.github.mr0xf00:easycrop:0.1.1")
+    implementation("com.vanniktech:android-image-cropper:4.5.0")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

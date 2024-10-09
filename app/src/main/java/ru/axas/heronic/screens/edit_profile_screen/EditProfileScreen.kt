@@ -1,8 +1,11 @@
 package ru.axas.heronic.screens.edit_profile_screen
 
 import android.graphics.Bitmap
-import android.net.Uri
-import android.util.Log
+import android.graphics.ImageDecoder
+import android.os.Build
+import android.provider.MediaStore
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,16 +17,22 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -31,7 +40,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -47,20 +57,18 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
-import com.mr0xf00.easycrop.CropResult
-import com.mr0xf00.easycrop.crop
-import com.mr0xf00.easycrop.rememberImageCropper
-import com.mr0xf00.easycrop.ui.ImageCropperDialog
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.launch
+import com.canhub.cropper.CropImage.CancelledResult.bitmap
+import com.canhub.cropper.CropImageContract
+import com.canhub.cropper.CropImageContractOptions
+import com.canhub.cropper.CropImageOptions
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
-import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.TagUserRenomme
 import ru.axas.heronic.models.api.UserRenomme
@@ -161,21 +169,7 @@ private fun EditProfileContent(
             TextFieldValue()
         )
     }
-
-    val avatarPainter: Painter = rememberAsyncImagePainter(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(user.avatarImageId)
-            .crossfade(true)
-            .build()
-    )
-
-    var pickedPainter: Painter? by remember { mutableStateOf(null) }
-
-    val scope = rememberCoroutineScope()
-    val context = LocalContext.current
-    val imageCropper = rememberImageCropper()
-    val cropState = imageCropper.cropState
-    if (cropState != null) ImageCropperDialog(state = cropState)
+    var avatarBitmap: ImageBitmap? by remember { mutableStateOf(null) }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -202,8 +196,7 @@ private fun EditProfileContent(
             //Аватар
             AvatarSection(
                 onClick = { alertGetImage = true },
-                avatarPainter = avatarPainter,
-                pickedPainter = pickedPainter,
+                bitmap = avatarBitmap,
                 user = user
             )
 
@@ -251,28 +244,55 @@ private fun EditProfileContent(
     }
 
     if (alertGetImage) {
-        DialogGetImageNew(
-            onDismiss = { alertGetImage = false },
-            uploadPhoto = { bitmap, uri ->
-//                onChangeAvatar(bitmap)
-//                uploadAvatar(uri)
-                scope.launch {
-                    val result = imageCropper.crop(uri, context)
-                    if (result is CropResult.Success) {
-                        Log.d("EditProfileScreen", "Произошел успешный вызов")
-                        pickedPainter = BitmapPainter(result.bitmap)
-                    }
-                }
-            }
+        CropCamera(
+            onCropResult = { avatarBitmap = it },
+            onDismiss = { alertGetImage = false }
         )
+    }
+}
+
+@Composable
+fun CropCamera(
+    onCropResult: (ImageBitmap?) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var bitmap: Bitmap? by remember { mutableStateOf(null) }
+    val context = LocalContext.current
+
+    val imageCropLauncher =
+        rememberLauncherForActivityResult(contract = CropImageContract()) { result ->
+            if (result.isSuccessful) {
+                result.uriContent?.let { uri ->
+                    //getBitmap method is deprecated in Android SDK 29 or above so we need to do this check here
+                    bitmap = if (Build.VERSION.SDK_INT < 28) {
+                        MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
+                    } else {
+                        val source = ImageDecoder.createSource(context.contentResolver, uri)
+                        ImageDecoder.decodeBitmap(source)
+                    }
+                    onCropResult(bitmap?.asImageBitmap())
+                    onDismiss()
+                }
+            } else {
+                //If something went wrong you can handle the error here
+                logE("EditProfileScreen", "${result.error}")
+                onDismiss()
+            }
+        }
+
+    SideEffect {
+        val cropOptions = CropImageContractOptions(
+            null,
+            CropImageOptions(imageSourceIncludeGallery = false)
+        )
+        imageCropLauncher.launch(cropOptions)
     }
 }
 
 @Composable
 private fun AvatarSection(
     onClick: () -> Unit,
-    avatarPainter: Painter,
-    pickedPainter: Painter? = null,
+    bitmap: ImageBitmap?,
     user: UserRenomme
 ) {
     Box(
@@ -282,17 +302,14 @@ private fun AvatarSection(
             .clickableRipple { onClick() }
             .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .align(Alignment.Center)
-                .paint(
-                    painter = pickedPainter ?: avatarPainter,
-                    sizeToIntrinsics = true,
-                    alignment = Alignment.Center,
-                    contentScale = ContentScale.Crop,
-                )
-        )
+        bitmap?.let {
+            Image(
+                modifier = Modifier.fillMaxSize(),
+                bitmap = it,
+                contentDescription = "Cropping image",
+                contentScale = ContentScale.Crop
+            )
+        }
         if (user.avatarImageId == null) {
             Column(
                 modifier = Modifier.align(Alignment.Center),
