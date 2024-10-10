@@ -102,6 +102,9 @@ dependencies {
     // Video Trimmer
     implementation("com.github.realOxy:touchbar:1.6")
 
+    // New Video Trimmer
+    implementation("com.github.a914-gowtham:android-video-trimmer:1.7.19")
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

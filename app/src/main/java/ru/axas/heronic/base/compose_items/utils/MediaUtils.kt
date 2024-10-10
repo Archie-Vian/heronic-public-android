@@ -22,7 +22,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-fun Context.createVideoFile(): File {
+fun Context.createVideoFile(prefixText: String = "TRIMMED_VIDEO"): File {
     val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
     val dir = this.getExternalFilesDir(Environment.DIRECTORY_MOVIES)
 //    val folder = File(dir, "heronic")
@@ -32,7 +32,23 @@ fun Context.createVideoFile(): File {
 //    }
 
     return File.createTempFile(
-        "VIDEO_${timeStamp}_",
+        "${prefixText}_${timeStamp}_",
+        ".mp4",
+        dir
+    )
+}
+
+fun Context.createVideoFile2(prefixText: String = "TRIMMED_VIDEO"): File {
+    val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+    val dir = this.getExternalFilesDir("/storage/emulated/0/DCIM/Camera/")
+//    val folder = File(dir, "heronic")
+//
+//    if (!folder.exists()) {
+//        folder.mkdirs()
+//    }
+
+    return File.createTempFile(
+        "${prefixText}_${timeStamp}_",
         ".mp4",
         dir
     )
@@ -79,6 +95,7 @@ object MediaUtils {
 
                 withContext(Dispatchers.IO) {
                     repeat(totalCount) { i ->
+                        logE("TrimVideo [deltaTime * i] = ${deltaTime * i}")
                         val bitmap = retriever.getFrameAtTime(
                             (deltaTime.toLong() * i),
                             MediaMetadataRetriever.OPTION_CLOSEST_SYNC
@@ -109,10 +126,9 @@ object MediaUtils {
     ): Long = coroutineScope {
         MediaMetadataRetriever().use { retriever ->
             withContext(Dispatchers.IO) {
-                logE("TrimVideo mediaUtils [uri] = $uri")
                 retriever.setDataSource(context, uri)
-                retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLong()
-                    ?: -1L
+                retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                    ?.toLong() ?: -1L
             }
         }
     }

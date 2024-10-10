@@ -349,7 +349,7 @@ private fun MeetingDescriptionScreen(
 private fun MeetingPromoScreen(
     onNext: () -> Unit = { }
 ) {
-    TrimVideo(onNext = onNext)
+//    TrimVideo(onNext = onNext)
 }
 
 @Preview(showBackground = true)
