@@ -74,6 +74,7 @@ import ru.axas.heronic.base.compose_items.utils.MediaUtils.loadThumbs
 import ru.axas.heronic.base.compose_items.utils.MediaUtils.merge
 import ru.axas.heronic.base.compose_items.utils.MediaUtils.recycleNullableUseless
 import ru.axas.heronic.base.compose_items.utils.createVideoFile
+import ru.axas.heronic.base.compose_items.utils.getUri
 import ru.axas.heronic.base.utils.logE
 import java.io.File
 import kotlin.math.min
@@ -175,6 +176,7 @@ fun TrimVideo(
     var duration by remember { mutableLongStateOf(-1L) }
     val context = LocalContext.current
     var videoUri: Uri? by remember { mutableStateOf(null) }
+    var tempVideoUri: Uri? by remember { mutableStateOf(null) }
 
     var enableZHandle by remember { mutableStateOf(false) }
 
@@ -184,7 +186,8 @@ fun TrimVideo(
         ActivityResultContracts.CaptureVideo()
     ) { captured ->
         if (captured) {
-            println("TrimVideo. Uri = $videoUri")
+            videoUri = tempVideoUri
+            println("TrimVideo. [captured] Uri = $videoUri") // СУКА ОН ТУТ NULL
         } else {
             println("TrimVideo. Uri = $videoUri")
 //            videoUri = null
@@ -195,18 +198,15 @@ fun TrimVideo(
 //        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("video/mp4")) { uri ->
 //            if (uri != null) {
 //                println("TrimVideo: $uri")
-//                videoUri = uri
+//                tempVideoUri = uri
 //                captureVideoLauncher.launch(uri)
 //                println("TrimVideo: capture launched")
 //            }
 //        }
 //
-//    val permissionLauncher =
-//        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-//            if (granted) {
-//                selectFileLauncher.launch(videoName)
-//            }
-//        }
+//    val permissionLauncher = rememberLauncherForActivityResult(
+//        ActivityResultContracts.RequestPermission()
+//    ) { granted -> if (granted) selectFileLauncher.launch(videoName) }
 
     val thumbWidth = with(density) {
         configuration.screenWidthDp.dp.toPx().roundToInt()
@@ -291,16 +291,11 @@ fun TrimVideo(
                 colors = ButtonDefaults.buttonColors(),
                 onClick = {
                     println("TrimVideo [external path]: ${context.getExternalFilesDir("heronic")}")
-                    val contentUri = FileProvider.getUriForFile(
-                        context,
-                        context.applicationContext.packageName + ".fileprovider",
-                        context.getExternalFilesDir("file229.mp4")!!
-                    )
-                    // TODO - из-за videoUri всё ломается (setDataSource failed)
-                    // кста там новая 0x80000000
-                    // если videoUri = contentUri ЗДЕСЬ
-                    println("TrimVideo [uri]: $contentUri")
-                    captureVideoLauncher.launch(contentUri)
+                    val file = context.createVideoFile()
+                    val uri = file.getUri(context)
+                    println("TrimVideo [uri]: $uri")
+                    tempVideoUri = uri
+                    uri?.let { captureVideoLauncher.launch(it) }
 //                    permissionLauncher.launch(Manifest.permission.CAMERA)
                 }
             ) {

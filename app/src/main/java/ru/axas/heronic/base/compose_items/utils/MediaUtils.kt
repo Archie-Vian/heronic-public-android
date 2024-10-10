@@ -16,6 +16,7 @@ import android.content.Intent
 import android.os.Environment
 import android.widget.Toast
 import androidx.core.content.FileProvider
+import ru.axas.heronic.base.utils.logE
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -24,6 +25,11 @@ import java.util.Locale
 fun Context.createVideoFile(): File {
     val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
     val dir = this.getExternalFilesDir(Environment.DIRECTORY_MOVIES)
+//    val folder = File(dir, "heronic")
+//
+//    if (!folder.exists()) {
+//        folder.mkdirs()
+//    }
 
     return File.createTempFile(
         "VIDEO_${timeStamp}_",
@@ -103,6 +109,7 @@ object MediaUtils {
     ): Long = coroutineScope {
         MediaMetadataRetriever().use { retriever ->
             withContext(Dispatchers.IO) {
+                logE("TrimVideo mediaUtils [uri] = $uri")
                 retriever.setDataSource(context, uri)
                 retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLong()
                     ?: -1L

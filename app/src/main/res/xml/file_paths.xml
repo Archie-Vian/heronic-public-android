@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <external-files-path path="/" name="heronic" />
+    <external-files-path
+        name="heronic"
+        path="Movies/" />
+    <!-- аа, heronic - название папки для файлов типа Movies -->
 </paths>
