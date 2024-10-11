@@ -44,12 +44,9 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import coil.compose.rememberAsyncImagePainter
-import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CropCamera
-import ru.axas.heronic.base.compose_items.DialogGetImageNew
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.clickableRipple

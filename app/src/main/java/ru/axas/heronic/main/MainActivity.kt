@@ -1,6 +1,5 @@
 package ru.axas.heronic.main
 
-import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent

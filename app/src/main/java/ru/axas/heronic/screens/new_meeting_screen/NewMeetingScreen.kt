@@ -159,6 +159,9 @@ private fun NewMeetingContent(
             MeetingPromoScreen(
                 onNext = {
                     contentState = NewMeetingContentState.DETAILS
+                },
+                onDismiss = {
+                    contentState = NewMeetingContentState.DESCRIPTION
                 }
             )
         }
@@ -347,9 +350,10 @@ private fun MeetingDescriptionScreen(
 @Preview
 @Composable
 private fun MeetingPromoScreen(
-    onNext: () -> Unit = { }
+    onNext: () -> Unit = { },
+    onDismiss: () -> Unit = {}
 ) {
-//    TrimVideo(onNext = onNext)
+    TrimVideo(onNext = onNext, onDismiss = onDismiss)
 }
 
 @Preview(showBackground = true)

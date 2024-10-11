@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-
 @Composable
 fun TopPanelBack(
     modifier: Modifier = Modifier,
@@ -150,7 +149,6 @@ fun TopPanelBackWithReset(
         )
     }
 }
-
 
 @Composable
 fun TopPanelWithDrop(

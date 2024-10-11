@@ -63,47 +63,47 @@ dependencies {
     val okhttp3Version = "5.0.0-alpha.10"
 
     implementation("androidx.navigation:navigation-compose:2.7.7")
-    implementation ("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1")
 
-    kapt ("com.google.dagger:hilt-compiler:2.48")
-    implementation ("com.google.dagger:hilt-android:2.48")
-    implementation ("androidx.hilt:hilt-navigation-compose:1.0.0")
+    kapt("com.google.dagger:hilt-compiler:2.48")
+    implementation("com.google.dagger:hilt-android:2.48")
+    implementation("androidx.hilt:hilt-navigation-compose:1.0.0")
 
-    implementation ("com.squareup.retrofit2:retrofit:$retrofitVersion")
-    implementation ("com.squareup.retrofit2:converter-gson:$retrofitVersion")
-    implementation ("com.squareup.retrofit2:converter-scalars:$retrofitVersion")
-    implementation ("com.squareup.okhttp3:logging-interceptor:$okhttp3Version")
-    implementation ("com.squareup.okhttp3:okhttp:$okhttp3Version")
+    implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")
+    implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")
+    implementation("com.squareup.retrofit2:converter-scalars:$retrofitVersion")
+    implementation("com.squareup.okhttp3:logging-interceptor:$okhttp3Version")
+    implementation("com.squareup.okhttp3:okhttp:$okhttp3Version")
 
-    implementation ("com.google.maps.android:maps-compose:2.11.4")
-    implementation ("com.google.android.gms:play-services-maps:18.1.0")
-    implementation ("com.google.maps.android:android-maps-utils:3.5.3")
+    implementation("com.google.maps.android:maps-compose:2.11.4")
+    implementation("com.google.android.gms:play-services-maps:18.1.0")
+    implementation("com.google.maps.android:android-maps-utils:3.5.3")
     implementation("com.google.android.gms:play-services-location:21.0.1")
 
-    implementation ("io.coil-kt:coil-compose:2.4.0")
+    implementation("io.coil-kt:coil-compose:2.4.0")
     implementation("io.coil-kt:coil-svg:2.4.0")
 
-    implementation ("androidx.datastore:datastore-preferences:1.0.0")
+    implementation("androidx.datastore:datastore-preferences:1.0.0")
 
-    implementation ("com.github.NicosNicolaou16:ImagePickerAndroid:2.0.16")
+    implementation("com.github.NicosNicolaou16:ImagePickerAndroid:2.0.16")
 
     //Calendar
     implementation("com.kizitonwose.calendar:compose:2.5.4")
 
     // AndroidX Media 3
     val mediaVersion = "1.4.1"
-    implementation ("androidx.media3:media3-exoplayer:$mediaVersion")
-    implementation ("androidx.media3:media3-exoplayer-hls:$mediaVersion")
-    implementation ("androidx.media3:media3-ui:$mediaVersion")
+    implementation("androidx.media3:media3-exoplayer:$mediaVersion")
+    implementation("androidx.media3:media3-exoplayer-hls:$mediaVersion")
+    implementation("androidx.media3:media3-ui:$mediaVersion")
 
     // Image Cropper
     implementation("com.vanniktech:android-image-cropper:4.5.0")
 
-    // Video Trimmer
-    implementation("com.github.realOxy:touchbar:1.6")
-
     // New Video Trimmer
-    implementation("com.github.a914-gowtham:android-video-trimmer:1.7.19")
+//    implementation("com.github.a914-gowtham:android-video-trimmer:1.7.19")
+
+    // Video Trimmer (internal lib)
+//    implementation(project(":video_trimmer"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
