@@ -31,7 +31,7 @@ import ru.axas.heronic.base.utils.logD
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.logV
 import java.io.File
-//import ru.axas.video_trimmer.utils.TrimVideo
+import ru.axas.video_trimmer.utils.TrimVideo
 
 @Composable
 fun CropCamera(
@@ -123,22 +123,22 @@ private fun OpenTrimActivity(
         ) { result ->
             val data = result.data
             if (result.resultCode == Activity.RESULT_OK && data != null) {
-//                val uri = Uri.parse(TrimVideo.getTrimmedVideoPath(data))
+                val uri = Uri.parse(TrimVideo.getTrimmedVideoPath(data))
 
-//                val filepath = uri.toString()
-//                val file = File(filepath)
-//                val length = file.length()
-//
-//                logD("TrimVideo [trimmed uri] = $uri")
-//                logD("TrimVideo: Video size:: ${(length / 1024)}")
-//
-//                onNext()
-//
-//                Toast.makeText(
-//                    context,
-//                    "Сохранено, размер = ${length / 1024}",
-//                    Toast.LENGTH_SHORT
-//                ).show()
+                val filepath = uri.toString()
+                val file = File(filepath)
+                val length = file.length()
+
+                logD("TrimVideo [trimmed uri] = $uri")
+                logD("TrimVideo: Video size:: ${(length / 1024)}")
+
+                onNext()
+
+                Toast.makeText(
+                    context,
+                    "Сохранено, размер = ${length / 1024}",
+                    Toast.LENGTH_SHORT
+                ).show()
             } else {
                 logV("Не сохранено")
                 onDismiss()
@@ -146,8 +146,9 @@ private fun OpenTrimActivity(
         }
 
     SideEffect {
-//        TrimVideo
-//            .activity(videoUri)
-//            .start(context as Activity, videoTrimResultLauncher)
+        TrimVideo
+            .activity(videoUri)
+            .setTitle("Обработка видео")
+            .start(context as Activity, videoTrimResultLauncher)
     }
 }

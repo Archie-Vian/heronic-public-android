@@ -9,14 +9,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
@@ -30,13 +31,13 @@ import androidx.compose.ui.unit.dp
 import ru.axas.video_trimmer.R
 import ru.axas.video_trimmer.ui.theme.ThemeHeronic
 
-//fun Modifier.clickableRipple(onClick: () -> Unit) = composed {
-//    clickable(
-//        onClick = onClick,
-//        interactionSource = remember { MutableInteractionSource() },
-//        indication = ripple()
-//    )
-//}
+fun Modifier.clickableRipple(onClick: () -> Unit) = composed {
+    this.clickable(
+        onClick = onClick,
+        interactionSource = remember { MutableInteractionSource() },
+        indication = rememberRipple()
+    )
+}
 
 @Preview
 @Composable
@@ -45,8 +46,8 @@ fun TopPanelBackWithDone(
     titleText: String = "",
     onClickBack: () -> Unit = {},
     onClickDone: () -> Unit = {},
-    contentColor: Color = Color.White,
-    containerColor: Color = Color.White,
+    contentColor: Color = ThemeHeronic.colors.onPrimary,
+    containerColor: Color = ThemeHeronic.colors.primary,
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
@@ -66,10 +67,10 @@ fun TopPanelBackWithDone(
                         color = ThemeHeronic.colors.arrowIconBackground,
                         shape = CircleShape
                     )
-                    .padding(8.dp)
+                    .clip(CircleShape)
                     .rotate(180f)
-//                    .clickableRipple(onClickBack)
-                ,
+                    .clickableRipple(onClickBack)
+                    .padding(8.dp),
                 painter = painterResource(R.drawable.ic_arrow),
                 contentDescription = "Click back",
                 tint = ThemeHeronic.colors.onPrimary
@@ -77,7 +78,7 @@ fun TopPanelBackWithDone(
 
             Text(
                 modifier = Modifier
-                    .align(Alignment.CenterVertically)
+                    .weight(1f)
                     .padding(horizontal = dimensionResource(R.dimen.default_padding)),
                 textAlign = textAlign,
                 color = contentColor,
@@ -91,11 +92,10 @@ fun TopPanelBackWithDone(
                         color = ThemeHeronic.colors.arrowIconBackground,
                         shape = CircleShape
                     )
-                    .padding(8.dp)
-                    .rotate(180f)
-//                    .clickableRipple(onClickDone)
-                ,
-                painter = painterResource(R.drawable.ic_arrow),
+                    .clip(CircleShape)
+                    .clickableRipple(onClickDone)
+                    .padding(8.dp),
+                painter = painterResource(R.drawable.ic_done),
                 contentDescription = "Click done",
                 tint = ThemeHeronic.colors.onPrimary
             )
@@ -103,11 +103,20 @@ fun TopPanelBackWithDone(
     }
 }
 
-fun setTopBar(composeView: ComposeView, title: String): ComposeView {
+fun setTopBar(
+    composeView: ComposeView,
+    title: String,
+    onClickBack: () -> Unit,
+    onClickDone: () -> Unit
+): ComposeView {
     return composeView.apply {
         setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         setContent {
-            TopPanelBackWithDone(titleText = title)
+            TopPanelBackWithDone(
+                titleText = title,
+                onClickBack = onClickBack,
+                onClickDone = onClickDone
+            )
         }
     }
 }

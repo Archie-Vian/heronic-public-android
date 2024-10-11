@@ -26,7 +26,7 @@ fun Modifier.clickableRipple(onClick: () -> Unit) = composed {
     clickable(
         onClick = onClick,
         interactionSource = remember { MutableInteractionSource() },
-        indication = rememberRipple()
+        indication = rememberRipple(),
     )
 }
 

@@ -103,7 +103,7 @@ dependencies {
 //    implementation("com.github.a914-gowtham:android-video-trimmer:1.7.19")
 
     // Video Trimmer (internal lib)
-//    implementation(project(":video_trimmer"))
+    implementation(project(":video_trimmer"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

@@ -29,7 +29,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.widget.Toolbar;
 import androidx.compose.ui.platform.ComposeView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -139,16 +138,33 @@ public class ActVideoTrimmer extends LocalizationActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.act_video_trimmer);
-//        ComposeView toolbarComposeView = findViewById(R.id.toolbar);
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
+//        Toolbar toolbar = findViewById(R.id.toolbar);
+//        setSupportActionBar(toolbar);
         bundle = getIntent().getExtras();
         Gson gson = new Gson();
         String videoOption = bundle.getString(TrimVideo.TRIM_VIDEO_OPTION);
         trimVideoOptions = gson.fromJson(videoOption, TrimVideoOptions.class);
-//        setTopBar(toolbarComposeView, trimVideoOptions.title);
-        setUpToolBar(getSupportActionBar(), trimVideoOptions.title);
-        toolbar.setNavigationOnClickListener(v -> finish());
+
+//        setUpToolBar(getSupportActionBar(), trimVideoOptions.title);
+//        toolbar.setNavigationOnClickListener(v -> finish());
+
+        ComposeView toolbarComposeView = findViewById(R.id.toolbar);
+        setTopBar(
+                toolbarComposeView,
+                trimVideoOptions.title,
+                () -> {
+                    finish();
+                    return null;
+                },
+                () -> {
+                    // Взято из onOptionsItemSelected
+                    if (SystemClock.elapsedRealtime() - lastClickedTime < 800) return null;
+                    lastClickedTime = SystemClock.elapsedRealtime();
+                    trimVideo();
+                    return null;
+                }
+        );
+
         progressView = new CustomProgressView(this);
     }
 
