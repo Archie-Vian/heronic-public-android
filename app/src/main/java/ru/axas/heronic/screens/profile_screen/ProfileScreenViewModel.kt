@@ -2,13 +2,13 @@ package ru.axas.heronic.screens.profile_screen
 
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.UseCaseProfile
+import ru.axas.heronic.models.api.TagUserRenomme
 import ru.axas.heronic.models.api.UserRenomme
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
@@ -17,26 +17,28 @@ import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
 import ru.axas.heronic.screens.profile_screen.settings_screen.SettingsScreen
 import javax.inject.Inject
 
+sealed class ProfileScreenState {
+    data object Init : ProfileScreenState()
+    data class Success(
+        val nickname: String,
+        val firstName: String,
+        val lastName: String,
+        val middleName: String,
+        val senseTags: List<TagUserRenomme>,
+        val status: String,
+    ) : ProfileScreenState()
+}
+
 @HiltViewModel
 class ProfileScreenViewModel @Inject constructor(
     private val prefs: DataStorePrefs,
     private val profileApi: UseCaseProfile
 ) : BaseViewModel() {
-
-    private var _viewModelScope: CoroutineScope? = null
-
     private var _user = MutableStateFlow<UserRenomme?>(null)
     val user = _user.asStateFlow()
 
-    private fun getViewModelScope(): CoroutineScope {
-        if (_viewModelScope == null) {
-            _viewModelScope = viewModelScope
-        }
-        return _viewModelScope!!
-    }
-
     fun newStatus(new: String) {
-        getViewModelScope().launch {
+        viewModelScope.launch {
             profileApi.newTitle(
                 title = new,
                 startFlow = ::gDLoaderStart,
@@ -49,9 +51,8 @@ class ProfileScreenViewModel @Inject constructor(
         }
     }
 
-
     fun getUser(userId: String) {
-        getViewModelScope().launch {
+        viewModelScope.launch {
             if (userId.isNotBlank()) {
                 profileApi.getRenomme(
                     userId,

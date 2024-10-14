@@ -1,5 +1,6 @@
 package ru.axas.heronic.base.compose_items
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -26,8 +27,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
+import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
@@ -58,7 +61,7 @@ fun TopPanelBack(
         Icon(
             modifier = Modifier
                 .background(
-                    color = ThemeHeronic.colors.arrowIconBackground,
+                    color = ThemeHeronic.colors.topBarIconBackground,
                     shape = CircleShape
                 )
                 .padding(8.dp)
@@ -115,7 +118,7 @@ fun TopPanelBackWithReset(
             Icon(
                 modifier = Modifier
                     .background(
-                        color = ThemeHeronic.colors.arrowIconBackground,
+                        color = ThemeHeronic.colors.topBarIconBackground,
                         shape = CircleShape
                     )
                     .padding(8.dp)
@@ -182,7 +185,7 @@ fun TopPanelWithDrop(
             Icon(
                 modifier = Modifier
                     .background(
-                        color = ThemeHeronic.colors.arrowIconBackground,
+                        color = ThemeHeronic.colors.topBarIconBackground,
                         shape = CircleShape
                     )
                     .padding(8.dp)
@@ -195,4 +198,76 @@ fun TopPanelWithDrop(
 
         content.invoke(this)
     }
+}
+
+@Composable
+fun CommonTopBar(
+    textTitle: String,
+    modifier: Modifier = Modifier,
+    textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
+    textAlign: TextAlign = TextAlign.Start,
+    @DrawableRes leftIconId: Int? = null,
+    @DrawableRes rightIconId: Int? = null,
+    onLeftClick: () -> Unit = {},
+    onRightClick: () -> Unit = {},
+    leftIconBackground: Color = ThemeHeronic.colors.topBarIconBackground,
+    rightIconBackground: Color = ThemeHeronic.colors.topBarIconBackground,
+    contentColor: Color = ThemeHeronic.colors.onPrimary,
+    containerColor: Color = ThemeHeronic.colors.primary,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(dimensionResource(R.dimen.top_panel_height))
+            .background(containerColor)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        leftIconId?.let {
+            Icon(
+                modifier = Modifier
+                    .clip(shape = CircleShape)
+                    .background(color = leftIconBackground)
+                    .clickableRipple(onClick = onLeftClick)
+                    .padding(8.dp),
+                painter = painterResource(it),
+                contentDescription = "Left icon click",
+                tint = ThemeHeronic.colors.onPrimary
+            )
+        }
+
+        Text(
+            modifier = Modifier.weight(1f),
+            textAlign = textAlign,
+            color = contentColor,
+            style = textStyle,
+            text = textTitle
+        )
+
+        rightIconId?.let {
+            Icon(
+                modifier = Modifier
+                    .clip(shape = CircleShape)
+                    .background(color = rightIconBackground)
+                    .clickableRipple(onClick = onRightClick)
+                    .padding(8.dp),
+                painter = painterResource(it),
+                contentDescription = "Right icon click",
+                tint = ThemeHeronic.colors.onPrimary
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun CommonTopBarPreview() {
+    CommonTopBar(
+        textTitle = "Title text",
+        leftIconId = R.drawable.ic_cross,
+        rightIconId = R.drawable.ic_share,
+        onLeftClick = {},
+        onRightClick = {}
+    )
 }

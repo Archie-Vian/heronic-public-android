@@ -16,7 +16,7 @@ val Black = Color(0xFF000000)
 val White = Color(0xFFFFFFFF)
 val Grey = Color(0xFF707070)
 val GreyDarker = Color(0xFF6B717B)
-val lightGrey = Color(0xFFA4AFBB)
+val LightGrey = Color(0xFFA4AFBB)
 val GreyNotification = Color(0xFFACACAC)
 val Red100 = Color(0xFFFF4F50)
 val RedCaption = Color(0xFFC92626)
@@ -27,9 +27,9 @@ val CalendarDatePurple = Color(0xFFA57DE7)
 val SwitchBackColor = Color(0xFFDEE0E3)
 val TextFieldColor = Color(0xFFF6F6F6)
 val NotificationsBackground = Color(0xFFF8F8FB)
-val ArrowIconBackground = Color(0xFF000000).copy(alpha = 0.05f)
 val CalendarGrey = Color(0xFFF0F0F0)
 val ProfileTabsBackground = Color(0xFFF2F2F8)
+val TopBarIconBackground = Black.copy(0.05f)
 
 
 val LightPalette = ColorsScheme(
@@ -40,12 +40,12 @@ val LightPalette = ColorsScheme(
     secondary = PinkCTA,
     secondaryVariant = PinkCTATwenty,
     attentionContent = Red100,
-    lightGrey = lightGrey,
+    lightGrey = LightGrey,
     greyNotification = GreyNotification,
     captionRed = RedCaption,
     textFieldColor = TextFieldColor,
     notificationsBackground = NotificationsBackground,
-    arrowIconBackground = ArrowIconBackground,
     calendarGrey = CalendarGrey,
-    profileTabsBackground = ProfileTabsBackground
+    profileTabsBackground = ProfileTabsBackground,
+    topBarIconBackground = TopBarIconBackground
 )

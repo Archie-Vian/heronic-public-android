@@ -47,7 +47,7 @@ import ru.axas.heronic.screens.edit_profile_screen.EditProfileScreen
 import ru.axas.heronic.screens.filters_screen.FiltersScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
-import ru.axas.heronic.screens.new_meeting_screen.NewMeetingScreen
+import ru.axas.heronic.screens.meeting.new_.NewMeetingScreen
 import ru.axas.heronic.screens.profile_screen.ProfileScreen
 import ru.axas.heronic.screens.profile_screen.settings_screen.SettingsScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
@@ -188,7 +188,7 @@ fun CustomSnackBar(
 ) {
     Snackbar(
         containerColor = containerColor,
-        contentColor = contentColor
+        contentColor = contentColor,
     ) {
         Text(text = message)
     }
@@ -233,7 +233,7 @@ val LIST_BAR = listOf(
     ),
     //Профиль
     LevelDestinationBar(
-        route = ProfileScreen.rote,
+        route = ProfileScreen.route,
         iconIdOn = R.drawable.ic_profile,
         iconText = "profile"
     )

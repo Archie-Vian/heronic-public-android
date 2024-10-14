@@ -1,4 +1,4 @@
-package ru.axas.heronic.screens.new_meeting_screen
+package ru.axas.heronic.screens.meeting.new_
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -9,16 +9,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.compose_items.utils.getMarkerAddressDetails
 import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.data.local.DataStorePrefs
-import ru.axas.heronic.domain.use_case.UseCaseEntry
 import javax.inject.Inject
-
 
 @HiltViewModel
 class NewMeetingViewModel@Inject constructor(
 
 ): BaseViewModel(){
-
     //Заголовок мероприятия
     private var _meetingTitle = MutableStateFlow<String?>(null)
     val meetingTitle = _meetingTitle.asStateFlow()

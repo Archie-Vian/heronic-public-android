@@ -7,6 +7,7 @@ import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -23,12 +24,29 @@ import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 fun Modifier.clickableRipple(onClick: () -> Unit) = composed {
-    clickable(
+    this.clickable(
         onClick = onClick,
         interactionSource = remember { MutableInteractionSource() },
         indication = rememberRipple(),
     )
 }
+
+fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier = composed {
+    this.clickable(
+        interactionSource = remember { MutableInteractionSource() },
+        indication = null,
+        onClick = onClick
+    )
+}
+
+fun Modifier.ignoreHorizontalParentPadding(horizontal: Dp): Modifier =
+    this.layout { measurable, constraints ->
+        val overridenWidth = constraints.maxWidth + 2 * horizontal.roundToPx()
+        val placeable = measurable.measure(constraints.copy(maxWidth = overridenWidth))
+        layout(placeable.width, placeable.height) {
+            placeable.place(0, 0)
+        }
+    }
 
 internal const val DefaultWidthCharCount = 5
 internal val EmptyTextReplacement = "H".repeat(DefaultWidthCharCount)
@@ -59,7 +77,7 @@ fun Modifier.minLinesHeight(
         ).height
     }
     val heightInDp: Dp = with(density) { heightOfTextLines.toDp() }
-    Modifier.defaultMinSize(minHeight = heightInDp)
+    this.defaultMinSize(minHeight = heightInDp)
 }
 
 fun computeSizeForDefaultText(

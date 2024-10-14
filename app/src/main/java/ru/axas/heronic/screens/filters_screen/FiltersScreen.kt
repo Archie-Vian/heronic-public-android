@@ -372,7 +372,7 @@ private fun FiltersScreenContent(
                                     Icon(
                                         modifier = Modifier
                                             .background(
-                                                color = ThemeHeronic.colors.arrowIconBackground,
+                                                color = ThemeHeronic.colors.topBarIconBackground,
                                                 shape = CircleShape
                                             )
                                             .clip(CircleShape)

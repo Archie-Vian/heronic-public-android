@@ -151,4 +151,9 @@
     <string name="text_delete_activity">Удалить</string>
     <string name="settings_privacy_policy">Политика конфиденциальности</string>
     <string name="settings_terms_of_use">Условия использования</string>
+    <string name="decline_meeting_text">Я не приду!</string>
+    <string name="accept_meeting_text">Я на месте</string>
+    <string name="hide">Свернуть</string>
+    <string name="show">Показать</string>
+    <string name="meetings_tags_title">Ценности</string>
 </resources>

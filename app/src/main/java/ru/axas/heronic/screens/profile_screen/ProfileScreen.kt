@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,6 +33,7 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -47,6 +49,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -88,54 +91,52 @@ class ProfileScreen(
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
         private const val userIdName = "userId"
-        val rote = keyName.setNameNavArguments()
-        fun rote(host: NavHostController?, userId: String) {
-            host ?: return
-            val roteArg = "$keyName?${sendArgs(userIdName, userId)}"
-            host.navigate(roteArg)
+        val route = keyName.setNameNavArguments()
+        fun route(host: NavHostController?, userId: String) {
+            val routeArg = "$keyName?${sendArgs(userIdName, userId)}"
+            host?.navigate(routeArg)
         }
     }
 
-    fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<ProfileScreenViewModel>(navController, entry)
-        val user by model.user.collectAsState()
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
+        val viewModel = hiltViewModelApp<ProfileScreenViewModel>(navController, entry)
+        val user by viewModel.user.collectAsState()
 
         ProfileContent(
-            onClickBack = model::goBackStack,
-            onProfileEdit = model::goToEditProfile,
-            onSettings = model::goToSettings,
-            onNotification = model::goToNotification,
+            onClickBack = viewModel::goBackStack,
+            onProfileEdit = viewModel::goToEditProfile,
+            onSettings = viewModel::goToSettings,
+            onNotification = viewModel::goToNotification,
             status = user?.title ?: "",
-            saveNewStatus = model::newStatus,
+            saveNewStatus = viewModel::newStatus,
             nickname = user?.username ?: "",
-            profileFullName = "${user?.lastname} ${user?.firstname} ${user?.middlename}",
-            valueList = user?.senseTags
+            fullName = "${user?.lastname} ${user?.firstname} ${user?.middlename}",
+            values = user?.senseTags ?: emptyList(),
         )
 
         LaunchedEffect(key1 = user) {
-            model.getUser(entry.arguments?.getString(userIdName) ?: "")
+            viewModel.getUser(entry.arguments?.getString(userIdName) ?: "")
         }
     }
 }
 
 @Preview
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun ProfileContent(
     isMy: Boolean = true,
     onClickBack: () -> Unit = {},
     avatar: Any? = null,
     nickname: String = "TestNickname",
-    profileFullName: String = "ProfileFullName",
+    fullName: String = "ProfileFullName",
     status: String = "",
-    valueList: List<TagUserRenomme>? = null,
-    meetingList: List<Meeting> = tempMeetings,
+    values: List<TagUserRenomme> = listOf(),
+    meetings: List<Meeting> = tempMeetings,
     onProfileEdit: () -> Unit = {},
     onSettings: () -> Unit = {},
     onNotification: () -> Unit = {},
     saveNewStatus: (String) -> Unit = {}
 ) {
-    var isChosen by rememberState { ActivitiesType.CHOSEN }
+    var selectedActivityType by rememberState { ActivitiesType.CHOSEN }
 
     val avatarPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
@@ -148,386 +149,423 @@ private fun ProfileContent(
     var isExpandDropMenu by remember { mutableStateOf(false) }
 
     var showBottomSheet by remember { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState()
 
-    var newStatus by remember { mutableStateOf(TextFieldValue()) }
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = ThemeHeronic.colors.primary,
+        topBar = {
+            val iconId = if (isMy) R.drawable.ic_horiz else R.drawable.ic_plus
 
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ThemeHeronic.colors.primary)
-    ) {
-        TopPanelWithDrop(
-            onClickBack = onClickBack,
-            content = {
-                if (isMy) {
-                    DropMenuProfileMy(
-                        modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
-                        expanded = isExpandDropMenu,
-                        onDismiss = { isExpandDropMenu = false },
-                        onNotification = onNotification,
-                        onProfileEdit = onProfileEdit,
-                        onTracked = { /*TODO*/ },
-                        onStatusEdit = { showBottomSheet = true },
-                        onSettings = onSettings,
-                        onShare = { /*TODO*/ },
-                        content = {
-                            FilledTonalIconButton(
-                                modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
-                                colors = IconButtonDefaults.iconButtonColors(
-                                    containerColor = ThemeHeronic.colors.secondary,
-                                    contentColor = ThemeHeronic.colors.primary
-                                ),
-                                onClick = { isExpandDropMenu = !isExpandDropMenu }
-                            ) {
-                                Icon(
-                                    modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
-                                    painter = painterResource(R.drawable.ic_horiz),
-                                    contentDescription = ""
-                                )
-                            }
-                        }
-                    )
-                } else {
-                    DropMenuProfileNotMy(
-                        modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
-                        expanded = isExpandDropMenu,
-                        onDismiss = { isExpandDropMenu = false },
-                        onTrack = {/*TODO*/ },
-                        onAdd = {/*TODO*/ },
-                        content = {
-                            FilledTonalIconButton(
-                                modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
-                                colors = IconButtonDefaults.iconButtonColors(
-                                    containerColor = ThemeHeronic.colors.secondary,
-                                    contentColor = ThemeHeronic.colors.primary
-                                ),
-                                onClick = { isExpandDropMenu = !isExpandDropMenu }
-                            ) {
-                                Icon(
-                                    modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
-                                    painter = painterResource(R.drawable.ic_plus),
-                                    contentDescription = ""
-                                )
-                            }
-                        }
+            val drawIconButton = @Composable {
+                FilledTonalIconButton(
+                    modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
+                    colors = IconButtonDefaults.iconButtonColors(
+                        containerColor = ThemeHeronic.colors.secondary,
+                        contentColor = ThemeHeronic.colors.primary
+                    ),
+                    onClick = { isExpandDropMenu = !isExpandDropMenu }
+                ) {
+                    Icon(
+                        modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
+                        painter = painterResource(iconId),
+                        contentDescription = ""
                     )
                 }
             }
-        )
 
+            TopPanelWithDrop(
+                onClickBack = onClickBack,
+                content = {
+                    if (isMy) {
+                        DropMenuProfileMy(
+                            modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+                            expanded = isExpandDropMenu,
+                            onDismiss = { isExpandDropMenu = false },
+                            onNotification = onNotification,
+                            onProfileEdit = onProfileEdit,
+                            onTracked = { /*TODO*/ },
+                            onStatusEdit = { showBottomSheet = true },
+                            onSettings = onSettings,
+                            onShare = { /*TODO*/ },
+                            content = { drawIconButton() }
+                        )
+                    } else {
+                        DropMenuProfileNotMy(
+                            modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+                            expanded = isExpandDropMenu,
+                            onDismiss = { isExpandDropMenu = false },
+                            onTrack = {/*TODO*/ },
+                            onAdd = {/*TODO*/ },
+                            content = { drawIconButton() }
+                        )
+                    }
+                }
+            )
+        },
+        bottomBar = {
+            BottomSheet(
+                show = showBottomSheet,
+                onDismiss = { showBottomSheet = false },
+                saveNewStatus = saveNewStatus
+            )
+        }
+    ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
-                .fillMaxWidth()
                 .padding(
-                    top = dimensionResource(R.dimen.top_panel_height),
-                    bottom = dimensionResource(R.dimen.nav_bottom_bar_height)
+                    top = innerPadding.calculateTopPadding(),
+                    bottom = innerPadding.calculateBottomPadding()
                 )
+                .fillMaxWidth()
                 .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            //Аватар
-            item {
+            avatarSection(avatarPainter = avatarPainter)
+            infoSection(
+                nickname = nickname,
+                fullName = fullName,
+                status = status
+            )
+            valuesSection(
+                valueList = values,
+                valueListLimit = valueListLimit,
+                onButtonClick = { valueListLimit = it }
+            )
+            activitySection(
+                selectedActivityType = selectedActivityType,
+                isMy = isMy,
+                onTabSelect = { selectedActivityType = it },
+                meetings = meetings
+            )
+        }
+    }
+}
+
+private fun LazyListScope.avatarSection(avatarPainter: Painter) {
+    item {
+        Box(
+            modifier = Modifier
+                .size(dimensionResource(R.dimen.profile_avatar_size))
+                .clip(CircleShape)
+                .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .paint(
+                        painter = avatarPainter,
+                        sizeToIntrinsics = true,
+                        alignment = Alignment.Center,
+                        contentScale = ContentScale.Crop,
+                    )
+            )
+        }
+    }
+}
+
+private fun LazyListScope.infoSection(
+    nickname: String,
+    fullName: String,
+    status: String
+) {
+    item {
+        Column(
+            modifier = Modifier
+                .padding(vertical = dimensionResource(R.dimen.default_padding))
+                .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+
+            Text(
+                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
+                text = "@$nickname",
+                color = ThemeHeronic.colors.secondary,
+                style = ThemeHeronic.typography.titleLarge,
+                textAlign = TextAlign.Center
+            )
+
+            Text(
+                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.default_padding)),
+                text = fullName,
+                color = ThemeHeronic.colors.onPrimary.copy(alpha = .5f),
+                style = ThemeHeronic.typography.bodyLarge,
+                textAlign = TextAlign.Center
+            )
+
+            Text(
+                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
+                text = status,
+                color = ThemeHeronic.colors.onPrimary.copy(alpha = .5f),
+                style = ThemeHeronic.typography.titleSmall,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+private fun LazyListScope.valuesSection(
+    valueList: List<TagUserRenomme>,
+    valueListLimit: Int,
+    onButtonClick: (Int) -> Unit
+) {
+//    if (valueList.isNullOrEmpty()) return
+
+    item {
+        Text(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(R.string.text_filters_values),
+            style = ThemeHeronic.typography.titleMedium
+        )
+    }
+
+    item {
+        FlowRow(
+            modifier = Modifier
+                .padding(vertical = dimensionResource(R.dimen.default_padding))
+                .fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.small_def_padding) / 2)
+        ) {
+            valueList.take(valueListLimit).forEach {
                 Box(
                     modifier = Modifier
-                        .size(dimensionResource(R.dimen.profile_avatar_size))
-                        .clip(CircleShape)
-                        .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
+                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding) / 2)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(ThemeHeronic.colors.secondary)
                 ) {
-                    Box(
+                    Text(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .paint(
-                                painter = avatarPainter,
-                                sizeToIntrinsics = true,
-                                alignment = Alignment.Center,
-                                contentScale = ContentScale.Crop,
-                            )
-                    )
-                }
-            }
-
-            //Ник, полное имя и статус
-            item {
-                Column(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding))
-                        .fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-
-                    Text(
-                        modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = "@$nickname",
-                        color = ThemeHeronic.colors.secondary,
-                        style = ThemeHeronic.typography.titleLarge,
-                        textAlign = TextAlign.Center
-                    )
-
-                    Text(
-                        modifier = Modifier.padding(bottom = dimensionResource(R.dimen.default_padding)),
-                        text = profileFullName,
-                        color = ThemeHeronic.colors.onPrimary.copy(alpha = .5f),
-                        style = ThemeHeronic.typography.bodyLarge,
-                        textAlign = TextAlign.Center
-                    )
-
-                    Text(
-                        modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = status,
-                        color = ThemeHeronic.colors.onPrimary.copy(alpha = .5f),
-                        style = ThemeHeronic.typography.titleSmall,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-
-
-            //Ценности (вставить конкретные значения вместо рандомных, когда будет понятно откуда их брать)
-            if (!valueList.isNullOrEmpty()) {
-                item {
-                    Text(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = stringResource(R.string.text_filters_values),
-                        style = ThemeHeronic.typography.titleMedium
-                    )
-                }
-
-                item {
-                    FlowRow(
-                        modifier = Modifier
-                            .padding(vertical = dimensionResource(R.dimen.default_padding))
-                            .fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.small_def_padding) / 2)
-                    ) {
-                        valueList.take(valueListLimit).forEach {
-                            Box(
-                                modifier = Modifier
-                                    .padding(horizontal = dimensionResource(R.dimen.small_def_padding) / 2)
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(ThemeHeronic.colors.secondary)
-                            ) {
-                                Text(
-                                    modifier = Modifier
-                                        .padding(
-                                            horizontal = dimensionResource(R.dimen.small_def_padding),
-                                            vertical = dimensionResource(R.dimen.small_def_padding) / 2
-                                        ),
-                                    text = "${it.rating} ${it.name}",
-                                    color = ThemeHeronic.colors.primary
-                                )
-                            }
-                        }
-                    }
-                }
-
-
-                if (valueListLimit < valueList.size) {
-                    item {
-                        Text(
-                            modifier = Modifier
-                                .padding(bottom = dimensionResource(R.dimen.default_padding))
-                                .fillMaxWidth()
-                                .clickable(onClick = { valueListLimit = valueList.size }),
-                            text = stringResource(R.string.button_profile_see_all),
-                            color = ThemeHeronic.colors.secondary.copy(alpha = .5f),
-                            style = ThemeHeronic.typography.button
-                        )
-                    }
-                }
-            }
-
-            //Активность
-            item {
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_profile_activity),
-                    color = ThemeHeronic.colors.onPrimary,
-                    style = ThemeHeronic.typography.titleMedium
-                )
-            }
-
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            color = ThemeHeronic.colors.profileTabsBackground,
-                            shape = RoundedCornerShape(8.dp)
-                        ),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    @Composable
-                    fun RowTab(
-                        @StringRes textResId: Int,
-                        type: ActivitiesType,
-                    ) {
-                        val getBackgroundColor =
-                            @Composable { expected: ActivitiesType, actual: ActivitiesType ->
-                                if (expected == actual) ThemeHeronic.colors.primary else ThemeHeronic.colors.profileTabsBackground
-                            }
-                        val getContentColor =
-                            @Composable { expected: ActivitiesType, actual: ActivitiesType ->
-                                if (expected == actual) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant
-                            }
-
-                        ButtonApp(
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(4.dp),
-                            text = stringResource(textResId),
-                            onClick = { isChosen = type },
-                            backgroundColor = getBackgroundColor(isChosen, type),
-                            contentColor = getContentColor(isChosen, type),
-                            textStyle = ThemeHeronic.typography.bodyLarge,
-                            contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.small_def_padding))
-                        )
-                    }
-
-                    Spacer(Modifier.width(4.dp))
-
-                    RowTab(
-                        textResId = R.string.button_profile_activity_chosen,
-                        type = ActivitiesType.CHOSEN
-                    )
-
-                    RowTab(
-                        textResId = R.string.button_profile_activity_recent,
-                        type = ActivitiesType.RECENT
-                    )
-
-                    if (isMy) {
-                        RowTab(
-                            textResId = R.string.button_profile_activity_my,
-                            type = ActivitiesType.MY
-                        )
-                    }
-
-                    Spacer(Modifier.width(4.dp))
-                }
-            }
-
-            if (meetingList.isNotEmpty()) {
-                items(meetingList, key = { item -> item.id!! }) { meeting ->
-                    MeetingShortInfo(
-                        modifier = Modifier
-                            .padding(vertical = dimensionResource(R.dimen.small_def_padding))
-                            .shadow(
-                                elevation = 3.dp,
-                                shape = ThemeHeronic.shape.mediumAll
+                            .padding(
+                                horizontal = dimensionResource(R.dimen.small_def_padding),
+                                vertical = dimensionResource(R.dimen.small_def_padding) / 2
                             ),
-                        meeting = meeting
-                    )
-                }
-            } else {
-                item {
-                    Text(
-                        text = stringResource(R.string.text_profile_empty_activity),
-                        textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.onPrimaryVariant,
-                        style = ThemeHeronic.typography.bodyLarge
+                        text = "${it.rating} ${it.name}",
+                        color = ThemeHeronic.colors.primary
                     )
                 }
             }
         }
+    }
 
-        if (showBottomSheet) {
-            ModalBottomSheet(
-                modifier = Modifier.fillMaxHeight(0.5f),
-                onDismissRequest = { showBottomSheet = false },
-                sheetState = sheetState,
-                containerColor = ThemeHeronic.colors.primary
+    if (valueListLimit < valueList.size) {
+        item {
+            Text(
+                modifier = Modifier
+                    .padding(bottom = dimensionResource(R.dimen.default_padding))
+                    .fillMaxWidth()
+                    .clickable(onClick = { onButtonClick(valueList.size) }),
+                text = stringResource(R.string.button_profile_see_all),
+                color = ThemeHeronic.colors.secondary.copy(alpha = .5f),
+                style = ThemeHeronic.typography.button
+            )
+        }
+    }
+}
+
+private fun LazyListScope.activitySection(
+    selectedActivityType: ActivitiesType,
+    isMy: Boolean,
+    onTabSelect: (ActivitiesType) -> Unit,
+    meetings: List<Meeting>
+) {
+    item {
+        Text(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = dimensionResource(R.dimen.default_padding)),
+            text = stringResource(R.string.text_profile_activity),
+            color = ThemeHeronic.colors.onPrimary,
+            style = ThemeHeronic.typography.titleMedium
+        )
+    }
+
+    item {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    color = ThemeHeronic.colors.profileTabsBackground,
+                    shape = RoundedCornerShape(8.dp)
+                ),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            @Composable
+            fun RowTab(
+                @StringRes textResId: Int,
+                type: ActivitiesType,
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = dimensionResource(R.dimen.default_padding))
-                        .background(ThemeHeronic.colors.primary),
-                    verticalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = stringResource(R.string.text_profile_status_edit_tittle),
-                                style = ThemeHeronic.typography.titleLarge,
-                                textAlign = TextAlign.Center
-                            )
-
-                            Icon(
-                                modifier = Modifier
-                                    .clickable {
-                                        showBottomSheet = false
-                                        newStatus = TextFieldValue()
-                                    },
-                                painter = painterResource(R.drawable.ic_cross),
-                                contentDescription = "",
-                                tint = ThemeHeronic.colors.onPrimary
-                            )
-                        }
-
-                        OutlinedTextFieldApp(
-                            modifier = Modifier.fillMaxWidth(),
-                            value = newStatus,
-                            isEnabledBorder = false,
-                            onValueChange = { newStatus = it },
-                            alignmentText = Alignment.Top,
-                            alignmentTrailingIcon = Alignment.TopEnd,
-                            minLinesForeHeight = 1,
-                            maxLines = 3,
-                            containerColor = ThemeHeronic.colors.primary,
-                            isPlaceholderCollapse = false,
-                            placeholder = {
-                                Text(
-                                    text = stringResource(R.string.holder_inter_text),
-                                    color = ThemeHeronic.colors.onPrimaryVariant
-                                )
-                            },
-                            trailingIcon = {
-                                if (newStatus.text.isNotBlank()) Box(
-                                    modifier = Modifier
-                                        .clip(CircleShape)
-                                        .size(dimensionResource(R.dimen.icon_standard_size))
-                                        .paint(
-                                            painter = rememberVectorPainter(Icons.Filled.Clear),
-                                            colorFilter = ColorFilter.tint(ThemeHeronic.colors.onPrimaryVariant)
-                                        )
-                                        .clickable(
-                                            interactionSource = remember { MutableInteractionSource() },
-                                            indication = rememberRipple(),
-                                            onClick = { newStatus = TextFieldValue() }
-                                        )
-                                )
-                            },
-                            keyboardOptions = KeyboardOptions(
-                                keyboardType = KeyboardType.Text
-                            ),
-                            keyboardActions = KeyboardActions.Default
-                        )
+                val getBackgroundColor =
+                    @Composable { expected: ActivitiesType, actual: ActivitiesType ->
+                        if (expected == actual) ThemeHeronic.colors.primary else ThemeHeronic.colors.profileTabsBackground
+                    }
+                val getContentColor =
+                    @Composable { expected: ActivitiesType, actual: ActivitiesType ->
+                        if (expected == actual) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant
                     }
 
-                    ButtonApp(
-                        text = stringResource(R.string.button_ready),
-                        onClick = {
-                            saveNewStatus(newStatus.text)
-                            showBottomSheet = false
-                        },
-                        contentColor = ThemeHeronic.colors.primary,
-                        backgroundColor = ThemeHeronic.colors.secondary,
+                ButtonApp(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(4.dp),
+                    text = stringResource(textResId),
+                    onClick = { onTabSelect(type) },
+                    backgroundColor = getBackgroundColor(selectedActivityType, type),
+                    contentColor = getContentColor(selectedActivityType, type),
+                    textStyle = ThemeHeronic.typography.bodyLarge,
+                    contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.small_def_padding))
+                )
+            }
+
+            Spacer(Modifier.width(4.dp))
+
+            RowTab(
+                textResId = R.string.button_profile_activity_chosen,
+                type = ActivitiesType.CHOSEN
+            )
+
+            RowTab(
+                textResId = R.string.button_profile_activity_recent,
+                type = ActivitiesType.RECENT
+            )
+
+            if (isMy) {
+                RowTab(
+                    textResId = R.string.button_profile_activity_my,
+                    type = ActivitiesType.MY
+                )
+            }
+
+            Spacer(Modifier.width(4.dp))
+        }
+    }
+
+    if (meetings.isNotEmpty()) {
+        items(meetings, key = { item -> item.id!! }) { meeting ->
+            MeetingShortInfo(
+                modifier = Modifier
+                    .padding(vertical = dimensionResource(R.dimen.small_def_padding))
+                    .shadow(
+                        elevation = 3.dp,
+                        shape = ThemeHeronic.shape.mediumAll
+                    ),
+                meeting = meeting
+            )
+        }
+    } else {
+        item {
+            Text(
+                text = stringResource(R.string.text_profile_empty_activity),
+                textAlign = TextAlign.Center,
+                color = ThemeHeronic.colors.onPrimaryVariant,
+                style = ThemeHeronic.typography.bodyLarge
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BottomSheet(
+    show: Boolean,
+    onDismiss: () -> Unit,
+    saveNewStatus: (String) -> Unit
+) {
+    if (!show) return
+
+    val sheetState = rememberModalBottomSheetState()
+    var newStatus by remember { mutableStateOf(TextFieldValue()) }
+
+    ModalBottomSheet(
+        modifier = Modifier.fillMaxHeight(0.5f),
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = ThemeHeronic.colors.primary
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = dimensionResource(R.dimen.default_padding))
+                .background(ThemeHeronic.colors.primary),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = stringResource(R.string.text_profile_status_edit_tittle),
+                        style = ThemeHeronic.typography.titleLarge,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Icon(
                         modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .fillMaxWidth()
+                            .clickable {
+                                onDismiss()
+                                newStatus = TextFieldValue()
+                            },
+                        painter = painterResource(R.drawable.ic_cross),
+                        contentDescription = "",
+                        tint = ThemeHeronic.colors.onPrimary
                     )
                 }
+
+                OutlinedTextFieldApp(
+                    modifier = Modifier.fillMaxWidth(),
+                    value = newStatus,
+                    isEnabledBorder = false,
+                    onValueChange = { newStatus = it },
+                    alignmentText = Alignment.Top,
+                    alignmentTrailingIcon = Alignment.TopEnd,
+                    minLinesForeHeight = 1,
+                    maxLines = 3,
+                    containerColor = ThemeHeronic.colors.primary,
+                    isPlaceholderCollapse = false,
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.holder_inter_text),
+                            color = ThemeHeronic.colors.onPrimaryVariant
+                        )
+                    },
+                    trailingIcon = {
+                        if (newStatus.text.isNotBlank()) Box(
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .size(dimensionResource(R.dimen.icon_standard_size))
+                                .paint(
+                                    painter = rememberVectorPainter(Icons.Filled.Clear),
+                                    colorFilter = ColorFilter.tint(ThemeHeronic.colors.onPrimaryVariant)
+                                )
+                                .clickable(
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = rememberRipple(),
+                                    onClick = { newStatus = TextFieldValue() }
+                                )
+                        )
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Text
+                    ),
+                    keyboardActions = KeyboardActions.Default
+                )
             }
+
+            ButtonApp(
+                text = stringResource(R.string.button_ready),
+                onClick = {
+                    saveNewStatus(newStatus.text)
+                    onDismiss()
+                },
+                contentColor = ThemeHeronic.colors.primary,
+                backgroundColor = ThemeHeronic.colors.secondary,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .fillMaxWidth()
+            )
         }
     }
 }

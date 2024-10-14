@@ -1,4 +1,4 @@
-package ru.axas.heronic.screens.new_meeting_screen
+package ru.axas.heronic.screens.meeting.new_
 
 import android.Manifest
 import android.content.res.Resources
@@ -585,7 +585,7 @@ private fun MeetingDetailsScreen(
                                     Icon(
                                         modifier = Modifier
                                             .background(
-                                                color = ThemeHeronic.colors.arrowIconBackground,
+                                                color = ThemeHeronic.colors.topBarIconBackground,
                                                 shape = CircleShape
                                             )
                                             .clip(CircleShape)

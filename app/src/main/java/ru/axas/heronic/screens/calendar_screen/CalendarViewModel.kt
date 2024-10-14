@@ -10,7 +10,7 @@ import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.domain.use_case.UseCaseMeeting
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.screens.main_home.maps.tempMeetings
-import ru.axas.heronic.screens.new_meeting_screen.NewMeetingScreen
+import ru.axas.heronic.screens.meeting.new_.NewMeetingScreen
 import javax.inject.Inject
 
 sealed class CalendarScreenState {

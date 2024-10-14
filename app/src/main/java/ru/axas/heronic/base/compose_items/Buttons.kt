@@ -29,7 +29,7 @@ import ru.axas.heronic.base.extensions.minLinesHeight
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
-fun ButtonApp (
+fun ButtonApp(
     text: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
@@ -41,22 +41,22 @@ fun ButtonApp (
     contentDisableColor: Color = ThemeHeronic.colors.onPrimary,
     textStyle: TextStyle = ThemeHeronic.typography.button,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding
-){
+) {
     val contentColorFinal = if (enabled) contentColor else contentDisableColor
 
     Button(
-        modifier = modifier
-            .clip(shape),
+        modifier = modifier.clip(shape),
         enabled = enabled,
         shape = shape,
         colors = ButtonDefaults.buttonColors(
             contentColor = contentColor,
             disabledContentColor = contentDisableColor,
             containerColor = backgroundColor,
-            disabledContainerColor = backgroundDisableColor),
+            disabledContainerColor = backgroundDisableColor
+        ),
         onClick = onClick,
         contentPadding = contentPadding
-    ){
+    ) {
         Text(
             text = text,
             maxLines = 1,
@@ -68,7 +68,7 @@ fun ButtonApp (
 }
 
 @Composable
-fun ButtonCounter (
+fun ButtonCounter(
     textPrimary: String,
     textSecondary: String,
     modifier: Modifier = Modifier,
@@ -79,7 +79,7 @@ fun ButtonCounter (
     contentPrimaryColor: Color = ThemeHeronic.colors.primary,
     contentSecondaryColor: Color = ThemeHeronic.colors.onPrimaryVariant,
     textStyle: TextStyle = ThemeHeronic.typography.button
-){
+) {
 
     Button(
         modifier = modifier
@@ -90,10 +90,11 @@ fun ButtonCounter (
             contentColor = contentPrimaryColor,
             disabledContentColor = contentPrimaryColor,
             containerColor = backgroundColor,
-            disabledContainerColor = backgroundColor),
+            disabledContainerColor = backgroundColor
+        ),
         onClick = onClick,
         contentPadding = PaddingValues(dimensionResource(R.dimen.default_padding) / 4)
-    ){
+    ) {
         Text(
             text = textPrimary,
             maxLines = 1,
@@ -154,7 +155,8 @@ fun ButtonRowOutLine(
 
         if (contentStart != null) Box(
             modifier = Modifier
-                .padding(start = dimensionResource(R.dimen.small_def_padding) /2 )) {
+                .padding(start = dimensionResource(R.dimen.small_def_padding) / 2)
+        ) {
             contentStart()
         }
 
@@ -166,11 +168,13 @@ fun ButtonRowOutLine(
             textAlign = textAlign,
             style = styleContent,
             color = contentColor,
-            text = text)
+            text = text
+        )
 
         if (contentEnd != null) Box(
             modifier = Modifier
-                .padding(end = dimensionResource(R.dimen.small_def_padding) /2)) {
+                .padding(end = dimensionResource(R.dimen.small_def_padding) / 2)
+        ) {
             contentEnd()
         }
     }
