@@ -42,7 +42,6 @@ fun AlertDatePicker(
     onCancel: () -> Unit,
     onSelect: (dateMillis: Long) -> Unit
 ) {
-
     val year by remember { mutableStateOf(dateMillis.getYear()) }
     val month by remember { mutableStateOf(dateMillis.getMonth() - 1) }
     val day by remember { mutableStateOf(dateMillis.getDay()) }
@@ -130,14 +129,12 @@ fun ItemForeInterData(
     }
 }
 
-
 @Composable
 fun AlertTimePicker(
     dateMillis: Long,
     onCancel: () -> Unit,
     onSelect: (dateMillis: Long) -> Unit
 ) {
-
     var calendar = remember { Calendar.getInstance() }
     calendar.timeInMillis = dateMillis
 
@@ -147,7 +144,6 @@ fun AlertTimePicker(
 
     val hour by remember { mutableIntStateOf(calendar.get(Calendar.HOUR_OF_DAY)) }
     val minute by remember { mutableIntStateOf(calendar.get(Calendar.MINUTE)) }
-
 
     timePicker = TimePickerDialog(
         context, { _, hourOfDay, minute ->
@@ -233,5 +229,3 @@ fun ItemForeInterTime(
         )
     }
 }
-
-

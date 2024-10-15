@@ -113,7 +113,7 @@ fun MapScreen(
             meetingsList.forEach { meeting ->
                 if (meeting.latitude != null && meeting.longitude != null) {
                     val markerState = rememberMarkerState(
-                        null,
+                        key = null,
                         position = LatLng(meeting.latitude, meeting.longitude)
                     )
                     MarkerInfoWindow(
@@ -125,8 +125,7 @@ fun MapScreen(
                         infoWindowAnchor = Offset(0.5f, 1.5f),
                         content = {
                             Column(
-                                modifier = Modifier
-                                    .background(Color.Transparent),
+                                modifier = Modifier.background(Color.Transparent),
                                 verticalArrangement = Arrangement.Center,
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {

@@ -170,7 +170,7 @@ fun RowScope.NavBottomBarItem(
             animationSpec = tween(ItemAnimationDurationMillis), label = ""
         )
 
-//        if (route == MainChatScreen.rote
+//        if (route == MainChatScreen.route
 //            && globalData.unreadMessages != null
 //            && globalData.unreadMessages != 0)
 //            Box(
@@ -325,9 +325,7 @@ private fun MeasureScope.placeLabelAndIcon(
     val labelX = (containerWidth - labelPlaceable.width) / 2
     val iconX = (containerWidth - iconPlaceable.width) / 2
 
-
     return layout(containerWidth, height) {
-
         if (animationProgress != 0f) {
             labelPlaceable.placeRelative(labelX, labelY + offset)
         }

@@ -13,7 +13,7 @@ class MainHomeScreenViewModel @Inject constructor(
 
 
     fun goToFilters(){
-        FiltersScreen.rote(navController)
+        FiltersScreen.route(navController)
     }
 
     fun goToNotification(){

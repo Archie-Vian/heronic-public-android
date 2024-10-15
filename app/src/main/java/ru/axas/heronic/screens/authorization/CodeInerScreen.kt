@@ -105,16 +105,14 @@ fun CodeInterScreen(
                 )
 
                 Text(
-                    modifier = Modifier
-                        .padding(dimensionResource(R.dimen.default_padding)),
+                    modifier = Modifier.padding(dimensionResource(R.dimen.default_padding)),
                     text = stringResource(R.string.text_send_code_to, phoneNumber),
                     style = ThemeHeronic.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
 
                 FieldsForCode(
-                    modifier = Modifier
-                        .padding(dimensionResource(R.dimen.default_padding)),
+                    modifier = Modifier.padding(dimensionResource(R.dimen.default_padding)),
                     codeInter = codeInter,
                     inputCodeInter = { codeInter = it },
                     onClickSend = { if (enableButton) sendCodeUnit.invoke() },
@@ -122,8 +120,7 @@ fun CodeInterScreen(
                 )
 
                 Row(
-                    modifier = Modifier
-                        .padding(dimensionResource(R.dimen.default_padding)),
+                    modifier = Modifier.padding(dimensionResource(R.dimen.default_padding)),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     ButtonCounter(
@@ -160,12 +157,12 @@ fun CodeInterScreen(
         }
 
         TopPanelBack(
-            modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
             text = stringResource(R.string.text_title_code),
             onClick = onClickBack
         )
     }
+    
     LaunchedEffect(Unit) { onClickButton("", StatusCode.NO_READY) }
 }
 
@@ -181,8 +178,7 @@ fun FieldsForCode(
     val focusRequester = remember { FocusRequester() }
 
     Row(
-        modifier = modifier
-            .fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {

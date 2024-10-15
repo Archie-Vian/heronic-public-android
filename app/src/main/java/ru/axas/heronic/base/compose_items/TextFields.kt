@@ -200,8 +200,7 @@ fun PasswordInputTextField(
         } else passwordVisualTransformation,
         trailingIcon = {
             Icon(
-                modifier = Modifier
-                    .clickable { showPassword = !showPassword },
+                modifier = Modifier.clickable { showPassword = !showPassword },
                 painter = if (showPassword) {
                     painterResource(R.drawable.ic_visibility_on)
                 } else {

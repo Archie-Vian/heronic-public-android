@@ -38,6 +38,36 @@ import androidx.compose.ui.window.SecureFlagPolicy
 import ru.axas.heronic.R
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
+//@Composable
+//private fun DropMenuItemLocal(
+//    onAction: () -> Unit,
+//    onDismiss: () -> Unit
+//) {
+//    DropdownMenuItem(
+//        text = {
+//            Row(
+//                modifier = Modifier.fillMaxWidth(),
+//                verticalAlignment = Alignment.CenterVertically,
+//            ) {
+//                Icon(
+//                    painter = painterResource(R.drawable.ic_bell),
+//                    contentDescription = "",
+//                    tint = ThemeHeronic.colors.secondary
+//                )
+//                Text(
+//                    modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
+//                    text = stringResource(R.string.text_profile_track_activity)
+//                )
+//            }
+//        },
+//        onClick = {
+//            onAction.invoke()
+//            onDismiss.invoke()
+//        },
+//        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+//    )
+//}
+
 @Composable
 fun <T> TextDropMenu(
     items: List<T>,
@@ -94,7 +124,6 @@ fun <T> TextDropMenu(
     }
 }
 
-
 @Composable
 fun DropMenuProfileNotMy(
     modifier: Modifier = Modifier,
@@ -104,10 +133,7 @@ fun DropMenuProfileNotMy(
     onAdd: () -> Unit,
     content: @Composable() (BoxScope.() -> Unit),
 ) {
-    Box(
-        modifier = Modifier
-            .then(modifier)
-    ) {
+    Box(modifier = Modifier.then(modifier)) {
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
@@ -116,12 +142,12 @@ fun DropMenuProfileNotMy(
             expanded = expanded,
             onDismissRequest = onDismiss,
             properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
-            offset = DpOffset(x = -16.dp, y = 0.dp)
+            offset = DpOffset(x = (-16).dp, y = 0.dp)
         ) {
             DropdownMenuItem(
                 text = {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -144,7 +170,7 @@ fun DropMenuProfileNotMy(
             DropdownMenuItem(
                 text = {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -168,7 +194,6 @@ fun DropMenuProfileNotMy(
     }
 }
 
-
 @Composable
 fun DropMenuProfileMy(
     modifier: Modifier = Modifier,
@@ -182,10 +207,7 @@ fun DropMenuProfileMy(
     onShare: () -> Unit,
     content: @Composable() (BoxScope.() -> Unit),
 ) {
-    Box(
-        modifier = Modifier
-            .then(modifier)
-    ) {
+    Box(modifier = Modifier.then(modifier)) {
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
@@ -194,12 +216,12 @@ fun DropMenuProfileMy(
             expanded = expanded,
             onDismissRequest = onDismiss,
             properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
-            offset = DpOffset(x = -16.dp, y = 0.dp)
+            offset = DpOffset(x = (-16).dp, y = 0.dp)
         ) {
             DropdownMenuItem(
                 text = {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -222,7 +244,7 @@ fun DropMenuProfileMy(
             DropdownMenuItem(
                 text = {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -245,7 +267,7 @@ fun DropMenuProfileMy(
             DropdownMenuItem(
                 text = {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -268,7 +290,7 @@ fun DropMenuProfileMy(
             DropdownMenuItem(
                 text = {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -291,7 +313,7 @@ fun DropMenuProfileMy(
             DropdownMenuItem(
                 text = {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -314,7 +336,7 @@ fun DropMenuProfileMy(
             DropdownMenuItem(
                 text = {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -355,12 +377,12 @@ fun DropMenuDeleteActivity(
             expanded = expanded,
             onDismissRequest = onDismiss,
             properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
-            offset = DpOffset(x = -16.dp, y = 0.dp)
+            offset = DpOffset(x = (-16).dp, y = 0.dp)
         ) {
             DropdownMenuItem(
                 text = {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(

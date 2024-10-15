@@ -127,8 +127,7 @@ fun InterPhoneScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
+                    modifier = Modifier.padding(vertical = dimensionResource(R.dimen.default_padding)),
                     text = if (isSignUp) stringResource(R.string.text_signUp_title) else stringResource(
                         R.string.text_signIn_title
                     ),
@@ -138,8 +137,7 @@ fun InterPhoneScreen(
 
                 if (isSignUp) {
                     PhoneTextField(
-                        modifier = Modifier
-                            .padding(top = dimensionResource(R.dimen.small_def_padding)),
+                        modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
                         phoneNumber = phoneValue,
                         phoneNumberChange = {
                             if (it.text.onlyDigit().length < 12) phoneValue =
@@ -171,10 +169,7 @@ fun InterPhoneScreen(
                         )
                     }
                 } else {
-                    Column(
-                        modifier = Modifier
-                            .padding(top = dimensionResource(R.dimen.small_def_padding))
-                    ) {
+                    Column(modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding))) {
                         InputTextField(
                             value = loginValue,
                             onValueChange = { loginValue = it },
@@ -182,8 +177,7 @@ fun InterPhoneScreen(
                             keyboardType = KeyboardType.Text
                         )
                         PasswordInputTextField(
-                            modifier = Modifier
-                                .padding(top = dimensionResource(R.dimen.small_def_padding)),
+                            modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
                             value = passwordValue,
                             onValueChange = { passwordValue = it },
                             placeholder = stringResource(R.string.placeholder_password),
@@ -201,10 +195,7 @@ fun InterPhoneScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
-                Row(
-                    modifier = Modifier
-                        .padding(dimensionResource(R.dimen.default_padding))
-                ) {
+                Row(modifier = Modifier.padding(dimensionResource(R.dimen.default_padding))) {
                     Text(
                         text = if (isSignUp) stringResource(R.string.text_signUp_check) else stringResource(
                             R.string.text_signIn_check

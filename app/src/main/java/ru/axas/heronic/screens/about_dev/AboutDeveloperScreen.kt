@@ -49,19 +49,17 @@ class AboutDeveloperScreen(
 ) {
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
-        val rote = keyName.setNameNavArguments()
-        fun rote(host: NavHostController?) {
-            host ?: return
-            host.navigate(rote)
-        }
+        val route = keyName.setNameNavArguments()
+        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
     }
 
-    fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<AboutDeveloperViewModel>(navController, entry)
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
+        val viewModel = hiltViewModelApp<AboutDeveloperViewModel>(navController, entry)
         val context = LocalContext.current
         val uriHandler = rememberOpenIntentUrl()
+
         AboutDeveloperContent(
-            clickBack = model::goBackStack,
+            clickBack = viewModel::goBackStack,
             clickOnContactDeveloper = {
                 if (!uriHandler.invoke(
                         context.getString(R.string.intent_link_tg),

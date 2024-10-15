@@ -69,7 +69,7 @@ class RegistrationScreen(
     }
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->
-        val model = hiltViewModelApp<RegistrationViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<RegistrationViewModel>(navController, entry)
 
 //        val avatar by model.avatar.collectAsState()
 
@@ -82,11 +82,10 @@ class RegistrationScreen(
 //            uploadGesture = {/*Сделать когда будет понятно откуда брать ссылку*/},
 //            deleteGesture = model::clearGesture,
 //            goToVerification = model::goToVerification,
-            onBackClick = model::goBackStack,
+            onBackClick = viewModel::goBackStack,
 //            goToPrev = model::goBackPrev,
-            onSendData = model::finishRegistration
+            onSendData = viewModel::finishRegistration
         )
-
     }
 }
 

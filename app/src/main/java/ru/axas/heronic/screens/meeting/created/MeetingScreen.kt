@@ -111,14 +111,13 @@ private fun MeetingContent(
 
     var isTagsHide by remember { mutableStateOf(true) }
     val maxTagsLines = 1
-    var currentTagsLines by remember { mutableIntStateOf(0) }
+    val currentTagsLines by remember { mutableIntStateOf(0) }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = ThemeHeronic.colors.primary,
         topBar = {
             CommonTopBar(
-                textTitle = "",
                 leftIconId = R.drawable.ic_cross,
                 rightIconId = R.drawable.ic_share,
                 onLeftClick = onCloseClick,

@@ -1,21 +1,7 @@
 package ru.axas.heronic.screens.profile_screen
 
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.VisibilityThreshold
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.animateIntAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -65,8 +51,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -74,8 +58,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -84,11 +66,13 @@ import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.DropMenuProfileMy
 import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelWithDrop
 import ru.axas.heronic.base.extensions.clickableNoRipple
+import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
@@ -207,10 +191,9 @@ private fun ProfileContent(
                 }
             }
 
-            TopPanelWithDrop(
-                onClickBack = onBackClick,
-                content = {
-                    if (isMy) {
+            if (isMy) {
+                CommonTopBar(
+                    rightContent = {
                         DropMenuProfileMy(
                             modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
                             expanded = isExpandDropMenu,
@@ -223,7 +206,23 @@ private fun ProfileContent(
                             onShare = { /*TODO*/ },
                             content = { drawIconButton() }
                         )
-                    } else {
+                    }
+                )
+            } else {
+                CommonTopBar(
+                    leftContent = {
+                        Icon(
+                            modifier = Modifier
+                                .clip(shape = CircleShape)
+                                .background(color = ThemeHeronic.colors.secondary)
+                                .clickableRipple(onClick = onBackClick)
+                                .padding(8.dp),
+                            painter = painterResource(iconId),
+                            contentDescription = "Left icon click",
+                            tint = ThemeHeronic.colors.onPrimary
+                        )
+                    },
+                    rightContent = {
                         DropMenuProfileNotMy(
                             modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
                             expanded = isExpandDropMenu,
@@ -233,8 +232,36 @@ private fun ProfileContent(
                             content = { drawIconButton() }
                         )
                     }
-                }
-            )
+                )
+            }
+//            TopPanelWithDrop(
+//                onBackClick = onBackClick,
+//                content = {
+//                    if (isMy) {
+//                        DropMenuProfileMy(
+//                            modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+//                            expanded = isExpandDropMenu,
+//                            onDismiss = { isExpandDropMenu = false },
+//                            onNotification = onNotification,
+//                            onProfileEdit = onProfileEdit,
+//                            onTracked = { /*TODO*/ },
+//                            onStatusEdit = { showBottomSheet = true },
+//                            onSettings = onSettings,
+//                            onShare = { /*TODO*/ },
+//                            content = { drawIconButton() }
+//                        )
+//                    } else {
+//                        DropMenuProfileNotMy(
+//                            modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+//                            expanded = isExpandDropMenu,
+//                            onDismiss = { isExpandDropMenu = false },
+//                            onTrack = {/*TODO*/ },
+//                            onAdd = {/*TODO*/ },
+//                            content = { drawIconButton() }
+//                        )
+//                    }
+//                }
+//            )
         },
         bottomBar = {
             BottomSheet(
@@ -552,7 +579,7 @@ private fun BottomSheet(
     var newStatus by remember { mutableStateOf(TextFieldValue()) }
 
     ModalBottomSheet(
-        modifier = Modifier.fillMaxHeight(0.5f),
+//        modifier = Modifier.fillMaxHeight(0.5f),
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         containerColor = ThemeHeronic.colors.primary

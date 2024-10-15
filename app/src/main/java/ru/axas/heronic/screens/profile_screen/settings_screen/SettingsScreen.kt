@@ -61,17 +61,18 @@ class SettingsScreen(
     }
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->
-        val model = hiltViewModelApp<SettingsViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<SettingsViewModel>(navController, entry)
+
         SettingsContent(
-            onClickBack = model::goBackStack,
-            onClickEditProfile = model::goToEditProfile,
+            onClickBack = viewModel::goBackStack,
+            onClickEditProfile = viewModel::goToEditProfile,
             onClickVerifyProfile = {},
             onClickEditPhone = {},
             onClickAboutApp = {},
             onClickUserAgreement = {},
             onClickPolicy = {},
-            onClickAboutDev = model::goToAboutDeveloper,
-            onClickLeave = model::executeExitUser,
+            onClickAboutDev = viewModel::goToAboutDeveloper,
+            onClickLeave = viewModel::executeExitUser,
             onClickDelete = {},
         )
     }

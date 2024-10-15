@@ -1,4 +1,5 @@
 package ru.axas.heronic.screens.splash
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,18 +27,14 @@ class Splash(
 ) {
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
-        val rote = keyName.setNameNavArguments()
-        fun rote(host: NavHostController?) {
-            host ?: return
-            host.navigate(rote)
-        }
+        val route = keyName.setNameNavArguments()
+        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
     }
 
-    fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<SplashViewModel>(navController, entry)
-        LifeScreen(onStart = {
-            model.nextStepScreen()
-        })
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
+        val viewModel = hiltViewModelApp<SplashViewModel>(navController, entry)
+
+        LifeScreen(onStart = { viewModel.nextStepScreen() })
         SplashScreen()
     }
 }
@@ -45,24 +42,21 @@ class Splash(
 @Preview
 @Composable
 private fun SplashScreen() {
-
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(ThemeHeronic.colors.primary)
-    ){
+    ) {
         Box(
             modifier = Modifier
                 .align(Alignment.Center)
                 .size(dimensionResource(R.dimen.reg_logo_size))
-        ){
+        ) {
             Icon(
                 painter = painterResource(R.drawable.ic_heronic_logo),
                 contentDescription = "splah",
                 tint = ThemeHeronic.colors.secondary
             )
         }
-
     }
-
 }

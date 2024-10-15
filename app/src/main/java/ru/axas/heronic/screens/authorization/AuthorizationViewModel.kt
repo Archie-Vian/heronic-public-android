@@ -77,7 +77,7 @@ class AuthorizationViewModel @Inject constructor(
                     gDLoaderStop()
                     prefs.TokenData().putToken(token)
                     prefs.UserData().update { user }
-                    MainHomeScreen.rote(navController)
+                    MainHomeScreen.route(navController)
                 }
             )
         }

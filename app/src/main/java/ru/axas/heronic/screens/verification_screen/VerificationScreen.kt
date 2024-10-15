@@ -44,30 +44,26 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-
 class VerificationScreen(
     private val navBuilder: NavGraphBuilder,
     private val navController: NavHostController
 ) {
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
-        val rote = keyName.setNameNavArguments()
-        fun rote(host: NavHostController?) {
-            host ?: return
-            host.navigate(rote)
-        }
+        val route = keyName.setNameNavArguments()
+        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
     }
 
-    fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<VerificationViewModel>(navController, entry)
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
+        val viewModel = hiltViewModelApp<VerificationViewModel>(navController, entry)
 
         VerificationContent(
-            onDeleteGesture = model::clearGesture,
-            changeGesture = model::setGesture,
+            onDeleteGesture = viewModel::clearGesture,
+            changeGesture = viewModel::setGesture,
             uploadGesture = {/*TODO*/ },
             nextWithGesture = {/*TODO*/ },
             newtWithoutGesture = {/*TODO*/ },
-            onClickBack = model::goBackStack
+            onClickBack = viewModel::goBackStack
         )
     }
 }

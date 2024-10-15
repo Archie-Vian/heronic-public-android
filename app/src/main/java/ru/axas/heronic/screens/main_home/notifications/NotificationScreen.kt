@@ -220,8 +220,7 @@ fun NotificationItem(notification: Notification) {
                     )
                     //Кнопка "пойду"
                     ButtonApp(
-                        modifier = Modifier
-                            .height(dimensionResource(R.dimen.button_details_height)),
+                        modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
                         text = if (!isGo) stringResource(R.string.button_i_will_go) else stringResource(
                             R.string.button_i_wont_go
                         ),
@@ -278,8 +277,7 @@ fun NotificationItem(notification: Notification) {
 //                    if (!isAnswered) {
 //                        Row {
 //                            ButtonApp(
-//                                modifier = Modifier
-//                                    .height(dimensionResource(R.dimen.button_details_height)),
+//                                modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
 //                                text = stringResource(R.string.button_accept),
 //                                shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
 //                                contentColor = ThemeHeronic.colors.primary,

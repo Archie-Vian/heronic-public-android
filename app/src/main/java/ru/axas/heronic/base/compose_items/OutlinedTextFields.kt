@@ -94,8 +94,7 @@ fun OtpTextField(
             ) {
                 repeat(otpCount) { index ->
                     CodeFieldBoxChar(
-                        modifier = Modifier
-                            .clip(ThemeHeronic.shape.smallAll),
+                        modifier = Modifier.clip(ThemeHeronic.shape.smallAll),
                         index = index,
                         text = otpText,
                         background = background,
@@ -127,7 +126,6 @@ private fun CodeFieldBoxChar(
     sizeBoxWidth: Dp = dimensionResource(R.dimen.aut_code_width),
     border: Dp = dimensionResource(R.dimen.line_height),
 ) {
-
     val isFocused = text.length == index
     val char = when {
         index == text.length -> "|"
@@ -166,7 +164,6 @@ private fun CodeFieldBoxChar(
         )
     }
 }
-
 
 @Composable
 fun OutlinedTextFieldApp(
@@ -227,12 +224,11 @@ fun OutlinedTextFieldApp(
         label = ""
     )
 
-    val indicatorLineSize =
-        if (focused || !enabled) {
-            sizeStrokeWidthLoaderHomeScreen
-        } else {
-            dimensionResource(R.dimen.line_height)
-        }
+    val indicatorLineSize = if (focused || !enabled) {
+        sizeStrokeWidthLoaderHomeScreen
+    } else {
+        dimensionResource(R.dimen.line_height)
+    }
 
     BasicTextField(
         value = value,
@@ -414,4 +410,3 @@ fun OutlinedTextFieldApp(
         }
     )
 }
-

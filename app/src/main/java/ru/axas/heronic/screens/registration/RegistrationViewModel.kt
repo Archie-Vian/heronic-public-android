@@ -1,13 +1,7 @@
 package ru.axas.heronic.screens.registration
 
 import android.content.Context
-import android.content.res.Resources
 import android.graphics.Bitmap
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -18,7 +12,6 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.UseCaseEntry
-import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.main_home.MainHomeScreen
@@ -142,7 +135,7 @@ class RegistrationViewModel @Inject constructor(
     }
 
    fun goToMain(){
-       MainHomeScreen.rote(navController)
+       MainHomeScreen.route(navController)
    }
 
 }

@@ -18,11 +18,11 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun goToAboutDeveloper(){
-        AboutDeveloperScreen.rote(navController)
+        AboutDeveloperScreen.route(navController)
     }
 
     fun executeExitUser() {
         prefs.deleteLocalData()
-        navController.popBackStack(Splash.rote, false)
+        navController.popBackStack(Splash.route, false)
     }
 }

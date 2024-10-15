@@ -80,10 +80,8 @@ fun ButtonCounter(
     contentSecondaryColor: Color = ThemeHeronic.colors.onPrimaryVariant,
     textStyle: TextStyle = ThemeHeronic.typography.button
 ) {
-
     Button(
-        modifier = modifier
-            .clip(shape),
+        modifier = modifier.clip(shape),
         enabled = enabled,
         shape = shape,
         colors = ButtonDefaults.buttonColors(
@@ -129,7 +127,6 @@ fun ButtonRowOutLine(
     styleContent: TextStyle = ThemeHeronic.typography.button,
     minLinesForeHeight: Int = 3,
 ) {
-
     Row(
         modifier = modifier
             .clip(shape)
@@ -152,12 +149,10 @@ fun ButtonRowOutLine(
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-
-        if (contentStart != null) Box(
-            modifier = Modifier
-                .padding(start = dimensionResource(R.dimen.small_def_padding) / 2)
-        ) {
-            contentStart()
+        if (contentStart != null) {
+            Box(modifier = Modifier.padding(start = dimensionResource(R.dimen.small_def_padding) / 2)) {
+                contentStart()
+            }
         }
 
         Text(
@@ -171,11 +166,10 @@ fun ButtonRowOutLine(
             text = text
         )
 
-        if (contentEnd != null) Box(
-            modifier = Modifier
-                .padding(end = dimensionResource(R.dimen.small_def_padding) / 2)
-        ) {
-            contentEnd()
+        if (contentEnd != null) {
+            Box(modifier = Modifier.padding(end = dimensionResource(R.dimen.small_def_padding) / 2)) {
+                contentEnd()
+            }
         }
     }
 }

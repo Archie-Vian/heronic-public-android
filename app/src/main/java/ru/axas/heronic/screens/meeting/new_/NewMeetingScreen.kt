@@ -78,40 +78,37 @@ class NewMeetingScreen(
 ) {
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
-        val rote = keyName.setNameNavArguments()
-        fun rote(host: NavHostController?) {
-            host ?: return
-            host.navigate(rote)
-        }
+        val route = keyName.setNameNavArguments()
+        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
     }
 
-    fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<NewMeetingViewModel>(navController, entry)
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
+        val viewModel = hiltViewModelApp<NewMeetingViewModel>(navController, entry)
 
-        val meetingTitle by model.meetingTitle.collectAsState()
-        val meetingDescription by model.meetingDescription.collectAsState()
-        val markerAddressDetail by model.markerAddressDetail.collectAsState()
+        val meetingTitle by viewModel.meetingTitle.collectAsState()
+        val meetingDescription by viewModel.meetingDescription.collectAsState()
+        val markerAddressDetail by viewModel.markerAddressDetail.collectAsState()
 
         val context = LocalContext.current
 
         NewMeetingContent(
             title = meetingTitle ?: "",
             description = meetingDescription ?: "",
-            makeMessage = model::makeMessage,
+            makeMessage = viewModel::makeMessage,
             imageHeader = null,
             onDeleteHeader = {},
             changeHeader = {},
             uploadHeader = {},
             onClickBack = {},
             onLatLng = {
-                model.getMarkerAddress(
+                viewModel.getMarkerAddress(
                     lat = it.latitude,
                     long = it.longitude,
                     context = context
                 )
             },
             markerAddressDetail = markerAddressDetail,
-            saveDescription = model::saveMeetingDescription
+            saveDescription = viewModel::saveMeetingDescription
         )
     }
 }
@@ -257,8 +254,9 @@ private fun MeetingDescriptionScreen(
                 onValueChange = {
                     if (it.text.length <= descriptionLimiter) {
                         tempDescription = it
-                    } else
+                    } else {
                         makeMessage(Resources.getSystem().getString(R.string.holder_symbol_limit))
+                    }
                 },
                 supportingText = "${tempDescription.text.length}/$descriptionLimiter",
                 placeholder = stringResource(R.string.holder_description),
@@ -414,7 +412,6 @@ private fun MeetingDetailsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
         ) {
-
             /*Начало*/
             Text(
                 modifier = Modifier.padding(
@@ -638,8 +635,7 @@ private fun MeetingDetailsScreen(
                     )
 
                     Text(
-                        modifier = Modifier
-                            .padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
                         text = stringResource(R.string.button_add_value),
                         color = ThemeHeronic.colors.secondary,
                         style = ThemeHeronic.typography.button
@@ -658,8 +654,7 @@ private fun MeetingDetailsScreen(
             )
             if (courseLoc == 0) {
                 MapAddress(
-                    modifier = Modifier
-                        .fillMaxSize(),
+                    modifier = Modifier.fillMaxSize(),
                     markerAddressDetail = markerAddressDetail,
                     onLatLng = onLatLng,
                     onClickBack = { isOpenMap = false },

@@ -131,7 +131,7 @@ fun NavGraph(
                 .fillMaxSize()
                 .padding(bottom = innerPadding.calculateBottomPadding()),
             navController = navController,
-            startDestination = Splash.rote,
+            startDestination = Splash.route,
             route = GraphApp.ROOT_GRAPH.name
         ) {
             Splash(this, navController).addRoute()
@@ -139,7 +139,7 @@ fun NavGraph(
             RegistrationScreen(this, navController).addRoute()
 
             navigation(
-                startDestination = MainHomeScreen.rote,
+                startDestination = MainHomeScreen.route,
                 route = GraphApp.MAIN_GRAPH.name
             ) {
                 MainHomeScreen(this, navController).addRoute()
@@ -215,13 +215,13 @@ fun BottomNavigationBar(navController: NavHostController) {
 val LIST_BAR = listOf(
     //Главный
     LevelDestinationBar(
-        route = MainHomeScreen.rote,
+        route = MainHomeScreen.route,
         iconIdOn = R.drawable.ic_heronic_logo,
         iconText = "home"
     ),
     //Календарь
     LevelDestinationBar(
-        route = CalendarScreen.rote,
+        route = CalendarScreen.route,
         iconIdOn = R.drawable.ic_calendar,
         iconText = "calendar"
     ),

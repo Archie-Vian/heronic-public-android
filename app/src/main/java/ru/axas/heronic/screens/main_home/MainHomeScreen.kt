@@ -45,25 +45,20 @@ class MainHomeScreen(
 ) {
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
-        val rote = keyName.setNameNavArguments()
+        val route = keyName.setNameNavArguments()
 
-        fun rote(host: NavHostController?) {
-            host ?: return
-            host.navigate(rote) {
-                popUpTo(host.graph.findStartDestination().id) { saveState = true }
-                launchSingleTop = true
-                restoreState = true
-            }
-        }
+        fun route(host: NavHostController?) = host?.navigate(route) {
+            popUpTo(host.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        } ?: Unit
     }
 
-    fun addRoute() = navBuilder.composable(route = rote) { entry ->
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
         val mainModel = hiltViewModelApp<MainHomeScreenViewModel>(navController, entry)
         val scrollerModel = hiltViewModelApp<VideoScrollerViewModel>(navController, entry)
         val mapModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)
         val currentMeeting by mapModel.meetingShortInfo.collectAsState()
-
-
 
         MainHomeContent(
             scrollerViewModel = scrollerModel,
@@ -73,10 +68,8 @@ class MainHomeScreen(
             onClickFilters = mainModel::goToFilters,
             onClickNotification = mainModel::goToNotification
         )
-
     }
 }
-
 
 @Composable
 private fun MainHomeContent(
@@ -87,7 +80,6 @@ private fun MainHomeContent(
     onClickFilters: () -> Unit,
     onClickNotification: () -> Unit
 ) {
-
     var isVideo by rememberState { true }
 
     Box(
@@ -114,11 +106,9 @@ private fun MainHomeContent(
                 onClickFilters = onClickFilters,
                 isVideo = isVideo
             )
-
         }
     }
 }
-
 
 @Composable
 private fun MainScreenControls(
@@ -127,7 +117,6 @@ private fun MainScreenControls(
     onClickMap: () -> Unit = { logE("press on map") },
     isVideo: Boolean = true
 ) {
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -189,15 +178,4 @@ private fun MainScreenControls(
             }
         }
     }
-
 }
-
-
-
-
-
-
-
-
-
-

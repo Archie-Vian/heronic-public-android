@@ -62,6 +62,6 @@ class CalendarViewModel @Inject constructor(
     }
 
     fun goToNewMeeting() {
-        NewMeetingScreen.rote(navController)
+        NewMeetingScreen.route(navController)
     }
 }

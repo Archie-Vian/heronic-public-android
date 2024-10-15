@@ -157,7 +157,7 @@ fun TopPanelBackWithReset(
 fun TopPanelWithDrop(
     modifier: Modifier = Modifier,
     containerColor: Color = ThemeHeronic.colors.primary,
-    onClickBack: () -> Unit = {},
+    onBackClick: () -> Unit = {},
     content: @Composable() (RowScope.() -> Unit),
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -169,7 +169,7 @@ fun TopPanelWithDrop(
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
-                onClick = onClickBack
+                onClick = onBackClick
             )
             .background(containerColor)
             .padding(horizontal = 16.dp),
@@ -202,8 +202,8 @@ fun TopPanelWithDrop(
 
 @Composable
 fun CommonTopBar(
-    textTitle: String,
     modifier: Modifier = Modifier,
+    textTitle: String = "",
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start,
     @DrawableRes leftIconId: Int? = null,
@@ -257,6 +257,40 @@ fun CommonTopBar(
                 tint = ThemeHeronic.colors.onPrimary
             )
         }
+    }
+}
+
+@Composable
+fun CommonTopBar(
+    modifier: Modifier = Modifier,
+    textTitle: String = "",
+    textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
+    textAlign: TextAlign = TextAlign.Start,
+    leftContent: (@Composable () -> Unit)? = null,
+    rightContent: (@Composable () -> Unit)? = null,
+    contentColor: Color = ThemeHeronic.colors.onPrimary,
+    containerColor: Color = ThemeHeronic.colors.primary,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(dimensionResource(R.dimen.top_panel_height))
+            .background(containerColor)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        leftContent?.invoke()
+
+        Text(
+            modifier = Modifier.weight(1f),
+            textAlign = textAlign,
+            color = contentColor,
+            style = textStyle,
+            text = textTitle
+        )
+
+        rightContent?.invoke()
     }
 }
 

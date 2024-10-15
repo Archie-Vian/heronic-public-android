@@ -6,7 +6,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.base.utils.logD
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
@@ -39,9 +38,9 @@ class SplashViewModel @Inject constructor(
         delay(1000)
        /*Исправить когда будет нормальная авторизация и получение пользователя*/
         if (prefs.UserData().get().firstname.isNullOrBlank()){
-            AuthorizationScreen.rote(navController)
+            AuthorizationScreen.route(navController)
         } else{
-            MainHomeScreen.rote(navController)
+            MainHomeScreen.route(navController)
         }
 
 //        val flag = prefs.RefusalOfPolicy().get()
@@ -50,14 +49,14 @@ class SplashViewModel @Inject constructor(
 //        gettingUser?.let { user ->
 //            if (user.isFullRegistration()) {
 //                analyzeSend()
-//                MainHome.rote(navController)
+//                MainHome.route(navController)
 //                gDSetNewProfile(user)
 //            }
 //            else {
-//                RegistrationAccount.rote(navController)
+//                RegistrationAccount.route(navController)
 //            }
 //        } ?: run {
-//            AuthorizationInterScreen.rote(navController)
+//            AuthorizationInterScreen.route(navController)
 //        }
     }
 }

@@ -8,16 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.paint
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import ru.axas.heronic.R
-import ru.axas.heronic.base.compose_items.utils.rememberOpenIntentUrl
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
@@ -29,44 +24,38 @@ class AuthorizationScreen(
 ) {
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
-        val rote = keyName.setNameNavArguments()
+        val route = keyName.setNameNavArguments()
 
-        fun rote(host: NavHostController?) {
-            host ?: return
-            host.navigate(rote) {
-                popUpTo(host.graph.findStartDestination().id) { saveState = true }
-                launchSingleTop = true
-                restoreState = true
-            }
-        }
+        fun route(host: NavHostController?) = host?.navigate(route) {
+            popUpTo(host.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        } ?: Unit
     }
 
-    fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<AuthorizationViewModel>(navController, entry)
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
+        val viewModel = hiltViewModelApp<AuthorizationViewModel>(navController, entry)
 
-        val phoneSuccessForeSend by model.phoneSuccessForeSend.collectAsState()
-        val codeSuccessForeSend by model.codeSuccessForeSend.collectAsState()
-        val phoneSuccessOld by model.phoneSuccessOld.collectAsState()
-        val resetCounterValue by model.resetCounterValue.collectAsState()
-        val isChooseTerms by model.isCheekedTerms.collectAsState()
+        val phoneSuccessForeSend by viewModel.phoneSuccessForeSend.collectAsState()
+        val codeSuccessForeSend by viewModel.codeSuccessForeSend.collectAsState()
+        val phoneSuccessOld by viewModel.phoneSuccessOld.collectAsState()
+        val resetCounterValue by viewModel.resetCounterValue.collectAsState()
+        val isChooseTerms by viewModel.isCheekedTerms.collectAsState()
 
         AuthorizationContent(
             phoneSuccessForeSend = phoneSuccessForeSend,
             codeSuccessForeSend = codeSuccessForeSend,
             phoneSuccessOld = phoneSuccessOld,
             resetCounterValue = resetCounterValue,
-            onClickSendPhone = model::sendPhone,
-            onClickSendLogAndPas = model::login,
-            onClickSendCode = model::sendCode,
-            onClickBack = model::clearPhoneAndCode,
+            onClickSendPhone = viewModel::sendPhone,
+            onClickSendLogAndPas = viewModel::login,
+            onClickSendCode = viewModel::sendCode,
+            onClickBack = viewModel::clearPhoneAndCode,
             isChooseTerms = isChooseTerms,
-            checkTerms = model::changeChecked
+            checkTerms = viewModel::changeChecked
         )
-
     }
-
 }
-
 
 @Preview(showBackground = true)
 @Composable
@@ -75,17 +64,15 @@ private fun AuthorizationContent(
     codeSuccessForeSend: Boolean = false,
     phoneSuccessOld: String = "",
     resetCounterValue: String = "",
-    onClickSendPhone: (String) -> Unit ={},
-    onClickSendLogAndPas: (String, String) -> Unit = {_,_ ->},
-    onClickSendCode: (String, StatusCode) -> Unit ={ _, _ ->},
+    onClickSendPhone: (String) -> Unit = {},
+    onClickSendLogAndPas: (String, String) -> Unit = { _, _ -> },
+    onClickSendCode: (String, StatusCode) -> Unit = { _, _ -> },
     onClickBack: () -> Unit = {},
     isChooseTerms: Boolean,
     checkTerms: () -> Unit
 ) {
-
     AnimatedVisibility(
-        modifier = Modifier
-            .fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         visible = phoneSuccessForeSend.isEmpty(),
         enter = fadeIn(),
         exit = fadeOut()
@@ -100,8 +87,7 @@ private fun AuthorizationContent(
     }
 
     AnimatedVisibility(
-        modifier = Modifier
-            .fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         visible = phoneSuccessForeSend.isNotEmpty() && codeSuccessForeSend,
         enter = fadeIn(),
         exit = fadeOut()
@@ -113,5 +99,4 @@ private fun AuthorizationContent(
             phoneNumber = phoneSuccessForeSend,
         )
     }
-
 }

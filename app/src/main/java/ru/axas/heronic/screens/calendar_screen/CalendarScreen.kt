@@ -84,14 +84,11 @@ class CalendarScreen(
 ) {
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
-        val rote = keyName.setNameNavArguments()
-        fun rote(host: NavHostController?) {
-            host ?: return
-            host.navigate(rote)
-        }
+        val route = keyName.setNameNavArguments()
+        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
     }
 
-    fun addRoute() = navBuilder.composable(route = rote) { entry ->
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
         val viewModel = hiltViewModelApp<CalendarViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 
@@ -111,8 +108,6 @@ class CalendarScreen(
                     onDelete = viewModel::deleteMeeting,
                     goToNew = viewModel::goToNewMeeting
                 )
-
-                Log.d("CalendarViewModel", "${state.meetings}")
             }
         }
 

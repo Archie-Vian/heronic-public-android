@@ -106,7 +106,7 @@ fun VideoPager(
     state: VideoUiState,
     viewModel: VideoScrollerViewModel = hiltViewModel()
 ) {
-    val pagerState = rememberPagerState(pageCount = {state.videos.size})
+    val pagerState = rememberPagerState(pageCount = { state.videos.size })
 
     LaunchedEffect(key1 = pagerState) {
         snapshotFlow { pagerState.currentPage }.distinctUntilChanged().collect { page ->
@@ -134,8 +134,7 @@ fun VideoPager(
                     video = state.videos[index],
                     viewModel = viewModel
                 )
-            }
-            else {
+            } else {
                 Box {
                     VideoThumbnail(video = state.videos[index])
                 }
@@ -146,7 +145,7 @@ fun VideoPager(
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
                     .padding(dimensionResource(R.dimen.default_padding))
-            ){
+            ) {
 
                 Box(
                     modifier = Modifier
@@ -157,10 +156,9 @@ fun VideoPager(
                         modifier = Modifier
                             .clip(ThemeHeronic.shape.smallAll)
                             .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-                    ){
+                    ) {
                         Text(
-                            modifier = Modifier
-                                .padding(dimensionResource(R.dimen.small_def_padding)),
+                            modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding)),
                             text = "Комментарий к видео №$index",
                             color = ThemeHeronic.colors.primary,
                             textAlign = TextAlign.Start
@@ -170,15 +168,11 @@ fun VideoPager(
 
 
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(.6f)
-                    ){
+                    Box(modifier = Modifier.fillMaxWidth(.6f)) {
                         Row(
                             modifier = Modifier
                                 .clip(ThemeHeronic.shape.largeAll)
@@ -194,8 +188,7 @@ fun VideoPager(
                                     .clickableRipple { logE("press on avatar") }
                             ) {
                                 Icon(
-                                    modifier = Modifier
-                                        .align(Alignment.Center),
+                                    modifier = Modifier.align(Alignment.Center),
                                     painter = painterResource(R.drawable.ic_heronic_logo),
                                     contentDescription = stringResource(R.string.avatar),
                                     tint = ThemeHeronic.colors.secondary
@@ -203,8 +196,7 @@ fun VideoPager(
                             }
 
                             Text(
-                                modifier = Modifier
-                                    .padding(dimensionResource(R.dimen.small_def_padding) / 2),
+                                modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding) / 2),
                                 text = "@никнейм автора",
                                 color = ThemeHeronic.colors.secondary
                             )
@@ -212,13 +204,15 @@ fun VideoPager(
                     }
 
                     ButtonApp(
-                        modifier = Modifier
-                            .height(dimensionResource(R.dimen.button_details_height)),
+                        modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
                         text = stringResource(R.string.button_details),
                         contentColor = ThemeHeronic.colors.primary,
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
                         backgroundColor = ThemeHeronic.colors.secondary,
-                        contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.small_def_padding) / 2, horizontal = dimensionResource(R.dimen.default_padding) ),
+                        contentPadding = PaddingValues(
+                            vertical = dimensionResource(R.dimen.small_def_padding) / 2,
+                            horizontal = dimensionResource(R.dimen.default_padding)
+                        ),
                         onClick = { /*TODO*/ })
                 }
             }
@@ -242,19 +236,17 @@ fun VideoCard(
         }
     }
     Box(
-        modifier = Modifier
-            .fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         var showPlayer by remember { mutableStateOf(false) }
         if (player != null) {
-            PlayerListener(
-                player = player
-            ) { event->
+            PlayerListener(player = player) { event ->
                 when (event) {
                     Player.EVENT_RENDERED_FIRST_FRAME -> {
                         showPlayer = true
                     }
+
                     Player.EVENT_PLAYER_ERROR -> {
                         viewModel.onPlayerError()
                     }
@@ -306,7 +298,6 @@ fun Player(
     var animationJob: Job? by remember {
         mutableStateOf(null)
     }
-    val context = LocalContext.current
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -350,15 +341,17 @@ fun Player(
         }
     }
     LaunchedEffect(key1 = true) {
-        viewModel.effect.collect { effect->
+        viewModel.effect.collect { effect ->
             when (effect) {
                 is PlayerErrorEffect -> {
-                    val message = if (effect.code == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED || effect.code == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT)
-                        "Please check your internet connection"
-                    else
-                        "An error occurred. Code: ${effect.code}"
+                    val message =
+                        if (effect.code == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED || effect.code == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT)
+                            "Please check your internet connection"
+                        else
+                            "An error occurred. Code: ${effect.code}"
 //                    showToast(context, message)
                 }
+
                 is AnimationEffect -> {
                     animatedIconDrawable = effect.drawable
                     animationJob = launch {
@@ -367,6 +360,7 @@ fun Player(
                         iconVisibleState.targetState = false
                     }
                 }
+
                 is ResetAnimationEffect -> {
                     iconVisibleState.targetState = false
                     animationJob?.cancel()
@@ -384,7 +378,8 @@ fun rememberPlayerView(player: Player): PlayerView {
         PlayerView(context).apply {
             layoutParams = ViewGroup.LayoutParams(
                 MATCH_PARENT,
-                MATCH_PARENT)
+                MATCH_PARENT
+            )
             useController = false
             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
             setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
