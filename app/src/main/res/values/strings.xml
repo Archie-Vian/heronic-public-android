@@ -156,4 +156,7 @@
     <string name="hide">Свернуть</string>
     <string name="show">Показать</string>
     <string name="meetings_tags_title">Ценности</string>
+    <string name="successful_password">Пароль обновлен</string>
+    <string name="successful_personal">Личные данные обновлены</string>
+    <string name="successful_nickname">Никнейм обновлен</string>
 </resources>

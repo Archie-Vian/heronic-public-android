@@ -1,6 +1,7 @@
 package ru.axas.heronic.domain.use_case
 
-import android.content.res.Resources
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
 import ru.axas.heronic.base.utils.logE
@@ -10,28 +11,29 @@ import ru.axas.heronic.models.api.NewNames
 import ru.axas.heronic.models.api.NewNickname
 import ru.axas.heronic.models.api.NewPassword
 import ru.axas.heronic.models.api.NewTitle
-import ru.axas.heronic.models.api.UserRenomme
+import ru.axas.heronic.models.api.UserData
 import javax.inject.Inject
 
 class UseCaseProfile @Inject constructor(
-    private val api: ProfileApi
+    private val api: ProfileApi,
+    @ApplicationContext private val context: Context
 ) {
     //Реноме
-    suspend fun getRenomme(
+    suspend fun getUserData(
         userId: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
-        successFlow: (UserRenomme) -> Unit,
+        successFlow: (UserData) -> Unit,
     ) {
         startFlow.invoke()
         val response = try {
-            api.getRenomme(userId)
+            api.getUserData(userId)
         } catch (e: Exception) {
             logE("user renomme 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
 
@@ -48,8 +50,7 @@ class UseCaseProfile @Inject constructor(
             logE("user renomme 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             response.body()?.data.let {
@@ -59,7 +60,7 @@ class UseCaseProfile @Inject constructor(
     }
 
     //Новый никнейм
-    suspend fun newNickname(
+    suspend fun updateNickname(
         nickname: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
@@ -75,7 +76,7 @@ class UseCaseProfile @Inject constructor(
             logE("newNickname 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
 
@@ -92,8 +93,7 @@ class UseCaseProfile @Inject constructor(
             logE("newNickname 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             successFlow()
@@ -117,7 +117,7 @@ class UseCaseProfile @Inject constructor(
             logE("newTitle 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
 
@@ -134,8 +134,7 @@ class UseCaseProfile @Inject constructor(
             logE("newTitle 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             successFlow()
@@ -159,7 +158,7 @@ class UseCaseProfile @Inject constructor(
             logE("newAvatar 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
 
@@ -176,8 +175,7 @@ class UseCaseProfile @Inject constructor(
             logE("newAvatar 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             successFlow()
@@ -185,7 +183,7 @@ class UseCaseProfile @Inject constructor(
     }
 
     //Новый аватар
-    suspend fun newNames(
+    suspend fun updateNames(
         firstname: String,
         lastname: String,
         middlename: String,
@@ -207,7 +205,7 @@ class UseCaseProfile @Inject constructor(
             logE("newNames 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
 
@@ -224,8 +222,7 @@ class UseCaseProfile @Inject constructor(
             logE("newNames 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             successFlow()
@@ -255,7 +252,7 @@ class UseCaseProfile @Inject constructor(
             logE("newPassword 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
 
@@ -272,8 +269,7 @@ class UseCaseProfile @Inject constructor(
             logE("newPassword 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             successFlow()

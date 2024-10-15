@@ -4,12 +4,12 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.UseCaseProfile
-import ru.axas.heronic.models.api.TagUserRenomme
-import ru.axas.heronic.models.api.UserRenomme
+import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.edit_profile_screen.EditProfileScreen
@@ -19,14 +19,7 @@ import javax.inject.Inject
 
 sealed class ProfileScreenState {
     data object Init : ProfileScreenState()
-    data class Success(
-        val nickname: String,
-        val firstName: String,
-        val lastName: String,
-        val middleName: String,
-        val senseTags: List<TagUserRenomme>,
-        val status: String,
-    ) : ProfileScreenState()
+    data class Success(val userData: UserData) : ProfileScreenState()
 }
 
 @HiltViewModel
@@ -34,8 +27,8 @@ class ProfileScreenViewModel @Inject constructor(
     private val prefs: DataStorePrefs,
     private val profileApi: UseCaseProfile
 ) : BaseViewModel() {
-    private var _user = MutableStateFlow<UserRenomme?>(null)
-    val user = _user.asStateFlow()
+    private var _viewState = MutableStateFlow<ProfileScreenState>(ProfileScreenState.Init)
+    val viewState = _viewState.asStateFlow()
 
     fun newStatus(new: String) {
         viewModelScope.launch {
@@ -45,34 +38,34 @@ class ProfileScreenViewModel @Inject constructor(
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
                 successFlow = {
-                    getUser(prefs.UserData().get().id ?: "")
+                    getUserData(prefs.UserData().get().id ?: "")
                 }
             )
         }
     }
 
-    fun getUser(userId: String) {
+    fun getUserData(userId: String) {
         viewModelScope.launch {
             if (userId.isNotBlank()) {
-                profileApi.getRenomme(
+                profileApi.getUserData(
                     userId,
                     startFlow = ::gDLoaderStart,
                     messageFlow = ::message,
                     errorFlow = ::gDLoaderStop,
-                    successFlow = {
-                        _user.value = it
+                    successFlow = { value ->
+                        _viewState.update { ProfileScreenState.Success(value) }
                     }
                 )
             } else {
                 val myId = prefs.UserData().get().id
                 if (myId != null)
-                    profileApi.getRenomme(
+                    profileApi.getUserData(
                         myId,
                         startFlow = ::gDLoaderStart,
                         messageFlow = ::message,
                         errorFlow = ::gDLoaderStop,
-                        successFlow = {
-                            _user.value = it
+                        successFlow = { value ->
+                            _viewState.update { ProfileScreenState.Success(value) }
                         }
                     )
             }
@@ -80,14 +73,14 @@ class ProfileScreenViewModel @Inject constructor(
     }
 
     fun goToEditProfile() {
-        EditProfileScreen.rote(navController)
+        EditProfileScreen.route(navController)
     }
 
     fun goToSettings() {
-        SettingsScreen.rote(navController)
+        SettingsScreen.route(navController)
     }
 
     fun goToNotification() {
-        NotificationScreen.rote(navController)
+        NotificationScreen.route(navController)
     }
 }

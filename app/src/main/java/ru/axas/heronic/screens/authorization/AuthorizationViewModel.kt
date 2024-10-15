@@ -1,7 +1,6 @@
 package ru.axas.heronic.screens.authorization
 
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CompletableJob
 import kotlinx.coroutines.CoroutineScope
@@ -14,7 +13,6 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.UseCaseEntry
-import ru.axas.heronic.main.GraphApp
 import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.local.StatusCode
 import ru.axas.heronic.models.local.gDLoaderStart
@@ -141,7 +139,7 @@ class AuthorizationViewModel @Inject constructor(
                 _phoneSuccessOld.value = ""
                 prefs.putHash(newHash.code)
                 prefs.UserData().update { User(phoneNumber = phone) }
-                RegistrationScreen.rote(navController)
+                RegistrationScreen.route(navController)
             })
         onCleared()
     }

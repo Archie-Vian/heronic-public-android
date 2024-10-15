@@ -1,9 +1,7 @@
 package ru.axas.heronic.models.local
 
-import android.content.res.Resources
 import androidx.annotation.DrawableRes
 import kotlinx.serialization.Serializable
-import ru.axas.heronic.R
 import ru.axas.heronic.models.api.User
 
 enum class StatusCode {
@@ -49,28 +47,22 @@ class MyDayOfWeek(){
             else -> ""
         }
     }
-
 }
 
-
-val regionsList: List<String> = listOf(
-    "Российская федерация",
-    "Северо-Западный федеральный округ",
-    "Ленинградская область",
-    "Новое Девяткино",
-)
-
-
-val tempUser: User = User(
-    id = "1243523",
-    nickname = "Путурытукрфа",
-    phoneNumber = "88005553535",
-    firstname = "ASOIKFS{I",
-    lastname = "OIASHDFio",
-    middlename = "AFIidsh[o",
-    title = "aksgsskhg dfdj ; idashf iohd af",
-    avatarImageId = null
-)
-
-
-
+//val regionsList: List<String> = listOf(
+//    "Российская федерация",
+//    "Северо-Западный федеральный округ",
+//    "Ленинградская область",
+//    "Новое Девяткино",
+//)
+//
+//val tempUser: User = User(
+//    id = "1243523",
+//    nickname = "Путурытукрфа",
+//    phoneNumber = "88005553535",
+//    firstname = "ASOIKFS{I",
+//    lastname = "OIASHDFio",
+//    middlename = "AFIidsh[o",
+//    title = "aksgsskhg dfdj ; idashf iohd af",
+//    avatarImageId = null
+//)

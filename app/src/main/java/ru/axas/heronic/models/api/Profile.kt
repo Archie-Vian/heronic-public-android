@@ -1,24 +1,26 @@
 package ru.axas.heronic.models.api
 
+import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class UserRenomme(
-    val id: String? = null,
-    val title: String? = null,
+data class UserData(
+    val id: String,
+    @SerializedName("title")
+    val status: String,
     val username: String,
     val firstname: String,
     val lastname: String,
     val middlename: String? = null,
-    val senseTags: List<TagUserRenomme>,
-    val avatarImageId: String? = null
+    val senseTags: List<UserSenseTag>,
+    val avatarUrl: String? = null
 )
 
 @Serializable
-data class TagUserRenomme(
-    val code: String? = null,
-    val name: String? = null,
-    val rating: Boolean? = null
+data class UserSenseTag(
+    val code: String,
+    val name: String,
+    val rating: Int
 )
 
 data class NewNickname(

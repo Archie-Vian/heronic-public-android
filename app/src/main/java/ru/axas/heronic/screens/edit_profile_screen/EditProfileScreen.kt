@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,7 +35,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -48,8 +48,7 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.models.api.TagUserRenomme
-import ru.axas.heronic.models.api.UserRenomme
+import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class EditProfileScreen(
@@ -58,60 +57,61 @@ class EditProfileScreen(
 ) {
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
-        val rote = keyName.setNameNavArguments()
-        fun rote(host: NavHostController?) {
-            host ?: return
-            host.navigate(rote)
-        }
+        val route = keyName.setNameNavArguments()
+        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
     }
 
-    fun addRoute() = navBuilder.composable(route = rote) { entry ->
-        val model = hiltViewModelApp<EditProfileViewModel>(navController, entry)
-        val user by model.user.collectAsState()
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
+        val viewModel = hiltViewModelApp<EditProfileViewModel>(navController, entry)
+        val viewState by viewModel.viewState.collectAsState()
 
-        LaunchedEffect(key1 = user) {
-            model.getUser()
+        LaunchedEffect(key1 = Unit) {
+            viewModel.getUserData()
         }
 
-        user?.let {
-            EditProfileContent(
-                onClickBack = model::goBackStack,
-                saveNickname = model::newNickname,
-                savePersonal = model::newPersonal,
-                savePassword = model::newPassword,
-                user = it
-            )
+        when (val state = viewState) {
+            EditProfileScreenState.Init -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
+            is EditProfileScreenState.Success -> {
+                val user = state.userData
+                EditProfileContent(
+                    onBackClick = viewModel::goBackStack,
+                    updateNickname = viewModel::updateNickname,
+                    updatePersonal = viewModel::updatePersonal,
+                    updatePassword = viewModel::updatePassword,
+                    user = user
+                )
+            }
         }
     }
 }
 
-@Preview
 @Composable
 private fun EditProfileContent(
-    onClickBack: () -> Unit = {},
-    user: UserRenomme = UserRenomme(
-        username = "TestUsername",
-        firstname = "TestFirstname",
-        lastname = "TestLastname",
-        senseTags = List(10) {
-            TagUserRenomme(name = "tag $it")
-        }
-    ),
+    onBackClick: () -> Unit,
+    user: UserData,
 //    onChangeAvatar: (Bitmap) -> Unit = {},
 //    uploadAvatar: (Uri) -> Unit = {},
-    saveNickname: (String) -> Unit = {},
-    savePersonal: (
+    updateNickname: (String) -> Unit,
+    updatePersonal: (
         firstName: String,
         lastName: String,
         middleName: String
-    ) -> Unit = { _, _, _ -> },
-    savePassword: (
+    ) -> Unit,
+    updatePassword: (
         login: String,
         password: String,
         confirmPassword: String
-    ) -> Unit = { _, _, _ -> }
+    ) -> Unit
 ) {
-    var alertGetImage by remember { mutableStateOf(false) }
+    var isCameraOpen by remember { mutableStateOf(false) }
     var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(
             TextFieldValue(user.username ?: "")
@@ -155,7 +155,7 @@ private fun EditProfileContent(
         topBar = {
             TopPanelBack(
                 text = stringResource(R.string.text_edit_profile_title),
-                onClick = onClickBack
+                onClick = onBackClick
             )
         }
     ) { innerPadding ->
@@ -173,7 +173,7 @@ private fun EditProfileContent(
         ) {
             //Аватар
             AvatarSection(
-                onClick = { alertGetImage = true },
+                onClick = { isCameraOpen = true },
                 bitmap = avatarBitmap,
                 user = user
             )
@@ -182,7 +182,7 @@ private fun EditProfileContent(
             NicknameSection(
                 nickNameValue = nickNameValue,
                 onValueChange = { nickNameValue = it },
-                onButtonClick = { saveNickname(nickNameValue.text) }
+                onButtonClick = { updateNickname(nickNameValue.text) }
             )
 
             //Личные данные
@@ -194,7 +194,7 @@ private fun EditProfileContent(
                 onLastNameValueChange = { lastNameValue = it },
                 onMiddleNameValueChange = { middleNameValue = it },
                 onButtonClick = {
-                    savePersonal(
+                    updatePersonal(
                         firstNameValue.text,
                         lastNameValue.text,
                         middleNameValue.text
@@ -211,7 +211,7 @@ private fun EditProfileContent(
                 onPasswordValueChange = { passwordValue = it },
                 onConfirmPasswordValueChange = { confirmPasswordValue = it },
                 onButtonClick = {
-                    savePassword(
+                    updatePassword(
                         loginValue.text,
                         passwordValue.text,
                         confirmPasswordValue.text
@@ -221,10 +221,10 @@ private fun EditProfileContent(
         }
     }
 
-    if (alertGetImage) {
+    if (isCameraOpen) {
         CropCamera(
             onCropResult = { avatarBitmap = it },
-            onDismiss = { alertGetImage = false }
+            onDismiss = { isCameraOpen = false }
         )
     }
 }
@@ -233,8 +233,9 @@ private fun EditProfileContent(
 private fun AvatarSection(
     onClick: () -> Unit,
     bitmap: ImageBitmap?,
-    user: UserRenomme
+    user: UserData
 ) {
+    // TODO вместо bitmap использовать user.avatarUrl
     Box(
         modifier = Modifier
             .size(dimensionResource(R.dimen.avatar_background_size))
@@ -249,8 +250,7 @@ private fun AvatarSection(
                 contentDescription = "Cropping image",
                 contentScale = ContentScale.Crop
             )
-        }
-        if (user.avatarImageId == null) {
+        } ?: run {
             Column(
                 modifier = Modifier.align(Alignment.Center),
                 horizontalAlignment = Alignment.CenterHorizontally

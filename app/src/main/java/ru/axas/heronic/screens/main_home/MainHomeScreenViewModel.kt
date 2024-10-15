@@ -17,6 +17,6 @@ class MainHomeScreenViewModel @Inject constructor(
     }
 
     fun goToNotification(){
-        NotificationScreen.rote(navController)
+        NotificationScreen.route(navController)
     }
 }

@@ -14,7 +14,7 @@ class SettingsViewModel @Inject constructor(
 ): BaseViewModel() {
 
     fun goToEditProfile(){
-        EditProfileScreen.rote(navController)
+        EditProfileScreen.route(navController)
     }
 
     fun goToAboutDeveloper(){

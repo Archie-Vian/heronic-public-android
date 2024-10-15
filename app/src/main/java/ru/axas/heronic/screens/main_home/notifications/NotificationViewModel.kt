@@ -53,7 +53,7 @@ class NotificationViewModel @Inject constructor(
             _viewState.update {
                 NotificationScreenState.Success(
                     notifications = List(24) {
-                        NotificationInfo(id = it.toString(), eventName = "Хуй на")
+                        NotificationInfo(id = it.toString(), eventName = "Событие №$it")
                     }
                 )
             }

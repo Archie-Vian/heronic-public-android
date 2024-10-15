@@ -12,14 +12,14 @@ import ru.axas.heronic.models.api.NewNickname
 import ru.axas.heronic.models.api.NewPassword
 import ru.axas.heronic.models.api.NewTitle
 import ru.axas.heronic.models.api.RudApi
-import ru.axas.heronic.models.api.UserRenomme
+import ru.axas.heronic.models.api.UserData
 
 interface ProfileApi {
     /**Реноме*/
     @GET("user/{userId}/renomme")
-    suspend fun getRenomme(
+    suspend fun getUserData(
         @Path("userId") userId: String?
-    ): Response<RudApi<UserRenomme>>
+    ): Response<RudApi<UserData>>
 
     /**Обновление никнейма*/
     @PATCH("user/nickname")

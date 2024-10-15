@@ -28,6 +28,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.ripple.rememberRipple
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -59,7 +60,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -78,10 +78,9 @@ import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.navigation.sendArgs
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
-import ru.axas.heronic.models.api.TagUserRenomme
+import ru.axas.heronic.models.api.UserSenseTag
 import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.maps.MeetingShortInfo
-import ru.axas.heronic.screens.main_home.maps.tempMeetings
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class ProfileScreen(
@@ -100,47 +99,61 @@ class ProfileScreen(
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->
         val viewModel = hiltViewModelApp<ProfileScreenViewModel>(navController, entry)
-        val user by viewModel.user.collectAsState()
+        val viewState by viewModel.viewState.collectAsState()
 
-        ProfileContent(
-            onClickBack = viewModel::goBackStack,
-            onProfileEdit = viewModel::goToEditProfile,
-            onSettings = viewModel::goToSettings,
-            onNotification = viewModel::goToNotification,
-            status = user?.title ?: "",
-            saveNewStatus = viewModel::newStatus,
-            nickname = user?.username ?: "",
-            fullName = "${user?.lastname} ${user?.firstname} ${user?.middlename}",
-            values = user?.senseTags ?: emptyList(),
-        )
+        when (val state = viewState) {
+            ProfileScreenState.Init -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
 
-        LaunchedEffect(key1 = user) {
-            viewModel.getUser(entry.arguments?.getString(userIdName) ?: "")
+            is ProfileScreenState.Success -> {
+                val user = state.userData
+                ProfileContent(
+                    onBackClick = viewModel::goBackStack,
+                    onProfileEdit = viewModel::goToEditProfile,
+                    onSettings = viewModel::goToSettings,
+                    onNotification = viewModel::goToNotification,
+                    status = user.status,
+                    saveNewStatus = viewModel::newStatus,
+                    nickname = user.username,
+                    fullName = "${user.lastname} ${user.firstname} ${user.middlename}",
+                    senseTags = user.senseTags,
+                    meetings = emptyList() // TODO
+                )
+            }
+        }
+
+        LaunchedEffect(key1 = Unit) {
+            viewModel.getUserData(entry.arguments?.getString(userIdName) ?: "")
         }
     }
 }
 
-@Preview
 @Composable
 private fun ProfileContent(
     isMy: Boolean = true,
-    onClickBack: () -> Unit = {},
-    avatar: Any? = null,
-    nickname: String = "TestNickname",
-    fullName: String = "ProfileFullName",
-    status: String = "",
-    values: List<TagUserRenomme> = listOf(),
-    meetings: List<Meeting> = tempMeetings,
-    onProfileEdit: () -> Unit = {},
-    onSettings: () -> Unit = {},
-    onNotification: () -> Unit = {},
-    saveNewStatus: (String) -> Unit = {}
+    onBackClick: () -> Unit,
+    avatarUrl: String? = null,
+    nickname: String,
+    fullName: String,
+    status: String,
+    senseTags: List<UserSenseTag>,
+    meetings: List<Meeting>,
+    onProfileEdit: () -> Unit,
+    onSettings: () -> Unit,
+    onNotification: () -> Unit,
+    saveNewStatus: (String) -> Unit
 ) {
     var selectedActivityType by rememberState { ActivitiesType.CHOSEN }
 
     val avatarPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
-            .data(avatar ?: R.drawable.ic_avatar)
+            .data(avatarUrl ?: R.drawable.ic_avatar)
             .crossfade(true)
             .build()
     )
@@ -174,7 +187,7 @@ private fun ProfileContent(
             }
 
             TopPanelWithDrop(
-                onClickBack = onClickBack,
+                onClickBack = onBackClick,
                 content = {
                     if (isMy) {
                         DropMenuProfileMy(
@@ -227,7 +240,7 @@ private fun ProfileContent(
                 status = status
             )
             valuesSection(
-                valueList = values,
+                valueList = senseTags,
                 valueListLimit = valueListLimit,
                 onButtonClick = { valueListLimit = it }
             )
@@ -305,7 +318,7 @@ private fun LazyListScope.infoSection(
 
 @OptIn(ExperimentalLayoutApi::class)
 private fun LazyListScope.valuesSection(
-    valueList: List<TagUserRenomme>,
+    valueList: List<UserSenseTag>,
     valueListLimit: Int,
     onButtonClick: (Int) -> Unit
 ) {
@@ -454,6 +467,7 @@ private fun LazyListScope.activitySection(
     } else {
         item {
             Text(
+                modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                 text = stringResource(R.string.text_profile_empty_activity),
                 textAlign = TextAlign.Center,
                 color = ThemeHeronic.colors.onPrimaryVariant,
