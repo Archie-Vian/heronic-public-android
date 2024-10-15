@@ -48,19 +48,21 @@ class ProfileScreenViewModel @Inject constructor(
         viewModelScope.launch {
             if (userId.isNotBlank()) {
                 profileApi.getUserData(
-                    userId,
+                    userId = userId,
                     startFlow = ::gDLoaderStart,
                     messageFlow = ::message,
                     errorFlow = ::gDLoaderStop,
                     successFlow = { value ->
-                        _viewState.update { ProfileScreenState.Success(value) }
+                        _viewState.update {
+                            ProfileScreenState.Success(value)
+                        }
                     }
                 )
             } else {
                 val myId = prefs.UserData().get().id
                 if (myId != null)
                     profileApi.getUserData(
-                        myId,
+                        userId = myId,
                         startFlow = ::gDLoaderStart,
                         messageFlow = ::message,
                         errorFlow = ::gDLoaderStop,

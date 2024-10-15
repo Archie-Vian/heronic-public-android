@@ -74,8 +74,10 @@
     <string name="button_add_value">Добавить ценность</string>
     <string name="button_add">Добавить</string>
     <string name="button_profile_see_all">Смотреть все</string>
+    <string name="button_profile_hide">Свернуть</string>
     <string name="text_profile_activity">Активность</string>
     <string name="text_profile_empty_activity">Пока нет активностей</string>
+    <string name="text_profile_empty_values">Пока нет ценностей</string>
     <string name="button_profile_activity_chosen">Избранное</string>
     <string name="button_profile_activity_recent">Недавнее</string>
     <string name="text_profile_track_activity">Отслеживать события</string>

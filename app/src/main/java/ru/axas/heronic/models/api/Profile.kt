@@ -13,7 +13,8 @@ data class UserData(
     val lastname: String,
     val middlename: String? = null,
     val senseTags: List<UserSenseTag>,
-    val avatarUrl: String? = null
+    val avatarUrl: String? = null,
+    val meetings: List<Meeting>? = null
 )
 
 @Serializable

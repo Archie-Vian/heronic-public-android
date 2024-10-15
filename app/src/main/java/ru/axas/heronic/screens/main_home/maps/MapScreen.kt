@@ -372,9 +372,9 @@ fun MeetingShortInfo(
 val tempMeetings: List<Meeting> = listOf(
     Meeting(
         id = "1",
-        name = "Куку",
+        name = "Всем приветик",
         description = "Описание",
-        author = Author("1", name = "Alex", "Gooool", nickname = "Golovach Lena"),
+        author = Author("1", name = "Alex", "Gooool", nickname = "Alex228"),
         latitude = 60.064258,
         longitude = 30.465577,
         currentParticipants = 3,
@@ -382,17 +382,17 @@ val tempMeetings: List<Meeting> = listOf(
         senseTags = listOf(
             TagWhenSearch(
                 code = "qwe",
-                name = "Пупупу",
+                name = "всем",
                 highlighted = false
             ),
             TagWhenSearch(
                 code = "wer",
-                name = "Тутуту",
+                name = "привет",
                 highlighted = false
             ),
             TagWhenSearch(
                 code = "ert",
-                name = "Лалала",
+                name = "ранетки",
                 highlighted = false
             )
         ),
@@ -401,9 +401,9 @@ val tempMeetings: List<Meeting> = listOf(
     ),
     Meeting(
         id = "2",
-        name = "dsoa[oifhdfoidhfaoihfoishdfoid",
+        name = "Катаем в дотку",
         description = "Описание",
-        author = Author("1", name = "Alex", "Gooool", nickname = "Golovach Lena"),
+        author = Author("1", name = "Alex", "Gooool", nickname = "SteLeNa"),
         latitude = 60.064258,
         longitude = 30.465577,
         currentParticipants = 3,
@@ -411,17 +411,17 @@ val tempMeetings: List<Meeting> = listOf(
         senseTags = listOf(
             TagWhenSearch(
                 code = "qwe",
-                name = "Пупупу",
+                name = "dota",
                 highlighted = false
             ),
             TagWhenSearch(
                 code = "wer",
-                name = "Тутуту",
+                name = "game",
                 highlighted = false
             ),
             TagWhenSearch(
                 code = "ert",
-                name = "Лалала",
+                name = "FreeDurov",
                 highlighted = false
             )
         ),

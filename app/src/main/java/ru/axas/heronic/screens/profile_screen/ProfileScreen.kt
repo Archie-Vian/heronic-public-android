@@ -1,6 +1,21 @@
 package ru.axas.heronic.screens.profile_screen
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -9,15 +24,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -27,7 +39,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.ripple.rememberRipple
+import androidx.compose.material3.ripple
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
@@ -53,6 +65,8 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -60,6 +74,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -72,6 +88,7 @@ import ru.axas.heronic.base.compose_items.DropMenuProfileMy
 import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelWithDrop
+import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
@@ -82,6 +99,10 @@ import ru.axas.heronic.models.api.UserSenseTag
 import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.maps.MeetingShortInfo
 import ru.axas.heronic.ui.theme.ThemeHeronic
+
+typealias DrawType = @Composable (condition: Boolean, content: @Composable () -> Unit) -> Unit
+
+private const val MAX_VALUES = 3
 
 class ProfileScreen(
     private val navBuilder: NavGraphBuilder,
@@ -123,7 +144,7 @@ class ProfileScreen(
                     nickname = user.username,
                     fullName = "${user.lastname} ${user.firstname} ${user.middlename}",
                     senseTags = user.senseTags,
-                    meetings = emptyList() // TODO
+                    meetings = user.meetings ?: emptyList()
                 )
             }
         }
@@ -157,7 +178,7 @@ private fun ProfileContent(
             .crossfade(true)
             .build()
     )
-    var valueListLimit by rememberState { 7 }
+//    var valueListLimit by rememberState { 7 }
 
     var isExpandDropMenu by remember { mutableStateOf(false) }
 
@@ -223,6 +244,7 @@ private fun ProfileContent(
             )
         }
     ) { innerPadding ->
+        var isValuesExpanded by remember { mutableStateOf(true) }
         LazyColumn(
             modifier = Modifier
                 .padding(
@@ -240,9 +262,9 @@ private fun ProfileContent(
                 status = status
             )
             valuesSection(
-                valueList = senseTags,
-                valueListLimit = valueListLimit,
-                onButtonClick = { valueListLimit = it }
+                values = senseTags,
+                isValuesExpanded = isValuesExpanded,
+                onButtonClick = { isValuesExpanded = !isValuesExpanded },
             )
             activitySection(
                 selectedActivityType = selectedActivityType,
@@ -318,12 +340,12 @@ private fun LazyListScope.infoSection(
 
 @OptIn(ExperimentalLayoutApi::class)
 private fun LazyListScope.valuesSection(
-    valueList: List<UserSenseTag>,
-    valueListLimit: Int,
-    onButtonClick: (Int) -> Unit
+    values: List<UserSenseTag>,
+    isValuesExpanded: Boolean,
+//    valuesLimit: Int,
+    onButtonClick: () -> Unit,
 ) {
-//    if (valueList.isNullOrEmpty()) return
-
+//    if (values.isNullOrEmpty()) return
     item {
         Text(
             modifier = Modifier.fillMaxWidth(),
@@ -332,44 +354,63 @@ private fun LazyListScope.valuesSection(
         )
     }
 
-    item {
-        FlowRow(
-            modifier = Modifier
-                .padding(vertical = dimensionResource(R.dimen.default_padding))
-                .fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.small_def_padding) / 2)
-        ) {
-            valueList.take(valueListLimit).forEach {
-                Box(
-                    modifier = Modifier
-                        .padding(horizontal = dimensionResource(R.dimen.small_def_padding) / 2)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(ThemeHeronic.colors.secondary)
-                ) {
+    if (values.isNotEmpty()) {
+        item {
+            FlowRow(
+                modifier = Modifier
+                    .padding(vertical = dimensionResource(R.dimen.default_padding))
+                    .fillMaxWidth()
+                    .animateContentSize(),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                maxLines = if (isValuesExpanded) Int.MAX_VALUE else 1
+            ) {
+                values.forEachIndexed { index, value ->
                     Text(
                         modifier = Modifier
-                            .padding(
-                                horizontal = dimensionResource(R.dimen.small_def_padding),
-                                vertical = dimensionResource(R.dimen.small_def_padding) / 2
-                            ),
-                        text = "${it.rating} ${it.name}",
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(ThemeHeronic.colors.secondary)
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                        text = "${value.rating} ${value.name}",
                         color = ThemeHeronic.colors.primary
                     )
                 }
             }
         }
-    }
 
-    if (valueListLimit < valueList.size) {
+        if (!isValuesExpanded) {
+            item {
+                Text(
+                    modifier = Modifier
+                        .padding(bottom = dimensionResource(R.dimen.default_padding))
+                        .fillMaxWidth()
+                        .clickableNoRipple(onClick = onButtonClick),
+                    text = stringResource(R.string.button_profile_see_all),
+                    color = ThemeHeronic.colors.secondary.copy(alpha = .5f),
+                    style = ThemeHeronic.typography.button
+                )
+            }
+        } else {
+            item {
+                Text(
+                    modifier = Modifier
+                        .padding(bottom = dimensionResource(R.dimen.default_padding))
+                        .fillMaxWidth()
+                        .clickableNoRipple(onClick = onButtonClick),
+                    text = stringResource(R.string.button_profile_hide),
+                    color = ThemeHeronic.colors.secondary.copy(alpha = .5f),
+                    style = ThemeHeronic.typography.button
+                )
+            }
+        }
+    } else {
         item {
             Text(
-                modifier = Modifier
-                    .padding(bottom = dimensionResource(R.dimen.default_padding))
-                    .fillMaxWidth()
-                    .clickable(onClick = { onButtonClick(valueList.size) }),
-                text = stringResource(R.string.button_profile_see_all),
-                color = ThemeHeronic.colors.secondary.copy(alpha = .5f),
-                style = ThemeHeronic.typography.button
+                modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                text = stringResource(R.string.text_profile_empty_values),
+                textAlign = TextAlign.Center,
+                color = ThemeHeronic.colors.onPrimaryVariant,
+                style = ThemeHeronic.typography.bodyLarge
             )
         }
     }
@@ -416,20 +457,27 @@ private fun LazyListScope.activitySection(
                         if (expected == actual) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant
                     }
 
-                ButtonApp(
+                Box(
                     modifier = Modifier
+                        .padding(4.dp)
+                        .clip(ThemeHeronic.shape.smallAll)
+                        .background(getBackgroundColor(selectedActivityType, type))
+                        .clickableNoRipple {
+                            onTabSelect(type)
+                        }
+                        .padding(vertical = 8.dp)
                         .weight(1f)
-                        .padding(4.dp),
-                    text = stringResource(textResId),
-                    onClick = { onTabSelect(type) },
-                    backgroundColor = getBackgroundColor(selectedActivityType, type),
-                    contentColor = getContentColor(selectedActivityType, type),
-                    textStyle = ThemeHeronic.typography.bodyLarge,
-                    contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.small_def_padding))
-                )
+                ) {
+                    Text(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = stringResource(textResId),
+                        maxLines = 1,
+                        textAlign = TextAlign.Center,
+                        style = ThemeHeronic.typography.bodyLarge,
+                        color = getContentColor(selectedActivityType, type)
+                    )
+                }
             }
-
-            Spacer(Modifier.width(4.dp))
 
             RowTab(
                 textResId = R.string.button_profile_activity_chosen,
@@ -447,32 +495,46 @@ private fun LazyListScope.activitySection(
                     type = ActivitiesType.MY
                 )
             }
-
-            Spacer(Modifier.width(4.dp))
         }
     }
 
-    if (meetings.isNotEmpty()) {
-        items(meetings, key = { item -> item.id!! }) { meeting ->
-            MeetingShortInfo(
-                modifier = Modifier
-                    .padding(vertical = dimensionResource(R.dimen.small_def_padding))
-                    .shadow(
-                        elevation = 3.dp,
-                        shape = ThemeHeronic.shape.mediumAll
-                    ),
-                meeting = meeting
-            )
+    when (selectedActivityType) {
+        ActivitiesType.CHOSEN, ActivitiesType.RECENT -> {
+            item {
+                Text(
+                    modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                    text = stringResource(R.string.text_profile_empty_activity),
+                    textAlign = TextAlign.Center,
+                    color = ThemeHeronic.colors.onPrimaryVariant,
+                    style = ThemeHeronic.typography.bodyLarge
+                )
+            }
         }
-    } else {
-        item {
-            Text(
-                modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                text = stringResource(R.string.text_profile_empty_activity),
-                textAlign = TextAlign.Center,
-                color = ThemeHeronic.colors.onPrimaryVariant,
-                style = ThemeHeronic.typography.bodyLarge
-            )
+
+        ActivitiesType.MY -> {
+            if (meetings.isNotEmpty()) {
+                items(meetings, key = { item -> item.id!! }) { meeting ->
+                    MeetingShortInfo(
+                        modifier = Modifier
+                            .padding(vertical = dimensionResource(R.dimen.small_def_padding))
+                            .shadow(
+                                elevation = 3.dp,
+                                shape = ThemeHeronic.shape.mediumAll
+                            ),
+                        meeting = meeting
+                    )
+                }
+            } else {
+                item {
+                    Text(
+                        modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                        text = stringResource(R.string.text_profile_empty_activity),
+                        textAlign = TextAlign.Center,
+                        color = ThemeHeronic.colors.onPrimaryVariant,
+                        style = ThemeHeronic.typography.bodyLarge
+                    )
+                }
+            }
         }
     }
 }
@@ -556,7 +618,7 @@ private fun BottomSheet(
                                 )
                                 .clickable(
                                     interactionSource = remember { MutableInteractionSource() },
-                                    indication = rememberRipple(),
+                                    indication = ripple(),
                                     onClick = { newStatus = TextFieldValue() }
                                 )
                         )

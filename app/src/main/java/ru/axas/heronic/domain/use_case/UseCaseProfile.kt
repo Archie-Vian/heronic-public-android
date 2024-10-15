@@ -12,6 +12,8 @@ import ru.axas.heronic.models.api.NewNickname
 import ru.axas.heronic.models.api.NewPassword
 import ru.axas.heronic.models.api.NewTitle
 import ru.axas.heronic.models.api.UserData
+import ru.axas.heronic.models.api.UserSenseTag
+import ru.axas.heronic.screens.main_home.maps.tempMeetings
 import javax.inject.Inject
 
 class UseCaseProfile @Inject constructor(
@@ -53,8 +55,98 @@ class UseCaseProfile @Inject constructor(
                 response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
-            response.body()?.data.let {
-                successFlow(it!!)
+            response.body()?.data?.let {
+                successFlow(
+                    it.copy(
+                        meetings = tempMeetings, senseTags = listOf(
+                            UserSenseTag(
+                                code = "111",
+                                name = "Музыка",
+                                rating = 1
+                            ),
+                            UserSenseTag(
+                                code = "222",
+                                name = "Танцы",
+                                rating = 2
+                            ),
+                            UserSenseTag(
+                                code = "333",
+                                name = "Литература",
+                                rating = 3
+                            ),
+                            UserSenseTag(
+                                code = "222",
+                                name = "Танцы",
+                                rating = 2
+                            ),
+                            UserSenseTag(
+                                code = "333",
+                                name = "Литература",
+                                rating = 3
+                            ),
+                            UserSenseTag(
+                                code = "222",
+                                name = "Танцы",
+                                rating = 2
+                            ),
+                            UserSenseTag(
+                                code = "333",
+                                name = "Литература",
+                                rating = 3
+                            ),
+                            UserSenseTag(
+                                code = "333",
+                                name = "Литература",
+                                rating = 3
+                            ),
+                            UserSenseTag(
+                                code = "222",
+                                name = "Танцы",
+                                rating = 2
+                            ),
+                            UserSenseTag(
+                                code = "333",
+                                name = "Литература",
+                                rating = 3
+                            ),
+                            UserSenseTag(
+                                code = "222",
+                                name = "Танцы",
+                                rating = 2
+                            ),
+                            UserSenseTag(
+                                code = "333",
+                                name = "Литература",
+                                rating = 3
+                            ),
+                            UserSenseTag(
+                                code = "333",
+                                name = "Литература",
+                                rating = 3
+                            ),
+                            UserSenseTag(
+                                code = "222",
+                                name = "Танцы",
+                                rating = 2
+                            ),
+                            UserSenseTag(
+                                code = "333",
+                                name = "Литература",
+                                rating = 3
+                            ),
+                            UserSenseTag(
+                                code = "222",
+                                name = "Танцы",
+                                rating = 2
+                            ),
+                            UserSenseTag(
+                                code = "333",
+                                name = "Литература",
+                                rating = 3
+                            ),
+                        )
+                    )
+                ) // TODO потом добавить настоящие встречи
             }
         }
     }

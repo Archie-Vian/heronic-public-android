@@ -88,7 +88,7 @@ dependencies {
     implementation("com.github.NicosNicolaou16:ImagePickerAndroid:2.0.16")
 
     //Calendar
-    implementation("com.kizitonwose.calendar:compose:2.5.4")
+    implementation("com.kizitonwose.calendar:compose:2.6.0")
 
     // AndroidX Media 3
     val mediaVersion = "1.4.1"
