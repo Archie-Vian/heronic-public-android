@@ -2,7 +2,6 @@ package ru.axas.heronic.screens.calendar_screen
 
 import android.content.ClipData
 import android.content.ClipDescription
-import android.util.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -178,7 +177,6 @@ private fun Week(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
             .verticalScroll(rememberScrollState())
             .background(ThemeHeronic.colors.primary),
         horizontalAlignment = Alignment.CenterHorizontally

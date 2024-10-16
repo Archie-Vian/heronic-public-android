@@ -82,14 +82,32 @@ private fun MainHomeContent(
 ) {
     var isVideo by rememberState { true }
 
+    Box(modifier = Modifier.fillMaxSize()) {
+        if (isVideo) {
+            VideoScroller(viewModel = scrollerViewModel)
+        } else {
+            MapScreen(
+                currentMeeting = currentMeeting,
+                setNewInfo = setNewInfo,
+                releaseInfo = releaseInfo
+            )
+        }
+
+        MainScreenControls(
+            onClickNotification = onClickNotification,
+            onClickMap = { isVideo = !isVideo },
+            onClickFilters = onClickFilters,
+            isVideo = isVideo
+        )
+    }
+
     Box(
         modifier = Modifier
             .systemBarsPadding()
             .fillMaxSize()
-            .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
+//            .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
     ) {
         Box {
-
             if (isVideo) {
                 VideoScroller(viewModel = scrollerViewModel)
             } else {

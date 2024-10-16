@@ -58,7 +58,6 @@ import ru.axas.heronic.R
 import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.models.local.LocalGlobalData
 import ru.axas.heronic.ui.theme.ThemeHeronic
-//import ru.axas.mykrasnodar.screens.chat.MainChatScreen
 import kotlin.math.roundToInt
 
 @Composable
@@ -66,28 +65,33 @@ fun BottomNavBar(
     visible: Boolean,
     selectedDestination: String,
     listMenuBar: List<LevelDestinationBar>,
-    onClick: (LevelDestinationBar) -> Unit = {}) {
-
-    AnimatedVisibility(visible = visible,
+    onClick: (LevelDestinationBar) -> Unit = {}
+) {
+    AnimatedVisibility(
+        visible = visible,
         enter = slideInVertically(
             initialOffsetY = { it },
-            animationSpec = tween(durationMillis = durationNav, easing = LinearEasing)),
+            animationSpec = tween(durationMillis = durationNav, easing = LinearEasing)
+        ),
         exit = slideOutVertically(
             targetOffsetY = { it },
-            animationSpec = tween(durationMillis = durationNav, easing = LinearEasing))) {
-
-        NavBottomBar(
-            modifier = Modifier
-                .windowInsetsPadding(WindowInsets.systemBars)
-                .height(dimensionResource(R.dimen.nav_bottom_bar_height))
-        ) {
+            animationSpec = tween(durationMillis = durationNav, easing = LinearEasing)
+        )
+    ) {
+//        (
+//            modifier = Modifier
+//                .windowInsetsPadding(WindowInsets.systemBars)
+//                .height(dimensionResource(R.dimen.nav_bottom_bar_height))
+//        )
+        NavBottomBar {
             listMenuBar.forEach { replyDestination ->
-                val isEnable = selectedDestination.split(".")[4] == replyDestination.route?.split(".")?.get(4)
+                val isEnable =
+                    selectedDestination.split(".")[4] == replyDestination.route?.split(".")?.get(4)
                 val paint = painterResource(id = replyDestination.iconIdOn)
                 NavBottomBarItem(
                     selected = isEnable,
-                    onClick = { onClick(replyDestination)},
-                    isColorFilterOn  = true,
+                    onClick = { onClick(replyDestination) },
+                    isColorFilterOn = true,
                     paintIcon = paint,
                     route = replyDestination.route
                 )
@@ -102,16 +106,17 @@ fun NavBottomBar(
     containerColor: Color = ThemeHeronic.colors.primary,
     contentColors: ContentNavColors = ContentNavColors(
         contentSelectColor = ThemeHeronic.colors.secondary,
-        contentUnselectColor = ThemeHeronic.colors.onPrimaryVariant),
+        contentUnselectColor = ThemeHeronic.colors.onPrimaryVariant
+    ),
     textStyleContent: TextStyle = ThemeHeronic.typography.caption,
     content: @Composable RowScope.() -> Unit
 ) {
-
     val windowInsets = WindowInsets.systemBars
         .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
     CompositionLocalProvider(
         LocalContentNavColors provides contentColors,
-        LocalContentNavTextStyle provides textStyleContent) {
+        LocalContentNavTextStyle provides textStyleContent
+    ) {
         Box(
             modifier = modifier
                 .background(color = containerColor)
@@ -128,11 +133,11 @@ fun NavBottomBar(
                         .height(dimensionResource(R.dimen.nav_bottom_bar_height))
                         .selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(
-                        NavigationBarItemHorizontalPadding),
+                        NavigationBarItemHorizontalPadding
+                    ),
                     content = content
                 )
             }
-
         }
     }
 }
@@ -144,12 +149,11 @@ fun RowScope.NavBottomBarItem(
     paintIcon: Painter,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    isColorFilterOn : Boolean = true,
+    isColorFilterOn: Boolean = true,
     labelText: String? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     route: String?
 ) {
-
     val globalData = LocalGlobalData.current
 
     Box(
@@ -196,7 +200,7 @@ fun RowScope.NavBottomBarItem(
         NavBottomBarItemBaselineLayout(
             selected = selected,
             paint = paintIcon,
-            isColorFilterOn =isColorFilterOn,
+            isColorFilterOn = isColorFilterOn,
             labelText = labelText,
             animationProgress = animationProgress
         )
@@ -207,18 +211,18 @@ fun RowScope.NavBottomBarItem(
 private fun NavBottomBarItemBaselineLayout(
     selected: Boolean,
     paint: Painter,
-    isColorFilterOn : Boolean = true,
+    isColorFilterOn: Boolean = true,
     labelText: String?,
-    animationProgress: Float) {
-
+    animationProgress: Float
+) {
     val colorContent = if (selected) NavigateCurrent.colors.contentSelectColor else
         NavigateCurrent.colors.contentUnselectColor
 
     Layout({
-        Box(modifier=Modifier.layoutId(IconLayoutIdTag)) {
+        Box(modifier = Modifier.layoutId(IconLayoutIdTag)) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(
-                    modifier= Modifier
+                    modifier = Modifier
                         .size(sizeIconStandard)
                         .toolingGraphicsLayer()
                         .paint(
@@ -250,12 +254,13 @@ private fun NavBottomBarItemBaselineLayout(
                     onTextLayout = { textLayoutResult ->
                         if (textLayoutResult.didOverflowWidth) {
                             textStyle.value = textStyle.value.copy(
-                                fontSize = textStyle.value.fontSize * 0.9)
+                                fontSize = textStyle.value.fontSize * 0.9
+                            )
                         } else {
                             readyToDraw.value = true
                         }
-                    })
-
+                    }
+                )
             }
         }
     }) { measurables, constraints ->
@@ -276,7 +281,8 @@ private fun NavBottomBarItemBaselineLayout(
         if (labelText == null) {
             placeIcon(
                 iconPlaceable,
-                constraints)
+                constraints
+            )
         } else {
             placeLabelAndIcon(
                 labelPlaceable!!,
@@ -299,9 +305,7 @@ private fun MeasureScope.placeIcon(
     val iconY = (height - iconPlaceable.height) / 2
 
     return layout(width, height) {
-
         iconPlaceable.placeRelative(iconX, iconY)
-
     }
 }
 
@@ -346,7 +350,8 @@ internal val NavigationBarItemVerticalPadding: Dp = 16.dp
 private val LocalContentNavColors = compositionLocalOf {
     ContentNavColors(
         contentSelectColor = Color.Black,
-        contentUnselectColor = Color.Black.copy(.5F))
+        contentUnselectColor = Color.Black.copy(.5F)
+    )
 }
 
 private val LocalContentNavTextStyle = compositionLocalOf { TextStyle() }

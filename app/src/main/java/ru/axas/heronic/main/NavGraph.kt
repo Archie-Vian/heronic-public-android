@@ -103,19 +103,19 @@ fun NavGraph(
             .fillMaxSize(),
         containerColor = ThemeHeronic.colors.primary,
         bottomBar = {
-            Box(
-                modifier = Modifier
-                    .animateContentSize()
-                    .onSizeChanged { intSize ->
-                        scope.launch {
-                            val newHeight = with(des) { intSize.height.toDp() }
-                            gDNavHeight(newHeight)
-                        }
-                    }
-                    .fillMaxWidth()
-            ) {
-                BottomNavigationBar(navController = navController)
-            }
+//            Box(
+//                modifier = Modifier
+//                    .animateContentSize()
+//                    .onSizeChanged { intSize ->
+//                        scope.launch {
+//                            val newHeight = with(des) { intSize.height.toDp() }
+//                            gDNavHeight(newHeight)
+//                        }
+//                    }
+//                    .fillMaxWidth()
+//            ) {
+            BottomNavigationBar(navController = navController)
+//            }
         },
         snackbarHost = {
             SnackbarHost(
@@ -128,8 +128,8 @@ fun NavGraph(
     ) { innerPadding ->
         NavHost(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = innerPadding.calculateBottomPadding()),
+                .padding(bottom = innerPadding.calculateBottomPadding())
+                .fillMaxSize(),
             navController = navController,
             startDestination = Splash.route,
             route = GraphApp.ROOT_GRAPH.name
@@ -201,6 +201,7 @@ fun BottomNavigationBar(navController: NavHostController) {
     val selectedDestination = navBackStackEntry?.destination?.route ?: return
     val isCheck = LIST_BAR.any { it.route?.split(".")?.get(4) == selectedDestination.split(".")[4] }
     var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
+
     GlobalDataObserver { globalData = it }
 
     BottomNavBar(
