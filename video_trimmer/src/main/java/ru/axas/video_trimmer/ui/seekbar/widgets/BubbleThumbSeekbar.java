@@ -14,7 +14,6 @@ import android.view.animation.OvershootInterpolator;
 
 import ru.axas.video_trimmer.R;
 
-
 /**
  * Created by owais.ali on 7/12/2016.
  */
@@ -236,7 +235,6 @@ public class BubbleThumbSeekbar extends CrystalSeekbar {
     //////////////////////////////////////////
 
     private Bitmap resizeImage(int iconWidth, int iconHeight, Bitmap bmp) {
-
 
         int width = bmp.getWidth();
         int height = bmp.getHeight();

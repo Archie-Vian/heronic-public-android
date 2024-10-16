@@ -17,12 +17,13 @@ import java.io.OutputStream
 import javax.inject.Inject
 import javax.inject.Singleton
 
-
 @Singleton
 class DataStorePrefs @Inject constructor(@ApplicationContext val context: Context) {
 
-    private val Context.dataStore by dataStore(fileName = "local_data_${BuildConfig.APPLICATION_ID}.json",
-        serializer = UserSettingsSerializer(CryptoManager(context)))
+    private val Context.dataStore by dataStore(
+        fileName = "local_data_${BuildConfig.APPLICATION_ID}.json",
+        serializer = UserSettingsSerializer(CryptoManager(context))
+    )
 
     inner class TokenData {
         //Токен с сервера
@@ -94,7 +95,7 @@ class UserSettingsSerializer(
     override suspend fun readFrom(input: InputStream): LocalAppData {
         return try {
             val text = input.reader().use { reader -> reader.readText() }
-            val decode =  cryptoManager.decrypt(text)?: run { return defaultValue }
+            val decode = cryptoManager.decrypt(text) ?: run { return defaultValue }
             Json.decodeFromString(
                 deserializer = LocalAppData.serializer(),
                 string = decode
@@ -107,7 +108,7 @@ class UserSettingsSerializer(
 
     override suspend fun writeTo(t: LocalAppData, output: OutputStream) {
         try {
-            val  jsonString = Json.encodeToString(
+            val jsonString = Json.encodeToString(
                 serializer = LocalAppData.serializer(),
                 value = t
             )
@@ -120,4 +121,3 @@ class UserSettingsSerializer(
         }
     }
 }
-

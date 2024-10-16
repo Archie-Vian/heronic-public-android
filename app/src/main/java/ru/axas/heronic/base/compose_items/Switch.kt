@@ -20,8 +20,7 @@ fun SwitchApp(
     isCheck: Boolean = false,
     onCheckedChange: ((Boolean) -> Unit)? = null,
     isEnabled: Boolean = true,
-
-    ) {
+) {
     Switch(
         checked = isCheck,
         onCheckedChange = onCheckedChange,
@@ -55,12 +54,14 @@ fun SwitchRow(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(modifier = Modifier
-            .fillMaxWidth()
-            .weight(1f),
+        Text(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
             style = style,
             color = contentColor,
-            text = text)
+            text = text
+        )
 
         SwitchApp(
             isCheck = isCheck,
@@ -68,6 +69,3 @@ fun SwitchRow(
         )
     }
 }
-
-
-

@@ -89,7 +89,6 @@ fun getExtensionFromUri(context: Context, uri: Uri): String? {
     return null
 }
 
-
 fun List<VideoData>.toMediaItems(): List<MediaItem> {
     return map {
         MediaItem.fromUri(it.mediaUri)

@@ -36,7 +36,6 @@ import ru.axas.heronic.base.extensions.outputFile
 import ru.axas.heronic.base.utils.logIRRealise
 import java.util.Locale
 
-
 class PermissionsModule(val context: Context) {
     fun checkPermission(namePermission: String): Int {
         val inPermission = ContextCompat.checkSelfPermission(context, namePermission)
@@ -96,8 +95,7 @@ class PermissionsModule(val context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             listPermissionsNeeded.add(READ_MEDIA_IMAGES)
             listPermissionsNeeded.add(READ_MEDIA_VIDEO)
-        }
-        else {
+        } else {
             listPermissionsNeeded.add(READ_EXTERNAL_STORAGE)
             listPermissionsNeeded.add(WRITE_EXTERNAL_STORAGE)
         }
@@ -118,8 +116,7 @@ class PermissionsModule(val context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             listPermissionsNeeded.add(permissionReadMediaImages)
             listPermissionsNeeded.add(permissionReadMediaVideo)
-        }
-        else {
+        } else {
             listPermissionsNeeded.add(permissionReadExternalStorage)
             listPermissionsNeeded.add(permissionWriteExternalStorage)
         }
@@ -130,7 +127,6 @@ class PermissionsModule(val context: Context) {
         ACCESS_FINE_LOCATION,
         ACCESS_COARSE_LOCATION
     ).toTypedArray()
-
 
     companion object {
         private const val GRANTED = PackageManager.PERMISSION_GRANTED
@@ -193,12 +189,10 @@ class PermissionsModule(val context: Context) {
             return {
                 if (permissionsModule.checkCameraImagesReadWriteStorage()) {
                     response.invoke(true)
-                }
-                else {
+                } else {
                     launch.launch(permissionsModule.listPermissionsNeededCameraImagesReadWriteStorage())
                 }
             }
-
         }
 
         @Composable
@@ -209,12 +203,10 @@ class PermissionsModule(val context: Context) {
             return {
                 if (permissionsModule.grantedScheduleExactAlarms()) {
                     response.invoke(true)
-                }
-                else {
+                } else {
                     launch.launch(permissionsModule.listPermissionsScheduleExactAlarms())
                 }
             }
-
         }
 
         @Composable
@@ -227,8 +219,7 @@ class PermissionsModule(val context: Context) {
                     permissionsModule.grantedLocationCoarse() && permissionsModule.grantedLocationFine()
                 if (!isPermission) {
                     permission.launch(permissionsModule.listPermissionsNeededLocation())
-                }
-                else {
+                } else {
                     returnResult(true)
                 }
             })
@@ -256,8 +247,7 @@ class PermissionsModule(val context: Context) {
                                 val realUri = context.getFileRealPatch(uri).toUri()
                                 selectedImages.add(realUri)
                             }
-                        }
-                        else if (data?.data != null) {
+                        } else if (data?.data != null) {
                             val uri = data.data!!
                             val realUri = context.getFileRealPatch(uri).toUri()
                             selectedImages.add(realUri)
@@ -278,7 +268,6 @@ class PermissionsModule(val context: Context) {
         fun galleryLauncher(
             uploadPhoto: (Uri) -> Unit
         ): () -> Unit {
-
             val context = LocalContext.current
             val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
             val launchRun =
@@ -319,8 +308,7 @@ class PermissionsModule(val context: Context) {
                         } ?: run {
                             logE("Cannot save the image!")
                         }
-                    }
-                    else {
+                    } else {
                         logE("Cannot save the image!")
                     }
                 }
@@ -339,7 +327,8 @@ fun getLocationServices(context: Context, localGeo: (List<Address>) -> Unit): Bo
     val locationServices = LocationServices.getFusedLocationProviderClient(context)
     @SuppressLint("MissingPermission")
     if (PermissionsModule(context).grantedLocationFine() &&
-        PermissionsModule(context).grantedLocationCoarse()) {
+        PermissionsModule(context).grantedLocationCoarse()
+    ) {
         try {
             locationServices.lastLocation.addOnSuccessListener { location ->
                 if (location != null) {
@@ -367,7 +356,8 @@ fun getLocationDevice(context: Context, localGeo: (Pair<Double, Double>) -> Unit
     val locationServices = LocationServices.getFusedLocationProviderClient(context)
     @SuppressLint("MissingPermission")
     if (PermissionsModule(context).grantedLocationFine() &&
-        PermissionsModule(context).grantedLocationCoarse()) {
+        PermissionsModule(context).grantedLocationCoarse()
+    ) {
         try {
             locationServices.lastLocation.addOnSuccessListener { location ->
                 logD("locationAAA $location")
@@ -402,8 +392,7 @@ fun getGeoLocationAddress(
             geocoder.getFromLocation(latitude, longitude, 1) { addresses ->
                 localGeo.invoke(addresses)
             }
-        }
-        else {
+        } else {
             val addresses = geocoder.getFromLocation(latitude, longitude, 1) ?: listOf()
             localGeo.invoke(addresses)
         }
@@ -431,8 +420,7 @@ suspend fun getMarkerAddressDetails(
             ) { p0 ->
                 isSuccess.invoke(p0[0])
             }
-        }
-        else {
+        } else {
             val addresses = geocoder.getFromLocation(
 //This method is deprecated for >32
                 lat,
@@ -441,8 +429,7 @@ suspend fun getMarkerAddressDetails(
             )
             if (!addresses.isNullOrEmpty()) {//The address can be null or empty
                 isSuccess.invoke(addresses[0])
-            }
-            else {
+            } else {
                 isError.invoke("Address is null")
             }
         }
@@ -450,5 +437,3 @@ suspend fun getMarkerAddressDetails(
         e.message?.let { isError.invoke(it) }
     }
 }
-
-

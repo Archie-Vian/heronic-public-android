@@ -26,7 +26,6 @@ data class ColorsScheme(
     val profileTabsBackground: Color
 )
 
-
 @Immutable
 data class ShapeScheme(
     val smallTop: CornerBasedShape,
@@ -61,7 +60,6 @@ data class TypographyScheme(
 val LocalColors = staticCompositionLocalOf { LightPalette }
 val LocalTypography = staticCompositionLocalOf { HeronicTypography.Typography }
 val LocalShape = staticCompositionLocalOf { HeronicShapes.Shapes }
-
 
 object ThemeHeronic {
     val colors: ColorsScheme

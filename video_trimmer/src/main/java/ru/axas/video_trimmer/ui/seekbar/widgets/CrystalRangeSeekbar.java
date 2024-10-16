@@ -22,7 +22,6 @@ import ru.axas.video_trimmer.R;
 import ru.axas.video_trimmer.ui.seekbar.interfaces.OnRangeSeekbarChangeListener;
 import ru.axas.video_trimmer.ui.seekbar.interfaces.OnRangeSeekbarFinalValueListener;
 
-
 /**
  * Created by owais.ali on 6/20/2016.
  */
@@ -1052,7 +1051,6 @@ public class CrystalRangeSeekbar extends View {
         if (!isEnabled())
             return false;
 
-
         final int action = event.getAction();
 
         switch (action & MotionEvent.ACTION_MASK) {
@@ -1134,7 +1132,5 @@ public class CrystalRangeSeekbar extends View {
         }
 
         return true;
-
     }
 }
-

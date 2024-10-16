@@ -8,7 +8,6 @@ import java.io.File
 import java.io.IOException
 import java.util.Date
 
-
 @SuppressLint("Recycle")
 fun Context.outputFile(uri: Uri): File? {
     val input = this.contentResolver.openInputStream(uri) ?: return null

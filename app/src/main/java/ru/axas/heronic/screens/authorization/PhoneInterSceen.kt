@@ -40,7 +40,6 @@ import ru.axas.heronic.base.extensions.getFormattedNumberRu
 import ru.axas.heronic.base.extensions.onlyDigit
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-
 @Preview
 @Composable
 fun InterPhoneScreen(
@@ -91,7 +90,6 @@ fun InterPhoneScreen(
     }
 
     val interactionSource = remember { MutableInteractionSource() }
-
 
     Column(
         modifier = Modifier

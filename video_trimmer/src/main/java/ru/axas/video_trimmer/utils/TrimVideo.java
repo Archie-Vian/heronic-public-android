@@ -139,6 +139,4 @@ public class TrimVideo {
             return intent;
         }
     }
-
-
 }

@@ -28,7 +28,6 @@ class RegistrationViewModel @Inject constructor(
     private var _avatar = MutableStateFlow<Bitmap?>(null)
     val avatar = _avatar.asStateFlow()
 
-
     private fun getViewModelScope(): CoroutineScope {
         if (_viewModelScope == null) {
             _viewModelScope = viewModelScope
@@ -137,5 +136,4 @@ class RegistrationViewModel @Inject constructor(
    fun goToMain(){
        MainHomeScreen.route(navController)
    }
-
 }

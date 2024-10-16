@@ -60,7 +60,7 @@ fun MapAddress(
 ) {
     var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
     val cameraPositionState = rememberCameraPositionState()
-    var zoom: Float by rememberState {18f}
+    var zoom: Float by rememberState { 18f }
     val context = LocalContext.current
 
     val scope = rememberCoroutineScope()
@@ -79,23 +79,24 @@ fun MapAddress(
         )
     }
 
-
-
-    val uiSettings by remember { mutableStateOf(MapUiSettings(
-        myLocationButtonEnabled = false,
-        zoomControlsEnabled = false
-    ))
+    val uiSettings by remember {
+        mutableStateOf(
+            MapUiSettings(
+                myLocationButtonEnabled = false,
+                zoomControlsEnabled = false
+            )
+        )
     }
 
-    val properties by remember { mutableStateOf(MapProperties(
-        isMyLocationEnabled = true
-    ))
+    val properties by remember {
+        mutableStateOf(
+            MapProperties(
+                isMyLocationEnabled = true
+            )
+        )
     }
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
         GoogleMap(
             modifier = modifier.fillMaxWidth(),
             cameraPositionState = cameraPositionState,
@@ -160,15 +161,10 @@ fun MapAddress(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-
             }
-
         }
 
-        Column(
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-        ) {
+        Column(modifier = Modifier.align(Alignment.CenterEnd)) {
             Box(
                 modifier = Modifier
                     .padding(dimensionResource(R.dimen.small_def_padding))
@@ -191,7 +187,8 @@ fun MapAddress(
                         .size(16.dp),
                     painter = painterResource(R.drawable.ic_cross),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.onPrimary)
+                    tint = ThemeHeronic.colors.onPrimary
+                )
             }
 
             Box(
@@ -215,7 +212,8 @@ fun MapAddress(
                         .size(20.dp),
                     painter = painterResource(R.drawable.ic_minus),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.onPrimary)
+                    tint = ThemeHeronic.colors.onPrimary
+                )
             }
         }
 
@@ -250,7 +248,8 @@ fun MapAddress(
                     .size(20.dp),
                 painter = painterResource(R.drawable.ic_location),
                 contentDescription = "",
-                tint = ThemeHeronic.colors.onPrimary)
+                tint = ThemeHeronic.colors.onPrimary
+            )
         }
 
         ButtonApp(
@@ -287,7 +286,7 @@ fun ItemInterMap(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
-            ){
+            ) {
                 Text(
                     text = textPlaceholder,
                     color = placeholderColor,
@@ -298,10 +297,7 @@ fun ItemInterMap(
         minLinesForeHeight = 2,
         containerColor = backgroundColor,
         trailingIcon = {
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-            ) {
+            Box(modifier = Modifier.clip(CircleShape)) {
                 Icon(
                     modifier = Modifier
                         .size(dimensionResource(R.dimen.date_trailing_size))

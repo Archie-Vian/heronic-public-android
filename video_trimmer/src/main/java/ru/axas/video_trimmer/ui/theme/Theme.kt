@@ -36,7 +36,6 @@ private val LightColorScheme = lightColorScheme(
     */
 )
 
-
 @Composable
 fun HeronicTheme(
     colors: ColorsScheme = LightPalette,
@@ -56,7 +55,6 @@ fun HeronicTheme(
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
         }
     }
-
 
     CompositionLocalProvider(
         LocalColors provides colors,

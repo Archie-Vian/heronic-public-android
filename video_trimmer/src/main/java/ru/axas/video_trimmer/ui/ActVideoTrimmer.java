@@ -69,7 +69,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.Executors;
 
-
 public class ActVideoTrimmer extends LocalizationActivity {
 
     private static final int PER_REQ_CODE = 115;
@@ -773,5 +772,4 @@ public class ActVideoTrimmer extends LocalizationActivity {
     void stopRepeatingTask() {
         seekHandler.removeCallbacks(updateSeekbar);
     }
-
 }

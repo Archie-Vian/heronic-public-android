@@ -98,7 +98,6 @@ public class TrimmerUtils {
         return "mp4";
     }
 
-
     public static Bitmap getFrameBySec(Activity context, Uri videoPath, long millies) {
         try {
             String formatted = millies + "000000";
@@ -138,7 +137,6 @@ public class TrimmerUtils {
         }
         return 15;
     }
-
 
     public static int[] getVideoWidthHeight(Activity context, Uri videoPath) {
         try {

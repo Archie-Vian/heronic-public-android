@@ -64,7 +64,6 @@ import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-
 @Preview
 @Composable
 fun MapScreen(

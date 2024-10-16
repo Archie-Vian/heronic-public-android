@@ -44,7 +44,6 @@ class AuthorizationViewModel @Inject constructor(
     private val _isCheekedTerms = MutableStateFlow(false)
     val isCheekedTerms = _isCheekedTerms.asStateFlow()
 
-
     private var _viewModelScope: CoroutineScope? = null
 
     private fun getViewModelScope(): CoroutineScope {
@@ -171,5 +170,4 @@ class AuthorizationViewModel @Inject constructor(
             }
         }
     }
-
 }

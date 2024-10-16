@@ -169,5 +169,3 @@ fun GlobalDataObserver(observe: (DataSingleLive) -> Unit) {
 }
 
 val LocalGlobalData = staticCompositionLocalOf { DataSingleLive() }
-
-

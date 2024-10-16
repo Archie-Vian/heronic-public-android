@@ -11,7 +11,6 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
-
 fun TextFieldValue.getFormattedNumberRu(): TextFieldValue {
     var answer = text.onlyDigit()
     val lengthChange = text.length - answer.length

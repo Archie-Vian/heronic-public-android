@@ -12,11 +12,8 @@ import javax.inject.Inject
 class MapScreenViewModel @Inject constructor(
 
 ): BaseViewModel() {
-
-
     private var _meetingShortInfo = MutableStateFlow<Meeting?>(null)
     val meetingShortInfo = _meetingShortInfo.asStateFlow()
-
 
     fun setNewMeetingInfo(meeting: Meeting){
         _meetingShortInfo.value = meeting
@@ -27,5 +24,4 @@ class MapScreenViewModel @Inject constructor(
         _meetingShortInfo.value = null
         logE("Release meeting")
     }
-
 }

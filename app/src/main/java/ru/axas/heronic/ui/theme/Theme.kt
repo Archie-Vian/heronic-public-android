@@ -36,7 +36,6 @@ private val LightColorScheme = lightColorScheme(
     */
 )
 
-
 @Composable
 fun HeronicTheme(
     colors: ColorsScheme = LightPalette,
@@ -44,7 +43,6 @@ fun HeronicTheme(
     shape: ShapeScheme = HeronicShapes.Shapes,
     content: @Composable () -> Unit
 ) {
-
 //    var globalData by rememberState { GlobalDada.value ?: DataSingleLive() }
 //    GlobalDataObserver { globalData = it }
 
@@ -56,7 +54,6 @@ fun HeronicTheme(
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
         }
     }
-
 
     CompositionLocalProvider(
         LocalColors provides colors,

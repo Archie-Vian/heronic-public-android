@@ -20,7 +20,6 @@ import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
-
 class CryptoManager(private val context: Context) {
 
     companion object {
@@ -28,14 +27,14 @@ class CryptoManager(private val context: Context) {
         private const val BLOCK_MODE = KeyProperties.BLOCK_MODE_CBC
         private const val PADDING = KeyProperties.ENCRYPTION_PADDING_PKCS7
         private const val TRANSFORMATION = "$ALGORITHM/$BLOCK_MODE/$PADDING"
-        private const val SECRET_KEY_FACTORY_ALGORITHM = "PBKDF2With${KeyProperties.KEY_ALGORITHM_HMAC_SHA1}"
+        private const val SECRET_KEY_FACTORY_ALGORITHM =
+            "PBKDF2With${KeyProperties.KEY_ALGORITHM_HMAC_SHA1}"
         private const val MAX_LIST_SIZE = 100
         private const val APPLICATION_ID = BuildConfig.APPLICATION_ID
     }
 
     @Serializable
     data class CryptoCase(val list: Map<Int, String>? = null)
-
 
     class CryptoCasesSerializer() : Serializer<CryptoCase> {
         override val defaultValue: CryptoCase = CryptoCase()

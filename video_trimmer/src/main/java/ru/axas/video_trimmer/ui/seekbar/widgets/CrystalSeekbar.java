@@ -22,7 +22,6 @@ import ru.axas.video_trimmer.R;
 import ru.axas.video_trimmer.ui.seekbar.interfaces.OnSeekbarChangeListener;
 import ru.axas.video_trimmer.ui.seekbar.interfaces.OnSeekbarFinalValueListener;
 
-
 /**
  * Created by owais.ali on 6/20/2016.
  */
@@ -74,7 +73,6 @@ public class CrystalSeekbar extends View {
     private float maxValue;
     private float minStartValue;
     private float steps;
-
 
     private int mActivePointerId = INVALID_POINTER_ID;
 
@@ -879,7 +877,6 @@ public class CrystalSeekbar extends View {
         if (!isEnabled())
             return false;
 
-
         final int action = event.getAction();
 
         switch (action & MotionEvent.ACTION_MASK) {
@@ -961,6 +958,5 @@ public class CrystalSeekbar extends View {
         }
 
         return true;
-
     }
 }

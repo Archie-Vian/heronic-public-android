@@ -8,7 +8,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 
-
 @Composable
 fun LifeScreen(
     onCreate: ()-> Unit = {},
@@ -31,7 +30,6 @@ fun LifeScreen(
         }
     }
 }
-
 
 @Composable
 fun OnLifecycleEvent(onEvent: (owner: LifecycleOwner, event: Lifecycle.Event) -> Unit) {

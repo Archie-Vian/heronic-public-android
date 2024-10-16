@@ -79,7 +79,6 @@ fun PhoneTextField(
     )
 }
 
-
 @Composable
 fun InputTextField(
     modifier: Modifier = Modifier,

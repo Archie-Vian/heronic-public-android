@@ -2,14 +2,10 @@ package ru.axas.video_trimmer.utils;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
-import android.os.Build;
 import android.util.AttributeSet;
 import android.widget.ProgressBar;
 
-import androidx.annotation.RequiresApi;
-
 import ru.axas.video_trimmer.R;
-
 
 public class CustomProgress extends ProgressBar {
 

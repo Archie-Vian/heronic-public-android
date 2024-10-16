@@ -11,7 +11,6 @@ import android.view.Window;
 
 import ru.axas.video_trimmer.R;
 
-
 @SuppressWarnings("ConstantConditions")
 public class CustomProgressView extends Dialog {
 

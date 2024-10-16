@@ -32,7 +32,9 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -50,8 +52,11 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.rememberNestedScrollInteropConnection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -569,93 +574,93 @@ private fun LazyListScope.activitySection(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun BottomSheet(
+    modifier: Modifier = Modifier,
     show: Boolean,
     onDismiss: () -> Unit,
     saveNewStatus: (String) -> Unit
 ) {
     if (!show) return
 
-    val sheetState = rememberModalBottomSheetState()
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var newStatus by remember { mutableStateOf(TextFieldValue()) }
 
     ModalBottomSheet(
-//        modifier = Modifier.fillMaxHeight(0.5f),
+        modifier = modifier,
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         containerColor = ThemeHeronic.colors.primary
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
+                .fillMaxHeight(0.5f)
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
                 .background(ThemeHeronic.colors.primary),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Row(
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = dimensionResource(R.dimen.default_padding)),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = stringResource(R.string.text_profile_status_edit_tittle),
+                    style = ThemeHeronic.typography.titleLarge,
+                    textAlign = TextAlign.Center
+                )
+
+                Icon(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = stringResource(R.string.text_profile_status_edit_tittle),
-                        style = ThemeHeronic.typography.titleLarge,
-                        textAlign = TextAlign.Center
-                    )
-
-                    Icon(
-                        modifier = Modifier
-                            .clickable {
-                                onDismiss()
-                                newStatus = TextFieldValue()
-                            },
-                        painter = painterResource(R.drawable.ic_cross),
-                        contentDescription = "",
-                        tint = ThemeHeronic.colors.onPrimary
-                    )
-                }
-
-                OutlinedTextFieldApp(
-                    modifier = Modifier.fillMaxWidth(),
-                    value = newStatus,
-                    isEnabledBorder = false,
-                    onValueChange = { newStatus = it },
-                    alignmentText = Alignment.Top,
-                    alignmentTrailingIcon = Alignment.TopEnd,
-                    minLinesForeHeight = 1,
-                    maxLines = 3,
-                    containerColor = ThemeHeronic.colors.primary,
-                    isPlaceholderCollapse = false,
-                    placeholder = {
-                        Text(
-                            text = stringResource(R.string.holder_inter_text),
-                            color = ThemeHeronic.colors.onPrimaryVariant
-                        )
-                    },
-                    trailingIcon = {
-                        if (newStatus.text.isNotBlank()) Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .size(dimensionResource(R.dimen.icon_standard_size))
-                                .paint(
-                                    painter = rememberVectorPainter(Icons.Filled.Clear),
-                                    colorFilter = ColorFilter.tint(ThemeHeronic.colors.onPrimaryVariant)
-                                )
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = ripple(),
-                                    onClick = { newStatus = TextFieldValue() }
-                                )
-                        )
-                    },
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Text
-                    ),
-                    keyboardActions = KeyboardActions.Default
+                        .clickable {
+                            onDismiss()
+                            newStatus = TextFieldValue()
+                        },
+                    painter = painterResource(R.drawable.ic_cross),
+                    contentDescription = "",
+                    tint = ThemeHeronic.colors.onPrimary
                 )
             }
+
+            OutlinedTextFieldApp(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                value = newStatus,
+                isEnabledBorder = false,
+                onValueChange = { newStatus = it },
+                alignmentText = Alignment.Top,
+                alignmentTrailingIcon = Alignment.TopEnd,
+                containerColor = ThemeHeronic.colors.primary,
+                isPlaceholderCollapse = false,
+                placeholder = {
+                    Text(
+                        text = stringResource(R.string.holder_inter_text),
+                        color = ThemeHeronic.colors.onPrimaryVariant
+                    )
+                },
+                trailingIcon = {
+                    if (newStatus.text.isNotBlank()) Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .size(dimensionResource(R.dimen.icon_standard_size))
+                            .paint(
+                                painter = rememberVectorPainter(Icons.Filled.Clear),
+                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.onPrimaryVariant)
+                            )
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = ripple(),
+                                onClick = { newStatus = TextFieldValue() }
+                            )
+                    )
+                },
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Text
+                ),
+                keyboardActions = KeyboardActions.Default
+            )
 
             ButtonApp(
                 text = stringResource(R.string.button_ready),
