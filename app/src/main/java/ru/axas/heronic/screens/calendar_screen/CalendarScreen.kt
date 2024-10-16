@@ -48,6 +48,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -116,12 +117,11 @@ class CalendarScreen(
     }
 }
 
-@Preview
 @Composable
 private fun CalendarContent(
-    meetings: List<CalendarMeeting> = emptyList(),
-    onDelete: (String) -> Unit = {},
-    goToNew: () -> Unit = {}
+    meetings: List<CalendarMeeting>,
+    onDelete: (String) -> Unit,
+    goToNew: () -> Unit
 ) {
     Week(
         meetings = meetings,
@@ -131,12 +131,11 @@ private fun CalendarContent(
 }
 
 @OptIn(ExperimentalFoundationApi::class)
-@Preview(showBackground = true)
 @Composable
 private fun Week(
-    meetings: List<CalendarMeeting> = emptyList(),
-    onDelete: (String) -> Unit = {},
-    goToNew: () -> Unit = {}
+    meetings: List<CalendarMeeting>,
+    onDelete: (String) -> Unit,
+    goToNew: () -> Unit
 ) {
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
@@ -287,7 +286,7 @@ private fun Week(
                 modifier = Modifier
                     .padding(bottom = dimensionResource(R.dimen.default_padding))
                     .size(24.dp)
-                    .zIndex(if (isDragStart) 5f else 0f)
+//                    .zIndex(if (isDragStart) 5f else 0f)
                     .dragAndDropTarget(
                         shouldStartDragAndDrop = { event ->
                             event
@@ -344,7 +343,8 @@ private fun Week(
 @Composable
 private fun BoxScope.CustomWeekDay(
     day: WeekDay,
-    meetings: List<CalendarMeeting>
+    meetings: List<CalendarMeeting>,
+
 ) {
     var offsetX by remember { mutableStateOf(0f) }
     var offsetY by remember { mutableStateOf(0f) }
@@ -404,18 +404,18 @@ private fun BoxScope.CustomWeekDay(
                 }
         ) {
             meetings
-                .filter { (it.startDate == day.date.transformToRu()) }
+                .filter { (it.startDate.substringBefore(' ') == day.date.transformToRu()) }
                 .forEach {
                     val meetingId = it.id
                     Column(
                         modifier = Modifier
-                            .offset { IntOffset(offsetX.roundToInt(), offsetY.roundToInt()) }
-                            .padding(
-                                top = dimensionResource(R.dimen.calendar_week_cell_height) * Random.nextInt(
-                                    0,
-                                    6
-                                )
-                            )
+//                            .offset { IntOffset(offsetX.roundToInt(), offsetY.roundToInt()) }
+//                            .padding(
+//                                top = dimensionResource(R.dimen.calendar_week_cell_height) * Random.nextInt(
+//                                    0,
+//                                    6
+//                                )
+//                            )
                             .dragAndDropSource {
                                 detectTapGestures(
                                     onLongPress = {
@@ -429,7 +429,8 @@ private fun BoxScope.CustomWeekDay(
                                     }
                                 )
                             }
-                            .height(Random.nextInt(77, 122).dp)
+                            // TODO надо устанавливать высоту по диапазону времени
+                            .height(85.dp)
                             .fillMaxWidth()
                             .border(
                                 width = dimensionResource(R.dimen.line_height),
@@ -443,10 +444,10 @@ private fun BoxScope.CustomWeekDay(
                                 .padding(top = dimensionResource(R.dimen.small_def_padding) / 2)
                                 .weight(1f)
                                 .fillMaxWidth(),
-                            text = it.name ?: "",
-                            maxLines = 4,
+                            text = it.name,
                             color = ThemeHeronic.colors.onPrimary,
-                            style = ThemeHeronic.typography.caption
+                            style = ThemeHeronic.typography.caption,
+                            overflow = TextOverflow.Ellipsis
                         )
 
                         Text(

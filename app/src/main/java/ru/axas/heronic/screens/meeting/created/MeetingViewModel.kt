@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.compose_items.utils.getMarkerAddressDetails
 import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.domain.use_case.UseCaseMeeting
 import ru.axas.heronic.screens.meeting.created.model.Member
 import javax.inject.Inject
 
@@ -84,7 +85,7 @@ sealed class MeetingScreenState {
 
 @HiltViewModel
 class MeetingViewModel @Inject constructor(
-
+    val meetingUseCase: UseCaseMeeting
 ) : BaseViewModel() {
     //Шапка мероприятия
     private var _meetingHeader = MutableStateFlow<Bitmap?>(null)

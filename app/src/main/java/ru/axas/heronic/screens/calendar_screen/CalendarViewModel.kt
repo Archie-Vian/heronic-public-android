@@ -9,7 +9,8 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.domain.use_case.UseCaseMeeting
 import ru.axas.heronic.models.api.CalendarMeeting
-import ru.axas.heronic.screens.main_home.maps.tempMeetings
+import ru.axas.heronic.models.local.gDLoaderStart
+import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.meeting.new_.NewMeetingScreen
 import javax.inject.Inject
 
@@ -27,27 +28,27 @@ class CalendarViewModel @Inject constructor(
 
     fun getMeetings() {
         viewModelScope.launch {
-//            calendarUseCase.getMeetings(
-//                startFlow = ::gDLoaderStart,
-//                messageFlow = ::message,
-//                errorFlow = ::gDLoaderStop,
-//                successFlow = { value ->
-//                    _viewState.update { CalendarScreenState.Success(value) }
-//                }
-//            )
-            _viewState.update {
-                CalendarScreenState.Success(
-                    tempMeetings.map {
-                        CalendarMeeting(
-                            id = it.id ?: "",
-                            name = it.name ?: "",
-                            description = it.description ?: "",
-                            startDate = it.startDate ?: "",
-                            endDate = ""
-                        )
-                    }
-                )
-            }
+            calendarUseCase.getMeetings(
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { value ->
+                    _viewState.update { CalendarScreenState.Success(value) }
+                }
+            )
+//            _viewState.update {
+//                CalendarScreenState.Success(
+//                    tempMeetings.map {
+//                        CalendarMeeting(
+//                            id = it.id ?: "",
+//                            name = it.name ?: "",
+//                            description = it.description ?: "",
+//                            startDate = it.startDate ?: "",
+//                            endDate = ""
+//                        )
+//                    }
+//                )
+//            }
         }
     }
 

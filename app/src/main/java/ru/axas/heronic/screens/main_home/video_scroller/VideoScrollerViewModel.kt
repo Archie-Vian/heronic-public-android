@@ -15,7 +15,11 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.repository.RedditDataRepository
+import ru.axas.heronic.domain.use_case.UseCaseMeeting
+import ru.axas.heronic.models.local.gDLoaderStart
+import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.state.VideoUiState
+import ru.axas.heronic.screens.calendar_screen.CalendarScreenState
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
@@ -24,8 +28,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class VideoScrollerViewModel @Inject constructor(
-    private val repository: RedditDataRepository
-): BaseViewModel() {
+    private val videoUseCase: UseCaseMeeting
+) : BaseViewModel() {
 
     private val _state = MutableStateFlow(VideoUiState())
     val state = _state.asStateFlow()
@@ -34,27 +38,38 @@ class VideoScrollerViewModel @Inject constructor(
     val effect = _effect.asSharedFlow()
 
     init {
-        viewModelScope.launch(Dispatchers.IO) {
-            repository.fetchData().collect {
-                _state.emit(
-                    VideoUiState(
-                    videos = it
-                )
-                )
-            }
-        }
+//        fun getMeetings() {
+//            viewModelScope.launch {
+//                videoUseCase.filterMeetings(
+//                    startFlow = ::gDLoaderStart,
+//                    messageFlow = ::message,
+//                    errorFlow = ::gDLoaderStop,
+//                    successFlow = { value ->
+//                        _viewState.update { CalendarScreenState.Success(value) }
+//                    }
+//                )
+//            }
+//        }
+//        viewModelScope.launch(Dispatchers.IO) {
+//            repository.fetchData().collect {
+//                _state.emit(
+//                    VideoUiState(
+//                        videos = it
+//                    )
+//                )
+//            }
+//        }
     }
 
     fun createPlayer(context: Context) {
-        _state.update { state->
+        _state.update { state ->
             if (state.player == null) {
                 state.copy(player = ExoPlayer.Builder(context).build().apply {
                     repeatMode = androidx.media3.common.Player.REPEAT_MODE_ONE
                     setMediaItems(state.videos.toMediaItems())
                     prepare()
                 })
-            }
-            else
+            } else
                 state
         }
     }
@@ -62,7 +77,7 @@ class VideoScrollerViewModel @Inject constructor(
     fun releasePlayer(isChangingConfigurations: Boolean) {
         if (isChangingConfigurations)
             return
-        _state.update { state->
+        _state.update { state ->
             state.player?.release()
             state.copy(player = null)
         }
@@ -73,8 +88,9 @@ class VideoScrollerViewModel @Inject constructor(
             state.value.player?.let { player ->
                 _effect.emit(
                     PlayerErrorEffect(
-                    message = player.playerError?.message.toString(),
-                    code = player.playerError?.errorCode ?: -1)
+                        message = player.playerError?.message.toString(),
+                        code = player.playerError?.errorCode ?: -1
+                    )
                 )
             }
         }
@@ -87,8 +103,7 @@ class VideoScrollerViewModel @Inject constructor(
                 val drawable = if (player.isPlaying) {
                     player.pause()
                     R.drawable.pause
-                }
-                else {
+                } else {
                     player.play()
                     R.drawable.play
                 }

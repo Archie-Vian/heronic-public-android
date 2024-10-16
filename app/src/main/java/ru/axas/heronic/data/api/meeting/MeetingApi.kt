@@ -20,9 +20,6 @@ interface MeetingApi {
     @POST("meeting")
     suspend fun filterMeetings(@Body body: FilterMeetingBody): Response<RudApi<List<Meeting>>>
 
-//    @GET("meeting/self")
-//    suspend fun getMyMeetings(): Response<RudApi<List<CalendarMeeting>>>
-
     @GET("meeting/recent/{userId}")
     suspend fun getRecentMeetings(@Path("userId") userId: String): Response<RudApi<List<CalendarMeeting>>>
 

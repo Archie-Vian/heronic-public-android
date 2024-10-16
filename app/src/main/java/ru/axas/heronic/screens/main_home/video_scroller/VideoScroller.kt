@@ -126,7 +126,6 @@ fun VideoPager(
                 .systemBarsPadding()
                 .fillMaxSize()
         ) {
-
             if (index == pagerState.currentPage) {
                 state.playMediaAt(index)
                 VideoCard(

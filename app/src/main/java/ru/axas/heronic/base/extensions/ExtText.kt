@@ -2,8 +2,6 @@ package ru.axas.heronic.base.extensions
 
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
-import com.kizitonwose.calendar.core.yearMonth
-import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.ZoneId
@@ -24,8 +22,10 @@ fun TextFieldValue.getFormattedNumberRu(): TextFieldValue {
             if (answer[0] == '8') answer = "7${answer.substring(1)}"
             outF += "+${answer[0]}"
             if (answer.length > 1) outF += " (" + answer.substring(1, 4.coerceAtMost(answer.length))
-            if (answer.length >= 5) outF += ") " + answer.substring(4,
-                7.coerceAtMost(answer.length))
+            if (answer.length >= 5) outF += ") " + answer.substring(
+                4,
+                7.coerceAtMost(answer.length)
+            )
             if (answer.length >= 8) outF += "-" + answer.substring(7, 9.coerceAtMost(answer.length))
             if (answer.length >= 10) outF += "-" + answer.substring(9, answer.length)
         } else if (answer.isNotEmpty()) {
@@ -36,10 +36,12 @@ fun TextFieldValue.getFormattedNumberRu(): TextFieldValue {
                 rangeStart += outF.length
                 rangeEnd += outF.length
             }
+
             lengthChange == 1 && rangeStart == 3 -> {
                 rangeStart += outF.length
                 rangeEnd += outF.length
             }
+
             selection.end == text.length -> {
                 rangeStart += lengthChange
                 rangeEnd += lengthChange
@@ -51,7 +53,7 @@ fun TextFieldValue.getFormattedNumberRu(): TextFieldValue {
     }
 }
 
-fun String.onlyDigit()= Regex("[^0-9]").replace(this, "")
+fun String.onlyDigit() = Regex("[^0-9]").replace(this, "")
 
 val LocaleRu = Locale("ru", "RU")
 
@@ -64,17 +66,26 @@ fun Long.toTimeStringForeFile(): String =
 fun Long.getYear(): Int = SimpleDateFormat("yyyy", LocaleRu).format(this).toIntOrNull() ?: 0
 fun Long.getMonth(): Int = SimpleDateFormat("MM", LocaleRu).format(this).toIntOrNull() ?: 0
 fun Long.getDay(): Int = SimpleDateFormat("dd", LocaleRu).format(this).toIntOrNull() ?: 0
-fun LocalDate.dateForMillis(): Long = this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+fun LocalDate.dateForMillis(): Long =
+    this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+
 fun Long.toDateString(): String = SimpleDateFormat("dd.MM.yyyy", LocaleRu).format(this)
-fun Long.unixToDateTimeString(): String = SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleRu).format(this)
+fun Long.unixToDateTimeString(): String =
+    SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleRu).format(this)
+
 fun Long.unixToTimeString(): String = SimpleDateFormat("HH:mm", LocaleRu).format(Date(this * 1000))
 fun Int.unixToDateString(): String = SimpleDateFormat("dd.MM.yyyy", LocaleRu).format(this * 1000L)
-fun Int.unixToDateTimeString(): String = SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleRu).format(this * 1000L)
+fun Int.unixToDateTimeString(): String =
+    SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleRu).format(this * 1000L)
+
 fun Int.unixToTimeString(): String = SimpleDateFormat("HH:mm", LocaleRu).format(this * 1000L)
 fun Int.getYear(): Int = SimpleDateFormat("yyyy", LocaleRu).format(this * 1000L).toInt()
 fun Int.getMonth(): Int = SimpleDateFormat("MM", LocaleRu).format(this * 1000L).toInt()
 fun Int.getDay(): Int = SimpleDateFormat("dd", LocaleRu).format(this * 1000L).toInt()
-fun Int.unixToDateMMMMString(): String = SimpleDateFormat("MMMM yyyy", LocaleRu).format(this * 1000L)
-fun Int.unixToDateDDMMMMString(): String = SimpleDateFormat("dd MMMM", LocaleRu).format(this * 1000L)
+fun Int.unixToDateMMMMString(): String =
+    SimpleDateFormat("MMMM yyyy", LocaleRu).format(this * 1000L)
+
+fun Int.unixToDateDDMMMMString(): String =
+    SimpleDateFormat("dd MMMM", LocaleRu).format(this * 1000L)
 
 fun LocalDate.transformToRu(): String = this.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))

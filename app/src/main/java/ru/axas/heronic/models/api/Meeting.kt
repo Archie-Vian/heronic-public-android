@@ -25,6 +25,7 @@ data class Meeting(
     val currentParticipants: Int? = null,
     val latitude: Double? = null,
     val longitude: Double? = null,
+    val promoUrl: String? = null
 )
 
 @Serializable
