@@ -92,6 +92,7 @@ class NewMeetingScreen(
         val context = LocalContext.current
 
         NewMeetingContent(
+            viewModel = viewModel,
             title = meetingTitle ?: "",
             description = meetingDescription ?: "",
             makeMessage = viewModel::makeMessage,
@@ -99,7 +100,6 @@ class NewMeetingScreen(
             onDeleteHeader = {},
             changeHeader = {},
             uploadHeader = {},
-            onClickBack = {},
             onLatLng = {
                 viewModel.getMarkerAddress(
                     lat = it.latitude,
@@ -117,9 +117,9 @@ private enum class NewMeetingContentState {
     DESCRIPTION, PROMO, DETAILS
 }
 
-@Preview
 @Composable
 private fun NewMeetingContent(
+    viewModel: NewMeetingViewModel,
     title: String = "",
     description: String = "",
     makeMessage: (String) -> Unit = {},
@@ -127,7 +127,6 @@ private fun NewMeetingContent(
     onDeleteHeader: () -> Unit = {},
     changeHeader: (Bitmap) -> Unit = {},
     uploadHeader: (Uri) -> Unit = {},
-    onClickBack: () -> Unit = {},
     onLatLng: (LatLng) -> Unit = {},
     markerAddressDetail: String = "",
     saveDescription: (String, String) -> Unit = { a, b -> },
@@ -144,8 +143,8 @@ private fun NewMeetingContent(
                 onDeleteHeader = onDeleteHeader,
                 changeHeader = changeHeader,
                 uploadHeader = uploadHeader,
-                onClickBack = onClickBack,
-                onClickNext = { tempTitle, tempDescription ->
+                onBackClick = viewModel::goBackStack,
+                onNextClick = { tempTitle, tempDescription ->
                     saveDescription(tempTitle, tempDescription)
                     contentState = NewMeetingContentState.PROMO
                 }
@@ -165,8 +164,8 @@ private fun NewMeetingContent(
 
         NewMeetingContentState.DETAILS -> {
             MeetingDetailsScreen(
-                onClickBack = { contentState = NewMeetingContentState.PROMO },
-                onClickNext = { },
+                onBackClick = { contentState = NewMeetingContentState.PROMO },
+                onClickNext = { /*TODO*/ },
                 onLatLng = onLatLng,
                 markerAddressDetail = markerAddressDetail,
                 makeMessage = makeMessage
@@ -185,8 +184,8 @@ private fun MeetingDescriptionScreen(
     onDeleteHeader: () -> Unit = {},
     changeHeader: (Bitmap) -> Unit = {},
     uploadHeader: (Uri) -> Unit = {},
-    onClickBack: () -> Unit = {},
-    onClickNext: (String, String) -> Unit = { _, _ -> }
+    onBackClick: () -> Unit = {},
+    onNextClick: (String, String) -> Unit = { _, _ -> }
 ) {
     val descriptionLimiter = 500
     var alertGetImage by remember { mutableStateOf(false) }
@@ -202,7 +201,7 @@ private fun MeetingDescriptionScreen(
                 modifier = Modifier,
                 text = stringResource(R.string.title_new_meeting),
                 textStyle = ThemeHeronic.typography.titleSmall,
-                onClick = onClickBack
+                onBackClick = onBackClick
             )
         },
         bottomBar = {
@@ -212,7 +211,7 @@ private fun MeetingDescriptionScreen(
                     .padding(dimensionResource(R.dimen.default_padding)),
                 text = stringResource(R.string.button_record_promo),
                 backgroundColor = ThemeHeronic.colors.secondary,
-                onClick = { onClickNext(tempTitle.text, tempDescription.text) }
+                onClick = { onNextClick(tempTitle.text, tempDescription.text) }
             )
         }
     ) { innerPadding ->
@@ -357,7 +356,7 @@ private fun MeetingPromoScreen(
 @Preview(showBackground = true)
 @Composable
 private fun MeetingDetailsScreen(
-    onClickBack: () -> Unit = {},
+    onBackClick: () -> Unit = {},
     onClickNext: () -> Unit = {},
     onLatLng: (LatLng) -> Unit = {},
     markerAddressDetail: String = "",
@@ -387,7 +386,7 @@ private fun MeetingDetailsScreen(
                 modifier = Modifier,
                 text = stringResource(R.string.title_new_meeting),
                 textStyle = ThemeHeronic.typography.titleSmall,
-                onClick = onClickBack
+                onBackClick = onBackClick
             )
         },
         bottomBar = {

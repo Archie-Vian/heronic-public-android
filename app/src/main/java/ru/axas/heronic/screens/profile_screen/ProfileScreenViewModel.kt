@@ -30,6 +30,22 @@ class ProfileScreenViewModel @Inject constructor(
     private var _viewState = MutableStateFlow<ProfileScreenState>(ProfileScreenState.Init)
     val viewState = _viewState.asStateFlow()
 
+    private val myId = "37abbc9c-099f-4133-948c-cdfc27e05dec"
+
+//    fun newStatus(new: String) {
+//        viewModelScope.launch {
+//            profileApi.newTitle(
+//                title = new,
+//                startFlow = ::gDLoaderStart,
+//                messageFlow = ::message,
+//                errorFlow = ::gDLoaderStop,
+//                successFlow = {
+//                    getUserData(prefs.UserData().get().id ?: "")
+//                }
+//            )
+//        }
+//    }
+
     fun newStatus(new: String) {
         viewModelScope.launch {
             profileApi.newTitle(
@@ -38,11 +54,42 @@ class ProfileScreenViewModel @Inject constructor(
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
                 successFlow = {
-                    getUserData(prefs.UserData().get().id ?: "")
+                    getUserData(myId)
                 }
             )
         }
     }
+
+//    fun getUserData(userId: String) {
+//        viewModelScope.launch {
+//            if (userId.isNotBlank()) {
+//                profileApi.getUserData(
+//                    userId = userId,
+//                    startFlow = ::gDLoaderStart,
+//                    messageFlow = ::message,
+//                    errorFlow = ::gDLoaderStop,
+//                    successFlow = { value ->
+//                        _viewState.update {
+//                            ProfileScreenState.Success(value)
+//                        }
+//                    }
+//                )
+//            } else {
+//                val myId = prefs.UserData().get().id
+////                val myId = "37abbc9c-099f-4133-948c-cdfc27e05dec"
+//                if (myId != null)
+//                    profileApi.getUserData(
+//                        userId = myId,
+//                        startFlow = ::gDLoaderStart,
+//                        messageFlow = ::message,
+//                        errorFlow = ::gDLoaderStop,
+//                        successFlow = { value ->
+//                            _viewState.update { ProfileScreenState.Success(value) }
+//                        }
+//                    )
+//            }
+//        }
+//    }
 
     fun getUserData(userId: String) {
         viewModelScope.launch {
@@ -59,17 +106,15 @@ class ProfileScreenViewModel @Inject constructor(
                     }
                 )
             } else {
-                val myId = prefs.UserData().get().id
-                if (myId != null)
-                    profileApi.getUserData(
-                        userId = myId,
-                        startFlow = ::gDLoaderStart,
-                        messageFlow = ::message,
-                        errorFlow = ::gDLoaderStop,
-                        successFlow = { value ->
-                            _viewState.update { ProfileScreenState.Success(value) }
-                        }
-                    )
+                profileApi.getUserData(
+                    userId = myId,
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = { value ->
+                        _viewState.update { ProfileScreenState.Success(value) }
+                    }
+                )
             }
         }
     }

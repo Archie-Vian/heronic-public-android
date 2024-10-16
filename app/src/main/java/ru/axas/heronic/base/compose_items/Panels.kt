@@ -37,35 +37,27 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 fun TopPanelBack(
     modifier: Modifier = Modifier,
     text: String = "",
-    onClick: () -> Unit = { },
+    onBackClick: () -> Unit = { },
     contentColor: Color = ThemeHeronic.colors.onPrimary,
     containerColor: Color = ThemeHeronic.colors.primary,
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(dimensionResource(R.dimen.top_panel_height))
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null,
-                onClick = onClick
-            )
             .background(containerColor)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             modifier = Modifier
-                .background(
-                    color = ThemeHeronic.colors.topBarIconBackground,
-                    shape = CircleShape
-                )
-                .padding(8.dp)
-                .rotate(180f),
+                .clip(CircleShape)
+                .background(ThemeHeronic.colors.topBarIconBackground)
+                .rotate(180f)
+                .clickableRipple(onClick = onBackClick)
+                .padding(8.dp),
             painter = painterResource(R.drawable.ic_arrow),
             contentDescription = "Click back",
             tint = ThemeHeronic.colors.onPrimary
@@ -89,15 +81,13 @@ fun TopPanelBackWithReset(
     modifier: Modifier = Modifier,
     titleText: String = "",
     resetText: String = stringResource(R.string.button_filters_reset),
-    onClickBack: () -> Unit = {},
-    onClickReset: () -> Unit = {},
+    onBackClick: () -> Unit = {},
+    onResetClick: () -> Unit = {},
     contentColor: Color = ThemeHeronic.colors.onPrimary,
     containerColor: Color = ThemeHeronic.colors.primary,
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -106,23 +96,14 @@ fun TopPanelBackWithReset(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Row(
-            modifier = Modifier
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = null,
-                    onClick = onClickBack
-                ),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 modifier = Modifier
-                    .background(
-                        color = ThemeHeronic.colors.topBarIconBackground,
-                        shape = CircleShape
-                    )
-                    .padding(8.dp)
-                    .rotate(180f),
+                    .clip(CircleShape)
+                    .background(ThemeHeronic.colors.topBarIconBackground)
+                    .rotate(180f)
+                    .clickableRipple(onClick = onBackClick)
+                    .padding(8.dp),
                 painter = painterResource(R.drawable.ic_arrow),
                 contentDescription = "Click back",
                 tint = ThemeHeronic.colors.onPrimary
@@ -141,11 +122,9 @@ fun TopPanelBackWithReset(
 
         Text(
             modifier = Modifier
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = null,
-                    onClick = onClickReset
-                ),
+                .clip(CircleShape)
+                .clickableRipple(onClick = onResetClick)
+                .padding(4.dp),
             text = resetText,
             color = ThemeHeronic.colors.secondary,
             style = ThemeHeronic.typography.titleSmall

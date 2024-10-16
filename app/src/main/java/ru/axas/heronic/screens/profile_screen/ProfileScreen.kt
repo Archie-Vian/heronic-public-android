@@ -25,18 +25,16 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material3.ripple
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -52,11 +50,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.rememberNestedScrollInteropConnection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -75,7 +70,6 @@ import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.DropMenuProfileMy
 import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
-import ru.axas.heronic.base.compose_items.TopPanelWithDrop
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
@@ -395,7 +389,7 @@ private fun LazyListScope.valuesSection(
                     .animateContentSize(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
-                maxLines = if (isValuesExpanded) Int.MAX_VALUE else 1
+                maxLines = if (isValuesExpanded) Int.MAX_VALUE else 1,
             ) {
                 values.forEachIndexed { index, value ->
                     Text(

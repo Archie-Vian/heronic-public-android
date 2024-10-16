@@ -145,7 +145,7 @@ private fun RegistrationContent(
         topBar = {
             TopPanelBack(
                 text = stringResource(R.string.text_registration_title),
-                onClick = onBackClick
+                onBackClick = onBackClick
             )
         }
     ) { innerPadding ->

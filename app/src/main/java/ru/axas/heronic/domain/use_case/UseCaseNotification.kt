@@ -3,8 +3,8 @@ package ru.axas.heronic.domain.use_case
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import ru.axas.heronic.data.api.notification.NotificationApi
-import ru.axas.heronic.models.api.Notification.NotificationInfo
-import ru.axas.heronic.models.api.Notification.NotificationInvite
+import ru.axas.heronic.models.api.Notification.Info
+import ru.axas.heronic.models.api.Notification.Invite
 import javax.inject.Inject
 
 class UseCaseNotification @Inject constructor(
@@ -17,7 +17,7 @@ class UseCaseNotification @Inject constructor(
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
-        successFlow: (List<NotificationInfo>) -> Unit,
+        successFlow: (List<Info>) -> Unit,
     ) {
         getRequest(
             tag = TAG,
@@ -34,7 +34,7 @@ class UseCaseNotification @Inject constructor(
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
-        successFlow: (List<NotificationInvite>) -> Unit,
+        successFlow: (List<Invite>) -> Unit,
     ) {
         getRequest(
             tag = TAG,

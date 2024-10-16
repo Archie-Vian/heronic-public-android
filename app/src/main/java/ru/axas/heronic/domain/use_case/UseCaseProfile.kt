@@ -57,95 +57,96 @@ class UseCaseProfile @Inject constructor(
         } else {
             response.body()?.data?.let {
                 successFlow(
-                    it.copy(
-                        meetings = tempMeetings, senseTags = listOf(
-                            UserSenseTag(
-                                code = "111",
-                                name = "Музыка",
-                                rating = 1
-                            ),
-                            UserSenseTag(
-                                code = "222",
-                                name = "Танцы",
-                                rating = 2
-                            ),
-                            UserSenseTag(
-                                code = "333",
-                                name = "Литература",
-                                rating = 3
-                            ),
-                            UserSenseTag(
-                                code = "222",
-                                name = "Танцы",
-                                rating = 2
-                            ),
-                            UserSenseTag(
-                                code = "333",
-                                name = "Литература",
-                                rating = 3
-                            ),
-                            UserSenseTag(
-                                code = "222",
-                                name = "Танцы",
-                                rating = 2
-                            ),
-                            UserSenseTag(
-                                code = "333",
-                                name = "Литература",
-                                rating = 3
-                            ),
-                            UserSenseTag(
-                                code = "333",
-                                name = "Литература",
-                                rating = 3
-                            ),
-                            UserSenseTag(
-                                code = "222",
-                                name = "Танцы",
-                                rating = 2
-                            ),
-                            UserSenseTag(
-                                code = "333",
-                                name = "Литература",
-                                rating = 3
-                            ),
-                            UserSenseTag(
-                                code = "222",
-                                name = "Танцы",
-                                rating = 2
-                            ),
-                            UserSenseTag(
-                                code = "333",
-                                name = "Литература",
-                                rating = 3
-                            ),
-                            UserSenseTag(
-                                code = "333",
-                                name = "Литература",
-                                rating = 3
-                            ),
-                            UserSenseTag(
-                                code = "222",
-                                name = "Танцы",
-                                rating = 2
-                            ),
-                            UserSenseTag(
-                                code = "333",
-                                name = "Литература",
-                                rating = 3
-                            ),
-                            UserSenseTag(
-                                code = "222",
-                                name = "Танцы",
-                                rating = 2
-                            ),
-                            UserSenseTag(
-                                code = "333",
-                                name = "Литература",
-                                rating = 3
-                            ),
-                        )
-                    )
+                    it
+//                    it.copy(
+//                        meetings = tempMeetings, senseTags = listOf(
+//                            UserSenseTag(
+//                                code = "111",
+//                                name = "Музыка",
+//                                rating = 1
+//                            ),
+//                            UserSenseTag(
+//                                code = "222",
+//                                name = "Танцы",
+//                                rating = 2
+//                            ),
+//                            UserSenseTag(
+//                                code = "333",
+//                                name = "Литература",
+//                                rating = 3
+//                            ),
+//                            UserSenseTag(
+//                                code = "222",
+//                                name = "Танцы",
+//                                rating = 2
+//                            ),
+//                            UserSenseTag(
+//                                code = "333",
+//                                name = "Литература",
+//                                rating = 3
+//                            ),
+//                            UserSenseTag(
+//                                code = "222",
+//                                name = "Танцы",
+//                                rating = 2
+//                            ),
+//                            UserSenseTag(
+//                                code = "333",
+//                                name = "Литература",
+//                                rating = 3
+//                            ),
+//                            UserSenseTag(
+//                                code = "333",
+//                                name = "Литература",
+//                                rating = 3
+//                            ),
+//                            UserSenseTag(
+//                                code = "222",
+//                                name = "Танцы",
+//                                rating = 2
+//                            ),
+//                            UserSenseTag(
+//                                code = "333",
+//                                name = "Литература",
+//                                rating = 3
+//                            ),
+//                            UserSenseTag(
+//                                code = "222",
+//                                name = "Танцы",
+//                                rating = 2
+//                            ),
+//                            UserSenseTag(
+//                                code = "333",
+//                                name = "Литература",
+//                                rating = 3
+//                            ),
+//                            UserSenseTag(
+//                                code = "333",
+//                                name = "Литература",
+//                                rating = 3
+//                            ),
+//                            UserSenseTag(
+//                                code = "222",
+//                                name = "Танцы",
+//                                rating = 2
+//                            ),
+//                            UserSenseTag(
+//                                code = "333",
+//                                name = "Литература",
+//                                rating = 3
+//                            ),
+//                            UserSenseTag(
+//                                code = "222",
+//                                name = "Танцы",
+//                                rating = 2
+//                            ),
+//                            UserSenseTag(
+//                                code = "333",
+//                                name = "Литература",
+//                                rating = 3
+//                            ),
+//                        )
+//                    )
                 ) // TODO потом добавить настоящие встречи
             }
         }

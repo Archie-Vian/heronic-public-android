@@ -222,7 +222,7 @@ private fun VerificationContent(
         TopPanelBack(
             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
             text = stringResource(R.string.text_verification_title),
-            onClick = onClickBack
+            onBackClick = onClickBack
         )
     }
 

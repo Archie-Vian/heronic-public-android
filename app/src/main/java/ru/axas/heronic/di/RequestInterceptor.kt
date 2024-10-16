@@ -13,11 +13,19 @@ import java.net.SocketTimeoutException
 class RequestInterceptor(private val prefs: DataStorePrefs) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val token = prefs.TokenData().getToken()
+        val fakeToken =
+            "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyIiwiZXhwIjo5NjM5MTkwMDgwMH0.NdZS9tS2KXlrCELmipPdncwtIF1_hKulvcssJP0bB3H8wOwSGf331PLl2O3JRow_RVVTKCWDfBOrNugAS5kMaQ"
         val newRequest = chain.request()
             .newBuilder().apply {
 //                addHeader("Content-Type", "application/json")
-                if (token != null)
-                    addHeader("Authorization", token)
+
+                // TODO token раскомментировать
+//                if (token != null)
+//                    addHeader("Authorization", token)
+
+                // TODO а этот закомментировать
+                addHeader("Authorization", "Bearer $fakeToken")
+
 //                if (token.tokenFirebase != null && token.tokenFirebase.length > 10)
 //                    addHeader("x-firebase-token", "${token.tokenFirebase}")
             }.build()

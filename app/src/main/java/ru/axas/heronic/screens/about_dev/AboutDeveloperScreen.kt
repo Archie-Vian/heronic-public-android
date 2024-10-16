@@ -96,7 +96,7 @@ private fun AboutDeveloperContent(
         TopPanelBack(
             text = stringResource(R.string.text_settings_about_dev),
             containerColor = ThemeHeronic.colors.primary,
-            onClick = clickBack
+            onBackClick = clickBack
         )
 
         Box(

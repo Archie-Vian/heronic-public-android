@@ -1,9 +1,6 @@
 package ru.axas.heronic.main
 
-import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Scaffold
@@ -21,7 +18,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
@@ -30,7 +26,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
-import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.BottomNavBar
 import ru.axas.heronic.base.utils.logE
@@ -39,7 +34,6 @@ import ru.axas.heronic.models.local.DataSingleLive
 import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.GlobalDataObserver
 import ru.axas.heronic.models.local.LevelDestinationBar
-import ru.axas.heronic.models.local.gDNavHeight
 import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.calendar_screen.CalendarScreen
@@ -61,15 +55,15 @@ enum class GraphApp {
 }
 
 @Composable
-fun NavGraph(
-    navController: NavHostController = rememberNavController()
-) {
+fun NavGraph(navController: NavHostController = rememberNavController()) {
+
     val snackBarHost = remember { SnackbarHostState() }
 
     val context = LocalContext.current.applicationContext
     val des = LocalDensity.current
     val scope = rememberCoroutineScope()
     var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
+
     GlobalDataObserver {
         globalData = it
     }
@@ -171,13 +165,6 @@ fun NavGraph(
             }
         }
     }
-//    Box(
-//        modifier = Modifier
-//            .systemBarsPadding()
-//            .background(ThemeHeronic.colors.primary)
-//            .fillMaxSize()
-//    ) {
-//    }
 }
 
 @Composable

@@ -12,23 +12,22 @@ import ru.axas.heronic.base.utils.BaseViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class NewMeetingViewModel@Inject constructor(
+class NewMeetingViewModel @Inject constructor(
 
-): BaseViewModel(){
+) : BaseViewModel() {
     //Заголовок мероприятия
     private var _meetingTitle = MutableStateFlow<String?>(null)
     val meetingTitle = _meetingTitle.asStateFlow()
 
     //Описание мероприятия
     private var _meetingDescription = MutableStateFlow<String?>(null)
-    val meetingDescription= _meetingDescription.asStateFlow()
+    val meetingDescription = _meetingDescription.asStateFlow()
 
     //Шапка мероприятия
     private var _meetingHeader = MutableStateFlow<Bitmap?>(null)
     val meetingHeader = _meetingHeader.asStateFlow()
 
-    private val _markerAddressDetail =
-        MutableStateFlow<String>("")
+    private val _markerAddressDetail = MutableStateFlow("")
     val markerAddressDetail = _markerAddressDetail.asStateFlow()
 
     fun getMarkerAddress(lat: Double, long: Double, context: Context) = viewModelScope.launch {
@@ -43,12 +42,12 @@ class NewMeetingViewModel@Inject constructor(
             })
     }
 
-    fun saveMeetingDescription(title: String, description: String){
+    fun saveMeetingDescription(title: String, description: String) {
         _meetingTitle.value = title
         _meetingDescription.value = description
     }
 
-    fun makeMessage (message:String){
+    fun makeMessage(message: String) {
         message(message)
     }
 }

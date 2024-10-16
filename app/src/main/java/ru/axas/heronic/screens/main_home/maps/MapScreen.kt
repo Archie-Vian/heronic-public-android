@@ -174,7 +174,7 @@ fun MeetingShortInfo(
 ) {
     val avatarPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
-            .data(meeting.author?.avatarImageId ?: R.drawable.ic_avatar)
+            .data(meeting.author?.avatarUrl ?: R.drawable.ic_avatar)
             .crossfade(true)
             .build()
     )
@@ -372,7 +372,7 @@ val tempMeetings: List<Meeting> = listOf(
         id = "1",
         name = "Всем приветик",
         description = "Описание",
-        author = Author("1", name = "Alex", "Gooool", nickname = "Alex228"),
+        author = Author("1", fullName = "Alex", "Gooool", nickname = "Alex228"),
         latitude = 60.064258,
         longitude = 30.465577,
         currentParticipants = 3,
@@ -401,7 +401,7 @@ val tempMeetings: List<Meeting> = listOf(
         id = "2",
         name = "Катаем в дотку",
         description = "Описание",
-        author = Author("1", name = "Alex", "Gooool", nickname = "SteLeNa"),
+        author = Author("1", fullName = "Alex", "Gooool", nickname = "SteLeNa"),
         latitude = 60.064258,
         longitude = 30.465577,
         currentParticipants = 3,

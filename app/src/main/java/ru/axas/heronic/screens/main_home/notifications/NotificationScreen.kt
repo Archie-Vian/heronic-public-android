@@ -46,8 +46,6 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Notification
-import ru.axas.heronic.models.api.Notification.NotificationInfo
-import ru.axas.heronic.models.api.Notification.NotificationInvite
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class NotificationScreen(
@@ -77,24 +75,24 @@ class NotificationScreen(
             is NotificationScreenState.Success -> {
                 NotificationContent(
                     onClickBack = viewModel::goBackStack,
-                    notifications = state.notifications,
-                    invites = state.invites
+                    notifications = buildList {
+                        addAll(state.notifications)
+                        addAll(state.invites)
+                    }
                 )
             }
         }
 
-        LaunchedEffect(key1 = viewState) {
+        LaunchedEffect(key1 = Unit) {
             viewModel.getNotifications()
         }
     }
 }
 
-@Preview
 @Composable
 private fun NotificationContent(
-    notifications: List<NotificationInfo> = emptyList(),
-    invites: List<NotificationInvite> = emptyList(),
-    onClickBack: () -> Unit = {}
+    notifications: List<Notification>,
+    onClickBack: () -> Unit
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -102,7 +100,7 @@ private fun NotificationContent(
         topBar = {
             TopPanelBack(
                 text = stringResource(R.string.button_notification),
-                onClick = onClickBack
+                onBackClick = onClickBack
             )
         }
     ) { innerPadding ->
@@ -180,14 +178,14 @@ fun NotificationItem(notification: Notification) {
                 .fillMaxWidth()
         ) {
             when (notification) {
-                is NotificationInvite -> {
+                is Notification.Invite -> {
                     var isGo by rememberState { false }
                     //заголовок
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = notification.userName,
+                        text = notification.author.nickname,
                         color = ThemeHeronic.colors.secondary,
                         style = ThemeHeronic.typography.titleSmall2
                     )
@@ -196,7 +194,7 @@ fun NotificationItem(notification: Notification) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = notification.message,
+                        text = Notification.Invite.message,
                         color = ThemeHeronic.colors.onPrimary,
                         style = ThemeHeronic.typography.span
                     )
@@ -312,7 +310,7 @@ fun NotificationItem(notification: Notification) {
 //                    }
 //                }
 
-                is NotificationInfo -> {
+                is Notification.Info -> {
                     //заголовок
                     Text(
                         modifier = Modifier
@@ -327,7 +325,7 @@ fun NotificationItem(notification: Notification) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = notification.message,
+                        text = Notification.Info.message,
                         color = ThemeHeronic.colors.onPrimary,
                         style = ThemeHeronic.typography.span
                     )

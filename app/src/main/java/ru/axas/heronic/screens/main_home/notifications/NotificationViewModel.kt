@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.domain.use_case.UseCaseNotification
-import ru.axas.heronic.models.api.Notification.NotificationInfo
-import ru.axas.heronic.models.api.Notification.NotificationInvite
+import ru.axas.heronic.models.api.Notification.Info
+import ru.axas.heronic.models.api.Notification.Invite
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import javax.inject.Inject
@@ -17,8 +17,8 @@ import javax.inject.Inject
 sealed class NotificationScreenState {
     data object Init : NotificationScreenState()
     data class Success(
-        val notifications: List<NotificationInfo> = emptyList(),
-        val invites: List<NotificationInvite> = emptyList()
+        val notifications: List<Info> = emptyList(),
+        val invites: List<Invite> = emptyList()
     ) : NotificationScreenState()
 }
 
@@ -26,37 +26,54 @@ sealed class NotificationScreenState {
 class NotificationViewModel @Inject constructor(
     private val notificationUseCase: UseCaseNotification
 ) : BaseViewModel() {
-
     private var _viewState = MutableStateFlow<NotificationScreenState>(NotificationScreenState.Init)
     val viewState = _viewState.asStateFlow()
 
     fun getNotifications() {
         viewModelScope.launch {
-            // Потом вернуть
+            notificationUseCase.getNotifications(
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { value ->
+                    _viewState.update {
+                        when (it) {
+                            NotificationScreenState.Init -> {
+                                NotificationScreenState.Success(notifications = value)
+                            }
 
-//            notificationUseCase.getNotifications(
-//                startFlow = ::gDLoaderStart,
-//                messageFlow = ::message,
-//                errorFlow = ::gDLoaderStop,
-//                successFlow = { value ->
-//                    _viewState.update { NotificationScreenState.Success(notifications = value) }
-//                }
-//            )
-//            notificationUseCase.getInvites(
-//                startFlow = ::gDLoaderStart,
-//                messageFlow = ::message,
-//                errorFlow = ::gDLoaderStop,
-//                successFlow = { value ->
-//                    _viewState.update { NotificationScreenState.Success(invites = value) }
-//                }
-//            )
-            _viewState.update {
-                NotificationScreenState.Success(
-                    notifications = List(24) {
-                        NotificationInfo(id = it.toString(), eventName = "Событие №$it")
+                            is NotificationScreenState.Success -> {
+                                it.copy(notifications = value)
+                            }
+                        }
                     }
-                )
-            }
+                }
+            )
+            notificationUseCase.getInvites(
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { value ->
+                    _viewState.update {
+                        when (it) {
+                            NotificationScreenState.Init -> {
+                                NotificationScreenState.Success(invites = value)
+                            }
+
+                            is NotificationScreenState.Success -> {
+                                it.copy(invites = value)
+                            }
+                        }
+                    }
+                }
+            )
+//            _viewState.update {
+//                NotificationScreenState.Success(
+//                    notifications = List(24) {
+//                        NotificationInfo(id = it.toString(), eventName = "Событие №$it")
+//                    }
+//                )
+//            }
         }
     }
 }

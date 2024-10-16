@@ -140,8 +140,8 @@ private fun FiltersScreenContent(
             TopPanelBackWithReset(
                 modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
                 titleText = stringResource(R.string.text_filters_title),
-                onClickBack = onClickBack,
-                onClickReset = { allClear() }
+                onBackClick = onClickBack,
+                onResetClick = { allClear() }
             )
         },
         bottomBar = {

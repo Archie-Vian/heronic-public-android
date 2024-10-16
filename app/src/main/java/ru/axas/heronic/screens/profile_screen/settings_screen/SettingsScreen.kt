@@ -115,7 +115,7 @@ private fun SettingsContent(
         topBar = {
             TopPanelBack(
                 text = stringResource(R.string.text_settings_title),
-                onClick = onClickBack
+                onBackClick = onClickBack
             )
         }
     ) { innerPadding ->

@@ -1,28 +1,39 @@
 package ru.axas.heronic.models.api
 
+import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
+@Serializable
 sealed class Notification {
-    @Serializable
-    data class NotificationInfo(
-        val id: String,
-        val eventName: String,
-        val message: String = "Скоро начнётся"
-    ) : Notification()
+    abstract val id: String
+    abstract val eventName: String
 
     @Serializable
-    data class NotificationInvite(
-        val id: String,
-        val userAvatar: Int? = null, // надо сделать url
-        val userName: String,
-//    val eventId: String,
-        val eventName: String,
-//    val timeStamp: Int? = null,
+    data class Info(
+        override val id: String,
+        @SerializedName("name")
+        override val eventName: String
+    ) : Notification() {
+        companion object {
+            const val message = "Скоро начнется"
+        }
+    }
+
+    @Serializable
+    data class Invite(
+        override val id: String,
+        @SerializedName("name")
+        override val eventName: String,
+        val author: Author,
+        @SerializedName("startDate")
         val date: String,
-//    val notificationType: NotificationType,
-        val message: String = "Приглашает вас посетить мероприятие"
-    ) : Notification()
+    ) : Notification() {
+        companion object {
+            const val message = "Приглашает вас посетить мероприятие"
+        }
+    }
 }
+
 
 //enum class NotificationType(message: String) {
 //    INVITE("приглашает вас посетить мероприятие"),

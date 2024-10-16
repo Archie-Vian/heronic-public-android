@@ -155,7 +155,7 @@ private fun EditProfileContent(
         topBar = {
             TopPanelBack(
                 text = stringResource(R.string.text_edit_profile_title),
-                onClick = onBackClick
+                onBackClick = onBackClick
             )
         }
     ) { innerPadding ->

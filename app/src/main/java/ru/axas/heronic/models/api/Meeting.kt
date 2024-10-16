@@ -1,5 +1,6 @@
 package ru.axas.heronic.models.api
 
+import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -28,11 +29,13 @@ data class Meeting(
 
 @Serializable
 data class Author(
-    val id: String? = null,
-    val name: String? = null,
-    val title: String? = null,
-    val nickname: String? = null,
-    val avatarImageId: String? = null
+    val id: String,
+    @SerializedName("name")
+    val fullName: String,
+    @SerializedName("title")
+    val status: String,
+    val nickname: String,
+    val avatarUrl: String? = null
 )
 
 @Serializable

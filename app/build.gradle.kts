@@ -59,6 +59,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.exoplayer.common)
     val retrofitVersion = "2.9.0"
     val okhttp3Version = "5.0.0-alpha.10"
 
