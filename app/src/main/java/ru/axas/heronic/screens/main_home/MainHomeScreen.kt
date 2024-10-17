@@ -89,7 +89,10 @@ private fun MainHomeContent(
             MapScreen(
                 currentMeeting = currentMeeting,
                 setNewInfo = setNewInfo,
-                releaseInfo = releaseInfo
+                releaseInfo = releaseInfo,
+                onBackClick = {
+                    isVideo = !isVideo
+                }
             )
         }
 
@@ -114,7 +117,10 @@ private fun MainHomeContent(
                 MapScreen(
                     currentMeeting = currentMeeting,
                     setNewInfo = setNewInfo,
-                    releaseInfo = releaseInfo
+                    releaseInfo = releaseInfo,
+                    onBackClick = {
+                        isVideo = !isVideo
+                    }
                 )
             }
 

@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.main_home.video_scroller
 
+import android.content.Context
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import androidx.compose.animation.AnimatedVisibility
@@ -36,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -75,8 +77,6 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.findActivity
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.models.api.MeetingPromo
-import ru.axas.heronic.models.api.VideoData
-import ru.axas.heronic.models.state.VideoUiState
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
@@ -85,7 +85,7 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 @Composable
 fun VideoScroller(
     modifier: Modifier = Modifier,
-    viewModel: VideoScrollerViewModel = hiltViewModel()
+    viewModel: VideoScrollerViewModel
 ) {
     Box(
         modifier = modifier
@@ -100,13 +100,19 @@ fun VideoScroller(
             viewModel = viewModel
         )
     }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.releasePlayer(false)
+        }
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun VideoPager(
     state: VideoScreenState,
-    viewModel: VideoScrollerViewModel = hiltViewModel()
+    viewModel: VideoScrollerViewModel
 ) {
     val pagerState = rememberPagerState(pageCount = { state.videos.size })
 
@@ -145,7 +151,6 @@ fun VideoPager(
                     .align(Alignment.BottomCenter)
                     .padding(dimensionResource(R.dimen.default_padding))
             ) {
-
                 Box(
                     modifier = Modifier
                         .align(Alignment.Start)
@@ -211,7 +216,8 @@ fun VideoPager(
                             vertical = dimensionResource(R.dimen.small_def_padding) / 2,
                             horizontal = dimensionResource(R.dimen.default_padding)
                         ),
-                        onClick = { /*TODO*/ })
+                        onClick = { /*TODO*/ }
+                    )
                 }
             }
         }
@@ -223,14 +229,22 @@ fun VideoPager(
 fun VideoCard(
     player: Player?,
     video: MeetingPromo,
-    viewModel: VideoScrollerViewModel = hiltViewModel()
+    viewModel: VideoScrollerViewModel
 ) {
     val context = LocalContext.current
-    ComposableLifecycle { _, event ->
-        when (event) {
-            Lifecycle.Event.ON_START -> viewModel.createPlayer(context)
-            Lifecycle.Event.ON_STOP -> viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
-            else -> {}
+
+    ComposableLifecycle { _, lifecycleEvent ->
+        when (lifecycleEvent) {
+            Lifecycle.Event.ON_START -> {
+                viewModel.createPlayer(context)
+            }
+
+            Lifecycle.Event.ON_STOP -> {
+                viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
+            }
+
+            else -> {
+            }
         }
     }
     Box(
@@ -239,8 +253,8 @@ fun VideoCard(
     ) {
         var showPlayer by remember { mutableStateOf(false) }
         if (player != null) {
-            PlayerListener(player = player) { event ->
-                when (event) {
+            PlayerListener(player = player) { playerEvent ->
+                when (playerEvent) {
                     Player.EVENT_RENDERED_FIRST_FRAME -> {
                         showPlayer = true
                     }
@@ -248,14 +262,30 @@ fun VideoCard(
                     Player.EVENT_PLAYER_ERROR -> {
                         viewModel.onPlayerError()
                     }
+
+                    else -> {
+                    }
                 }
             }
-            val playerView = rememberPlayerView(player)
+
+            val playerView = rememberPlayerView(player = player)
+
+//            DisposableEffect(
+//                key1 = player,
+//                effect = {
+//                    onDispose {
+//                        logE("Player [onDispose] = releasePlayer()")
+//                        viewModel.releasePlayer(false)
+//                    }
+//                }
+//            )
+
             Player(
                 playerView = playerView,
                 viewModel = viewModel,
                 aspectRatio = 1f
             )
+        } else {
         }
         if (!showPlayer) {
             VideoThumbnail(video = video)
@@ -283,7 +313,7 @@ fun Player(
     playerView: PlayerView,
     viewModel: VideoScrollerViewModel,
     modifier: Modifier = Modifier,
-    aspectRatio: Float
+    aspectRatio: Float,
 ) {
     var animatedIconDrawable by remember {
         mutableStateOf(0)
@@ -306,33 +336,26 @@ fun Player(
             },
         contentAlignment = Alignment.Center
     ) {
-        DisposableEffect(key1 = AndroidView(
+        AndroidView(
             factory = { playerView },
             modifier = Modifier
                 .aspectRatio(aspectRatio)
                 .align(Alignment.Center)
-        ),
-            effect = {
-                onDispose {
-                    viewModel.releasePlayer(false)
-                }
-            }
         )
 
         AnimatedVisibility(
+            modifier = Modifier.align(Alignment.Center),
             visibleState = iconVisibleState,
             enter = scaleIn(
                 spring(Spring.DampingRatioMediumBouncy)
             ),
             exit = scaleOut(tween(150)),
-            modifier = Modifier.align(Alignment.Center)
         ) {
             Icon(
+                modifier = Modifier.size(100.dp),
                 painter = painterResource(animatedIconDrawable),
                 contentDescription = null,
                 tint = Color.White.copy(0.90f),
-                modifier = Modifier
-                    .size(100.dp)
             )
         }
     }
@@ -390,6 +413,17 @@ fun rememberPlayerView(player: Player): PlayerView {
     }
     return playerView
 }
+
+//fun getPlayerView(player: Player, context: Context) = PlayerView(context).apply {
+//    layoutParams = ViewGroup.LayoutParams(
+//        MATCH_PARENT,
+//        MATCH_PARENT
+//    )
+//    useController = false
+//    resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+//    setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
+//    this.player = player
+//}
 
 @Composable
 fun PlayerListener(

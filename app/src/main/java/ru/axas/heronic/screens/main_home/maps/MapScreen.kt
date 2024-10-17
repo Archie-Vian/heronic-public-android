@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.main_home.maps
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,7 +38,6 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
@@ -64,15 +64,17 @@ import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-@Preview
 @Composable
 fun MapScreen(
     meetingsList: List<Meeting> = tempMeetings,
     currentMeeting: Meeting? = null,
     setNewInfo: (Meeting) -> Unit = {},
-    releaseInfo: () -> Unit = {}
+    releaseInfo: () -> Unit = {},
+    onBackClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
+
+    BackHandler(onBack = onBackClick)
 
     PermissionsModule.SetLocation(
         address = { address ->

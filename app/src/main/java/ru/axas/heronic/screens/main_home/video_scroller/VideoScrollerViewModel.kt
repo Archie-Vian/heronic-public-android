@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
 import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.domain.use_case.UseCaseMeeting
 import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.MeetingPromo
@@ -119,27 +120,52 @@ class VideoScrollerViewModel @Inject constructor(
     }
 
     fun filterMeetings() {
-        viewModelScope.launch {
-            videoUseCase.filterMeetings(
-                filterBody = FilterMeetingBody.mock,
-                startFlow = ::gDLoaderStart,
-                messageFlow = ::message,
-                errorFlow = ::gDLoaderStop,
-                successFlow = { value ->
-                    _viewState.update {
-                        val videos = buildList {
-                            repeat(10) {
-                                addAll(value)
-                            }
-                        }
-                        it.copy(
-                            videos = videos.mapIndexed { index, meeting ->
-                                MeetingPromo(index.toString(), meeting.promoUrl.toString())
-                            }
-                        )
-                    }
+        _viewState.update {
+            val videos = buildList {
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4")
+                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4")
+            }
+            it.copy(
+                videos = videos.mapIndexed { index, meeting ->
+                    MeetingPromo(index.toString(), meeting)
                 }
             )
         }
     }
+
+//    fun filterMeetings() {
+//        viewModelScope.launch {
+//            videoUseCase.filterMeetings(
+//                filterBody = FilterMeetingBody.mock,
+//                startFlow = ::gDLoaderStart,
+//                messageFlow = ::message,
+//                errorFlow = ::gDLoaderStop,
+//                successFlow = { value ->
+//                    _viewState.update {
+//                        val videos = buildList {
+//                            repeat(10) {
+//                                addAll(value)
+//                            }
+//                        }
+//                        it.copy(
+//                            videos = videos.mapIndexed { index, meeting ->
+//                                MeetingPromo(index.toString(), meeting.promoUrl.toString())
+//                            }
+//                        )
+//                    }
+//                }
+//            )
+//        }
+//    }
 }
