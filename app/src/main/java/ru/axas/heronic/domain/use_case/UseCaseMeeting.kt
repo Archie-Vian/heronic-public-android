@@ -5,6 +5,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import ru.axas.heronic.data.api.meeting.MeetingApi
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.FilterMeetingBody
+import ru.axas.heronic.models.api.Meeting
 import javax.inject.Inject
 
 class UseCaseMeeting @Inject constructor(
@@ -53,7 +54,7 @@ class UseCaseMeeting @Inject constructor(
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
-        successFlow: () -> Unit,
+        successFlow: (List<Meeting>) -> Unit,
     ) {
         postRequest(
             tag = TAG,

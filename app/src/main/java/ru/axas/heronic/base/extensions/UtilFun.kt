@@ -16,6 +16,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.media3.common.MediaItem
 import androidx.navigation.NavHostController
 import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.models.api.VideoData
 import java.io.File
 import java.io.FileOutputStream
@@ -52,7 +53,7 @@ fun Context.getFileRealPatch(documentUri: Uri): File {
 //    val tika = Tika()
     val file: File
     inputStream.use { input ->
-        val extension =  getExtensionFromUri(this,documentUri)
+        val extension = getExtensionFromUri(this, documentUri)
         file = File(cacheDir, System.currentTimeMillis().toString() + ".${extension ?: "jpeg"}")
         FileOutputStream(file).use { output ->
             val buffer = ByteArray(4 * 1024)
@@ -89,11 +90,13 @@ fun getExtensionFromUri(context: Context, uri: Uri): String? {
     return null
 }
 
-fun List<VideoData>.toMediaItems(): List<MediaItem> {
-    return map {
-        MediaItem.fromUri(it.mediaUri)
-    }
-}
+//fun List<VideoData>.toMediaItems(): List<MediaItem> {
+//    return map {
+//        MediaItem.fromUri(it.mediaUri)
+//    }
+//}
+
+fun List<MeetingPromo>.toMediaItems(): List<MediaItem> = map { MediaItem.fromUri(it.videoUrl) }
 
 fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this

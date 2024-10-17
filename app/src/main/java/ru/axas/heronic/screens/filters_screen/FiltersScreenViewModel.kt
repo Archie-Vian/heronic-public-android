@@ -9,7 +9,6 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.domain.use_case.UseCaseMeeting
 import ru.axas.heronic.domain.use_case.UseCaseRegion
-import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
@@ -42,18 +41,18 @@ class FiltersScreenViewModel @Inject constructor(
         }
     }
 
-    fun filterMeetings(filterBody: FilterMeetingBody) {
-        viewModelScope.launch {
-            meetingUseCase.filterMeetings(
-                filterBody = filterBody,
-                startFlow = ::gDLoaderStart,
-                messageFlow = ::message,
-                errorFlow = ::gDLoaderStop,
-                successFlow = {
-                    // закрыть экран и установить значение в датастор
-                    // value -> datastore.save(value)
-                }
-            )
-        }
-    }
+//    fun filterMeetings(filterBody: FilterMeetingBody) {
+//        viewModelScope.launch {
+//            meetingUseCase.filterMeetings(
+//                filterBody = filterBody,
+//                startFlow = ::gDLoaderStart,
+//                messageFlow = ::message,
+//                errorFlow = ::gDLoaderStop,
+//                successFlow = {
+//                    // закрыть экран и установить значение в датастор
+//                    // value -> datastore.save(value)
+//                }
+//            )
+//        }
+//    }
 }

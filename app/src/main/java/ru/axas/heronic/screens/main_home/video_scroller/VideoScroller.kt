@@ -74,6 +74,7 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.findActivity
 import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.models.api.VideoData
 import ru.axas.heronic.models.state.VideoUiState
 import ru.axas.heronic.ui.effect.AnimationEffect
@@ -92,7 +93,8 @@ fun VideoScroller(
             .background(Color.Black),
         contentAlignment = Alignment.Center
     ) {
-        val state by viewModel.state.collectAsState()
+        val state by viewModel.viewState.collectAsState()
+
         VideoPager(
             state = state,
             viewModel = viewModel
@@ -103,7 +105,7 @@ fun VideoScroller(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun VideoPager(
-    state: VideoUiState,
+    state: VideoScreenState,
     viewModel: VideoScrollerViewModel = hiltViewModel()
 ) {
     val pagerState = rememberPagerState(pageCount = { state.videos.size })
@@ -117,9 +119,7 @@ fun VideoPager(
     VerticalPager(
         state = pagerState,
         horizontalAlignment = Alignment.CenterHorizontally,
-        key = {
-            state.videos[it].id
-        }
+        key = { state.videos[it].id }
     ) { index ->
         Box(
             modifier = Modifier
@@ -222,7 +222,7 @@ fun VideoPager(
 @Composable
 fun VideoCard(
     player: Player?,
-    video: VideoData,
+    video: MeetingPromo,
     viewModel: VideoScrollerViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -254,7 +254,7 @@ fun VideoCard(
             Player(
                 playerView = playerView,
                 viewModel = viewModel,
-                aspectRatio = video.aspectRatio ?: 1f
+                aspectRatio = 1f
             )
         }
         if (!showPlayer) {
@@ -264,16 +264,14 @@ fun VideoCard(
 }
 
 @Composable
-fun BoxScope.VideoThumbnail(
-    video: VideoData
-) {
+fun BoxScope.VideoThumbnail(video: MeetingPromo) {
     Image(
         painter = rememberAsyncImagePainter(
-            model = video.previewImageUri
+            model = video.videoPreviewUrl
         ),
         contentDescription = "Preview",
         modifier = Modifier
-            .aspectRatio(video.aspectRatio ?: 1f)
+            .aspectRatio(1f)
             .align(Alignment.Center)
             .fillMaxSize()
     )

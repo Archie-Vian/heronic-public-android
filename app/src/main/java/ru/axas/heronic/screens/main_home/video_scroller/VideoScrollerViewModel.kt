@@ -2,6 +2,7 @@ package ru.axas.heronic.screens.main_home.video_scroller
 
 import android.content.Context
 import androidx.lifecycle.viewModelScope
+import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -14,42 +15,44 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
 import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.data.repository.RedditDataRepository
 import ru.axas.heronic.domain.use_case.UseCaseMeeting
+import ru.axas.heronic.models.api.FilterMeetingBody
+import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
-import ru.axas.heronic.models.state.VideoUiState
-import ru.axas.heronic.screens.calendar_screen.CalendarScreenState
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
 import ru.axas.heronic.ui.effect.VideoEffect
 import javax.inject.Inject
 
+data class VideoScreenState(
+    val player: Player? = null,
+    val videos: List<MeetingPromo> = emptyList()
+) {
+    fun playMediaAt(position: Int) {
+        player?.let { player ->
+            if (player.currentMediaItemIndex == position && player.isPlaying)
+                return
+            player.seekToDefaultPosition(position)
+            player.playWhenReady = true
+            player.prepare()
+        }
+    }
+}
+
 @HiltViewModel
 class VideoScrollerViewModel @Inject constructor(
     private val videoUseCase: UseCaseMeeting
 ) : BaseViewModel() {
-
-    private val _state = MutableStateFlow(VideoUiState())
-    val state = _state.asStateFlow()
+    private val _viewState = MutableStateFlow(VideoScreenState())
+    val viewState = _viewState.asStateFlow()
 
     private val _effect = MutableSharedFlow<VideoEffect>()
     val effect = _effect.asSharedFlow()
 
     init {
-//        fun getMeetings() {
-//            viewModelScope.launch {
-//                videoUseCase.filterMeetings(
-//                    startFlow = ::gDLoaderStart,
-//                    messageFlow = ::message,
-//                    errorFlow = ::gDLoaderStop,
-//                    successFlow = { value ->
-//                        _viewState.update { CalendarScreenState.Success(value) }
-//                    }
-//                )
-//            }
-//        }
+        filterMeetings()
 //        viewModelScope.launch(Dispatchers.IO) {
 //            repository.fetchData().collect {
 //                _state.emit(
@@ -62,22 +65,25 @@ class VideoScrollerViewModel @Inject constructor(
     }
 
     fun createPlayer(context: Context) {
-        _state.update { state ->
+        _viewState.update { state ->
             if (state.player == null) {
-                state.copy(player = ExoPlayer.Builder(context).build().apply {
-                    repeatMode = androidx.media3.common.Player.REPEAT_MODE_ONE
-                    setMediaItems(state.videos.toMediaItems())
-                    prepare()
-                })
-            } else
+                state.copy(
+                    player = ExoPlayer.Builder(context).build().apply {
+                        repeatMode = Player.REPEAT_MODE_ONE
+                        setMediaItems(state.videos.toMediaItems())
+                        prepare()
+                    }
+                )
+            } else {
                 state
+            }
         }
     }
 
     fun releasePlayer(isChangingConfigurations: Boolean) {
         if (isChangingConfigurations)
             return
-        _state.update { state ->
+        _viewState.update { state ->
             state.player?.release()
             state.copy(player = null)
         }
@@ -85,7 +91,7 @@ class VideoScrollerViewModel @Inject constructor(
 
     fun onPlayerError() {
         viewModelScope.launch(Dispatchers.Main) {
-            state.value.player?.let { player ->
+            viewState.value.player?.let { player ->
                 _effect.emit(
                     PlayerErrorEffect(
                         message = player.playerError?.message.toString(),
@@ -99,7 +105,7 @@ class VideoScrollerViewModel @Inject constructor(
     fun onTappedScreen() {
         viewModelScope.launch(Dispatchers.Main) {
             _effect.emit(ResetAnimationEffect)
-            state.value.player?.let { player ->
+            viewState.value.player?.let { player ->
                 val drawable = if (player.isPlaying) {
                     player.pause()
                     R.drawable.pause
@@ -109,6 +115,31 @@ class VideoScrollerViewModel @Inject constructor(
                 }
                 _effect.emit(AnimationEffect(drawable))
             }
+        }
+    }
+
+    fun filterMeetings() {
+        viewModelScope.launch {
+            videoUseCase.filterMeetings(
+                filterBody = FilterMeetingBody.mock,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { value ->
+                    _viewState.update {
+                        val videos = buildList {
+                            repeat(10) {
+                                addAll(value)
+                            }
+                        }
+                        it.copy(
+                            videos = videos.mapIndexed { index, meeting ->
+                                MeetingPromo(index.toString(), meeting.promoUrl.toString())
+                            }
+                        )
+                    }
+                }
+            )
         }
     }
 }

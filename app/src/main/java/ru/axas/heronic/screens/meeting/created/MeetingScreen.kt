@@ -72,13 +72,13 @@ class MeetingScreen(
     }
 }
 
-@Preview
-@Composable
-private fun MeetingContentPreview() {
-    MeetingContent(
-        viewModel = MeetingViewModel(), {}, {}, {}, {}, {}
-    )
-}
+//@Preview
+//@Composable
+//private fun MeetingContentPreview() {
+//    MeetingContent(
+//        viewModel = hiltViewModelApp<MeetingViewModel>(), {}, {}, {}, {}, {}
+//    )
+//}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

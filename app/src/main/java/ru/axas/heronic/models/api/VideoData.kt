@@ -6,3 +6,9 @@ data class VideoData(
     val previewImageUri: String,
     val aspectRatio: Float? = null
 )
+
+data class MeetingPromo(
+    val id: String,
+    val videoUrl: String,
+    val videoPreviewUrl: String? = null
+)
