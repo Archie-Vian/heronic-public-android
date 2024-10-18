@@ -1,17 +1,15 @@
 package ru.axas.heronic.screens.main_home.video_scroller
 
-import android.content.Context
+import android.net.Uri
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -21,7 +19,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.pager.PagerDefaults
-import androidx.compose.foundation.pager.PagerSnapDistance
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -39,14 +36,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,29 +55,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
-import coil.compose.rememberAsyncImagePainter
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.extensions.clickableRipple
-import ru.axas.heronic.base.extensions.findActivity
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.models.api.MeetingPromo
-import ru.axas.heronic.ui.effect.AnimationEffect
-import ru.axas.heronic.ui.effect.PlayerErrorEffect
-import ru.axas.heronic.ui.effect.ResetAnimationEffect
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
@@ -98,10 +86,7 @@ fun VideoScroller(
     ) {
         val state by viewModel.viewState.collectAsState()
 
-        VideoPager(
-            state = state,
-            viewModel = viewModel
-        )
+        VideoPager(videos = state.videos)
     }
 
     DisposableEffect(Unit) {
@@ -111,13 +96,16 @@ fun VideoScroller(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun VideoPager(
-    state: VideoScreenState,
-    viewModel: VideoScrollerViewModel
-) {
-    val pagerState = rememberPagerState(pageCount = { state.videos.size })
+fun VideoPager(videos: List<MeetingPromo>) {
+    val pagerState = rememberPagerState(pageCount = { videos.size })
+
+    val fling = PagerDefaults.flingBehavior(
+        state = pagerState,
+        snapAnimationSpec = tween(
+            easing = LinearEasing, durationMillis = 300
+        ),
+    )
 
 //    LaunchedEffect(key1 = pagerState) {
 //        snapshotFlow { pagerState.currentPage }.distinctUntilChanged().collect { page ->
@@ -128,24 +116,28 @@ fun VideoPager(
     VerticalPager(
         state = pagerState,
         horizontalAlignment = Alignment.CenterHorizontally,
-        key = { state.videos[it].id },
-        beyondViewportPageCount = 1
-    ) { index ->
+//        key = { state.videos[it].id },
+        beyondViewportPageCount = 1,
+        flingBehavior = fling,
+    ) {
+        var pauseButtonVisibility by remember { mutableStateOf(false) }
+
         Box(
             modifier = Modifier
                 .systemBarsPadding()
                 .fillMaxSize()
         ) {
-            if (index == pagerState.currentPage) {
-                state.playMediaAt(index)
-                VideoCard(
-                    player = state.player,
-                    video = state.videos[index],
-                    viewModel = viewModel
-                )
-            } else {
-//                VideoThumbnail(video = state.videos[index])
-            }
+            VideoPlayer(
+                video = videos[it],
+                pagerState = pagerState,
+                pageIndex = it,
+                onSingleTap = {
+                    pauseButtonVisibility = it.isPlaying
+                    it.playWhenReady = !it.isPlaying
+                },
+                onVideoDispose = { pauseButtonVisibility = false },
+                onVideoGoBackground = { pauseButtonVisibility = false },
+            )
 
             Column(
                 modifier = Modifier
@@ -165,7 +157,7 @@ fun VideoPager(
                     ) {
                         Text(
                             modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding)),
-                            text = "Комментарий к видео №$index",
+                            text = "Комментарий к видео №$it",
                             color = ThemeHeronic.colors.primary,
                             textAlign = TextAlign.Start
                         )
@@ -222,85 +214,164 @@ fun VideoPager(
                     )
                 }
             }
+
+            AnimatedVisibility(
+                visible = pauseButtonVisibility,
+                enter = scaleIn(spring(Spring.DampingRatioMediumBouncy)),
+                exit = scaleOut(tween(150)),
+            ) {
+                Icon(
+                    modifier = Modifier.size(100.dp),
+                    painter = painterResource(R.drawable.play),
+                    contentDescription = null,
+                    tint = Color.White.copy(0.90f),
+                )
+            }
         }
     }
 }
 
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
-fun VideoCard(
-    player: Player?,
+fun VideoPlayer(
     video: MeetingPromo,
-    viewModel: VideoScrollerViewModel
+    pagerState: PagerState,
+    pageIndex: Int,
+    onSingleTap: (exoPlayer: ExoPlayer) -> Unit,
+    onVideoDispose: () -> Unit = {},
+    onVideoGoBackground: () -> Unit = {}
 ) {
     val context = LocalContext.current
 
-    ComposableLifecycle { _, lifecycleEvent ->
-        when (lifecycleEvent) {
-            Lifecycle.Event.ON_START -> {
-                viewModel.createPlayer(context)
-            }
+    if (pagerState.settledPage != pageIndex)
+        return
 
-            Lifecycle.Event.ON_STOP -> {
-                viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
-            }
-
-            else -> {
-            }
+    val exoPlayer = remember(context) {
+        ExoPlayer.Builder(context).build().apply {
+            videoScalingMode = C.VIDEO_SCALING_MODE_SCALE_TO_FIT
+            repeatMode = Player.REPEAT_MODE_ONE
+            setMediaItem(MediaItem.fromUri(video.videoUrl))
+            playWhenReady = true
+            prepare()
+            addListener(object : Player.Listener {})
         }
     }
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        var showPlayer by remember { mutableStateOf(false) }
-        if (player != null) {
-            PlayerListener(player = player) { playerEvent ->
-                when (playerEvent) {
-                    Player.EVENT_RENDERED_FIRST_FRAME -> {
-                        showPlayer = true
-                    }
 
-                    Player.EVENT_PLAYER_ERROR -> {
-                        viewModel.onPlayerError()
-                    }
-
-                    else -> {
-                    }
+    val lifecycleOwner by rememberUpdatedState(LocalLifecycleOwner.current)
+    DisposableEffect(key1 = lifecycleOwner) {
+        val lifeCycleObserver = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_STOP -> {
+                    exoPlayer.pause()
+                    onVideoGoBackground()
                 }
+
+                Lifecycle.Event.ON_START -> exoPlayer.play()
+                else -> {}
             }
+        }
+        lifecycleOwner.lifecycle.addObserver(lifeCycleObserver)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(lifeCycleObserver) }
+    }
 
-            val playerView = rememberPlayerView(player = player)
+    val playerView = remember {
+        PlayerView(context).apply {
+            player = exoPlayer
+            useController = false
+            resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+            layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
+        }
+    }
 
-//            DisposableEffect(
-//                key1 = player,
-//                effect = {
-//                    onDispose {
-//                        logE("Player [onDispose] = releasePlayer()")
-//                        viewModel.releasePlayer(false)
+    DisposableEffect(
+        key1 = Unit,
+        effect = {
+            onDispose {
+                exoPlayer.release()
+                onVideoDispose()
+            }
+        }
+    )
+
+    AndroidView(
+        factory = {
+            playerView
+        },
+        modifier = Modifier.pointerInput(Unit) {
+            detectTapGestures(
+                onTap = {
+                    onSingleTap(exoPlayer)
+                },
+            )
+        }
+    )
+
+//    ComposableLifecycle { _, lifecycleEvent ->
+//        when (lifecycleEvent) {
+//            Lifecycle.Event.ON_START -> {
+//                viewModel.createPlayer(context)
+//            }
+//
+//            Lifecycle.Event.ON_STOP -> {
+//                viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
+//            }
+//
+//            else -> {
+//            }
+//        }
+//    }
+//    Box(
+//        modifier = Modifier.fillMaxSize(),
+//        contentAlignment = Alignment.Center
+//    ) {
+//        var showPlayer by remember { mutableStateOf(false) }
+//        if (player != null) {
+//            PlayerListener(player = player) { playerEvent ->
+//                when (playerEvent) {
+//                    Player.EVENT_RENDERED_FIRST_FRAME -> {
+//                        showPlayer = true
+//                    }
+//
+//                    Player.EVENT_PLAYER_ERROR -> {
+//                        viewModel.onPlayerError()
+//                    }
+//
+//                    else -> {
 //                    }
 //                }
+//            }
+//
+//            val playerView = rememberPlayerView(player = player)
+//
+////            DisposableEffect(
+////                key1 = player,
+////                effect = {
+////                    onDispose {
+////                        logE("Player [onDispose] = releasePlayer()")
+////                        viewModel.releasePlayer(false)
+////                    }
+////                }
+////            )
+//
+//            Player(
+//                playerView = playerView,
+//                viewModel = viewModel,
+//                aspectRatio = 1f
 //            )
-
-            Player(
-                playerView = playerView,
-                viewModel = viewModel,
-                aspectRatio = 1f
-            )
-        } else {
-        }
-        if (!showPlayer) {
+//        }
+//        if (!showPlayer) {
 //            VideoThumbnail(video = video)
-        }
-    }
+//        }
+//    }
 }
 
 @Composable
 fun BoxScope.VideoThumbnail(video: MeetingPromo) {
     Image(
-        painter = rememberAsyncImagePainter(
-            model = video.videoPreviewUrl
-        ),
+//        painter = rememberAsyncImagePainter(
+//            model = video.videoPreviewUrl,
+//        ),
+        painter = painterResource(R.drawable.ic_launcher_background),
         contentDescription = "Preview",
         modifier = Modifier
             .aspectRatio(1f)
@@ -309,84 +380,33 @@ fun BoxScope.VideoThumbnail(video: MeetingPromo) {
     )
 }
 
-@OptIn(ExperimentalAnimationApi::class)
-@Composable
-fun Player(
-    playerView: PlayerView,
-    viewModel: VideoScrollerViewModel,
-    modifier: Modifier = Modifier,
-    aspectRatio: Float,
-) {
-    var animatedIconDrawable by remember {
-        mutableStateOf(0)
-    }
-    val iconVisibleState = remember {
-        MutableTransitionState(false)
-    }
-    var animationJob: Job? by remember {
-        mutableStateOf(null)
-    }
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .pointerInput(Unit) {
-                detectTapGestures(
-                    onTap = {
-                        viewModel.onTappedScreen()
-                    }
-                )
-            },
-        contentAlignment = Alignment.Center
-    ) {
-        AndroidView(
-            modifier = Modifier.aspectRatio(aspectRatio),
-            factory = { playerView },
-        )
-
-        AnimatedVisibility(
-            visibleState = iconVisibleState,
-            enter = scaleIn(
-                spring(Spring.DampingRatioMediumBouncy)
-            ),
-            exit = scaleOut(tween(150)),
-        ) {
-            Icon(
-                modifier = Modifier.size(100.dp),
-                painter = painterResource(animatedIconDrawable),
-                contentDescription = null,
-                tint = Color.White.copy(0.90f),
-            )
-        }
-    }
-    LaunchedEffect(key1 = true) {
-        viewModel.effect.collect { effect ->
-            when (effect) {
-                is PlayerErrorEffect -> {
-                    val message =
-                        if (effect.code == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED || effect.code == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT)
-                            "Please check your internet connection"
-                        else
-                            "An error occurred. Code: ${effect.code}"
-//                    showToast(context, message)
-                }
-
-                is AnimationEffect -> {
-                    animatedIconDrawable = effect.drawable
-                    animationJob = launch {
-                        iconVisibleState.targetState = true
-                        delay(800)
-                        iconVisibleState.targetState = false
-                    }
-                }
-
-                is ResetAnimationEffect -> {
-                    iconVisibleState.targetState = false
-                    animationJob?.cancel()
-                }
-            }
-        }
-    }
-}
+//@Composable
+//fun Player(
+//    video: MeetingPromo,
+//    pagerState: PagerState,
+//    pageIndex: Int,
+//    onSingleTap: (ExoPlayer) -> Unit,
+//    onVideoDispose: () -> Unit,
+//    modifier: Modifier = Modifier,
+//) {
+//    Box(
+//        modifier = modifier
+//            .fillMaxSize()
+//            .pointerInput(Unit) {
+//                detectTapGestures(
+//                    onTap = {
+//                        viewModel.onTappedScreen()
+//                    }
+//                )
+//            },
+//        contentAlignment = Alignment.Center
+//    ) {
+//        AndroidView(
+//            modifier = Modifier.aspectRatio(aspectRatio),
+//            factory = { playerView },
+//        )
+//    }
+//}
 
 @Composable
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -400,7 +420,7 @@ fun rememberPlayerView(player: Player): PlayerView {
             )
             useController = false
             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
-//            setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
+            setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
             this.player = player
         }
     }
