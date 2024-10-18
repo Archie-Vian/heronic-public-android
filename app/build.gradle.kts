@@ -1,12 +1,3 @@
-//import com.android.SdkConstants.FN_LOCAL_PROPERTIES
-//import com.google.common.base.Charsets
-//import org.jetbrains.kotlin.gradle.plugin.mpp.pm20.util.archivesName
-//import java.io.FileInputStream
-//import java.io.InputStreamReader
-//import java.text.SimpleDateFormat
-//import java.util.Locale
-//import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
@@ -16,20 +7,6 @@ plugins {
 }
 
 android {
-//    val passKey: String = gradleLocalProperties(rootDir).getProperty("license_key_password")
-//    val mapKey: String = gradleLocalProperties(rootDir).getProperty("MAPS_API_KEY")
-//    val analyticsKey: String = gradleLocalProperties(rootDir).getProperty("analytics_key")
-//
-//    signingConfigs {
-//        getByName("debug") {}
-//        create("release") {
-//            storeFile = file("../Heronic.jks")
-//            storePassword = passKey
-//            keyPassword = passKey
-//            keyAlias = "key0"
-//        }
-//    }
-
     namespace = "ru.axas.heronic"
     compileSdk = 34
 
@@ -44,27 +21,16 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-
-//        signingConfig = signingConfigs.getByName("release")
-//        testInstrumentationRunnerArguments.putAll(mapOf("leakcanary.FailTestOnLeakRunListener" to "listener"))
-//        archivesName.convention(getNameFileForeConvention(applicationId, versionName))
-//        manifestPlaceholders["MAPS_API_KEY"] = mapKey
-//        buildConfigField("String", "ANALYTICS_KEY", "\"${analyticsKey}\"")
     }
 
     buildTypes {
-//        getByName("release") {
-//            proguardFiles("proguard-android-optimize.txt", "proguard-rules.pro")
-//        }
-//        getByName("debug") {
-//            versionNameSuffix = "-DEBUG"
-//        }
         release {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+//            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -160,25 +126,3 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 }
-
-//fun gradleLocalProperties(projectRootDir: File): Properties {
-//    val properties = Properties()
-//    val localProperties = File(projectRootDir, FN_LOCAL_PROPERTIES)
-//
-//    if (localProperties.isFile) {
-//        InputStreamReader(FileInputStream(localProperties), Charsets.UTF_8).use { reader ->
-//            properties.load(reader)
-//        }
-//    }
-//    return properties
-//}
-//
-//fun getNameFileForeConvention(namespace: String?, version: String?): String {
-//    val dateName = SimpleDateFormat("yy_MM_dd-HH", Locale("ru", "RU"))
-//        .format(System.currentTimeMillis())
-//    val versionName = (version ?: "").replace(".", "_")
-//    var minNameSpace = namespace ?: ""
-//    minNameSpace = minNameSpace.substring(minNameSpace.lastIndexOf(".") + 1)
-//    minNameSpace = minNameSpace.replace(".", "_")
-//    return "app_${minNameSpace}_${dateName}-${versionName}"
-//}

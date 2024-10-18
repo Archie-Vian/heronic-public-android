@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,6 +29,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.pager.PagerDefaults
+import androidx.compose.foundation.pager.PagerSnapDistance
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -116,16 +119,17 @@ fun VideoPager(
 ) {
     val pagerState = rememberPagerState(pageCount = { state.videos.size })
 
-    LaunchedEffect(key1 = pagerState) {
-        snapshotFlow { pagerState.currentPage }.distinctUntilChanged().collect { page ->
-            pagerState.animateScrollToPage(page)
-        }
-    }
+//    LaunchedEffect(key1 = pagerState) {
+//        snapshotFlow { pagerState.currentPage }.distinctUntilChanged().collect { page ->
+//            pagerState.animateScrollToPage(page)
+//        }
+//    }
 
     VerticalPager(
         state = pagerState,
         horizontalAlignment = Alignment.CenterHorizontally,
-        key = { state.videos[it].id }
+        key = { state.videos[it].id },
+        beyondViewportPageCount = 1
     ) { index ->
         Box(
             modifier = Modifier
@@ -140,9 +144,7 @@ fun VideoPager(
                     viewModel = viewModel
                 )
             } else {
-                Box {
-                    VideoThumbnail(video = state.videos[index])
-                }
+//                VideoThumbnail(video = state.videos[index])
             }
 
             Column(
@@ -288,7 +290,7 @@ fun VideoCard(
         } else {
         }
         if (!showPlayer) {
-            VideoThumbnail(video = video)
+//            VideoThumbnail(video = video)
         }
     }
 }
@@ -337,14 +339,11 @@ fun Player(
         contentAlignment = Alignment.Center
     ) {
         AndroidView(
+            modifier = Modifier.aspectRatio(aspectRatio),
             factory = { playerView },
-            modifier = Modifier
-                .aspectRatio(aspectRatio)
-                .align(Alignment.Center)
         )
 
         AnimatedVisibility(
-            modifier = Modifier.align(Alignment.Center),
             visibleState = iconVisibleState,
             enter = scaleIn(
                 spring(Spring.DampingRatioMediumBouncy)
@@ -401,7 +400,7 @@ fun rememberPlayerView(player: Player): PlayerView {
             )
             useController = false
             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
-            setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
+//            setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
             this.player = player
         }
     }
