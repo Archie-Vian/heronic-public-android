@@ -1,6 +1,7 @@
 package ru.axas.heronic.domain.use_case
 
-import android.content.res.Resources
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody.Companion.toRequestBody
 import ru.axas.heronic.R
@@ -14,7 +15,8 @@ import ru.axas.heronic.models.api.User
 import javax.inject.Inject
 
 class UseCaseEntry @Inject constructor(
-    private val api: EntryApi
+    private val api: EntryApi,
+    @ApplicationContext private val context: Context
 ) {
     /**  Запросить смс с кодом*/
     suspend fun smsRequest(
@@ -31,7 +33,7 @@ class UseCaseEntry @Inject constructor(
             logE("sms request 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
 
@@ -48,8 +50,7 @@ class UseCaseEntry @Inject constructor(
             logE("sms request 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             successFlow.invoke()
@@ -75,7 +76,7 @@ class UseCaseEntry @Inject constructor(
             logE("smsCodeInput 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
 
@@ -92,8 +93,7 @@ class UseCaseEntry @Inject constructor(
             logE("smsCodeInput 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             response.body()?.data?.let { hashCode ->
@@ -139,7 +139,7 @@ class UseCaseEntry @Inject constructor(
             logE("creating User ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
 
@@ -156,8 +156,7 @@ class UseCaseEntry @Inject constructor(
             logE("creating User", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             response.body()?.data?.let { username ->
@@ -182,9 +181,11 @@ class UseCaseEntry @Inject constructor(
             logE("logIn 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
-            messageFlow.invoke(Resources.getSystem().getString(R.string.text_something_wrong))
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
             return
         }
+
+        response.errorBody()
 
         if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
@@ -199,8 +200,7 @@ class UseCaseEntry @Inject constructor(
             logE("logIn 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
-                response.body()?.description ?: Resources.getSystem()
-                    .getString(R.string.text_something_wrong)
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
             if (response.headers()["Authorization"] != null && response.body()?.data != null)

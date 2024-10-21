@@ -3,16 +3,31 @@ package ru.axas.heronic.screens.main_home.video_scroller
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.AnimationVector
+import androidx.compose.animation.core.DecayAnimation
+import androidx.compose.animation.core.DecayAnimationSpec
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.TwoWayConverter
+import androidx.compose.animation.core.VectorizedDecayAnimationSpec
+import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.rememberSplineBasedDecay
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.MutatePriority
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.ScrollScope
+import androidx.compose.foundation.gestures.TargetedFlingBehavior
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.snapping.SnapLayoutInfoProvider
+import androidx.compose.foundation.gestures.snapping.SnapPosition
+import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
+import androidx.compose.foundation.gestures.stopScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -26,7 +41,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.pager.PagerDefaults
+import androidx.compose.foundation.pager.PagerSnapDistance
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -97,11 +114,11 @@ fun VideoScroller(
         )
     }
 
-    DisposableEffect(Unit) {
-        onDispose {
-            viewModel.releasePlayer(false)
-        }
-    }
+//    DisposableEffect(Unit) {
+//        onDispose {
+//            viewModel.releasePlayer(false)
+//        }
+//    }
 }
 
 @Composable
@@ -114,20 +131,42 @@ fun VideoPager(
     val fling = PagerDefaults.flingBehavior(
         state = pagerState,
         snapAnimationSpec = tween(
-            easing = LinearEasing, durationMillis = 1000
-        ),
+            easing = LinearEasing,
+            durationMillis = 300,
+        )
     )
 
-    LaunchedEffect(key1 = pagerState) {
-        snapshotFlow { pagerState.targetPage }.distinctUntilChanged().collect { page ->
-            pagerState.animateScrollToPage(page)
+    val flingBehavior = PagerDefaults.flingBehavior(
+        state = pagerState,
+        snapAnimationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        decayAnimationSpec = exponentialDecay()
+    )
+
+    val megaFling = remember {
+        object : TargetedFlingBehavior {
+            override suspend fun ScrollScope.performFling(
+                initialVelocity: Float,
+                onRemainingDistanceUpdated: (Float) -> Unit
+            ): Float {
+                return 1f
+            }
         }
     }
+
+//    LaunchedEffect(key1 = pagerState) {
+//        snapshotFlow { pagerState.currentPage }.distinctUntilChanged().collect { page ->
+//            pagerState.animateScrollToPage(page = page)
+//        }
+//    }
+
+    LazyColumn(
+
+    ) {  }
 
     VerticalPager(
         state = pagerState,
         horizontalAlignment = Alignment.CenterHorizontally,
-//        key = { state.videos[it].id },
+        key = { state.videos[it].id },
         beyondViewportPageCount = 1,
         flingBehavior = fling,
     ) { index ->
@@ -137,6 +176,7 @@ fun VideoPager(
                 .fillMaxSize()
         ) {
             if (index == pagerState.settledPage) {
+                logE("VerticalPager [index, current, target, settled] = $index, ${pagerState.currentPage}, ${pagerState.targetPage}, ${pagerState.settledPage}")
                 state.playMediaAt(index)
                 VideoCard(
                     player = state.player,
@@ -235,20 +275,35 @@ fun VideoCard(
 ) {
     val context = LocalContext.current
 
+    // fake
+    LaunchedEffect(Unit) {
+        viewModel.createPlayer(context)
+    }
+
     ComposableLifecycle { _, lifecycleEvent ->
         when (lifecycleEvent) {
             Lifecycle.Event.ON_START -> {
-                viewModel.createPlayer(context)
+//                viewModel.createPlayer(context)
+                // fake
+                viewModel.play()
             }
 
             Lifecycle.Event.ON_STOP -> {
-                viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
+//                viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
+                // fake
+                viewModel.pause()
             }
 
             else -> {
             }
         }
     }
+
+    // fake
+    DisposableEffect(Unit) {
+        onDispose { viewModel.releasePlayer(false) }
+    }
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
@@ -279,7 +334,7 @@ fun VideoCard(
             )
         }
         if (!showPlayer) {
-            VideoThumbnail(video = video)
+//            VideoThumbnail(video = video)
         }
     }
 }
@@ -393,12 +448,12 @@ fun rememberPlayerView(player: Player): PlayerView {
             this.player = player
         }
     }
-    DisposableEffect(key1 = player) {
-        playerView.player = player
-        onDispose {
-            playerView.player = null
-        }
-    }
+//    DisposableEffect(key1 = player) {
+//        playerView.player = player
+//        onDispose {
+//            playerView.player = null
+//        }
+//    }
     return playerView
 }
 

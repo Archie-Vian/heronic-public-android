@@ -81,6 +81,14 @@ class VideoScrollerViewModel @Inject constructor(
         }
     }
 
+    fun pause() {
+        viewState.value.player?.pause()
+    }
+
+    fun play() {
+        viewState.value.player?.play()
+    }
+
     fun releasePlayer(isChangingConfigurations: Boolean) {
         if (isChangingConfigurations)
             return
