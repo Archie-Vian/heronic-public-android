@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.PagerSnapDistance
 import androidx.compose.foundation.pager.VerticalPager
@@ -57,6 +58,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -94,6 +96,7 @@ import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
 import ru.axas.heronic.ui.theme.ThemeHeronic
+import kotlin.random.Random
 
 @Composable
 fun VideoScroller(
@@ -114,11 +117,11 @@ fun VideoScroller(
         )
     }
 
-//    DisposableEffect(Unit) {
-//        onDispose {
-//            viewModel.releasePlayer(false)
-//        }
-//    }
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.releasePlayer(false)
+        }
+    }
 }
 
 @Composable
@@ -142,31 +145,56 @@ fun VideoPager(
         decayAnimationSpec = exponentialDecay()
     )
 
-    val megaFling = remember {
-        object : TargetedFlingBehavior {
-            override suspend fun ScrollScope.performFling(
-                initialVelocity: Float,
-                onRemainingDistanceUpdated: (Float) -> Unit
-            ): Float {
-                return 1f
-            }
-        }
-    }
-
 //    LaunchedEffect(key1 = pagerState) {
 //        snapshotFlow { pagerState.currentPage }.distinctUntilChanged().collect { page ->
 //            pagerState.animateScrollToPage(page = page)
 //        }
 //    }
 
-    LazyColumn(
-
-    ) {  }
+//    val lazyListState = rememberLazyListState()
+//    val flingState = rememberSnapFlingBehavior(
+//        SnapLayoutInfoProvider(
+//            lazyListState = lazyListState,
+//            snapPosition = SnapPosition.Start
+//        )
+//    )
+//
+//    LazyColumn(
+//        modifier = Modifier
+//            .systemBarsPadding()
+//            .fillMaxSize(),
+//        state = lazyListState,
+//        flingBehavior = flingState,
+//        horizontalAlignment = Alignment.CenterHorizontally,
+//        verticalArrangement = Arrangement.Center
+//    ) {
+//        items(count = state.videos.size, key = { state.videos[it].id }) { index ->
+//            Box(
+//                modifier = Modifier
+//                    .fillParentMaxSize()
+//                    .background(Color.Blue),
+//                contentAlignment = Alignment.Center
+//            ) {
+//                val first = lazyListState.firstVisibleItemIndex
+//                logE("VerticalPager [videoIndex, lazyListIndex] = $index, $first")
+//                if (index == first) {
+//                    state.playMediaAt(index)
+//                    VideoCard(
+//                        player = state.player,
+//                        video = state.videos[index],
+//                        viewModel = viewModel
+//                    )
+//                } else {
+//                    VideoThumbnail(video = state.videos[index])
+//                }
+//            }
+//        }
+//    }
 
     VerticalPager(
         state = pagerState,
         horizontalAlignment = Alignment.CenterHorizontally,
-        key = { state.videos[it].id },
+//        key = { state.videos[it].id },
         beyondViewportPageCount = 1,
         flingBehavior = fling,
     ) { index ->
@@ -176,7 +204,7 @@ fun VideoPager(
                 .fillMaxSize()
         ) {
             if (index == pagerState.settledPage) {
-                logE("VerticalPager [index, current, target, settled] = $index, ${pagerState.currentPage}, ${pagerState.targetPage}, ${pagerState.settledPage}")
+//                logE("VerticalPager [index, current, target, settled] = $index, ${pagerState.currentPage}, ${pagerState.targetPage}, ${pagerState.settledPage}")
                 state.playMediaAt(index)
                 VideoCard(
                     player = state.player,
@@ -184,7 +212,7 @@ fun VideoPager(
                     viewModel = viewModel
                 )
             } else {
-                VideoThumbnail(video = state.videos[index])
+//                VideoThumbnail(video = state.videos[index])
             }
 
             Column(
@@ -276,22 +304,25 @@ fun VideoCard(
     val context = LocalContext.current
 
     // fake
-    LaunchedEffect(Unit) {
-        viewModel.createPlayer(context)
-    }
+//    LaunchedEffect(Unit) {
+//        logE("VerticalPager [createPlayer]")
+//        viewModel.createPlayer(context)
+//    }
 
     ComposableLifecycle { _, lifecycleEvent ->
         when (lifecycleEvent) {
             Lifecycle.Event.ON_START -> {
-//                viewModel.createPlayer(context)
+                logE("VerticalPager [createPlayer]")
+                viewModel.createPlayer(context)
                 // fake
-                viewModel.play()
+//                viewModel.play()
             }
 
             Lifecycle.Event.ON_STOP -> {
-//                viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
+                logE("VerticalPager [releasePlayer]")
+                viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
                 // fake
-                viewModel.pause()
+//                viewModel.pause()
             }
 
             else -> {
@@ -300,9 +331,12 @@ fun VideoCard(
     }
 
     // fake
-    DisposableEffect(Unit) {
-        onDispose { viewModel.releasePlayer(false) }
-    }
+//    DisposableEffect(Unit) {
+//        onDispose {
+//            logE("VerticalPager [releasePlayer]")
+//            viewModel.releasePlayer(false)
+//        }
+//    }
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -340,7 +374,7 @@ fun VideoCard(
 }
 
 @Composable
-fun BoxScope.VideoThumbnail(video: MeetingPromo) {
+fun VideoThumbnail(video: MeetingPromo) {
     Image(
 //        painter = rememberAsyncImagePainter(
 //            model = video.videoPreviewUrl,
@@ -349,7 +383,6 @@ fun BoxScope.VideoThumbnail(video: MeetingPromo) {
         contentDescription = "Preview",
         modifier = Modifier
             .aspectRatio(1f)
-            .align(Alignment.Center)
             .fillMaxSize()
     )
 }

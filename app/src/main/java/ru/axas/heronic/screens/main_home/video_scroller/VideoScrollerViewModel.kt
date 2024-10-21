@@ -15,12 +15,8 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
 import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.domain.use_case.UseCaseMeeting
-import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.MeetingPromo
-import ru.axas.heronic.models.local.gDLoaderStart
-import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
@@ -79,14 +75,6 @@ class VideoScrollerViewModel @Inject constructor(
                 state
             }
         }
-    }
-
-    fun pause() {
-        viewState.value.player?.pause()
-    }
-
-    fun play() {
-        viewState.value.player?.play()
     }
 
     fun releasePlayer(isChangingConfigurations: Boolean) {
