@@ -4,11 +4,12 @@ import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import ru.axas.heronic.data.api.meeting.MeetingApi
 import ru.axas.heronic.models.api.CalendarMeeting
+import ru.axas.heronic.models.api.CreateMeetingBody
 import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.Meeting
 import javax.inject.Inject
 
-class UseCaseMeeting @Inject constructor(
+class MeetingUseCase @Inject constructor(
     private val api: MeetingApi,
     @ApplicationContext private val context: Context
 ) {
@@ -60,6 +61,24 @@ class UseCaseMeeting @Inject constructor(
             tag = TAG,
             context = context,
             result = { api.filterMeetings(filterBody) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun createMeeting(
+        body: CreateMeetingBody,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (Unit) -> Unit,
+    ) {
+        postRequest(
+            tag = TAG,
+            context = context,
+            result = { api.createMeeting(body) },
             startFlow = startFlow,
             messageFlow = messageFlow,
             errorFlow = errorFlow,

@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
 import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.domain.use_case.UseCaseMeeting
+import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
@@ -40,7 +40,7 @@ data class VideoScreenState(
 
 @HiltViewModel
 class VideoScrollerViewModel @Inject constructor(
-    private val videoUseCase: UseCaseMeeting
+    private val videoUseCase: MeetingUseCase
 ) : BaseViewModel() {
     private val _viewState = MutableStateFlow(VideoScreenState())
     val viewState = _viewState.asStateFlow()

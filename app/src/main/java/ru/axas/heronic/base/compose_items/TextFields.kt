@@ -157,6 +157,86 @@ fun InputTextField(
     }
 }
 
+// TODO - потом заменить этим компонентом все текстовые поля
+@Composable
+fun NewMeetingInputTextField(
+    modifier: Modifier = Modifier,
+    value: String,
+    onValueChange: (String) -> Unit,
+    onClickNext: () -> Unit = {},
+    placeholder: String = "",
+    supportingText: String = "",
+    singleLine: Boolean = true,
+    placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    unfocusedTextColor: Color = ThemeHeronic.colors.onPrimary,
+    disabledTextColor: Color = ThemeHeronic.colors.onPrimary,
+    focusedTextColor: Color = ThemeHeronic.colors.onPrimary,
+    focusedContainerColor: Color = ThemeHeronic.colors.textFieldColor,
+    unfocusedContainerColor: Color = ThemeHeronic.colors.textFieldColor,
+    disabledContainerColor: Color = ThemeHeronic.colors.textFieldColor,
+    focusedIndicatorColor: Color = Color.Transparent,
+    unfocusedIndicatorColor: Color = Color.Transparent,
+    disabledIndicatorColor: Color = Color.Transparent,
+    supportingColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    supportingStyle: TextStyle = ThemeHeronic.typography.caption,
+    textStyle: TextStyle = ThemeHeronic.typography.bodyMedium,
+    keyboardType: KeyboardType = KeyboardType.Text
+) {
+    val imeHelp = LocalFocusManager.current
+
+    Column {
+        TextField(
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(shape = ThemeHeronic.shape.smallAll),
+            value = value,
+            onValueChange = onValueChange,
+            placeholder = {
+                if (placeholder.isNotBlank()) {
+                    Text(
+                        color = placeholderColor,
+                        text = placeholder,
+                        style = textStyle
+                    )
+                }
+            },
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Sentences,
+                imeAction = ImeAction.Next,
+                keyboardType = keyboardType
+            ),
+            keyboardActions = KeyboardActions(onNext = {
+                if (value.isNotBlank()) onClickNext()
+                imeHelp.clearFocus()
+            }),
+            singleLine = singleLine,
+            textStyle = textStyle,
+            colors = TextFieldDefaults.colors(
+                unfocusedTextColor = unfocusedTextColor,
+                disabledTextColor = disabledTextColor,
+                focusedTextColor = focusedTextColor,
+                focusedContainerColor = focusedContainerColor,
+                unfocusedContainerColor = unfocusedContainerColor,
+                disabledContainerColor = disabledContainerColor,
+                focusedIndicatorColor = focusedIndicatorColor,
+                unfocusedIndicatorColor = unfocusedIndicatorColor,
+                disabledIndicatorColor = disabledIndicatorColor
+            )
+        )
+        if (supportingText.isNotBlank()) {
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+                text = supportingText,
+                color = supportingColor,
+                style = supportingStyle,
+                textAlign = TextAlign.End
+            )
+        }
+    }
+}
+
 @Composable
 fun PasswordInputTextField(
     modifier: Modifier = Modifier,

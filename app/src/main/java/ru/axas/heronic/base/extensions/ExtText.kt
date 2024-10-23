@@ -72,6 +72,11 @@ fun LocalDate.dateForMillis(): Long =
 fun Long.toDateString(): String = SimpleDateFormat("dd.MM.yyyy", LocaleRu).format(this)
 fun Long.unixToDateTimeString(): String =
     SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleRu).format(this)
+fun Long.toDateWithGmtString(): String {
+    val dateFormat = SimpleDateFormat("dd.MM.yyyy HH:mm:ss XXX", Locale.getDefault())
+    val date = Date(this)
+    return dateFormat.format(date)
+}
 
 fun Long.unixToTimeString(): String = SimpleDateFormat("HH:mm", LocaleRu).format(Date(this * 1000))
 fun Int.unixToDateString(): String = SimpleDateFormat("dd.MM.yyyy", LocaleRu).format(this * 1000L)

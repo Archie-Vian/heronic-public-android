@@ -20,6 +20,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.MutatePriority
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.ScrollScope
 import androidx.compose.foundation.gestures.TargetedFlingBehavior
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -41,6 +42,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.PagerDefaults
@@ -49,14 +51,21 @@ import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.asIntState
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -72,6 +81,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -85,6 +95,7 @@ import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
@@ -139,62 +150,10 @@ fun VideoPager(
         )
     )
 
-    val flingBehavior = PagerDefaults.flingBehavior(
-        state = pagerState,
-        snapAnimationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-        decayAnimationSpec = exponentialDecay()
-    )
-
-//    LaunchedEffect(key1 = pagerState) {
-//        snapshotFlow { pagerState.currentPage }.distinctUntilChanged().collect { page ->
-//            pagerState.animateScrollToPage(page = page)
-//        }
-//    }
-
-//    val lazyListState = rememberLazyListState()
-//    val flingState = rememberSnapFlingBehavior(
-//        SnapLayoutInfoProvider(
-//            lazyListState = lazyListState,
-//            snapPosition = SnapPosition.Start
-//        )
-//    )
-//
-//    LazyColumn(
-//        modifier = Modifier
-//            .systemBarsPadding()
-//            .fillMaxSize(),
-//        state = lazyListState,
-//        flingBehavior = flingState,
-//        horizontalAlignment = Alignment.CenterHorizontally,
-//        verticalArrangement = Arrangement.Center
-//    ) {
-//        items(count = state.videos.size, key = { state.videos[it].id }) { index ->
-//            Box(
-//                modifier = Modifier
-//                    .fillParentMaxSize()
-//                    .background(Color.Blue),
-//                contentAlignment = Alignment.Center
-//            ) {
-//                val first = lazyListState.firstVisibleItemIndex
-//                logE("VerticalPager [videoIndex, lazyListIndex] = $index, $first")
-//                if (index == first) {
-//                    state.playMediaAt(index)
-//                    VideoCard(
-//                        player = state.player,
-//                        video = state.videos[index],
-//                        viewModel = viewModel
-//                    )
-//                } else {
-//                    VideoThumbnail(video = state.videos[index])
-//                }
-//            }
-//        }
-//    }
-
     VerticalPager(
         state = pagerState,
         horizontalAlignment = Alignment.CenterHorizontally,
-//        key = { state.videos[it].id },
+        key = { state.videos[it].id },
         beyondViewportPageCount = 1,
         flingBehavior = fling,
     ) { index ->
@@ -204,7 +163,6 @@ fun VideoPager(
                 .fillMaxSize()
         ) {
             if (index == pagerState.settledPage) {
-//                logE("VerticalPager [index, current, target, settled] = $index, ${pagerState.currentPage}, ${pagerState.targetPage}, ${pagerState.settledPage}")
                 state.playMediaAt(index)
                 VideoCard(
                     player = state.player,
@@ -303,40 +261,22 @@ fun VideoCard(
 ) {
     val context = LocalContext.current
 
-    // fake
-//    LaunchedEffect(Unit) {
-//        logE("VerticalPager [createPlayer]")
-//        viewModel.createPlayer(context)
-//    }
-
     ComposableLifecycle { _, lifecycleEvent ->
         when (lifecycleEvent) {
             Lifecycle.Event.ON_START -> {
                 logE("VerticalPager [createPlayer]")
                 viewModel.createPlayer(context)
-                // fake
-//                viewModel.play()
             }
 
             Lifecycle.Event.ON_STOP -> {
                 logE("VerticalPager [releasePlayer]")
                 viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
-                // fake
-//                viewModel.pause()
             }
 
             else -> {
             }
         }
     }
-
-    // fake
-//    DisposableEffect(Unit) {
-//        onDispose {
-//            logE("VerticalPager [releasePlayer]")
-//            viewModel.releasePlayer(false)
-//        }
-//    }
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -516,7 +456,7 @@ fun PlayerListener(
 
 @Composable
 fun ComposableLifecycle(
-    lifeCycleOwner: LifecycleOwner = LocalLifecycleOwner.current,
+    lifeCycleOwner: LifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current,
     onEvent: (LifecycleOwner, Lifecycle.Event) -> Unit
 ) {
     DisposableEffect(lifeCycleOwner) {

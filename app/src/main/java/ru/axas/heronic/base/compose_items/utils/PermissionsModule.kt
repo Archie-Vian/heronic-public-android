@@ -61,7 +61,6 @@ class PermissionsModule(val context: Context) {
             checkPermission(SCHEDULE_EXACT_ALARM)
         else GRANTED
     }
-
     private val permissionReadMediaVideo by lazy {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
             checkPermission(READ_MEDIA_VIDEO)
@@ -401,7 +400,7 @@ fun getGeoLocationAddress(
     }
 }
 
-suspend fun getMarkerAddressDetails(
+fun getMarkerAddressDetails(
     lat: Double, long: Double, context: Context,
     isLoading: () -> Unit,
     isError: (String) -> Unit,

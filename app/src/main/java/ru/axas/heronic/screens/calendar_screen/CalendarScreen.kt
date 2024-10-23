@@ -94,6 +94,11 @@ class CalendarScreen(
 
         when (val state = viewState) {
             CalendarScreenState.Init -> {
+//                CalendarContent(
+//                    meetings = emptyList(),
+//                    onDelete = viewModel::deleteMeeting,
+//                    goToNew = viewModel::goToNewMeeting
+//                )
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center

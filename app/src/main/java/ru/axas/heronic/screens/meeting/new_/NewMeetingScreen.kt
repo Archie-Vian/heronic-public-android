@@ -1,7 +1,6 @@
 package ru.axas.heronic.screens.meeting.new_
 
 import android.Manifest
-import android.content.res.Resources
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.foundation.Image
@@ -13,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,41 +26,42 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import com.google.android.gms.maps.model.LatLng
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CropCamera
-import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
-import ru.axas.heronic.base.compose_items.ItemInterMap
 import ru.axas.heronic.base.compose_items.MapAddress
-import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
+import ru.axas.heronic.base.compose_items.NewMeetingInputTextField
+import ru.axas.heronic.base.compose_items.NewMeetingItemInterMap
+import ru.axas.heronic.base.compose_items.NewMeetingOutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TrimVideo
@@ -69,6 +70,7 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
@@ -84,114 +86,149 @@ class NewMeetingScreen(
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->
         val viewModel = hiltViewModelApp<NewMeetingViewModel>(navController, entry)
-
-        val meetingTitle by viewModel.meetingTitle.collectAsState()
-        val meetingDescription by viewModel.meetingDescription.collectAsState()
-        val markerAddressDetail by viewModel.markerAddressDetail.collectAsState()
-
-        val context = LocalContext.current
+        val viewState by viewModel.viewState.collectAsState()
 
         NewMeetingContent(
             viewModel = viewModel,
-            title = meetingTitle ?: "",
-            description = meetingDescription ?: "",
+            viewState = viewState,
             makeMessage = viewModel::makeMessage,
             imageHeader = null,
             onDeleteHeader = {},
             changeHeader = {},
             uploadHeader = {},
-            onLatLng = {
-                viewModel.getMarkerAddress(
-                    lat = it.latitude,
-                    long = it.longitude,
-                    context = context
-                )
-            },
-            markerAddressDetail = markerAddressDetail,
-            saveDescription = viewModel::saveMeetingDescription
+            onMeetingCreate = {
+                viewModel.goBackStack()
+            }
         )
     }
 }
 
 private enum class NewMeetingContentState {
-    DESCRIPTION, PROMO, DETAILS
+    DESCRIPTION, PROMO, DETAILS;
+
+    companion object {
+        private var currentIndex = 0
+
+        private fun current() = entries[currentIndex]
+
+        fun init(): NewMeetingContentState {
+            return current()
+        }
+
+        fun next(): NewMeetingContentState {
+            if (currentIndex + 1 < entries.size) currentIndex++ else currentIndex = 0
+            return current()
+        }
+
+        fun prev(): NewMeetingContentState {
+            if (currentIndex - 1 >= 0) currentIndex-- else currentIndex = entries.size - 1
+            return current()
+        }
+    }
 }
 
 @Composable
 private fun NewMeetingContent(
     viewModel: NewMeetingViewModel,
-    title: String = "",
-    description: String = "",
+    viewState: NewMeetingScreenState,
     makeMessage: (String) -> Unit = {},
     imageHeader: Any? = null,
     onDeleteHeader: () -> Unit = {},
     changeHeader: (Bitmap) -> Unit = {},
     uploadHeader: (Uri) -> Unit = {},
-    onLatLng: (LatLng) -> Unit = {},
-    markerAddressDetail: String = "",
-    saveDescription: (String, String) -> Unit = { a, b -> },
+    onMeetingCreate: () -> Unit
 ) {
-    var contentState by rememberState { NewMeetingContentState.DESCRIPTION }
+    var contentState by rememberState { NewMeetingContentState.init() }
 
     when (contentState) {
         NewMeetingContentState.DESCRIPTION -> {
             MeetingDescriptionScreen(
-                titleValue = title,
-                descriptionValue = description,
+                viewModel = viewModel,
+                viewState = viewState,
                 makeMessage = makeMessage,
                 imageHeader = imageHeader,
                 onDeleteHeader = onDeleteHeader,
                 changeHeader = changeHeader,
                 uploadHeader = uploadHeader,
                 onBackClick = viewModel::goBackStack,
-                onNextClick = { tempTitle, tempDescription ->
-                    saveDescription(tempTitle, tempDescription)
-                    contentState = NewMeetingContentState.PROMO
+                onNextClick = {
+                    contentState = NewMeetingContentState.next()
                 }
             )
         }
 
         NewMeetingContentState.PROMO -> {
-            MeetingPromoScreen(
-                onNext = {
-                    contentState = NewMeetingContentState.DETAILS
-                },
-                onDismiss = {
-                    contentState = NewMeetingContentState.DESCRIPTION
+            Column {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Видео",
+                        style = ThemeHeronic.typography.titleLarge,
+                        color = ThemeHeronic.colors.onPrimary
+                    )
                 }
-            )
+                Row(
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    ButtonApp(
+                        modifier = Modifier.weight(1f),
+                        text = "<-",
+                        onClick = { contentState = NewMeetingContentState.prev() }
+                    )
+                    ButtonApp(
+                        modifier = Modifier.weight(1f),
+                        text = "->",
+                        onClick = { contentState = NewMeetingContentState.next() }
+                    )
+                }
+            }
+//            MeetingPromoScreen(
+//                onNext = {
+//                    contentState = NewMeetingContentState.next()
+//                },
+//                onDismiss = {
+//                    contentState = NewMeetingContentState.prev()
+//                }
+//            )
         }
 
         NewMeetingContentState.DETAILS -> {
             MeetingDetailsScreen(
-                onBackClick = { contentState = NewMeetingContentState.PROMO },
-                onClickNext = { /*TODO*/ },
-                onLatLng = onLatLng,
-                markerAddressDetail = markerAddressDetail,
+                viewModel = viewModel,
+                viewState = viewState,
+                onBackClick = { contentState = NewMeetingContentState.prev() },
+                onNextClick = {
+                    viewModel.createMeeting(onDone = onMeetingCreate)
+                },
                 makeMessage = makeMessage
             )
         }
     }
 }
 
-@Preview
 @Composable
 private fun MeetingDescriptionScreen(
-    titleValue: String = "",
-    descriptionValue: String = "",
+    viewModel: NewMeetingViewModel,
+    viewState: NewMeetingScreenState,
     makeMessage: (String) -> Unit = {},
     imageHeader: Any? = null,
     onDeleteHeader: () -> Unit = {},
     changeHeader: (Bitmap) -> Unit = {},
     uploadHeader: (Uri) -> Unit = {},
     onBackClick: () -> Unit = {},
-    onNextClick: (String, String) -> Unit = { _, _ -> }
+    onNextClick: () -> Unit = {}
 ) {
     val descriptionLimiter = 500
     var alertGetImage by remember { mutableStateOf(false) }
-    var tempTitle by rememberState { TextFieldValue(titleValue) }
-    var tempDescription by rememberState { TextFieldValue(descriptionValue) }
     var headerBitmap: ImageBitmap? by remember { mutableStateOf(null) }
+    val context = LocalContext.current
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -211,7 +248,7 @@ private fun MeetingDescriptionScreen(
                     .padding(dimensionResource(R.dimen.default_padding)),
                 text = stringResource(R.string.button_record_promo),
                 backgroundColor = ThemeHeronic.colors.secondary,
-                onClick = { onNextClick(tempTitle.text, tempDescription.text) }
+                onClick = onNextClick
             )
         }
     ) { innerPadding ->
@@ -237,9 +274,9 @@ private fun MeetingDescriptionScreen(
                 style = ThemeHeronic.typography.titleMedium
             )
 
-            InputTextField(
-                value = tempTitle,
-                onValueChange = { tempTitle = it },
+            NewMeetingInputTextField(
+                value = viewState.title,
+                onValueChange = viewModel::updateTitle,
                 placeholder = stringResource(R.string.holder_title),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                 focusedContainerColor = ThemeHeronic.colors.primary,
@@ -248,16 +285,17 @@ private fun MeetingDescriptionScreen(
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 
-            InputTextField(
-                value = tempDescription,
+            NewMeetingInputTextField(
+                value = viewState.description,
                 onValueChange = {
-                    if (it.text.length <= descriptionLimiter) {
-                        tempDescription = it
+                    if (it.length <= descriptionLimiter) {
+                        viewModel.updateDescription(it)
                     } else {
-                        makeMessage(Resources.getSystem().getString(R.string.holder_symbol_limit))
+                        makeMessage(context.getString(R.string.holder_symbol_limit))
                     }
                 },
-                supportingText = "${tempDescription.text.length}/$descriptionLimiter",
+                singleLine = false,
+                supportingText = "${viewState.description.length}/$descriptionLimiter",
                 placeholder = stringResource(R.string.holder_description),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                 focusedContainerColor = ThemeHeronic.colors.primary,
@@ -347,36 +385,28 @@ private fun MeetingDescriptionScreen(
 @Preview
 @Composable
 private fun MeetingPromoScreen(
-    onNext: () -> Unit = { },
+    onNext: () -> Unit = {},
     onDismiss: () -> Unit = {}
 ) {
     TrimVideo(onNext = onNext, onDismiss = onDismiss)
 }
 
-@Preview(showBackground = true)
 @Composable
 private fun MeetingDetailsScreen(
+    viewModel: NewMeetingViewModel,
+    viewState: NewMeetingScreenState,
     onBackClick: () -> Unit = {},
-    onClickNext: () -> Unit = {},
-    onLatLng: (LatLng) -> Unit = {},
-    markerAddressDetail: String = "",
+    onNextClick: () -> Unit = {},
     makeMessage: (String) -> Unit = {}
 ) {
-    var dateStart by rememberState<Long?> { null }
-    var dateEnd by rememberState<Long?> { null }
-    var timeStart by rememberState<Long?> { null }
-    var timeEnd by rememberState<Long?> { null }
-
-    val valuesList = remember { mutableStateListOf(TextFieldValue("sadq"), TextFieldValue("1234")) }
-
-    var isEventCheck by rememberState { false }
-    var isEventContr by rememberState { false }
-
-    var address by rememberState { TextFieldValue() }
-    var place by rememberState { TextFieldValue() }
-    var contribution by rememberState { TextFieldValue() }
+    LaunchedEffect(viewState) {
+        logE("MeetingDetailsScreen [dateMillis] = ${viewState.startDateMillis}")
+        logE("MeetingDetailsScreen [timeMillis] = ${viewState.startTimeMillis}")
+    }
 
     var isOpenMap by rememberState { false }
+    val senseTags by rememberUpdatedState(viewState.senseTags)
+    val context = LocalContext.current
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -394,9 +424,9 @@ private fun MeetingDetailsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
-                text = stringResource(R.string.button_record_promo),
+                text = stringResource(R.string.button_save),
                 backgroundColor = ThemeHeronic.colors.secondary,
-                onClick = onClickNext
+                onClick = onNextClick
             )
         }
     ) { innerPadding ->
@@ -411,7 +441,7 @@ private fun MeetingDetailsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
         ) {
-            /*Начало*/
+            // Начало
             Text(
                 modifier = Modifier.padding(
                     top = 16.dp,
@@ -421,6 +451,7 @@ private fun MeetingDetailsScreen(
                 color = ThemeHeronic.colors.onPrimaryVariant,
                 style = ThemeHeronic.typography.bodyMedium
             )
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -429,21 +460,21 @@ private fun MeetingDetailsScreen(
                     modifier = Modifier.weight(1f),
                     textPlaceholder = stringResource(R.string.holder_filters_start_date),
                     placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                    dataB = dateStart,
-                    interDataB = { dateStart = it },
+                    dataB = viewState.startDateMillis,
+                    interDataB = viewModel::updateStartDateMillis,
                     trailingIcon = painterResource(R.drawable.ic_arrow)
                 )
                 ItemForeInterTime(
                     modifier = Modifier.weight(1f),
                     textPlaceholder = stringResource(R.string.holder_filters_start_time),
                     placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                    timeB = timeStart,
-                    interTimeB = { timeStart = it },
+                    timeB = viewState.startTimeMillis,
+                    interTimeB = viewModel::updateStartTimeMillis,
                     trailingIcon = painterResource(R.drawable.ic_arrow)
                 )
             }
 
-            /*Окончание*/
+            // Окончание
             Text(
                 modifier = Modifier.padding(
                     top = 16.dp,
@@ -453,6 +484,7 @@ private fun MeetingDetailsScreen(
                 color = ThemeHeronic.colors.onPrimaryVariant,
                 style = ThemeHeronic.typography.bodyMedium
             )
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -461,21 +493,21 @@ private fun MeetingDetailsScreen(
                     modifier = Modifier.weight(1f),
                     textPlaceholder = stringResource(R.string.holder_filters_start_date),
                     placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                    dataB = dateEnd,
-                    interDataB = { dateEnd = it },
+                    dataB = viewState.endDateMillis,
+                    interDataB = viewModel::updateEndDateMillis,
                     trailingIcon = painterResource(R.drawable.ic_arrow)
                 )
                 ItemForeInterTime(
                     modifier = Modifier.weight(1f),
                     textPlaceholder = stringResource(R.string.holder_filters_end_time),
                     placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                    timeB = timeEnd,
-                    interTimeB = { timeEnd = it },
+                    timeB = viewState.endTimeMillis,
+                    interTimeB = viewModel::updateEndTimeMillis,
                     trailingIcon = painterResource(R.drawable.ic_arrow)
                 )
             }
 
-            //Локация
+            // Локация
             Text(
                 modifier = Modifier.padding(
                     top = 16.dp,
@@ -486,8 +518,8 @@ private fun MeetingDetailsScreen(
                 style = ThemeHeronic.typography.bodyMedium
             )
 
-            ItemInterMap(
-                textValue = address,
+            NewMeetingItemInterMap(
+                value = viewState.markerPlace,
                 onClick = { isOpenMap = true },
                 textPlaceholder = stringResource(R.string.holder_address),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
@@ -496,9 +528,9 @@ private fun MeetingDetailsScreen(
 
             Spacer(Modifier.height(16.dp))
 
-            InputTextField(
-                value = place,
-                onValueChange = { place = it },
+            NewMeetingInputTextField(
+                value = viewState.customPlace,
+                onValueChange = viewModel::updateCustomPlace,
                 placeholder = stringResource(R.string.holder_place),
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 focusedTextColor = ThemeHeronic.colors.onPrimary,
@@ -509,35 +541,74 @@ private fun MeetingDetailsScreen(
 
             Spacer(Modifier.height(16.dp))
 
-            /*Мероприятие с проверкой*/
+            // Мероприятие с проверкой
             SwitchRow(
                 modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                isCheck = isEventCheck,
-                onSwitch = { isEventCheck = it },
-                text = stringResource(R.string.text_filters_open),
+                isCheck = viewState.isValidated,
+                onSwitch = viewModel::updateIsValidated,
+                text = "Мероприятие с проверкой",
                 style = ThemeHeronic.typography.bodyLarge
             )
 
-            /*Мероприятие со взносом*/
+            NewMeetingInputTextField(
+                value = viewState.maxParticipants,
+                onValueChange = viewModel::updateMaxParticipants,
+                placeholder = "Максимальное количество участников",
+                textStyle = ThemeHeronic.typography.bodyLarge,
+                focusedTextColor = ThemeHeronic.colors.onPrimary,
+                unfocusedTextColor = ThemeHeronic.colors.onPrimary,
+                keyboardType = KeyboardType.Number,
+                focusedContainerColor = ThemeHeronic.colors.primary,
+                unfocusedContainerColor = ThemeHeronic.colors.primary,
+            )
+
+            // Мероприятие со взносом
             SwitchRow(
-                isCheck = isEventContr,
-                onSwitch = { isEventContr = it },
-                text = stringResource(R.string.text_filters_examination),
+                modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
+                isCheck = viewState.hasFee,
+                onSwitch = viewModel::updateHasFee,
+                text = "Мероприятие со взносом",
                 style = ThemeHeronic.typography.bodyLarge
             )
 
-            Text(
-                modifier = Modifier.padding(
-                    top = 16.dp,
-                    bottom = 8.dp
-                ),
-                text = stringResource(R.string.title_event_contribution),
-                color = ThemeHeronic.colors.onPrimaryVariant,
-                style = ThemeHeronic.typography.bodyMedium
+            // Закрытое мероприятие
+            SwitchRow(
+                isCheck = viewState.isClosed,
+                onSwitch = viewModel::updateIsClosed,
+                text = "Закрытое мероприятие",
+                style = ThemeHeronic.typography.bodyLarge
             )
-            InputTextField(
-                value = contribution,
-                onValueChange = { contribution = it },
+
+            Row(
+                modifier = Modifier.padding(top = 16.dp, bottom = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.title_event_contribution),
+                    color = ThemeHeronic.colors.onPrimaryVariant,
+                    style = ThemeHeronic.typography.bodyMedium
+                )
+                Box(
+                    modifier = Modifier
+                        .size(20.dp)
+                        .background(
+                            color = ThemeHeronic.colors.topBarIconBackground,
+                            shape = CircleShape
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "i",
+                        color = ThemeHeronic.colors.onPrimary,
+                        style = ThemeHeronic.typography.bodyMedium,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+
+            NewMeetingInputTextField(
+                value = viewState.fee,
+                onValueChange = viewModel::updateFee,
                 placeholder = stringResource(R.string.holder_sum),
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 focusedTextColor = ThemeHeronic.colors.onPrimary,
@@ -560,23 +631,23 @@ private fun MeetingDetailsScreen(
                     style = ThemeHeronic.typography.titleMedium
                 )
 
-                if (valuesList.isNotEmpty()) {
-                    valuesList.forEachIndexed { index, value ->
+                if (senseTags.isNotEmpty()) {
+                    senseTags.forEachIndexed { index, value ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            OutlinedTextFieldApp(
+                            NewMeetingOutlinedTextFieldApp(
                                 modifier = Modifier.fillMaxWidth(),
                                 containerColor = ThemeHeronic.colors.primary,
                                 value = value,
-                                onValueChange = { currentValue ->
-                                    valuesList[index] = currentValue
+                                onValueChange = { newValue ->
+                                    viewModel.updateSenseTag(index, newValue)
                                 },
                                 isEnabledBorder = false,
                                 minLinesForeHeight = 2,
-                                textColor = ThemeHeronic.colors.onPrimaryVariant,
+                                textColor = ThemeHeronic.colors.onPrimary,
                                 trailingIcon = {
                                     Icon(
                                         modifier = Modifier
@@ -586,7 +657,7 @@ private fun MeetingDetailsScreen(
                                             )
                                             .clip(CircleShape)
                                             .clickableRipple {
-                                                valuesList.remove(value)
+                                                viewModel.removeSenseTag(index)
                                             }
                                             .padding(8.dp)
                                             .size(16.dp),
@@ -612,14 +683,14 @@ private fun MeetingDetailsScreen(
             }
 
             /*Добавить ценность.*/
-            if (valuesList.size < 11) {
+            if (senseTags.size < 11) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = dimensionResource(R.dimen.default_padding))
                         .clip(RoundedCornerShape(8.dp))
                         .clickableRipple {
-                            valuesList.add(TextFieldValue())
+                            viewModel.addSenseTag()
                         }
                         .padding(vertical = 12.dp, horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -648,19 +719,16 @@ private fun MeetingDetailsScreen(
 
     if (isOpenMap) {
         Box(modifier = Modifier.fillMaxSize()) {
-            val courseLoc = PermissionsModule(context = LocalContext.current).checkPermission(
+            val courseLoc = PermissionsModule(context = context).checkPermission(
                 Manifest.permission.ACCESS_COARSE_LOCATION
             )
             if (courseLoc == 0) {
                 MapAddress(
                     modifier = Modifier.fillMaxSize(),
-                    markerAddressDetail = markerAddressDetail,
-                    onLatLng = onLatLng,
-                    onClickBack = { isOpenMap = false },
-                    onNext = {
-                        address = TextFieldValue(markerAddressDetail)
-                        isOpenMap = false
-                    },
+                    markerAddressDetail = viewState.markerPlace,
+                    onLatLng = { viewModel.updateLocation(it.latitude, it.longitude, context) },
+                    onBackClick = { isOpenMap = false },
+                    onNext = { isOpenMap = false },
                 )
             } else {
                 makeMessage("Нет прав для этого")

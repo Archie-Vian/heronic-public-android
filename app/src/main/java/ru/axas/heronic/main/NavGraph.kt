@@ -1,6 +1,7 @@
 package ru.axas.heronic.main
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Scaffold
@@ -113,7 +114,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
         },
         snackbarHost = {
             SnackbarHost(
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(16.dp).imePadding(),
                 hostState = snackBarHost
             ) { snackbarData ->
                 CustomSnackBar(message = snackbarData.visuals.message)

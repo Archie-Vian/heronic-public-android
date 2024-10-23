@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.domain.use_case.UseCaseMeeting
+import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.domain.use_case.UseCaseRegion
 import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.local.gDLoaderStart
@@ -22,7 +22,7 @@ sealed class FiltersScreenState {
 @HiltViewModel
 class FiltersScreenViewModel @Inject constructor(
     private val regionUseCase: UseCaseRegion,
-    private val meetingUseCase: UseCaseMeeting
+    private val meetingUseCase: MeetingUseCase
 ) : BaseViewModel() {
 
     private var _viewState = MutableStateFlow<FiltersScreenState>(FiltersScreenState.Init)

@@ -56,7 +56,7 @@ fun MapAddress(
     markerAddressDetail: String,
     onLatLng: (LatLng) -> Unit,
     onNext: () -> Unit,
-    onClickBack: () -> Unit = {},
+    onBackClick: () -> Unit = {},
 ) {
     var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
     val cameraPositionState = rememberCameraPositionState()
@@ -131,7 +131,7 @@ fun MapAddress(
                         .size(56.dp)
                         .clip(ThemeHeronic.shape.mediumAll)
                         .background(ThemeHeronic.colors.primary)
-                        .clickable(onClick = onClickBack)
+                        .clickable(onClick = onBackClick)
                 ) {
                     Icon(
                         modifier = Modifier
@@ -279,6 +279,60 @@ fun ItemInterMap(
     OutlinedTextFieldApp(
         modifier = modifier,
         value = textValue,
+        onValueChange = {},
+        readOnly = true,
+        onClickContainer = onClick,
+        placeholder = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = textPlaceholder,
+                    color = placeholderColor,
+                    style = style
+                )
+            }
+        },
+        minLinesForeHeight = 2,
+        containerColor = backgroundColor,
+        trailingIcon = {
+            Box(modifier = Modifier.clip(CircleShape)) {
+                Icon(
+                    modifier = Modifier
+                        .size(dimensionResource(R.dimen.date_trailing_size))
+                        .align(Alignment.Center),
+                    painter = painterResource(R.drawable.ic_arrow),
+                    contentDescription = "",
+                    tint = ThemeHeronic.colors.onPrimaryVariant
+                )
+            }
+        },
+        isPlaceholderCollapse = false,
+        singleLine = true,
+        shape = shape,
+        textStyle = style,
+        borderColor = ThemeHeronic.colors.primary,
+        noActiveBorderColor = ThemeHeronic.colors.primary.copy(.0f),
+        sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
+    )
+}
+
+// TODO
+@Composable
+fun NewMeetingItemInterMap(
+    modifier: Modifier = Modifier,
+    textPlaceholder: String = "",
+    placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
+    value: String,
+    onClick: () -> Unit,
+    style: TextStyle = ThemeHeronic.typography.bodyLarge,
+    backgroundColor: Color = ThemeHeronic.colors.primary
+) {
+    OutlinedTextFieldApp(
+        modifier = modifier,
+        value = TextFieldValue(value),
         onValueChange = {},
         readOnly = true,
         onClickContainer = onClick,
