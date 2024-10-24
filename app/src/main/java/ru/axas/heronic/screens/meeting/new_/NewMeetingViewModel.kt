@@ -124,31 +124,6 @@ class NewMeetingViewModel @Inject constructor(
         _viewState.update { it.copy(fee = newValue) }
     }
 
-//    fun updateSenseTag(index: Int, newValue: String) {
-//        _viewState.update { state ->
-//            val senseTags = state.senseTags.mapIndexed { senseTagIndex, senseTagValue ->
-//                if (senseTagIndex == index) newValue else senseTagValue
-//            }
-//            state.copy(senseTags = senseTags)
-//        }
-//    }
-//
-//    fun removeSenseTag(index: Int) {
-//        _viewState.update { state ->
-//            val senseTags = state.senseTags.filterIndexed { senseTagIndex, _ ->
-//                (senseTagIndex != index)
-//            }
-//            state.copy(senseTags = senseTags)
-//        }
-//    }
-//
-//    fun addSenseTag() {
-//        _viewState.update { state ->
-//            val senseTags = state.senseTags.toMutableList().apply { add("") }
-//            state.copy(senseTags = senseTags)
-//        }
-//    }
-
     fun updateLocation(newLatitude: Double, newLongitude: Double, context: Context) {
         viewModelScope.launch {
             getMarkerAddressDetails(

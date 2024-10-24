@@ -1,7 +1,6 @@
 package ru.axas.heronic.screens.profile_screen
 
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -283,9 +282,9 @@ private fun ProfileContent(
                 fullName = fullName,
                 status = status
             )
-            valuesSection(
-                values = senseTags,
-                isValuesExpanded = isValuesExpanded,
+            sensesSection(
+                senses = senseTags,
+                isSensesExpanded = isValuesExpanded,
                 onButtonClick = { isValuesExpanded = !isValuesExpanded },
             )
             activitySection(
@@ -361,13 +360,11 @@ private fun LazyListScope.infoSection(
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-private fun LazyListScope.valuesSection(
-    values: List<UserSenseTag>,
-    isValuesExpanded: Boolean,
-//    valuesLimit: Int,
+private fun LazyListScope.sensesSection(
+    senses: List<UserSenseTag>,
+    isSensesExpanded: Boolean,
     onButtonClick: () -> Unit,
 ) {
-//    if (values.isNullOrEmpty()) return
     item {
         Text(
             modifier = Modifier.fillMaxWidth(),
@@ -376,7 +373,7 @@ private fun LazyListScope.valuesSection(
         )
     }
 
-    if (values.isNotEmpty()) {
+    if (senses.isNotEmpty()) {
         item {
             FlowRow(
                 modifier = Modifier
@@ -385,22 +382,22 @@ private fun LazyListScope.valuesSection(
                     .animateContentSize(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
-                maxLines = if (isValuesExpanded) Int.MAX_VALUE else 1,
+                maxLines = if (isSensesExpanded) Int.MAX_VALUE else 1,
             ) {
-                values.forEachIndexed { index, value ->
+                senses.forEachIndexed { index, sense ->
                     Text(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
                             .background(ThemeHeronic.colors.secondary)
                             .padding(horizontal = 14.dp, vertical = 8.dp),
-                        text = "${value.rating} ${value.name}",
+                        text = "${sense.rating} ${sense.name}",
                         color = ThemeHeronic.colors.primary
                     )
                 }
             }
         }
 
-        if (!isValuesExpanded) {
+        if (!isSensesExpanded) {
             item {
                 Text(
                     modifier = Modifier

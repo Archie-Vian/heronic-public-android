@@ -39,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -58,12 +57,11 @@ import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CropCamera
+import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
-import ru.axas.heronic.base.compose_items.MapAddress
-import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemInterMap
-import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
+import ru.axas.heronic.base.compose_items.MapAddress
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TrimVideo
@@ -100,6 +98,7 @@ class NewMeetingScreen(
             changeHeader = {},
             uploadHeader = {},
             onMeetingCreate = {
+                NewMeetingContentState.clear()
                 viewModel.goBackStack()
             }
         )
@@ -126,6 +125,10 @@ private enum class NewMeetingContentState {
         fun prev(): NewMeetingContentState {
             if (currentIndex - 1 >= 0) currentIndex-- else currentIndex = entries.size - 1
             return current()
+        }
+
+        fun clear() {
+            currentIndex = 0
         }
     }
 }
@@ -656,7 +659,11 @@ private fun MeetingDetailsScreen(
                         }
                     }
                 } else {
-                    CircularProgressIndicator(modifier = Modifier.fillMaxWidth().padding(16.dp))
+                    CircularProgressIndicator(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp)
+                    )
                 }
 //
 //                if (senseTags.isNotEmpty()) {

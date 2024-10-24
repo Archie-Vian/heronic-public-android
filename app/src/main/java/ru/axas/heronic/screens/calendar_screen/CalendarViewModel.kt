@@ -14,16 +14,13 @@ import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.meeting.new_.NewMeetingScreen
 import javax.inject.Inject
 
-sealed class CalendarScreenState {
-    data object Init : CalendarScreenState()
-    data class Success(val meetings: List<CalendarMeeting>) : CalendarScreenState()
-}
+data class CalendarScreenState(val meetings: List<CalendarMeeting> = emptyList())
 
 @HiltViewModel
 class CalendarViewModel @Inject constructor(
     private val calendarUseCase: MeetingUseCase
 ) : BaseViewModel() {
-    private var _viewState = MutableStateFlow<CalendarScreenState>(CalendarScreenState.Init)
+    private var _viewState = MutableStateFlow(CalendarScreenState())
     val viewState = _viewState.asStateFlow()
 
     fun getMeetings() {
@@ -33,18 +30,36 @@ class CalendarViewModel @Inject constructor(
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
                 successFlow = { value ->
-                    _viewState.update { CalendarScreenState.Success(value) }
+                    _viewState.update { CalendarScreenState(value) }
                 }
             )
         }
     }
 
     fun leaveMeeting(meetingId: String) {
-        val currentState = _viewState.value
-        if (currentState is CalendarScreenState.Success) {
-            val newMeetings = currentState.meetings.filter { it.id != meetingId }
-            _viewState.value = CalendarScreenState.Success(meetings = newMeetings)
+        viewModelScope.launch {
+            calendarUseCase.leaveMeeting(
+                meetingId = meetingId,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    message("Встреча удалена из календаря")
+                }
+            )
+
+            calendarUseCase.getMeetings(
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update { state ->
+                        CalendarScreenState(meetings = newValue)
+                    }
+                }
+            )
         }
+
         // можно тут делать запрос на получение обновленных данных (getMeetings)
         // либо удалять локально + Launched effect на список
     }

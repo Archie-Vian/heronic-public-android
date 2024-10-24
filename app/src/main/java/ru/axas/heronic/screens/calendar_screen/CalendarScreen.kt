@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -87,31 +85,13 @@ class CalendarScreen(
         val viewModel = hiltViewModelApp<CalendarViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 
-        when (val state = viewState) {
-            CalendarScreenState.Init -> {
-//                CalendarContent(
-//                    meetings = emptyList(),
-//                    onDelete = viewModel::deleteMeeting,
-//                    goToNew = viewModel::goToNewMeeting
-//                )
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
-            }
+        CalendarContent(
+            meetings = viewState.meetings,
+            onDelete = viewModel::leaveMeeting,
+            goToNew = viewModel::goToNewMeeting
+        )
 
-            is CalendarScreenState.Success -> {
-                CalendarContent(
-                    meetings = state.meetings,
-                    onDelete = viewModel::leaveMeeting,
-                    goToNew = viewModel::goToNewMeeting
-                )
-            }
-        }
-
-        LaunchedEffect(key1 = Unit) { // viewState.meetings
+        LaunchedEffect(key1 = Unit) {
             viewModel.getMeetings()
         }
     }
@@ -344,7 +324,6 @@ private fun Week(
 private fun BoxScope.CustomWeekDay(
     day: WeekDay,
     meetings: List<CalendarMeeting>,
-
 ) {
     var offsetX by remember { mutableStateOf(0f) }
     var offsetY by remember { mutableStateOf(0f) }

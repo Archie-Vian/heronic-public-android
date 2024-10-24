@@ -17,7 +17,7 @@ interface MeetingApi {
     suspend fun getMeetings(): Response<RudApi<List<CalendarMeeting>>>
 
     // Покинуть встречу
-    @POST("meeting/{meetingId}/leave")
+    @POST("meeting/leave/{meetingId}")
     suspend fun leaveMeeting(@Path("meetingId") meetingId: String): Response<RudApi<Unit>>
 
     // Отфильтрованные встречи
