@@ -1,6 +1,7 @@
 package ru.axas.heronic.screens.profile_screen
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -83,10 +84,6 @@ import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.maps.MeetingShortInfo
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-typealias DrawType = @Composable (condition: Boolean, content: @Composable () -> Unit) -> Unit
-
-private const val MAX_VALUES = 3
-
 class ProfileScreen(
     private val navBuilder: NavGraphBuilder,
     private val navController: NavHostController,
@@ -161,7 +158,6 @@ private fun ProfileContent(
             .crossfade(true)
             .build()
     )
-//    var valueListLimit by rememberState { 7 }
 
     var isExpandDropMenu by remember { mutableStateOf(false) }
 

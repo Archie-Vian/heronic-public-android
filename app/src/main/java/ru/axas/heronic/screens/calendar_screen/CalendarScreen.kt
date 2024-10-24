@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -49,10 +48,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -75,7 +71,6 @@ import ru.axas.heronic.ui.theme.CalendarDatePurple
 import ru.axas.heronic.ui.theme.ThemeHeronic
 import java.time.LocalDate
 import java.time.YearMonth
-import kotlin.math.roundToInt
 import kotlin.random.Random
 
 class CalendarScreen(
@@ -110,7 +105,7 @@ class CalendarScreen(
             is CalendarScreenState.Success -> {
                 CalendarContent(
                     meetings = state.meetings,
-                    onDelete = viewModel::deleteMeeting,
+                    onDelete = viewModel::leaveMeeting,
                     goToNew = viewModel::goToNewMeeting
                 )
             }

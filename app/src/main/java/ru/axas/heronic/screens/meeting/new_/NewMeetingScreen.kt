@@ -3,6 +3,7 @@ package ru.axas.heronic.screens.meeting.new_
 import android.Manifest
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -10,9 +11,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,6 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -38,15 +41,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -59,13 +61,14 @@ import ru.axas.heronic.base.compose_items.CropCamera
 import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
 import ru.axas.heronic.base.compose_items.MapAddress
-import ru.axas.heronic.base.compose_items.NewMeetingInputTextField
-import ru.axas.heronic.base.compose_items.NewMeetingItemInterMap
-import ru.axas.heronic.base.compose_items.NewMeetingOutlinedTextFieldApp
+import ru.axas.heronic.base.compose_items.InputTextField
+import ru.axas.heronic.base.compose_items.ItemInterMap
+import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TrimVideo
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
+import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
@@ -152,7 +155,7 @@ private fun NewMeetingContent(
                 uploadHeader = uploadHeader,
                 onBackClick = viewModel::goBackStack,
                 onNextClick = {
-                    contentState = NewMeetingContentState.next()
+                    viewModel.goToPromo { contentState = NewMeetingContentState.next() }
                 }
             )
         }
@@ -274,7 +277,7 @@ private fun MeetingDescriptionScreen(
                 style = ThemeHeronic.typography.titleMedium
             )
 
-            NewMeetingInputTextField(
+            InputTextField(
                 value = viewState.title,
                 onValueChange = viewModel::updateTitle,
                 placeholder = stringResource(R.string.holder_title),
@@ -285,17 +288,17 @@ private fun MeetingDescriptionScreen(
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 
-            NewMeetingInputTextField(
+            InputTextField(
                 value = viewState.description,
                 onValueChange = {
-                    if (it.length <= descriptionLimiter) {
+                    if (it.text.length <= descriptionLimiter) {
                         viewModel.updateDescription(it)
                     } else {
                         makeMessage(context.getString(R.string.holder_symbol_limit))
                     }
                 },
                 singleLine = false,
-                supportingText = "${viewState.description.length}/$descriptionLimiter",
+                supportingText = "${viewState.description.text.length}/$descriptionLimiter",
                 placeholder = stringResource(R.string.holder_description),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                 focusedContainerColor = ThemeHeronic.colors.primary,
@@ -391,6 +394,7 @@ private fun MeetingPromoScreen(
     TrimVideo(onNext = onNext, onDismiss = onDismiss)
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MeetingDetailsScreen(
     viewModel: NewMeetingViewModel,
@@ -491,7 +495,7 @@ private fun MeetingDetailsScreen(
             ) {
                 ItemForeInterData(
                     modifier = Modifier.weight(1f),
-                    textPlaceholder = stringResource(R.string.holder_filters_start_date),
+                    textPlaceholder = stringResource(R.string.holder_filters_end_date),
                     placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                     dataB = viewState.endDateMillis,
                     interDataB = viewModel::updateEndDateMillis,
@@ -518,8 +522,8 @@ private fun MeetingDetailsScreen(
                 style = ThemeHeronic.typography.bodyMedium
             )
 
-            NewMeetingItemInterMap(
-                value = viewState.markerPlace,
+            ItemInterMap(
+                value = TextFieldValue(viewState.markerPlace),
                 onClick = { isOpenMap = true },
                 textPlaceholder = stringResource(R.string.holder_address),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
@@ -528,9 +532,9 @@ private fun MeetingDetailsScreen(
 
             Spacer(Modifier.height(16.dp))
 
-            NewMeetingInputTextField(
+            InputTextField(
                 value = viewState.customPlace,
-                onValueChange = viewModel::updateCustomPlace,
+                onValueChange = { viewModel.updateCustomPlace(it) },
                 placeholder = stringResource(R.string.holder_place),
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 focusedTextColor = ThemeHeronic.colors.onPrimary,
@@ -550,9 +554,9 @@ private fun MeetingDetailsScreen(
                 style = ThemeHeronic.typography.bodyLarge
             )
 
-            NewMeetingInputTextField(
+            InputTextField(
                 value = viewState.maxParticipants,
-                onValueChange = viewModel::updateMaxParticipants,
+                onValueChange = { viewModel.updateMaxParticipants(it) },
                 placeholder = "Максимальное количество участников",
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 focusedTextColor = ThemeHeronic.colors.onPrimary,
@@ -606,9 +610,9 @@ private fun MeetingDetailsScreen(
                 }
             }
 
-            NewMeetingInputTextField(
+            InputTextField(
                 value = viewState.fee,
-                onValueChange = viewModel::updateFee,
+                onValueChange = { viewModel.updateFee(it) },
                 placeholder = stringResource(R.string.holder_sum),
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 focusedTextColor = ThemeHeronic.colors.onPrimary,
@@ -618,7 +622,7 @@ private fun MeetingDetailsScreen(
                 unfocusedContainerColor = ThemeHeronic.colors.primary,
             )
 
-            /*Ценности*/
+            // Ценности
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -630,88 +634,112 @@ private fun MeetingDetailsScreen(
                     color = ThemeHeronic.colors.onPrimary,
                     style = ThemeHeronic.typography.titleMedium
                 )
-
-                if (senseTags.isNotEmpty()) {
-                    senseTags.forEachIndexed { index, value ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            NewMeetingOutlinedTextFieldApp(
-                                modifier = Modifier.fillMaxWidth(),
-                                containerColor = ThemeHeronic.colors.primary,
-                                value = value,
-                                onValueChange = { newValue ->
-                                    viewModel.updateSenseTag(index, newValue)
-                                },
-                                isEnabledBorder = false,
-                                minLinesForeHeight = 2,
-                                textColor = ThemeHeronic.colors.onPrimary,
-                                trailingIcon = {
-                                    Icon(
-                                        modifier = Modifier
-                                            .background(
-                                                color = ThemeHeronic.colors.topBarIconBackground,
-                                                shape = CircleShape
-                                            )
-                                            .clip(CircleShape)
-                                            .clickableRipple {
-                                                viewModel.removeSenseTag(index)
-                                            }
-                                            .padding(8.dp)
-                                            .size(16.dp),
-                                        painter = painterResource(R.drawable.ic_cross),
-                                        contentDescription = "",
-                                        tint = ThemeHeronic.colors.onPrimaryVariant
-                                    )
-                                },
+                if (viewState.senseTags.isNotEmpty()) {
+                    FlowRow(
+                        modifier = Modifier
+                            .padding(vertical = dimensionResource(R.dimen.default_padding))
+                            .fillMaxWidth()
+                            .animateContentSize(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        viewState.senseTags.forEachIndexed { index, value ->
+                            Text(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (value.selected) ThemeHeronic.colors.secondary else ThemeHeronic.colors.secondaryVariant)
+                                    .padding(horizontal = 14.dp, vertical = 8.dp)
+                                    .clickableNoRipple { viewModel.selectSenseTag(index) }, // TODO структура должна включать code и проверяем по коду
+                                text = value.name,
+                                color = if (value.selected) ThemeHeronic.colors.primary else ThemeHeronic.colors.primaryVariant
                             )
                         }
                     }
                 } else {
-                    Text(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(dimensionResource(R.dimen.default_padding)),
-                        text = stringResource(R.string.text_empty_values),
-                        textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.onPrimaryVariant,
-                        style = ThemeHeronic.typography.bodyLarge
-                    )
+                    CircularProgressIndicator(modifier = Modifier.fillMaxWidth().padding(16.dp))
                 }
+//
+//                if (senseTags.isNotEmpty()) {
+//                    senseTags.forEachIndexed { index, value ->
+//                        Row(
+//                            modifier = Modifier.fillMaxWidth(),
+//                            verticalAlignment = Alignment.CenterVertically,
+//                            horizontalArrangement = Arrangement.SpaceBetween
+//                        ) {
+//                            OutlinedTextFieldApp(
+//                                modifier = Modifier.fillMaxWidth(),
+//                                containerColor = ThemeHeronic.colors.primary,
+//                                value = TextFieldValue(value),
+//                                onValueChange = { newValue ->
+//                                    viewModel.updateSenseTag(index, newValue.text)
+//                                },
+//                                isEnabledBorder = false,
+//                                minLinesForeHeight = 2,
+//                                textColor = ThemeHeronic.colors.onPrimary,
+//                                trailingIcon = {
+//                                    Icon(
+//                                        modifier = Modifier
+//                                            .background(
+//                                                color = ThemeHeronic.colors.topBarIconBackground,
+//                                                shape = CircleShape
+//                                            )
+//                                            .clip(CircleShape)
+//                                            .clickableRipple {
+//                                                viewModel.removeSenseTag(index)
+//                                            }
+//                                            .padding(8.dp)
+//                                            .size(16.dp),
+//                                        painter = painterResource(R.drawable.ic_cross),
+//                                        contentDescription = "",
+//                                        tint = ThemeHeronic.colors.onPrimaryVariant
+//                                    )
+//                                },
+//                            )
+//                        }
+//                    }
+//                } else {
+//                    Text(
+//                        modifier = Modifier
+//                            .fillMaxWidth()
+//                            .padding(dimensionResource(R.dimen.default_padding)),
+//                        text = stringResource(R.string.text_empty_values),
+//                        textAlign = TextAlign.Center,
+//                        color = ThemeHeronic.colors.onPrimaryVariant,
+//                        style = ThemeHeronic.typography.bodyLarge
+//                    )
+//                }
             }
 
-            /*Добавить ценность.*/
-            if (senseTags.size < 11) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = dimensionResource(R.dimen.default_padding))
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickableRipple {
-                            viewModel.addSenseTag()
-                        }
-                        .padding(vertical = 12.dp, horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        modifier = Modifier
-                            .size(dimensionResource(R.dimen.values_cross_size))
-                            .rotate(45f),
-                        painter = painterResource(R.drawable.ic_cross),
-                        contentDescription = "",
-                        tint = ThemeHeronic.colors.secondary
-                    )
-
-                    Text(
-                        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                        text = stringResource(R.string.button_add_value),
-                        color = ThemeHeronic.colors.secondary,
-                        style = ThemeHeronic.typography.button
-                    )
-                }
-            }
+            // Добавить ценность
+//            if (senseTags.size < 11) {
+//                Row(
+//                    modifier = Modifier
+//                        .fillMaxWidth()
+//                        .padding(top = dimensionResource(R.dimen.default_padding))
+//                        .clip(RoundedCornerShape(8.dp))
+//                        .clickableRipple {
+//                            viewModel.addSenseTag()
+//                        }
+//                        .padding(vertical = 12.dp, horizontal = 16.dp),
+//                    verticalAlignment = Alignment.CenterVertically
+//                ) {
+//                    Icon(
+//                        modifier = Modifier
+//                            .size(dimensionResource(R.dimen.values_cross_size))
+//                            .rotate(45f),
+//                        painter = painterResource(R.drawable.ic_cross),
+//                        contentDescription = "",
+//                        tint = ThemeHeronic.colors.secondary
+//                    )
+//
+//                    Text(
+//                        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+//                        text = stringResource(R.string.button_add_value),
+//                        color = ThemeHeronic.colors.secondary,
+//                        style = ThemeHeronic.typography.button
+//                    )
+//                }
+//            }
 
             Spacer(modifier = Modifier.height(16.dp))
         }

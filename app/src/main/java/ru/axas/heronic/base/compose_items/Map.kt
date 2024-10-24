@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -60,8 +59,7 @@ fun MapAddress(
 ) {
     var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
     val cameraPositionState = rememberCameraPositionState()
-    var zoom: Float by rememberState { 18f }
-    val context = LocalContext.current
+    val zoom: Float by rememberState { 18f }
 
     val scope = rememberCoroutineScope()
 
@@ -271,68 +269,14 @@ fun ItemInterMap(
     textPlaceholder: String = "",
     placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
     shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
-    textValue: TextFieldValue,
+    value: TextFieldValue,
     onClick: () -> Unit,
     style: TextStyle = ThemeHeronic.typography.bodyLarge,
     backgroundColor: Color = ThemeHeronic.colors.primary
 ) {
     OutlinedTextFieldApp(
         modifier = modifier,
-        value = textValue,
-        onValueChange = {},
-        readOnly = true,
-        onClickContainer = onClick,
-        placeholder = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = textPlaceholder,
-                    color = placeholderColor,
-                    style = style
-                )
-            }
-        },
-        minLinesForeHeight = 2,
-        containerColor = backgroundColor,
-        trailingIcon = {
-            Box(modifier = Modifier.clip(CircleShape)) {
-                Icon(
-                    modifier = Modifier
-                        .size(dimensionResource(R.dimen.date_trailing_size))
-                        .align(Alignment.Center),
-                    painter = painterResource(R.drawable.ic_arrow),
-                    contentDescription = "",
-                    tint = ThemeHeronic.colors.onPrimaryVariant
-                )
-            }
-        },
-        isPlaceholderCollapse = false,
-        singleLine = true,
-        shape = shape,
-        textStyle = style,
-        borderColor = ThemeHeronic.colors.primary,
-        noActiveBorderColor = ThemeHeronic.colors.primary.copy(.0f),
-        sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
-    )
-}
-
-// TODO
-@Composable
-fun NewMeetingItemInterMap(
-    modifier: Modifier = Modifier,
-    textPlaceholder: String = "",
-    placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
-    value: String,
-    onClick: () -> Unit,
-    style: TextStyle = ThemeHeronic.typography.bodyLarge,
-    backgroundColor: Color = ThemeHeronic.colors.primary
-) {
-    OutlinedTextFieldApp(
-        modifier = modifier,
-        value = TextFieldValue(value),
+        value = value,
         onValueChange = {},
         readOnly = true,
         onClickContainer = onClick,

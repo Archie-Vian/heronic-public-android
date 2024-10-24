@@ -36,23 +36,10 @@ class CalendarViewModel @Inject constructor(
                     _viewState.update { CalendarScreenState.Success(value) }
                 }
             )
-//            _viewState.update {
-//                CalendarScreenState.Success(
-//                    tempMeetings.map {
-//                        CalendarMeeting(
-//                            id = it.id ?: "",
-//                            name = it.name ?: "",
-//                            description = it.description ?: "",
-//                            startDate = it.startDate ?: "",
-//                            endDate = ""
-//                        )
-//                    }
-//                )
-//            }
         }
     }
 
-    fun deleteMeeting(meetingId: String) {
+    fun leaveMeeting(meetingId: String) {
         val currentState = _viewState.value
         if (currentState is CalendarScreenState.Success) {
             val newMeetings = currentState.meetings.filter { it.id != meetingId }

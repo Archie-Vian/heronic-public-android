@@ -114,7 +114,9 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
         },
         snackbarHost = {
             SnackbarHost(
-                modifier = Modifier.padding(16.dp).imePadding(),
+                modifier = Modifier
+                    .padding(16.dp)
+                    .imePadding(),
                 hostState = snackBarHost
             ) { snackbarData ->
                 CustomSnackBar(message = snackbarData.visuals.message)
@@ -147,22 +149,22 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 CalendarScreen(this, navController).addRoute()
                 VerificationScreen(this, navController).addRoute()
                 NewMeetingScreen(this, navController).addRoute()
-//                MainProfile(this, navController).addRoute()
-//                MainEventsScreen(this, navController).addRoute()
-//
-//                //Child Screens
-//                SettingsPort(this, navController).addRoute()
-//                UpdateUser(this, navController).addRoute()
-//                AboutTheDeveloper(this, navController).addRoute()
-//                AboutTheAppAuthor(this, navController).addRoute()
-//                AboutApp(this, navController).addRoute()
-//                ProjectSupport(this, navController).addRoute()
-//                NewPost(this, navController).addRoute()
-//                Chat(this, navController).addRoute()
-//                NotificationProfile(this, navController).addRoute()
-//                AboutEventScreen(this, navController).addRoute()
-//                CreateEventScreen(this, navController).addRoute()
-//                AboutUser(this, navController).addRoute()
+                //                MainProfile(this, navController).addRoute()
+                //                MainEventsScreen(this, navController).addRoute()
+                //
+                //                //Child Screens
+                //                SettingsPort(this, navController).addRoute()
+                //                UpdateUser(this, navController).addRoute()
+                //                AboutTheDeveloper(this, navController).addRoute()
+                //                AboutTheAppAuthor(this, navController).addRoute()
+                //                AboutApp(this, navController).addRoute()
+                //                ProjectSupport(this, navController).addRoute()
+                //                NewPost(this, navController).addRoute()
+                //                Chat(this, navController).addRoute()
+                //                NotificationProfile(this, navController).addRoute()
+                //                AboutEventScreen(this, navController).addRoute()
+                //                CreateEventScreen(this, navController).addRoute()
+                //                AboutUser(this, navController).addRoute()
             }
         }
     }

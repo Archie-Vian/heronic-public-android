@@ -74,13 +74,14 @@ fun ItemForeInterData(
     trailingIconRotation: Float = 90f
 ) {
     var alertBirthdate by remember { mutableStateOf(false) }
-    val text = TextFieldValue(dataB?.toDateString() ?: "")
+    val text = dataB?.toDateString() ?: ""
     val onDismiss: () -> Unit = { alertBirthdate = false }
+
     OutlinedTextFieldApp(
         modifier = modifier,
         alignmentPlaceholder = Alignment.Center,
         alignmentText = Alignment.CenterVertically,
-        value = text,
+        value = TextFieldValue(text),
         onValueChange = {},
         readOnly = true,
         onClickContainer = { alertBirthdate = true },
@@ -125,7 +126,8 @@ fun ItemForeInterData(
             onSelect = {
                 interDataB(it)
                 onDismiss()
-            })
+            }
+        )
     }
 }
 
@@ -174,13 +176,14 @@ fun ItemForeInterTime(
     trailingIconRotation: Float = 90f
 ) {
     var alertTime by remember { mutableStateOf(false) }
-    val text = TextFieldValue(timeB?.unixToTimeString() ?: "")
+    val text = timeB?.unixToTimeString() ?: ""
     val onDismiss: () -> Unit = { alertTime = false }
+
     OutlinedTextFieldApp(
         modifier = modifier,
         alignmentPlaceholder = Alignment.Center,
         alignmentText = Alignment.CenterVertically,
-        value = text,
+        value = TextFieldValue(text),
         onValueChange = {},
         readOnly = true,
         onClickContainer = { alertTime = true },

@@ -1,6 +1,8 @@
 package ru.axas.heronic.screens.meeting.new_
 
 import android.content.Context
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.core.text.isDigitsOnly
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,14 +13,16 @@ import ru.axas.heronic.base.compose_items.utils.getMarkerAddressDetails
 import ru.axas.heronic.base.extensions.toDateWithGmtString
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.domain.use_case.MeetingUseCase
+import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.CreateMeetingBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
+import ru.axas.heronic.screens.meeting.new_.model.SenseTag
 import javax.inject.Inject
 
 data class NewMeetingScreenState(
-    val title: String = "",
-    val description: String = "",
+    val title: TextFieldValue = TextFieldValue(),
+    val description: TextFieldValue = TextFieldValue(),
     val startDateMillis: Long? = null,
     val endDateMillis: Long? = null,
     val startTimeMillis: Long? = null,
@@ -26,35 +30,57 @@ data class NewMeetingScreenState(
     val latitude: Double = .0,
     val longitude: Double = .0,
     val markerPlace: String = "",
-    val customPlace: String = "",
+    val customPlace: TextFieldValue = TextFieldValue(),
     val isValidated: Boolean = false,
     val isClosed: Boolean = false,
     val hasFee: Boolean = false,
-    val fee: String = "",
-    val maxParticipants: String = "",
-    val senseTags: List<String> = emptyList(),
+    val fee: TextFieldValue = TextFieldValue(),
+    val maxParticipants: TextFieldValue = TextFieldValue(),
+    val senseTags: List<SenseTag> = emptyList(),
     val invitations: List<String> = emptyList(),
-    val coverId: String = "c190f0c8-0d52-46be-a340-7af54b855ab4",
-    val promoId: String = "c190f0c8-0d52-46be-a340-7af54b855ab4"
+    val coverId: String = "c190f0c8-0d52-46be-a340-7af54b855ab4", // TODO
+    val promoId: String = "c190f0c8-0d52-46be-a340-7af54b855ab4" // TODO
 )
 
 @HiltViewModel
 class NewMeetingViewModel @Inject constructor(
-    private val useCase: MeetingUseCase
+    private val meetingUseCase: MeetingUseCase,
+    private val senseUseCase: SenseUseCase
 ) : BaseViewModel() {
 
     private val _viewState = MutableStateFlow(NewMeetingScreenState())
     val viewState = _viewState.asStateFlow()
 
+    init {
+        viewModelScope.launch {
+            senseUseCase.getSenses(
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update { state ->
+                        state.copy(senseTags = newValue.map {
+                            SenseTag(
+                                it.code,
+                                it.name,
+                                it.highlighted
+                            )
+                        })
+                    }
+                }
+            )
+        }
+    }
+
     fun makeMessage(message: String) {
         message(message)
     }
 
-    fun updateTitle(newValue: String) {
+    fun updateTitle(newValue: TextFieldValue) {
         _viewState.update { it.copy(title = newValue) }
     }
 
-    fun updateDescription(newValue: String) {
+    fun updateDescription(newValue: TextFieldValue) {
         _viewState.update { it.copy(description = newValue) }
     }
 
@@ -74,7 +100,7 @@ class NewMeetingViewModel @Inject constructor(
         _viewState.update { it.copy(endTimeMillis = newValue) }
     }
 
-    fun updateCustomPlace(newValue: String) {
+    fun updateCustomPlace(newValue: TextFieldValue) {
         _viewState.update { it.copy(customPlace = newValue) }
     }
 
@@ -90,38 +116,38 @@ class NewMeetingViewModel @Inject constructor(
         _viewState.update { it.copy(hasFee = newValue) }
     }
 
-    fun updateMaxParticipants(newValue: String) {
+    fun updateMaxParticipants(newValue: TextFieldValue) {
         _viewState.update { it.copy(maxParticipants = newValue) }
     }
 
-    fun updateFee(newValue: String) {
+    fun updateFee(newValue: TextFieldValue) {
         _viewState.update { it.copy(fee = newValue) }
     }
 
-    fun updateSenseTag(index: Int, newValue: String) {
-        _viewState.update { state ->
-            val senseTags = state.senseTags.mapIndexed { senseTagIndex, senseTagValue ->
-                if (senseTagIndex == index) newValue else senseTagValue
-            }
-            state.copy(senseTags = senseTags)
-        }
-    }
-
-    fun removeSenseTag(index: Int) {
-        _viewState.update { state ->
-            val senseTags = state.senseTags.filterIndexed { senseTagIndex, _ ->
-                (senseTagIndex != index)
-            }
-            state.copy(senseTags = senseTags)
-        }
-    }
-
-    fun addSenseTag() {
-        _viewState.update { state ->
-            val senseTags = state.senseTags.toMutableList().apply { add("") }
-            state.copy(senseTags = senseTags)
-        }
-    }
+//    fun updateSenseTag(index: Int, newValue: String) {
+//        _viewState.update { state ->
+//            val senseTags = state.senseTags.mapIndexed { senseTagIndex, senseTagValue ->
+//                if (senseTagIndex == index) newValue else senseTagValue
+//            }
+//            state.copy(senseTags = senseTags)
+//        }
+//    }
+//
+//    fun removeSenseTag(index: Int) {
+//        _viewState.update { state ->
+//            val senseTags = state.senseTags.filterIndexed { senseTagIndex, _ ->
+//                (senseTagIndex != index)
+//            }
+//            state.copy(senseTags = senseTags)
+//        }
+//    }
+//
+//    fun addSenseTag() {
+//        _viewState.update { state ->
+//            val senseTags = state.senseTags.toMutableList().apply { add("") }
+//            state.copy(senseTags = senseTags)
+//        }
+//    }
 
     fun updateLocation(newLatitude: Double, newLongitude: Double, context: Context) {
         viewModelScope.launch {
@@ -144,40 +170,148 @@ class NewMeetingViewModel @Inject constructor(
         }
     }
 
+    fun goToPromo(onSuccess: () -> Unit) {
+        val showMessage: () -> Unit
+        val value = viewState.value
+        val isSuccess = when {
+            value.title.text.isBlank() -> {
+                showMessage = { message("Введите заголовок") }
+                false
+            }
+
+            value.description.text.isBlank() -> {
+                showMessage = { message("Введите описание") }
+                false
+            }
+
+            else -> {
+                showMessage = {}
+                true
+            }
+        }
+
+        if (isSuccess) {
+            onSuccess()
+        } else {
+            showMessage()
+        }
+    }
+
     fun createMeeting(onDone: () -> Unit) {
-        // TODO запрос на картинку, видео и создание встречи с их ID
-        viewModelScope.launch {
-            val value = viewState.value
-            useCase.createMeeting(
-                body = CreateMeetingBody(
-                    name = value.title,
-                    description = value.description,
-                    startDate = value.run {
-                        ((startDateMillis ?: 0) + (startTimeMillis ?: 0) % (60 * 60 * 24) * 1000)
-                            .toDateWithGmtString()
-                    },
-                    endDate = value.run {
-                        ((endDateMillis ?: 0L) + (endTimeMillis ?: 0) % (60 * 60 * 24) * 1000)
-                            .toDateWithGmtString()
-                    },
-                    latitude = value.latitude,
-                    longitude = value.longitude,
-                    place = value.customPlace,
-                    isValidated = value.isValidated,
-                    isClosed = value.isClosed,
-                    fee = if (value.hasFee) value.fee.toInt() else null,
-                    maxParticipants = value.maxParticipants.toInt(),
-                    senseTags = listOf("DNSRS", "PRTY"), // TODO value.senseTags
-                    invitations = value.invitations,
-                    coverId = value.coverId,
-                    promoId = value.promoId
-                ),
-                startFlow = ::gDLoaderStart,
-                messageFlow = ::message,
-                errorFlow = ::gDLoaderStop,
-                successFlow = { /* TODO пример post запроса successFlow */ }
-            )
-            onDone()
+        val showMessage: () -> Unit
+        val value = viewState.value
+        val isSuccess = when {
+            value.startDateMillis == null -> {
+                showMessage = { message("Укажите дату начала") }
+                false
+            }
+
+            value.startTimeMillis == null -> {
+                showMessage = { message("Укажите время начала") }
+                false
+            }
+
+            value.endDateMillis == null -> {
+                showMessage = { message("Укажите дату окончания") }
+                false
+            }
+
+            value.endTimeMillis == null -> {
+                showMessage = { message("Укажите время окончания") }
+                false
+            }
+
+            value.markerPlace.isBlank() -> {
+                showMessage = { message("Укажите адрес") }
+                false
+            }
+
+            value.customPlace.text.isBlank() -> {
+                showMessage = { message("Введите место") }
+                false
+            }
+
+            value.maxParticipants.text.isBlank() -> {
+                showMessage = { message("Введите максимальное количество участников") }
+                false
+            }
+
+            !value.maxParticipants.text.isDigitsOnly() -> {
+                showMessage = { message("Для участников используйте только цифры") }
+                false
+            }
+
+            value.hasFee && value.fee.text.isBlank() -> {
+                showMessage = { message("Введите сумму") }
+                false
+            }
+
+            !value.fee.text.isDigitsOnly() -> {
+                showMessage = { message("Для суммы используйте только цифры") }
+                false
+            }
+
+            else -> {
+                showMessage = { message("Встреча создана") }
+                true
+            }
+        }
+
+        if (isSuccess) {
+            // TODO запрос на картинку, видео и создание встречи с их ID
+            viewModelScope.launch {
+                val startDate = value.run {
+                    (startDateMillis!! + startTimeMillis!! % (60 * 60 * 24) * 1000)
+                        .toDateWithGmtString()
+                }
+                val endDate = value.run {
+                    (endDateMillis!! + endTimeMillis!! % (60 * 60 * 24) * 1000)
+                        .toDateWithGmtString()
+                }
+                val fee = if (value.hasFee) value.fee.text.toInt() else null
+                val maxParticipants = value.maxParticipants.text.toInt()
+                meetingUseCase.createMeeting(
+                    body = CreateMeetingBody(
+                        name = value.title.text,
+                        description = value.description.text,
+                        startDate = startDate,
+                        endDate = endDate,
+                        latitude = value.latitude,
+                        longitude = value.longitude,
+                        place = value.customPlace.text,
+                        isValidated = value.isValidated,
+                        isClosed = value.isClosed,
+                        fee = fee,
+                        maxParticipants = maxParticipants,
+                        senseTags = value.senseTags.filter { it.selected }.map { it.code },
+                        invitations = value.invitations,
+                        coverId = value.coverId,
+                        promoId = value.promoId
+                    ),
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = {
+                        showMessage()
+                        onDone()
+                    }
+                )
+            }
+        } else {
+            showMessage()
+        }
+    }
+
+    fun selectSenseTag(index: Int) {
+        _viewState.update { state ->
+            val senseTags = state.senseTags.mapIndexed { senseTagIndex, senseTagValue ->
+                if (senseTagIndex == index) {
+                    senseTagValue.copy(selected = !senseTagValue.selected)
+                } else {
+                    senseTagValue
+                }
+            }
+            state.copy(senseTags = senseTags)
         }
     }
 }
