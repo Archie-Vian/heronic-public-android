@@ -14,9 +14,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -42,11 +45,14 @@ import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -266,13 +272,13 @@ private fun Week(
                 modifier = Modifier
                     .padding(bottom = dimensionResource(R.dimen.default_padding))
                     .size(24.dp)
-//                    .zIndex(if (isDragStart) 5f else 0f)
                     .dragAndDropTarget(
                         shouldStartDragAndDrop = { event ->
                             event
                                 .mimeTypes()
                                 .contains(ClipDescription.MIMETYPE_TEXT_PLAIN)
-                        }, target = callback
+                        },
+                        target = callback
                     ),
                 painter = painterResource(R.drawable.ic_trashcan),
                 contentDescription = "",
@@ -311,12 +317,40 @@ private fun Week(
         }
     }
 
-//    if (isDragStart)
-//        Box(
-//            modifier = Modifier
-//                .fillMaxSize()
-//                .background(ThemeHeronic.colors.primary.copy(alpha = .5f))
-//        )
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ThemeHeronic.colors.primary.copy(alpha = .5f))
+            .zIndex(if (isDragStart) 0f else -1f),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(horizontal = dimensionResource(R.dimen.small_def_padding))
+                .padding(top = dimensionResource(R.dimen.default_padding))
+                .height(50.dp)
+                .fillMaxWidth(.9f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Box(
+                modifier = Modifier
+                    .padding(bottom = dimensionResource(R.dimen.default_padding))
+                    .size(25.dp),
+            )
+
+            Spacer(Modifier.weight(1f))
+
+            Icon(
+                modifier = Modifier
+                    .padding(bottom = dimensionResource(R.dimen.default_padding))
+                    .size(24.dp),
+                painter = painterResource(R.drawable.ic_trashcan),
+                contentDescription = "",
+                tint = ThemeHeronic.colors.secondary
+            )
+        }
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -325,9 +359,6 @@ private fun BoxScope.CustomWeekDay(
     day: WeekDay,
     meetings: List<CalendarMeeting>,
 ) {
-    var offsetX by remember { mutableStateOf(0f) }
-    var offsetY by remember { mutableStateOf(0f) }
-
     Column(
         modifier = Modifier.align(Alignment.TopCenter),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -384,25 +415,18 @@ private fun BoxScope.CustomWeekDay(
         ) {
             meetings
                 .filter { (it.startDate.substringBefore(' ') == day.date.transformToRu()) }
-                .forEach {
-                    val meetingId = it.id
+                .forEach { meeting ->
                     Column(
                         modifier = Modifier
-//                            .offset { IntOffset(offsetX.roundToInt(), offsetY.roundToInt()) }
-//                            .padding(
-//                                top = dimensionResource(R.dimen.calendar_week_cell_height) * Random.nextInt(
-//                                    0,
-//                                    6
-//                                )
-//                            )
                             .dragAndDropSource {
                                 detectTapGestures(
-                                    onLongPress = {
+                                    onLongPress = { offset ->
                                         startTransfer(
                                             DragAndDropTransferData(
                                                 ClipData.newPlainText(
-                                                    "meeteng id", meetingId
-                                                )
+                                                    "meeting id", meeting.id
+                                                ),
+                                                localState = offset
                                             )
                                         )
                                     }
@@ -423,7 +447,7 @@ private fun BoxScope.CustomWeekDay(
                                 .padding(top = dimensionResource(R.dimen.small_def_padding) / 2)
                                 .weight(1f)
                                 .fillMaxWidth(),
-                            text = it.name,
+                            text = meeting.name,
                             color = ThemeHeronic.colors.onPrimary,
                             style = ThemeHeronic.typography.caption,
                             overflow = TextOverflow.Ellipsis
