@@ -2,6 +2,7 @@ package ru.axas.heronic.screens.profile_screen
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -10,10 +11,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -51,6 +54,9 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -75,6 +81,7 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.sendArgs
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
@@ -82,6 +89,7 @@ import ru.axas.heronic.models.api.UserSenseTag
 import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.maps.MeetingShortInfo
 import ru.axas.heronic.ui.theme.ThemeHeronic
+import kotlin.math.max
 
 class ProfileScreen(
     private val navBuilder: NavGraphBuilder,
@@ -360,6 +368,115 @@ private fun LazyListScope.infoSection(
 }
 
 @OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun StockFlowRow(
+    isSensesExpanded: Boolean,
+    content: @Composable () -> Unit
+) {
+    FlowRow(
+        modifier = Modifier
+            .padding(vertical = dimensionResource(R.dimen.default_padding))
+            .fillMaxWidth()
+            .animateContentSize(),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        maxLines = if (isSensesExpanded) Int.MAX_VALUE else 1
+    ) {
+        content()
+    }
+}
+
+@Composable
+fun CustomFlowRow(
+    isSensesExpanded: Boolean,
+    content: @Composable () -> Unit
+) {
+    var firstRowHeight by remember { mutableStateOf(0) }
+    var totalHeight by remember { mutableStateOf(0) }
+
+    Layout(
+        modifier = Modifier
+            .padding(vertical = dimensionResource(R.dimen.default_padding))
+            .animateContentSize(),
+        content = { content() },
+    ) { measurables, constraints ->
+
+        val rowSpacing = 8.dp.roundToPx() // Отступ между строками
+        val itemSpacing = 8.dp.roundToPx() // Отступ между элементами
+
+        var rowWidth = 0
+        var rowHeight = 0
+        var totalHeightTmp = 0
+        var firstRowHeightTmp = 0
+        var currentRowHeight = 0
+        val placeables = mutableListOf<Placeable>()
+        val rowHeights = mutableListOf<Int>()
+
+        measurables.forEach { measurable ->
+            // Измеряем каждый элемент
+            val placeable = measurable.measure(constraints)
+            val itemWidth = placeable.width
+            val itemHeight = placeable.height
+
+            // Если текущий элемент не помещается в строке, переносим на следующую строку
+            if (rowWidth + itemWidth > constraints.maxWidth) {
+                // Завершаем текущую строку
+                totalHeightTmp += rowHeight + rowSpacing
+                rowHeights.add(rowHeight)
+
+                // Если это первая строка, запоминаем её высоту
+                if (firstRowHeightTmp == 0) {
+                    firstRowHeightTmp = rowHeight
+                }
+
+                // Начинаем новую строку
+                rowWidth = 0
+                rowHeight = 0
+            }
+
+            // Добавляем ширину текущего элемента к ширине строки
+            rowWidth += itemWidth + itemSpacing
+            // Обновляем высоту текущей строки
+            rowHeight = max(rowHeight, itemHeight)
+
+            // Добавляем элемент в список для размещения
+            placeables.add(placeable)
+        }
+
+        // Завершаем последнюю строку
+        totalHeightTmp += rowHeight
+        rowHeights.add(rowHeight)
+
+        // Сохраняем высоты
+        totalHeight = totalHeightTmp
+        firstRowHeight = firstRowHeightTmp
+
+        layout(
+            constraints.maxWidth,
+            if (isSensesExpanded) totalHeightTmp else firstRowHeightTmp
+        ) {
+            var xPosition = 0
+            var yPosition = 0
+
+            rowHeight = 0
+
+            // Размещаем каждый элемент на экране
+            placeables.forEachIndexed { index, placeable ->
+                if (xPosition + placeable.width > constraints.maxWidth) {
+                    // Если элемент не помещается, переносим его на новую строку
+                    xPosition = 0
+                    yPosition += rowHeights.removeFirst() + rowSpacing
+                }
+
+                // Размещаем элемент
+                placeable.placeRelative(x = xPosition, y = yPosition)
+                // Обновляем позицию для следующего элемента
+                xPosition += placeable.width + itemSpacing
+            }
+        }
+    }
+}
+
 private fun LazyListScope.sensesSection(
     senses: List<UserSenseTag>,
     isSensesExpanded: Boolean,
@@ -375,15 +492,7 @@ private fun LazyListScope.sensesSection(
 
     if (senses.isNotEmpty()) {
         item {
-            FlowRow(
-                modifier = Modifier
-                    .padding(vertical = dimensionResource(R.dimen.default_padding))
-                    .fillMaxWidth()
-                    .animateContentSize(),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                maxLines = if (isSensesExpanded) Int.MAX_VALUE else 1,
-            ) {
+            CustomFlowRow(isSensesExpanded = isSensesExpanded) {
                 senses.forEachIndexed { index, sense ->
                     Text(
                         modifier = Modifier
