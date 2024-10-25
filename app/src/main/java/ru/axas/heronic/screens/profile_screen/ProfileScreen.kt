@@ -2,7 +2,6 @@ package ru.axas.heronic.screens.profile_screen
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -11,12 +10,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -56,7 +53,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -81,7 +77,6 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.sendArgs
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
@@ -367,27 +362,27 @@ private fun LazyListScope.infoSection(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun StockFlowRow(
-    isSensesExpanded: Boolean,
-    content: @Composable () -> Unit
-) {
-    FlowRow(
-        modifier = Modifier
-            .padding(vertical = dimensionResource(R.dimen.default_padding))
-            .fillMaxWidth()
-            .animateContentSize(),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        maxLines = if (isSensesExpanded) Int.MAX_VALUE else 1
-    ) {
-        content()
-    }
-}
+//@OptIn(ExperimentalLayoutApi::class)
+//@Composable
+//fun StockFlowRow(
+//    isSensesExpanded: Boolean,
+//    content: @Composable () -> Unit
+//) {
+//    FlowRow(
+//        modifier = Modifier
+//            .padding(vertical = dimensionResource(R.dimen.default_padding))
+//            .fillMaxWidth()
+//            .animateContentSize(),
+//        verticalArrangement = Arrangement.spacedBy(4.dp),
+//        horizontalArrangement = Arrangement.spacedBy(4.dp),
+//        maxLines = if (isSensesExpanded) Int.MAX_VALUE else 1
+//    ) {
+//        content()
+//    }
+//}
 
 @Composable
-fun CustomFlowRow(
+fun AnimateExpandableFlowRow(
     isSensesExpanded: Boolean,
     content: @Composable () -> Unit
 ) {
@@ -401,8 +396,8 @@ fun CustomFlowRow(
         content = { content() },
     ) { measurables, constraints ->
 
-        val rowSpacing = 8.dp.roundToPx() // Отступ между строками
-        val itemSpacing = 8.dp.roundToPx() // Отступ между элементами
+        val rowSpacing = 4.dp.roundToPx() // Отступ между строками
+        val itemSpacing = 4.dp.roundToPx() // Отступ между элементами
 
         var rowWidth = 0
         var rowHeight = 0
@@ -492,14 +487,14 @@ private fun LazyListScope.sensesSection(
 
     if (senses.isNotEmpty()) {
         item {
-            CustomFlowRow(isSensesExpanded = isSensesExpanded) {
+            AnimateExpandableFlowRow(isSensesExpanded = isSensesExpanded) {
                 senses.forEachIndexed { index, sense ->
                     Text(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
                             .background(ThemeHeronic.colors.secondary)
                             .padding(horizontal = 14.dp, vertical = 8.dp),
-                        text = "${sense.rating} ${sense.name}",
+                        text = sense.name,
                         color = ThemeHeronic.colors.primary
                     )
                 }

@@ -117,6 +117,7 @@ class VideoScrollerViewModel @Inject constructor(
 
     fun filterMeetings() {
         _viewState.update {
+            // TODO - убрать мок
             val videos = buildList {
                 add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4")
                 add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")
