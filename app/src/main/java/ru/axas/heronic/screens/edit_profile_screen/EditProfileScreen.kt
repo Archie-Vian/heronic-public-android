@@ -65,6 +65,8 @@ class EditProfileScreen(
         val viewModel = hiltViewModelApp<EditProfileViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 
+
+
         when (val state = viewState) {
             EditProfileScreenState.Init -> {
                 Box(
@@ -96,8 +98,6 @@ private fun EditProfileContent(
     onBackClick: () -> Unit,
     user: UserData,
     bitmap: ImageBitmap?,
-//    onChangeAvatar: (Bitmap) -> Unit = {},
-//    uploadAvatar: (Uri) -> Unit = {},
     updateNickname: (String) -> Unit,
     updatePersonal: (
         firstName: String,
@@ -134,7 +134,6 @@ private fun EditProfileContent(
     var confirmPasswordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue())
     }
-    var avatarBitmap: ImageBitmap? by remember { mutableStateOf(null) }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -213,10 +212,9 @@ private fun EditProfileContent(
 //                avatarBitmap = it
             },
             onCropFilePath = { path ->
-                viewModel.uploadAvatar(
+                viewModel.updateAvatar(
                     imagePath = path,
                     context = context,
-                    onSuccess = { imageBitmap -> avatarBitmap = imageBitmap }
                 )
             },
             onDismiss = { isCameraOpen = false }

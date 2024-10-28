@@ -1,9 +1,7 @@
 package ru.axas.heronic.screens.edit_profile_screen
 
 import android.content.Context
-import android.graphics.BitmapFactory
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -17,11 +15,12 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.asRequestBody
-import okhttp3.ResponseBody
 import ru.axas.heronic.R
+import ru.axas.heronic.base.extensions.toImageBitmap
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.data.local.DataStorePrefs
+import ru.axas.heronic.domain.use_case.MediaUseCase
 import ru.axas.heronic.domain.use_case.ProfileUseCase
 import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.local.gDLoaderStart
@@ -37,17 +36,11 @@ sealed class EditProfileScreenState {
     ) : EditProfileScreenState()
 }
 
-fun ResponseBody.toImageBitmap(): ImageBitmap {
-    val bytes = this.bytes()
-    val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-    val imageBitmap = bitmap.asImageBitmap()
-    return imageBitmap
-}
-
 @HiltViewModel
 class EditProfileViewModel @Inject constructor(
     private val prefs: DataStorePrefs,
     private val profileUseCase: ProfileUseCase,
+    private val mediaUseCase: MediaUseCase,
     @ApplicationContext private val context: Context
 ) : BaseViewModel() {
 
@@ -79,7 +72,7 @@ class EditProfileViewModel @Inject constructor(
         }
     }
 
-    fun uploadAvatar(imagePath: String, context: Context, onSuccess: (ImageBitmap) -> Unit) {
+    fun updateAvatar(imagePath: String, context: Context) {
         viewModelScope.launch {
             val type = "image/jpeg"
             val file = File(imagePath)
@@ -98,26 +91,35 @@ class EditProfileViewModel @Inject constructor(
                     requestBody
                 )
             }
-            profileUseCase.uploadAvatar(
+            var avatarId: String? = null
+            mediaUseCase.uploadAvatar(
                 body = imagePart,
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
-                successFlow = { result ->
-                    launch {
-                        message("Фото добавлено (${compressedImageFile.length() / 1024} KB)\nID = ${result.id}")
+                successFlow = { result -> avatarId = result.id }
+            )
+
+            avatarId?.let { id ->
+                profileUseCase.updateAvatar(
+                    avatarId = id,
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = { newValue ->
+                        message("Фото добавлено (${compressedImageFile.length() / 1024} KB)\nID = ${newValue.avatarId}")
                         _viewState.update { state ->
                             when (state) {
                                 EditProfileScreenState.Init -> state
                                 is EditProfileScreenState.Success -> {
-                                    state.copy(userData = state.userData.copy(avatarId = result.id))
+                                    state.copy(userData = state.userData.copy(avatarId = newValue.avatarId))
                                 }
                             }
                         }
-                        getAvatar()
+                        launch { getAvatar() }
                     }
-                }
-            )
+                )
+            }
         }
     }
 
@@ -126,7 +128,7 @@ class EditProfileViewModel @Inject constructor(
             EditProfileScreenState.Init -> return
             is EditProfileScreenState.Success -> {
                 logE("Avatar = ${state.userData.avatarId}")
-                profileUseCase.getAvatar(
+                mediaUseCase.getAvatar(
 //                    avatarId = "2b1f11df-bcfc-4c00-ae20-efc78aa9d1ea",
                     avatarId = state.userData.avatarId,
                     startFlow = ::gDLoaderStart,

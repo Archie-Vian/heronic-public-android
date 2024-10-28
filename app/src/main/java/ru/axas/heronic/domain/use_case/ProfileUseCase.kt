@@ -2,28 +2,20 @@ package ru.axas.heronic.domain.use_case
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.serializer
-import okhttp3.MultipartBody
-import okhttp3.ResponseBody
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
 import ru.axas.heronic.base.utils.logE
-import ru.axas.heronic.data.api.media.MediaApi
-import ru.axas.heronic.data.api.media.MediaResult
 import ru.axas.heronic.data.api.user.ProfileApi
 import ru.axas.heronic.models.api.NewAvatar
-import ru.axas.heronic.models.api.NewNames
 import ru.axas.heronic.models.api.NewNickname
 import ru.axas.heronic.models.api.NewPassword
+import ru.axas.heronic.models.api.NewPersonal
 import ru.axas.heronic.models.api.NewTitle
-import ru.axas.heronic.models.api.RudApi
 import ru.axas.heronic.models.api.UserData
 import javax.inject.Inject
 
 class ProfileUseCase @Inject constructor(
     private val profileApi: ProfileApi,
-    private val mediaApi: MediaApi,
     @ApplicationContext private val context: Context
 ) {
     // Реноме
@@ -34,11 +26,12 @@ class ProfileUseCase @Inject constructor(
         errorFlow: () -> Unit,
         successFlow: (UserData) -> Unit,
     ) {
+        val functionName = ::getUserData.name
         startFlow.invoke()
         val response = try {
             profileApi.getUserData(userId)
         } catch (e: Exception) {
-            logE("user renomme 1 ${e.message.toString()}")
+            logE("$functionName 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
             messageFlow.invoke(context.getString(R.string.text_something_wrong))
@@ -47,7 +40,7 @@ class ProfileUseCase @Inject constructor(
 
         if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
-            logE("user renomme 2", errorMessage.toString())
+            logE("$functionName 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
             errorFlow.invoke()
             messageFlow.invoke(errorFlowMessage)
@@ -55,7 +48,7 @@ class ProfileUseCase @Inject constructor(
         }
 
         if (response.body()?.status != "SUCCESS") {
-            logE("user renomme 3", response.body()?.description)
+            logE("$functionName 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
                 response.body()?.description ?: context.getString(R.string.text_something_wrong)
@@ -67,19 +60,20 @@ class ProfileUseCase @Inject constructor(
         }
     }
 
-    // TODO - Загрузка картинки (убрать в MediaUseCase)
-    suspend fun uploadAvatar(
-        body: MultipartBody.Part,
+    // Новый аватар
+    suspend fun updateAvatar(
+        avatarId: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
-        successFlow: (MediaResult) -> Unit,
+        successFlow: (NewAvatar) -> Unit,
     ) {
+        val functionName = ::updateAvatar.name
         startFlow.invoke()
         val response = try {
-            mediaApi.uploadAvatar(body = body)
+            profileApi.updateAvatar(body = NewAvatar(avatarId))
         } catch (e: Exception) {
-            logE("newAvatar 1 ${e.message.toString()}")
+            logE("$functionName 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
             messageFlow.invoke(context.getString(R.string.text_something_wrong))
@@ -88,7 +82,7 @@ class ProfileUseCase @Inject constructor(
 
         if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
-            logE("newAvatar 2", errorMessage.toString())
+            logE("$functionName 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
             errorFlow.invoke()
             messageFlow.invoke(errorFlowMessage)
@@ -96,89 +90,17 @@ class ProfileUseCase @Inject constructor(
         }
 
         if (response.body()?.status != "SUCCESS") {
-            logE("newAvatar 3", response.body()?.description)
+            logE("$functionName 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
                 response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
-            response.body()?.data?.let {
-                successFlow(it)
-            }
+            response.body()?.data?.let(successFlow)
         }
     }
 
-    // TODO - получение картинки (убрать в MediaUseCase)
-    suspend fun getAvatar(
-        avatarId: String,
-        startFlow: () -> Unit,
-        messageFlow: (String) -> Unit,
-        errorFlow: () -> Unit,
-        successFlow: (ResponseBody) -> Unit,
-    ) {
-        startFlow.invoke()
-        val response = try {
-            mediaApi.getAvatar(avatarId)
-        } catch (e: Exception) {
-            logE("getAvatar 1 ${e.message.toString()}")
-            e.printStackTrace()
-            errorFlow.invoke()
-            messageFlow.invoke(context.getString(R.string.text_something_wrong))
-            return
-        }
-
-        if (!response.isSuccessful) {
-            val errorMessage = response.errorBodyToMap()
-            logE("getAvatar 2", errorMessage.toString())
-            val errorFlowMessage = errorMessage.description ?: response.code().toString()
-            errorFlow.invoke()
-            messageFlow.invoke(errorFlowMessage)
-            return
-        }
-
-        response.body()?.let { body ->
-            when {
-                body.contentType()?.subtype == "json" -> {
-                    val json = body.string()
-                    val type = serializer<RudApi<Unit>>()
-                    val result = Json.decodeFromString(type, json)
-                    if (result.status != "SUCCESS") {
-                        logE("getAvatar 3", result.description)
-                        errorFlow.invoke()
-                        messageFlow.invoke(
-                            result.description ?: context.getString(R.string.text_something_wrong)
-                        )
-                    } else {
-//                        result.data?.let { successFlow(it) }
-                    }
-                }
-
-                body.contentType()?.type == "image" -> {
-                    body.let(successFlow)
-                }
-
-                else -> {
-                    errorFlow.invoke()
-                    messageFlow.invoke(context.getString(R.string.text_something_wrong))
-                }
-            }
-        }
-
-//        response.body()?.let(successFlow)
-//        if (response.body()?.status != "SUCCESS") {
-//            logE("getAvatar 3", response.body()?.description)
-//            errorFlow.invoke()
-//            messageFlow.invoke(
-//                response.body()?.description ?: context.getString(R.string.text_something_wrong)
-//            )
-//        } else {
-//            response.body()?.data?.let {
-//                successFlow(it)
-//            }
-//        }
-    }
-
-    //Новый никнейм
+    // Новый никнейм
     suspend fun updateNickname(
         nickname: String,
         startFlow: () -> Unit,
@@ -188,7 +110,7 @@ class ProfileUseCase @Inject constructor(
     ) {
         startFlow.invoke()
         val response = try {
-            profileApi.newNickname(
+            profileApi.updateNickname(
                 body = NewNickname(nickname)
             )
         } catch (e: Exception) {
@@ -219,7 +141,7 @@ class ProfileUseCase @Inject constructor(
         }
     }
 
-    //Новый статус
+    // Новый статус
     suspend fun updateTitle(
         title: String,
         startFlow: () -> Unit,
@@ -260,48 +182,7 @@ class ProfileUseCase @Inject constructor(
         }
     }
 
-    //Новый аватар
-    suspend fun newAvatar(
-        avatarId: String,
-        startFlow: () -> Unit,
-        messageFlow: (String) -> Unit,
-        errorFlow: () -> Unit,
-        successFlow: () -> Unit,
-    ) {
-        startFlow.invoke()
-        val response = try {
-            profileApi.newAvatar(
-                body = NewAvatar(avatarId)
-            )
-        } catch (e: Exception) {
-            logE("newAvatar 1 ${e.message.toString()}")
-            e.printStackTrace()
-            errorFlow.invoke()
-            messageFlow.invoke(context.getString(R.string.text_something_wrong))
-            return
-        }
-
-        if (!response.isSuccessful) {
-            val errorMessage = response.errorBodyToMap()
-            logE("newAvatar 2", errorMessage.toString())
-            val errorFlowMessage = errorMessage.description ?: response.code().toString()
-            errorFlow.invoke()
-            messageFlow.invoke(errorFlowMessage)
-            return
-        }
-
-        if (response.body()?.status != "SUCCESS") {
-            logE("newAvatar 3", response.body()?.description)
-            errorFlow.invoke()
-            messageFlow.invoke(
-                response.body()?.description ?: context.getString(R.string.text_something_wrong)
-            )
-        } else {
-            successFlow()
-        }
-    }
-
-    //Новый аватар
+    // Новые персональные данные
     suspend fun updateNames(
         firstname: String,
         lastname: String,
@@ -313,8 +194,8 @@ class ProfileUseCase @Inject constructor(
     ) {
         startFlow.invoke()
         val response = try {
-            profileApi.newNames(
-                body = NewNames(
+            profileApi.updatePersonal(
+                body = NewPersonal(
                     firstname = firstname,
                     lastname = lastname,
                     middlename = middlename
@@ -348,7 +229,7 @@ class ProfileUseCase @Inject constructor(
         }
     }
 
-    //Новый пароль
+    // Новый пароль
     suspend fun updatePassword(
         username: String,
         password: String,

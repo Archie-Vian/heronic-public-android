@@ -33,7 +33,7 @@ data class NewTitle(
     val title: String
 )
 
-data class NewNames(
+data class NewPersonal(
     val firstname: String,
     val lastname: String,
     val middlename: String?

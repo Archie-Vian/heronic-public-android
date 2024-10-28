@@ -7,7 +7,7 @@ import retrofit2.http.PATCH
 import retrofit2.http.PUT
 import retrofit2.http.Path
 import ru.axas.heronic.models.api.NewAvatar
-import ru.axas.heronic.models.api.NewNames
+import ru.axas.heronic.models.api.NewPersonal
 import ru.axas.heronic.models.api.NewNickname
 import ru.axas.heronic.models.api.NewPassword
 import ru.axas.heronic.models.api.NewTitle
@@ -15,37 +15,37 @@ import ru.axas.heronic.models.api.RudApi
 import ru.axas.heronic.models.api.UserData
 
 interface ProfileApi {
-    /**Реноме*/
+    // Реноме
     @GET("user/{userId}/renomme")
     suspend fun getUserData(
         @Path("userId") userId: String?
     ): Response<RudApi<UserData>>
 
-    /**Обновление никнейма*/
+    // Обновление аватара
+    @PATCH("user/avatar")
+    suspend fun updateAvatar(
+        @Body body: NewAvatar
+    ): Response<RudApi<NewAvatar>>
+
+    // Обновление никнейма
     @PATCH("user/nickname")
-    suspend fun newNickname(
+    suspend fun updateNickname(
         @Body body: NewNickname
     ): Response<RudApi<NewNickname>>
 
-    /**Обновление кредо*/
+    // Обновление кредо
     @PATCH("user/title")
     suspend fun newTitle(
         @Body body: NewTitle
     ): Response<RudApi<NewTitle>>
 
-    /**Обновление аватара*/
-    @PATCH("user/avatar")
-    suspend fun newAvatar(
-        @Body body: NewAvatar
-    ): Response<RudApi<NewAvatar>>
-
-    /**Обновление имени*/
+    // Обновление имени
     @PATCH("user/profile")
-    suspend fun newNames(
-        @Body body: NewNames
-    ): Response<RudApi<NewNames>>
+    suspend fun updatePersonal(
+        @Body body: NewPersonal
+    ): Response<RudApi<NewPersonal>>
 
-    /**Обновление пароля*/
+    // Обновление пароля
     @PUT("user/password")
     suspend fun newPassword(
         @Body body: NewPassword

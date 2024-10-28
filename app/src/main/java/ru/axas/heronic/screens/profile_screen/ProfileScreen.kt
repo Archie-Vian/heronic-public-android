@@ -1,19 +1,14 @@
 package ru.axas.heronic.screens.profile_screen
 
-import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.util.Base64
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,12 +47,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -68,8 +62,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import coil.compose.rememberAsyncImagePainter
-import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CommonTopBar
@@ -81,15 +73,14 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.sendArgs
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.api.UserSenseTag
 import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.maps.MeetingShortInfo
 import ru.axas.heronic.ui.theme.ThemeHeronic
-import java.io.ByteArrayOutputStream
 import kotlin.math.max
 
 class ProfileScreen(
@@ -121,59 +112,44 @@ class ProfileScreen(
             }
 
             is ProfileScreenState.Success -> {
-                val user = state.userData
                 ProfileContent(
                     onBackClick = viewModel::goBackStack,
                     onProfileEdit = viewModel::goToEditProfile,
                     onSettings = viewModel::goToSettings,
                     onNotification = viewModel::goToNotification,
-                    status = user.status,
-                    saveNewStatus = viewModel::newStatus,
-                    nickname = user.username,
-                    fullName = "${user.lastname} ${user.firstname} ${user.middlename}",
-                    senseTags = user.senseTags,
-                    meetings = user.meetings ?: emptyList(),
+                    saveNewStatus = viewModel::updateStatus,
+                    user = state.userData,
+                    bitmap = state.bitmap
                 )
             }
         }
 
         LaunchedEffect(key1 = Unit) {
             viewModel.getUserData(entry.arguments?.getString(userIdName) ?: "")
+            viewModel.getAvatar()
         }
     }
 }
-
-//private fun bitmapToBase64(filePath: String): String {
-//    val bitmap = BitmapFactory.decodeFile(filePath)
-//    val byteOutputStream = ByteArrayOutputStream()
-//    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteOutputStream)
-//    val byteArray = byteOutputStream.toByteArray()
-//    return Base64.encodeToString(byteArray, Base64.DEFAULT)
-//}
 
 @Composable
 private fun ProfileContent(
     isMy: Boolean = true,
     onBackClick: () -> Unit,
-    avatarUrl: String? = null,
-    nickname: String,
-    fullName: String,
-    status: String,
-    senseTags: List<UserSenseTag>,
-    meetings: List<Meeting>,
     onProfileEdit: () -> Unit,
     onSettings: () -> Unit,
     onNotification: () -> Unit,
-    saveNewStatus: (String) -> Unit
+    saveNewStatus: (String) -> Unit,
+    user: UserData,
+    bitmap: ImageBitmap?
 ) {
     var selectedActivityType by rememberState { ActivitiesType.CHOSEN }
 
-    val avatarPainter = rememberAsyncImagePainter(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(avatarUrl ?: R.drawable.ic_avatar)
-            .crossfade(true)
-            .build()
-    )
+//    val avatarPainter = rememberAsyncImagePainter(
+//        model = ImageRequest.Builder(LocalContext.current)
+//            .data(avatarUrl ?: R.drawable.ic_avatar)
+//            .crossfade(true)
+//            .build()
+//    )
 
     var isExpandDropMenu by remember { mutableStateOf(false) }
 
@@ -245,41 +221,13 @@ private fun ProfileContent(
                     }
                 )
             }
-//            TopPanelWithDrop(
-//                onBackClick = onBackClick,
-//                content = {
-//                    if (isMy) {
-//                        DropMenuProfileMy(
-//                            modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
-//                            expanded = isExpandDropMenu,
-//                            onDismiss = { isExpandDropMenu = false },
-//                            onNotification = onNotification,
-//                            onProfileEdit = onProfileEdit,
-//                            onTracked = { /*TODO*/ },
-//                            onStatusEdit = { showBottomSheet = true },
-//                            onSettings = onSettings,
-//                            onShare = { /*TODO*/ },
-//                            content = { drawIconButton() }
-//                        )
-//                    } else {
-//                        DropMenuProfileNotMy(
-//                            modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
-//                            expanded = isExpandDropMenu,
-//                            onDismiss = { isExpandDropMenu = false },
-//                            onTrack = {/*TODO*/ },
-//                            onAdd = {/*TODO*/ },
-//                            content = { drawIconButton() }
-//                        )
-//                    }
-//                }
-//            )
         },
         bottomBar = {
             BottomSheet(
                 show = showBottomSheet,
                 onDismiss = { showBottomSheet = false },
                 saveNewStatus = saveNewStatus,
-                currentStatus = status
+                currentStatus = user.status
             )
         }
     ) { innerPadding ->
@@ -294,14 +242,14 @@ private fun ProfileContent(
                 .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            avatarSection(avatarPainter = avatarPainter)
+            avatarSection(bitmap)
             infoSection(
-                nickname = nickname,
-                fullName = fullName,
-                status = status
+                nickname = user.username,
+                fullName = user.run { "$lastname $firstname $middlename" },
+                status = user.status
             )
             sensesSection(
-                senses = senseTags,
+                senses = user.senseTags,
                 isSensesExpanded = isValuesExpanded,
                 onButtonClick = { isValuesExpanded = !isValuesExpanded },
             )
@@ -309,13 +257,13 @@ private fun ProfileContent(
                 selectedActivityType = selectedActivityType,
                 isMy = isMy,
                 onTabSelect = { selectedActivityType = it },
-                meetings = meetings
+                meetings = user.meetings ?: emptyList()
             )
         }
     }
 }
 
-private fun LazyListScope.avatarSection(avatarPainter: Painter) {
+private fun LazyListScope.avatarSection(bitmap: ImageBitmap?) {
     item {
         Box(
             modifier = Modifier
@@ -323,16 +271,26 @@ private fun LazyListScope.avatarSection(avatarPainter: Painter) {
                 .clip(CircleShape)
                 .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .paint(
-                        painter = avatarPainter,
-                        sizeToIntrinsics = true,
-                        alignment = Alignment.Center,
-                        contentScale = ContentScale.Crop,
-                    )
-            )
+            if (bitmap != null) {
+                Image(
+                    bitmap = bitmap,
+                    contentDescription = "Avatar image",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                    alignment = Alignment.Center
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .paint(
+                            painter = painterResource(R.drawable.ic_avatar),
+                            sizeToIntrinsics = true,
+                            alignment = Alignment.Center,
+                            contentScale = ContentScale.Crop,
+                        )
+                )
+            }
         }
     }
 }
@@ -376,25 +334,6 @@ private fun LazyListScope.infoSection(
         }
     }
 }
-
-//@OptIn(ExperimentalLayoutApi::class)
-//@Composable
-//fun StockFlowRow(
-//    isSensesExpanded: Boolean,
-//    content: @Composable () -> Unit
-//) {
-//    FlowRow(
-//        modifier = Modifier
-//            .padding(vertical = dimensionResource(R.dimen.default_padding))
-//            .fillMaxWidth()
-//            .animateContentSize(),
-//        verticalArrangement = Arrangement.spacedBy(4.dp),
-//        horizontalArrangement = Arrangement.spacedBy(4.dp),
-//        maxLines = if (isSensesExpanded) Int.MAX_VALUE else 1
-//    ) {
-//        content()
-//    }
-//}
 
 @Composable
 fun AnimateExpandableFlowRow(

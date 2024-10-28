@@ -17,7 +17,6 @@ import androidx.media3.common.MediaItem
 import androidx.navigation.NavHostController
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.models.api.MeetingPromo
-import ru.axas.heronic.models.api.VideoData
 import java.io.File
 import java.io.FileOutputStream
 import java.util.UUID
