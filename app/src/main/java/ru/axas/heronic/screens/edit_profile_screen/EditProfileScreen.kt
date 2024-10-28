@@ -16,7 +16,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +29,7 @@ import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -65,10 +65,6 @@ class EditProfileScreen(
         val viewModel = hiltViewModelApp<EditProfileViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 
-        LaunchedEffect(key1 = Unit) {
-            viewModel.getUserData()
-        }
-
         when (val state = viewState) {
             EditProfileScreenState.Init -> {
                 Box(
@@ -80,13 +76,14 @@ class EditProfileScreen(
             }
 
             is EditProfileScreenState.Success -> {
-                val user = state.userData
                 EditProfileContent(
+                    viewModel = viewModel,
                     onBackClick = viewModel::goBackStack,
                     updateNickname = viewModel::updateNickname,
                     updatePersonal = viewModel::updatePersonal,
                     updatePassword = viewModel::updatePassword,
-                    user = user
+                    user = state.userData,
+                    bitmap = state.bitmap
                 )
             }
         }
@@ -95,8 +92,10 @@ class EditProfileScreen(
 
 @Composable
 private fun EditProfileContent(
+    viewModel: EditProfileViewModel,
     onBackClick: () -> Unit,
     user: UserData,
+    bitmap: ImageBitmap?,
 //    onChangeAvatar: (Bitmap) -> Unit = {},
 //    uploadAvatar: (Uri) -> Unit = {},
     updateNickname: (String) -> Unit,
@@ -111,41 +110,29 @@ private fun EditProfileContent(
         confirmPassword: String
     ) -> Unit
 ) {
+    val context = LocalContext.current
+
     var isCameraOpen by remember { mutableStateOf(false) }
     var nickNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue(user.username ?: "")
-        )
+        mutableStateOf(TextFieldValue(user.username))
     }
     var firstNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue(user.firstname ?: "")
-        )
+        mutableStateOf(TextFieldValue(user.firstname))
     }
     var lastNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue(user.lastname ?: "")
-        )
+        mutableStateOf(TextFieldValue(user.lastname))
     }
     var middleNameValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue(user.middlename ?: "")
-        )
+        mutableStateOf(TextFieldValue(user.middlename ?: ""))
     }
     var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
     var passwordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
     var confirmPasswordValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(
-            TextFieldValue()
-        )
+        mutableStateOf(TextFieldValue())
     }
     var avatarBitmap: ImageBitmap? by remember { mutableStateOf(null) }
 
@@ -174,26 +161,25 @@ private fun EditProfileContent(
             //Аватар
             AvatarSection(
                 onClick = { isCameraOpen = true },
-                bitmap = avatarBitmap,
-                user = user
+                bitmap = bitmap,
             )
 
             //Ник
             NicknameSection(
-                nickNameValue = nickNameValue,
-                onValueChange = { nickNameValue = it },
-                onButtonClick = { updateNickname(nickNameValue.text) }
+                nickname = nickNameValue,
+                onNicknameChange = { nickNameValue = it },
+                onSaveClick = { updateNickname(nickNameValue.text) }
             )
 
             //Личные данные
             FioSection(
-                firstNameValue = firstNameValue,
-                lastNameValue = lastNameValue,
-                middleNameValue = middleNameValue,
-                onFirstNameValueChange = { firstNameValue = it },
-                onLastNameValueChange = { lastNameValue = it },
-                onMiddleNameValueChange = { middleNameValue = it },
-                onButtonClick = {
+                firstName = firstNameValue,
+                lastName = lastNameValue,
+                middleName = middleNameValue,
+                onFirstNameChange = { firstNameValue = it },
+                onLastNameChange = { lastNameValue = it },
+                onMiddleNameChange = { middleNameValue = it },
+                onSaveClick = {
                     updatePersonal(
                         firstNameValue.text,
                         lastNameValue.text,
@@ -204,13 +190,13 @@ private fun EditProfileContent(
 
             //Смена пароля
             PasswordSection(
-                loginValue = loginValue,
-                passwordValue = passwordValue,
-                confirmPasswordValue = confirmPasswordValue,
-                onLoginValueChange = { loginValue = it },
-                onPasswordValueChange = { passwordValue = it },
-                onConfirmPasswordValueChange = { confirmPasswordValue = it },
-                onButtonClick = {
+                login = loginValue,
+                password = passwordValue,
+                confirmPassword = confirmPasswordValue,
+                onLoginChange = { loginValue = it },
+                onPasswordChange = { passwordValue = it },
+                onConfirmPasswordChange = { confirmPasswordValue = it },
+                onSaveClick = {
                     updatePassword(
                         loginValue.text,
                         passwordValue.text,
@@ -223,7 +209,16 @@ private fun EditProfileContent(
 
     if (isCameraOpen) {
         CropCamera(
-            onCropResult = { avatarBitmap = it },
+            onCropBitmap = {
+//                avatarBitmap = it
+            },
+            onCropFilePath = { path ->
+                viewModel.uploadAvatar(
+                    imagePath = path,
+                    context = context,
+                    onSuccess = { imageBitmap -> avatarBitmap = imageBitmap }
+                )
+            },
             onDismiss = { isCameraOpen = false }
         )
     }
@@ -232,10 +227,8 @@ private fun EditProfileContent(
 @Composable
 private fun AvatarSection(
     onClick: () -> Unit,
-    bitmap: ImageBitmap?,
-    user: UserData
+    bitmap: ImageBitmap?
 ) {
-    // TODO вместо bitmap использовать user.avatarUrl
     Box(
         modifier = Modifier
             .size(dimensionResource(R.dimen.avatar_background_size))
@@ -243,14 +236,14 @@ private fun AvatarSection(
             .clickableRipple { onClick() }
             .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
     ) {
-        bitmap?.let {
+        if (bitmap != null) {
             Image(
                 modifier = Modifier.fillMaxSize(),
-                bitmap = it,
+                bitmap = bitmap,
                 contentDescription = "Cropping image",
                 contentScale = ContentScale.Crop
             )
-        } ?: run {
+        } else {
             Column(
                 modifier = Modifier.align(Alignment.Center),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -278,9 +271,9 @@ private fun AvatarSection(
 
 @Composable
 private fun NicknameSection(
-    nickNameValue: TextFieldValue,
-    onValueChange: (TextFieldValue) -> Unit,
-    onButtonClick: () -> Unit
+    nickname: TextFieldValue,
+    onNicknameChange: (TextFieldValue) -> Unit,
+    onSaveClick: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(
@@ -292,8 +285,8 @@ private fun NicknameSection(
 
         OutlinedTextFieldApp(
             containerColor = ThemeHeronic.colors.primary,
-            value = nickNameValue,
-            onValueChange = onValueChange,
+            value = nickname,
+            onValueChange = onNicknameChange,
             placeholder = { Text(text = stringResource(R.string.placeholder_nickname)) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -305,7 +298,7 @@ private fun NicknameSection(
         ButtonApp(
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(R.string.button_save),
-            onClick = onButtonClick,
+            onClick = onSaveClick,
             backgroundColor = ThemeHeronic.colors.secondary
         )
     }
@@ -313,13 +306,13 @@ private fun NicknameSection(
 
 @Composable
 private fun FioSection(
-    firstNameValue: TextFieldValue,
-    lastNameValue: TextFieldValue,
-    middleNameValue: TextFieldValue,
-    onFirstNameValueChange: (TextFieldValue) -> Unit,
-    onLastNameValueChange: (TextFieldValue) -> Unit,
-    onMiddleNameValueChange: (TextFieldValue) -> Unit,
-    onButtonClick: () -> Unit
+    firstName: TextFieldValue,
+    lastName: TextFieldValue,
+    middleName: TextFieldValue,
+    onFirstNameChange: (TextFieldValue) -> Unit,
+    onLastNameChange: (TextFieldValue) -> Unit,
+    onMiddleNameChange: (TextFieldValue) -> Unit,
+    onSaveClick: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(
@@ -331,11 +324,9 @@ private fun FioSection(
 
         OutlinedTextFieldApp(
             containerColor = ThemeHeronic.colors.primary,
-            value = firstNameValue,
-            onValueChange = onFirstNameValueChange,
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_first_name))
-            },
+            value = firstName,
+            onValueChange = onFirstNameChange,
+            placeholder = { Text(text = stringResource(R.string.placeholder_first_name)) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -345,11 +336,9 @@ private fun FioSection(
 
         OutlinedTextFieldApp(
             containerColor = ThemeHeronic.colors.primary,
-            value = lastNameValue,
-            onValueChange = onLastNameValueChange,
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_last_name))
-            },
+            value = lastName,
+            onValueChange = onLastNameChange,
+            placeholder = { Text(text = stringResource(R.string.placeholder_last_name)) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -359,11 +348,9 @@ private fun FioSection(
 
         OutlinedTextFieldApp(
             containerColor = ThemeHeronic.colors.primary,
-            value = middleNameValue,
-            onValueChange = onMiddleNameValueChange,
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_middle_name))
-            },
+            value = middleName,
+            onValueChange = onMiddleNameChange,
+            placeholder = { Text(text = stringResource(R.string.placeholder_middle_name)) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -374,7 +361,7 @@ private fun FioSection(
         ButtonApp(
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(R.string.button_save),
-            onClick = onButtonClick,
+            onClick = onSaveClick,
             backgroundColor = ThemeHeronic.colors.secondary
         )
     }
@@ -382,13 +369,13 @@ private fun FioSection(
 
 @Composable
 private fun PasswordSection(
-    loginValue: TextFieldValue,
-    passwordValue: TextFieldValue,
-    confirmPasswordValue: TextFieldValue,
-    onLoginValueChange: (TextFieldValue) -> Unit,
-    onPasswordValueChange: (TextFieldValue) -> Unit,
-    onConfirmPasswordValueChange: (TextFieldValue) -> Unit,
-    onButtonClick: () -> Unit
+    login: TextFieldValue,
+    password: TextFieldValue,
+    confirmPassword: TextFieldValue,
+    onLoginChange: (TextFieldValue) -> Unit,
+    onPasswordChange: (TextFieldValue) -> Unit,
+    onConfirmPasswordChange: (TextFieldValue) -> Unit,
+    onSaveClick: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(
@@ -400,11 +387,9 @@ private fun PasswordSection(
 
         OutlinedTextFieldApp(
             containerColor = ThemeHeronic.colors.primary,
-            value = loginValue,
-            onValueChange = onLoginValueChange,
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_login))
-            },
+            value = login,
+            onValueChange = onLoginChange,
+            placeholder = { Text(text = stringResource(R.string.placeholder_login)) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -414,11 +399,9 @@ private fun PasswordSection(
 
         OutlinedTextFieldApp(
             containerColor = ThemeHeronic.colors.primary,
-            value = passwordValue,
-            onValueChange = onPasswordValueChange,
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_password))
-            },
+            value = password,
+            onValueChange = onPasswordChange,
+            placeholder = { Text(text = stringResource(R.string.placeholder_password)) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -428,11 +411,9 @@ private fun PasswordSection(
 
         OutlinedTextFieldApp(
             containerColor = ThemeHeronic.colors.primary,
-            value = confirmPasswordValue,
-            onValueChange = onConfirmPasswordValueChange,
-            placeholder = {
-                Text(text = stringResource(R.string.placeholder_confirm_password))
-            },
+            value = confirmPassword,
+            onValueChange = onConfirmPasswordChange,
+            placeholder = { Text(text = stringResource(R.string.placeholder_confirm_password)) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -443,7 +424,7 @@ private fun PasswordSection(
         ButtonApp(
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(R.string.button_save),
-            onClick = onButtonClick,
+            onClick = onSaveClick,
             backgroundColor = ThemeHeronic.colors.secondary
         )
     }

@@ -1,5 +1,9 @@
 package ru.axas.heronic.screens.profile_screen
 
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.Base64
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -77,6 +81,7 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.sendArgs
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
@@ -84,6 +89,7 @@ import ru.axas.heronic.models.api.UserSenseTag
 import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.maps.MeetingShortInfo
 import ru.axas.heronic.ui.theme.ThemeHeronic
+import java.io.ByteArrayOutputStream
 import kotlin.math.max
 
 class ProfileScreen(
@@ -126,7 +132,7 @@ class ProfileScreen(
                     nickname = user.username,
                     fullName = "${user.lastname} ${user.firstname} ${user.middlename}",
                     senseTags = user.senseTags,
-                    meetings = user.meetings ?: emptyList()
+                    meetings = user.meetings ?: emptyList(),
                 )
             }
         }
@@ -136,6 +142,14 @@ class ProfileScreen(
         }
     }
 }
+
+//private fun bitmapToBase64(filePath: String): String {
+//    val bitmap = BitmapFactory.decodeFile(filePath)
+//    val byteOutputStream = ByteArrayOutputStream()
+//    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteOutputStream)
+//    val byteArray = byteOutputStream.toByteArray()
+//    return Base64.encodeToString(byteArray, Base64.DEFAULT)
+//}
 
 @Composable
 private fun ProfileContent(
@@ -264,7 +278,8 @@ private fun ProfileContent(
             BottomSheet(
                 show = showBottomSheet,
                 onDismiss = { showBottomSheet = false },
-                saveNewStatus = saveNewStatus
+                saveNewStatus = saveNewStatus,
+                currentStatus = status
             )
         }
     ) { innerPadding ->
@@ -666,6 +681,7 @@ private fun LazyListScope.activitySection(
 @Composable
 private fun BottomSheet(
     modifier: Modifier = Modifier,
+    currentStatus: String,
     show: Boolean,
     onDismiss: () -> Unit,
     saveNewStatus: (String) -> Unit
@@ -673,7 +689,7 @@ private fun BottomSheet(
     if (!show) return
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var newStatus by remember { mutableStateOf(TextFieldValue()) }
+    var newStatus by remember { mutableStateOf(TextFieldValue(currentStatus)) }
 
     ModalBottomSheet(
         modifier = modifier,

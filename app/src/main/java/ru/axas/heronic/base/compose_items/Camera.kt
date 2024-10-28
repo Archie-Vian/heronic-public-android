@@ -30,20 +30,22 @@ import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.logD
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.logV
-import java.io.File
 import ru.axas.video_trimmer.utils.TrimVideo
+import java.io.File
 
 @Composable
 fun CropCamera(
-    onCropResult: (ImageBitmap?) -> Unit,
+    onCropBitmap: (ImageBitmap?) -> Unit,
+    onCropFilePath: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var bitmap: Bitmap? by remember { mutableStateOf(null) }
     val context = LocalContext.current
+    var bitmap: Bitmap? by remember { mutableStateOf(null) }
 
     val imageCropLauncher =
         rememberLauncherForActivityResult(contract = CropImageContract()) { result ->
             if (result.isSuccessful) {
+                logE("CropCamera [getUriFilePath] = ${result.getUriFilePath(context)}")
                 result.uriContent?.let { uri ->
                     //getBitmap method is deprecated in Android SDK 29 or above so we need to do this check here
                     bitmap = if (Build.VERSION.SDK_INT < 28) {
@@ -52,9 +54,12 @@ fun CropCamera(
                         val source = ImageDecoder.createSource(context.contentResolver, uri)
                         ImageDecoder.decodeBitmap(source)
                     }
-                    onCropResult(bitmap?.asImageBitmap())
-                    onDismiss()
+                    onCropBitmap(bitmap?.asImageBitmap())
                 }
+                result.getUriFilePath(context)?.let { uriPath ->
+                    onCropFilePath(uriPath)
+                }
+                onDismiss()
             } else {
                 //If something went wrong you can handle the error here
                 logE("EditProfileScreen", "${result.error}")

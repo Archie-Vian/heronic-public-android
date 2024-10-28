@@ -1,49 +1,144 @@
 package ru.axas.heronic.screens.edit_profile_screen
 
 import android.content.Context
+import android.graphics.BitmapFactory
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import id.zelory.compressor.Compressor
+import id.zelory.compressor.constraint.default
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.ResponseBody
 import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.data.local.DataStorePrefs
-import ru.axas.heronic.domain.use_case.UseCaseProfile
+import ru.axas.heronic.domain.use_case.ProfileUseCase
 import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
+import java.io.File
 import javax.inject.Inject
 
 sealed class EditProfileScreenState {
     data object Init : EditProfileScreenState()
-    data class Success(val userData: UserData) : EditProfileScreenState()
+    data class Success(
+        val userData: UserData,
+        val bitmap: ImageBitmap? = null
+    ) : EditProfileScreenState()
+}
+
+fun ResponseBody.toImageBitmap(): ImageBitmap {
+    val bytes = this.bytes()
+    val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+    val imageBitmap = bitmap.asImageBitmap()
+    return imageBitmap
 }
 
 @HiltViewModel
 class EditProfileViewModel @Inject constructor(
     private val prefs: DataStorePrefs,
-    private val profileApi: UseCaseProfile,
+    private val profileUseCase: ProfileUseCase,
     @ApplicationContext private val context: Context
 ) : BaseViewModel() {
+
     private var _viewState = MutableStateFlow<EditProfileScreenState>(EditProfileScreenState.Init)
     val viewState = _viewState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            getUserData()
+            getAvatar()
+        }
+    }
 
     fun updateNickname(newNickname: String) {
         val showMessage = { message(context.getString(R.string.successful_nickname)) }
         viewModelScope.launch {
-            profileApi.updateNickname(
+            profileUseCase.updateNickname(
                 nickname = newNickname,
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
                 successFlow = {
-                    getUserData()
+                    launch {
+                        getUserData()
+                        showMessage()
+                    }
                 }
             )
-            showMessage()
+        }
+    }
+
+    fun uploadAvatar(imagePath: String, context: Context, onSuccess: (ImageBitmap) -> Unit) {
+        viewModelScope.launch {
+            val type = "image/jpeg"
+            val file = File(imagePath)
+            val compressedImageFile = Compressor.compress(context, file) {
+                default(quality = 100)
+            }
+            val imagePart: MultipartBody.Part = compressedImageFile.path.let { path ->
+                val pictureFile = File(path)
+                logE("path = ${pictureFile.path}")
+                logE("size = ${pictureFile.length() / 1024} KB")
+                val requestBody: RequestBody = pictureFile.asRequestBody(type.toMediaTypeOrNull())
+
+                MultipartBody.Part.createFormData(
+                    "file",
+                    pictureFile.name,
+                    requestBody
+                )
+            }
+            profileUseCase.uploadAvatar(
+                body = imagePart,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { result ->
+                    launch {
+                        message("Фото добавлено (${compressedImageFile.length() / 1024} KB)\nID = ${result.id}")
+                        _viewState.update { state ->
+                            when (state) {
+                                EditProfileScreenState.Init -> state
+                                is EditProfileScreenState.Success -> {
+                                    state.copy(userData = state.userData.copy(avatarId = result.id))
+                                }
+                            }
+                        }
+                        getAvatar()
+                    }
+                }
+            )
+        }
+    }
+
+    private suspend fun getAvatar() {
+        when (val state = viewState.value) {
+            EditProfileScreenState.Init -> return
+            is EditProfileScreenState.Success -> {
+                logE("Avatar = ${state.userData.avatarId}")
+                profileUseCase.getAvatar(
+//                    avatarId = "2b1f11df-bcfc-4c00-ae20-efc78aa9d1ea",
+                    avatarId = state.userData.avatarId,
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = { body ->
+                        _viewState.update {
+                            state.copy(bitmap = body.toImageBitmap())
+                        }
+                    }
+                )
+            }
         }
     }
 
@@ -71,7 +166,7 @@ class EditProfileViewModel @Inject constructor(
         }
         if (isSuccess) {
             viewModelScope.launch {
-                profileApi.updateNames(
+                profileUseCase.updateNames(
                     firstname = newFirstName,
                     lastname = newLastName,
                     middlename = newMiddleName,
@@ -79,10 +174,12 @@ class EditProfileViewModel @Inject constructor(
                     messageFlow = ::message,
                     errorFlow = ::gDLoaderStop,
                     successFlow = {
-                        getUserData()
+                        launch {
+                            getUserData()
+                            showMessage()
+                        }
                     }
                 )
-                showMessage()
             }
         } else {
             showMessage()
@@ -120,7 +217,7 @@ class EditProfileViewModel @Inject constructor(
 
         if (isSuccess) {
             viewModelScope.launch {
-                profileApi.newPassword(
+                profileUseCase.updatePassword(
                     username = login,
                     password = newPassword,
                     passwordConfirmation = confirmPassword,
@@ -128,27 +225,27 @@ class EditProfileViewModel @Inject constructor(
                     messageFlow = ::message,
                     errorFlow = ::gDLoaderStop,
                     successFlow = {
-                        getUserData()
+                        launch {
+                            getUserData()
+                            showMessage()
+                        }
                     }
                 )
-                showMessage()
             }
         } else {
             showMessage()
         }
     }
 
-    fun getUserData() {
-        viewModelScope.launch {
-            profileApi.getUserData(
-                prefs.UserData().get().id ?: "",
-                startFlow = ::gDLoaderStart,
-                messageFlow = ::message,
-                errorFlow = ::gDLoaderStop,
-                successFlow = { value ->
-                    _viewState.update { EditProfileScreenState.Success(value) }
-                }
-            )
-        }
+    private suspend fun getUserData() {
+        profileUseCase.getUserData(
+            prefs.UserData().get().id ?: "",
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { value ->
+                _viewState.update { EditProfileScreenState.Success(value) }
+            }
+        )
     }
 }

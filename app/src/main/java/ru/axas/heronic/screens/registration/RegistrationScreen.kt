@@ -344,7 +344,8 @@ private fun RegistrationContent(
 
     if (alertGetImage) {
         CropCamera(
-            onCropResult = { avatarBitmap = it },
+            onCropBitmap = { avatarBitmap = it },
+            onCropFilePath = { /*TODO*/ },
             onDismiss = { alertGetImage = false }
         )
     }

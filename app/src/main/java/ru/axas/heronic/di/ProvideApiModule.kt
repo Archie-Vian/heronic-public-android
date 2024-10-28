@@ -7,6 +7,7 @@ import dagger.hilt.android.components.ViewModelComponent
 import dagger.hilt.android.scopes.ViewModelScoped
 import retrofit2.Retrofit
 import ru.axas.heronic.data.api.auth.EntryApi
+import ru.axas.heronic.data.api.media.MediaApi
 import ru.axas.heronic.data.api.meeting.MeetingApi
 import ru.axas.heronic.data.api.notification.NotificationApi
 import ru.axas.heronic.data.api.video.RedditApi
@@ -47,4 +48,9 @@ class ProvideApiModule {
     @ViewModelScoped
     fun provideSenseApi(retrofit: Retrofit): SenseApi =
         retrofit.create(SenseApi::class.java)
+
+    @Provides
+    @ViewModelScoped
+    fun provideMediaApi(retrofit: Retrofit): MediaApi =
+        retrofit.create(MediaApi::class.java)
 }

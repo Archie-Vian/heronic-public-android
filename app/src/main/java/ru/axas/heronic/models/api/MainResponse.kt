@@ -1,9 +1,11 @@
 package ru.axas.heronic.models.api
 
 import android.content.res.Resources
+import kotlinx.serialization.Serializable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.logE
 
+@Serializable
 data class RudApi<T>(
     val status: String? = null,
     val data: T? = null,
@@ -21,14 +23,17 @@ data class RudApi<T>(
             return RudApi(
                 data = null,
                 description = description ?: str,
-                errors = if (errors.isNullOrEmpty()) listOf(ErrorApi(
-                    message = description ?: str,
-                    code = errorCode ?: 508
-                )) else errors,
+                errors = if (errors.isNullOrEmpty()) listOf(
+                    ErrorApi(
+                        message = description ?: str,
+                        code = errorCode ?: 508
+                    )
+                ) else errors,
                 meta = null
             )
         }
     }
+
     fun formattedErrors(): String {
         logE("formattedErrors", errors?.toList().toString())
         var errors = ""
@@ -43,6 +48,7 @@ data class RudApi<T>(
         val firstError = this.errors?.firstOrNull()
         return firstError?.code ?: 508
     }
+
     fun getCodeResponse(): Int {
         if (this.data != null) return 200
         val firstError = this.errors?.firstOrNull()
@@ -50,6 +56,7 @@ data class RudApi<T>(
     }
 }
 
+@Serializable
 data class ErrorApi(
     val additional: String? = null,
     val code: Int? = null,
@@ -57,10 +64,12 @@ data class ErrorApi(
     val path: String? = null
 )
 
+@Serializable
 data class MetaApi(
     val paginator: PaginationApi? = null
 )
 
+@Serializable
 data class PaginationApi(
     val has_next: Boolean? = null,
     val has_prev: Boolean? = null,

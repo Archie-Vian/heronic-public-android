@@ -228,7 +228,8 @@ private fun VerificationContent(
 
     if (alertGetImage) {
         CropCamera(
-            onCropResult = { gestureBitmap = it },
+            onCropBitmap = { gestureBitmap = it },
+            onCropFilePath = { /*TODO*/ },
             onDismiss = { alertGetImage = false }
         )
     }

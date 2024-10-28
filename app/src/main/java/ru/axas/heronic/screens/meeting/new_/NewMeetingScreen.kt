@@ -382,7 +382,8 @@ private fun MeetingDescriptionScreen(
 
     if (alertGetImage) {
         CropCamera(
-            onCropResult = { headerBitmap = it },
+            onCropBitmap = { headerBitmap = it },
+            onCropFilePath = { /*TODO*/ },
             onDismiss = { alertGetImage = false }
         )
     }

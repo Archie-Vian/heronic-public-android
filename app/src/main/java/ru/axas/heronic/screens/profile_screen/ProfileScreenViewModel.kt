@@ -7,8 +7,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.data.local.DataStorePrefs
-import ru.axas.heronic.domain.use_case.UseCaseProfile
+import ru.axas.heronic.domain.use_case.ProfileUseCase
 import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
@@ -25,7 +26,7 @@ sealed class ProfileScreenState {
 @HiltViewModel
 class ProfileScreenViewModel @Inject constructor(
     private val prefs: DataStorePrefs,
-    private val profileApi: UseCaseProfile
+    private val profileApi: ProfileUseCase
 ) : BaseViewModel() {
     private var _viewState = MutableStateFlow<ProfileScreenState>(ProfileScreenState.Init)
     val viewState = _viewState.asStateFlow()
@@ -34,7 +35,7 @@ class ProfileScreenViewModel @Inject constructor(
 
     fun newStatus(new: String) {
         viewModelScope.launch {
-            profileApi.newTitle(
+            profileApi.updateTitle(
                 title = new,
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
@@ -76,6 +77,7 @@ class ProfileScreenViewModel @Inject constructor(
                 )
             } else {
                 val myId = prefs.UserData().get().id
+                logE(myId)
                 if (myId != null)
                     profileApi.getUserData(
                         userId = myId,
