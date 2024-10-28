@@ -118,6 +118,7 @@
     <string name="button_ready">Готово</string>
     <string name="title_new_meeting">Новое мероприятие</string>
     <string name="title_new_meeting_desc">Придумайте заголовок и описание мероприятия</string>
+    <string name="title_senses">Ценности</string>
     <string name="holder_title">Заголовок</string>
     <string name="holder_description">Описание</string>,
     <string name="holder_symbol_limit">Вы превысили лимит символов</string>

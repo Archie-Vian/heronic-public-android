@@ -61,7 +61,12 @@ class ProfileScreenViewModel @Inject constructor(
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
                 successFlow = { value ->
-                    _viewState.update { ProfileScreenState.Success(value) }
+                    _viewState.update { state ->
+                        when (state) {
+                            ProfileScreenState.Init -> ProfileScreenState.Success(value)
+                            is ProfileScreenState.Success -> state.copy(value)
+                        }
+                    }
                 }
             )
         } else {
@@ -74,7 +79,12 @@ class ProfileScreenViewModel @Inject constructor(
                     messageFlow = ::message,
                     errorFlow = ::gDLoaderStop,
                     successFlow = { value ->
-                        _viewState.update { ProfileScreenState.Success(value) }
+                        _viewState.update { state ->
+                            when (state) {
+                                ProfileScreenState.Init -> ProfileScreenState.Success(value)
+                                is ProfileScreenState.Success -> state.copy(value)
+                            }
+                        }
                     }
                 )
             }

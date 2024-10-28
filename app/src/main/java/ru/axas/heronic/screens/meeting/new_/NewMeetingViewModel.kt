@@ -20,7 +20,36 @@ import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.meeting.new_.model.SenseTag
 import javax.inject.Inject
 
+enum class NewMeetingContentState {
+    DESCRIPTION, PROMO, DETAILS, SENSES;
+
+    companion object {
+        private var currentIndex = 0
+
+        private fun current() = entries[currentIndex]
+
+        fun init(): NewMeetingContentState {
+            return current()
+        }
+
+        fun next(): NewMeetingContentState {
+            if (currentIndex + 1 < entries.size) currentIndex++ else currentIndex = 0
+            return current()
+        }
+
+        fun prev(): NewMeetingContentState {
+            if (currentIndex - 1 >= 0) currentIndex-- else currentIndex = entries.size - 1
+            return current()
+        }
+
+        fun clear() {
+            currentIndex = 0
+        }
+    }
+}
+
 data class NewMeetingScreenState(
+    val contentState: NewMeetingContentState = NewMeetingContentState.DESCRIPTION,
     val title: TextFieldValue = TextFieldValue(),
     val description: TextFieldValue = TextFieldValue(),
     val startDateMillis: Long? = null,
@@ -145,7 +174,7 @@ class NewMeetingViewModel @Inject constructor(
         }
     }
 
-    fun goToPromo(onSuccess: () -> Unit) {
+    fun goToPromo() {
         val showMessage: () -> Unit
         val value = viewState.value
         val isSuccess = when {
@@ -166,13 +195,13 @@ class NewMeetingViewModel @Inject constructor(
         }
 
         if (isSuccess) {
-            onSuccess()
+            nextState()
         } else {
             showMessage()
         }
     }
 
-    fun createMeeting(onDone: () -> Unit) {
+    fun createMeeting() {
         val showMessage: () -> Unit
         val value = viewState.value
         val isSuccess = when {
@@ -268,7 +297,8 @@ class NewMeetingViewModel @Inject constructor(
                     errorFlow = ::gDLoaderStop,
                     successFlow = {
                         showMessage()
-                        onDone()
+                        NewMeetingContentState.clear()
+                        goBackStack()
                     }
                 )
             }
@@ -277,16 +307,33 @@ class NewMeetingViewModel @Inject constructor(
         }
     }
 
-    fun selectSenseTag(index: Int) {
+    fun selectSenseTag(code: String) {
         _viewState.update { state ->
-            val senseTags = state.senseTags.mapIndexed { senseTagIndex, senseTagValue ->
-                if (senseTagIndex == index) {
-                    senseTagValue.copy(selected = !senseTagValue.selected)
+            val senseTags = state.senseTags.map { value ->
+                if (value.code == code) {
+                    value.copy(selected = !value.selected)
                 } else {
-                    senseTagValue
+                    value
                 }
             }
             state.copy(senseTags = senseTags)
         }
+    }
+
+    fun nextState() {
+        _viewState.update {
+            it.copy(contentState = NewMeetingContentState.next())
+        }
+    }
+
+    fun prevState() {
+        _viewState.update {
+            it.copy(contentState = NewMeetingContentState.prev())
+        }
+    }
+
+    fun backToCalendar() {
+        NewMeetingContentState.clear()
+        goBackStack()
     }
 }

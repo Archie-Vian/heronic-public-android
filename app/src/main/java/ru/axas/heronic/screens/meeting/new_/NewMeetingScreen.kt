@@ -3,6 +3,7 @@ package ru.axas.heronic.screens.meeting.new_
 import android.Manifest
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -34,11 +35,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -62,6 +63,7 @@ import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
 import ru.axas.heronic.base.compose_items.ItemInterMap
 import ru.axas.heronic.base.compose_items.MapAddress
+import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TrimVideo
@@ -73,6 +75,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.screens.meeting.new_.model.SenseTag
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class NewMeetingScreen(
@@ -96,40 +99,8 @@ class NewMeetingScreen(
             imageHeader = null,
             onDeleteHeader = {},
             changeHeader = {},
-            uploadHeader = {},
-            onMeetingCreate = {
-                NewMeetingContentState.clear()
-                viewModel.goBackStack()
-            }
+            uploadHeader = {}
         )
-    }
-}
-
-private enum class NewMeetingContentState {
-    DESCRIPTION, PROMO, DETAILS;
-
-    companion object {
-        private var currentIndex = 0
-
-        private fun current() = entries[currentIndex]
-
-        fun init(): NewMeetingContentState {
-            return current()
-        }
-
-        fun next(): NewMeetingContentState {
-            if (currentIndex + 1 < entries.size) currentIndex++ else currentIndex = 0
-            return current()
-        }
-
-        fun prev(): NewMeetingContentState {
-            if (currentIndex - 1 >= 0) currentIndex-- else currentIndex = entries.size - 1
-            return current()
-        }
-
-        fun clear() {
-            currentIndex = 0
-        }
     }
 }
 
@@ -142,11 +113,8 @@ private fun NewMeetingContent(
     onDeleteHeader: () -> Unit = {},
     changeHeader: (Bitmap) -> Unit = {},
     uploadHeader: (Uri) -> Unit = {},
-    onMeetingCreate: () -> Unit
 ) {
-    var contentState by rememberState { NewMeetingContentState.init() }
-
-    when (contentState) {
+    when (viewState.contentState) {
         NewMeetingContentState.DESCRIPTION -> {
             MeetingDescriptionScreen(
                 viewModel = viewModel,
@@ -156,14 +124,14 @@ private fun NewMeetingContent(
                 onDeleteHeader = onDeleteHeader,
                 changeHeader = changeHeader,
                 uploadHeader = uploadHeader,
-                onBackClick = viewModel::goBackStack,
-                onNextClick = {
-                    viewModel.goToPromo { contentState = NewMeetingContentState.next() }
-                }
+                onBackClick = viewModel::backToCalendar,
+                onNextClick = viewModel::goToPromo
             )
         }
 
         NewMeetingContentState.PROMO -> {
+            BackHandler(onBack = viewModel::prevState)
+
             Column {
                 Box(
                     modifier = Modifier
@@ -186,12 +154,12 @@ private fun NewMeetingContent(
                     ButtonApp(
                         modifier = Modifier.weight(1f),
                         text = "<-",
-                        onClick = { contentState = NewMeetingContentState.prev() }
+                        onClick = viewModel::prevState
                     )
                     ButtonApp(
                         modifier = Modifier.weight(1f),
                         text = "->",
-                        onClick = { contentState = NewMeetingContentState.next() }
+                        onClick = viewModel::nextState
                     )
                 }
             }
@@ -209,11 +177,18 @@ private fun NewMeetingContent(
             MeetingDetailsScreen(
                 viewModel = viewModel,
                 viewState = viewState,
-                onBackClick = { contentState = NewMeetingContentState.prev() },
-                onNextClick = {
-                    viewModel.createMeeting(onDone = onMeetingCreate)
-                },
+                onBackClick = viewModel::prevState,
+                onNextClick = viewModel::createMeeting,
                 makeMessage = makeMessage
+            )
+        }
+
+        NewMeetingContentState.SENSES -> {
+            MeetingSensesScreen(
+                senseTags = viewState.senseTags,
+                onDeleteSenseTag = viewModel::selectSenseTag,
+                onBackClick = viewModel::prevState,
+                onSaveClick = viewModel::prevState
             )
         }
     }
@@ -235,6 +210,8 @@ private fun MeetingDescriptionScreen(
     var alertGetImage by remember { mutableStateOf(false) }
     var headerBitmap: ImageBitmap? by remember { mutableStateOf(null) }
     val context = LocalContext.current
+
+    BackHandler(onBack = onBackClick)
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -398,7 +375,6 @@ private fun MeetingPromoScreen(
     TrimVideo(onNext = onNext, onDismiss = onDismiss)
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MeetingDetailsScreen(
     viewModel: NewMeetingViewModel,
@@ -413,8 +389,9 @@ private fun MeetingDetailsScreen(
     }
 
     var isOpenMap by rememberState { false }
-    val senseTags by rememberUpdatedState(viewState.senseTags)
     val context = LocalContext.current
+
+    BackHandler(onBack = onBackClick)
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -450,101 +427,27 @@ private fun MeetingDetailsScreen(
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
         ) {
             // Начало
-            Text(
-                modifier = Modifier.padding(
-                    top = 16.dp,
-                    bottom = 8.dp
-                ),
-                text = stringResource(R.string.title_event_dates_start),
-                color = ThemeHeronic.colors.onPrimaryVariant,
-                style = ThemeHeronic.typography.bodyMedium
+            StartSection(
+                startDateMillis = viewState.startDateMillis,
+                startTimeMillis = viewState.startTimeMillis,
+                onUpdateStartDateMillis = viewModel::updateStartDateMillis,
+                onUpdateStartTimeMillis = viewModel::updateStartTimeMillis
             )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                ItemForeInterData(
-                    modifier = Modifier.weight(1f),
-                    textPlaceholder = stringResource(R.string.holder_filters_start_date),
-                    placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                    dataB = viewState.startDateMillis,
-                    interDataB = viewModel::updateStartDateMillis,
-                    trailingIcon = painterResource(R.drawable.ic_arrow)
-                )
-                ItemForeInterTime(
-                    modifier = Modifier.weight(1f),
-                    textPlaceholder = stringResource(R.string.holder_filters_start_time),
-                    placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                    timeB = viewState.startTimeMillis,
-                    interTimeB = viewModel::updateStartTimeMillis,
-                    trailingIcon = painterResource(R.drawable.ic_arrow)
-                )
-            }
 
             // Окончание
-            Text(
-                modifier = Modifier.padding(
-                    top = 16.dp,
-                    bottom = 8.dp
-                ),
-                text = stringResource(R.string.title_event_dates_end),
-                color = ThemeHeronic.colors.onPrimaryVariant,
-                style = ThemeHeronic.typography.bodyMedium
+            EndSection(
+                endDateMillis = viewState.endDateMillis,
+                endTimeMillis = viewState.endTimeMillis,
+                onUpdateEndDateMillis = viewModel::updateEndDateMillis,
+                onUpdateEndTimeMillis = viewModel::updateEndTimeMillis
             )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                ItemForeInterData(
-                    modifier = Modifier.weight(1f),
-                    textPlaceholder = stringResource(R.string.holder_filters_end_date),
-                    placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                    dataB = viewState.endDateMillis,
-                    interDataB = viewModel::updateEndDateMillis,
-                    trailingIcon = painterResource(R.drawable.ic_arrow)
-                )
-                ItemForeInterTime(
-                    modifier = Modifier.weight(1f),
-                    textPlaceholder = stringResource(R.string.holder_filters_end_time),
-                    placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                    timeB = viewState.endTimeMillis,
-                    interTimeB = viewModel::updateEndTimeMillis,
-                    trailingIcon = painterResource(R.drawable.ic_arrow)
-                )
-            }
 
             // Локация
-            Text(
-                modifier = Modifier.padding(
-                    top = 16.dp,
-                    bottom = 8.dp
-                ),
-                text = stringResource(R.string.title_event_location),
-                color = ThemeHeronic.colors.onPrimaryVariant,
-                style = ThemeHeronic.typography.bodyMedium
-            )
-
-            ItemInterMap(
-                value = TextFieldValue(viewState.markerPlace),
-                onClick = { isOpenMap = true },
-                textPlaceholder = stringResource(R.string.holder_address),
-                placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                style = ThemeHeronic.typography.bodyLarge
-            )
-
-            Spacer(Modifier.height(16.dp))
-
-            InputTextField(
-                value = viewState.customPlace,
-                onValueChange = { viewModel.updateCustomPlace(it) },
-                placeholder = stringResource(R.string.holder_place),
-                textStyle = ThemeHeronic.typography.bodyLarge,
-                focusedTextColor = ThemeHeronic.colors.onPrimary,
-                unfocusedTextColor = ThemeHeronic.colors.onPrimary,
-                focusedContainerColor = ThemeHeronic.colors.primary,
-                unfocusedContainerColor = ThemeHeronic.colors.primary
+            LocationSection(
+                markerPlace = TextFieldValue(viewState.markerPlace),
+                customPlace = viewState.customPlace,
+                onMarkerPlaceClick = { isOpenMap = true },
+                onUpdateCustomPlace = viewModel::updateCustomPlace
             )
 
             Spacer(Modifier.height(16.dp))
@@ -627,127 +530,11 @@ private fun MeetingDetailsScreen(
             )
 
             // Ценности
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.text_filters_values),
-                    color = ThemeHeronic.colors.onPrimary,
-                    style = ThemeHeronic.typography.titleMedium
-                )
-                if (viewState.senseTags.isNotEmpty()) {
-                    FlowRow(
-                        modifier = Modifier
-                            .padding(vertical = dimensionResource(R.dimen.default_padding))
-                            .fillMaxWidth()
-                            .animateContentSize(),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        viewState.senseTags.forEachIndexed { index, value ->
-                            Text(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(if (value.selected) ThemeHeronic.colors.secondary else ThemeHeronic.colors.secondaryVariant)
-                                    .padding(horizontal = 14.dp, vertical = 8.dp)
-                                    .clickableNoRipple { viewModel.selectSenseTag(index) }, // TODO структура должна включать code и проверяем по коду
-                                text = value.name,
-                                color = if (value.selected) ThemeHeronic.colors.primary else ThemeHeronic.colors.primaryVariant
-                            )
-                        }
-                    }
-                } else {
-                    CircularProgressIndicator(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp)
-                    )
-                }
-//
-//                if (senseTags.isNotEmpty()) {
-//                    senseTags.forEachIndexed { index, value ->
-//                        Row(
-//                            modifier = Modifier.fillMaxWidth(),
-//                            verticalAlignment = Alignment.CenterVertically,
-//                            horizontalArrangement = Arrangement.SpaceBetween
-//                        ) {
-//                            OutlinedTextFieldApp(
-//                                modifier = Modifier.fillMaxWidth(),
-//                                containerColor = ThemeHeronic.colors.primary,
-//                                value = TextFieldValue(value),
-//                                onValueChange = { newValue ->
-//                                    viewModel.updateSenseTag(index, newValue.text)
-//                                },
-//                                isEnabledBorder = false,
-//                                minLinesForeHeight = 2,
-//                                textColor = ThemeHeronic.colors.onPrimary,
-//                                trailingIcon = {
-//                                    Icon(
-//                                        modifier = Modifier
-//                                            .background(
-//                                                color = ThemeHeronic.colors.topBarIconBackground,
-//                                                shape = CircleShape
-//                                            )
-//                                            .clip(CircleShape)
-//                                            .clickableRipple {
-//                                                viewModel.removeSenseTag(index)
-//                                            }
-//                                            .padding(8.dp)
-//                                            .size(16.dp),
-//                                        painter = painterResource(R.drawable.ic_cross),
-//                                        contentDescription = "",
-//                                        tint = ThemeHeronic.colors.onPrimaryVariant
-//                                    )
-//                                },
-//                            )
-//                        }
-//                    }
-//                } else {
-//                    Text(
-//                        modifier = Modifier
-//                            .fillMaxWidth()
-//                            .padding(dimensionResource(R.dimen.default_padding)),
-//                        text = stringResource(R.string.text_empty_values),
-//                        textAlign = TextAlign.Center,
-//                        color = ThemeHeronic.colors.onPrimaryVariant,
-//                        style = ThemeHeronic.typography.bodyLarge
-//                    )
-//                }
-            }
-
-            // Добавить ценность
-//            if (senseTags.size < 11) {
-//                Row(
-//                    modifier = Modifier
-//                        .fillMaxWidth()
-//                        .padding(top = dimensionResource(R.dimen.default_padding))
-//                        .clip(RoundedCornerShape(8.dp))
-//                        .clickableRipple {
-//                            viewModel.addSenseTag()
-//                        }
-//                        .padding(vertical = 12.dp, horizontal = 16.dp),
-//                    verticalAlignment = Alignment.CenterVertically
-//                ) {
-//                    Icon(
-//                        modifier = Modifier
-//                            .size(dimensionResource(R.dimen.values_cross_size))
-//                            .rotate(45f),
-//                        painter = painterResource(R.drawable.ic_cross),
-//                        contentDescription = "",
-//                        tint = ThemeHeronic.colors.secondary
-//                    )
-//
-//                    Text(
-//                        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-//                        text = stringResource(R.string.button_add_value),
-//                        color = ThemeHeronic.colors.secondary,
-//                        style = ThemeHeronic.typography.button
-//                    )
-//                }
-//            }
+            SensesSection(
+                senseTags = viewState.senseTags.filter { it.selected },
+                onSelectSenseTag = viewModel::selectSenseTag,
+                onOpenSenses = viewModel::nextState
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -771,5 +558,292 @@ private fun MeetingDetailsScreen(
                 isOpenMap = false
             }
         }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MeetingSensesScreen(
+    senseTags: List<SenseTag>,
+    onDeleteSenseTag: (code: String) -> Unit,
+    onBackClick: () -> Unit,
+    onSaveClick: () -> Unit
+) {
+    BackHandler(onBack = onBackClick)
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = ThemeHeronic.colors.primary,
+        topBar = {
+            TopPanelBack(
+                modifier = Modifier,
+                text = stringResource(R.string.title_new_meeting),
+                textStyle = ThemeHeronic.typography.titleSmall,
+                onBackClick = onBackClick
+            )
+        },
+        bottomBar = {
+            ButtonApp(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.default_padding)),
+                text = stringResource(R.string.button_save),
+                backgroundColor = ThemeHeronic.colors.secondary,
+                onClick = onSaveClick
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    top = innerPadding.calculateTopPadding(),
+                    bottom = innerPadding.calculateBottomPadding()
+                )
+                .background(ThemeHeronic.colors.notificationsBackground)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = dimensionResource(R.dimen.default_padding))
+        ) {
+            if (senseTags.isNotEmpty()) {
+                FlowRow(
+                    modifier = Modifier
+                        .padding(vertical = dimensionResource(R.dimen.default_padding))
+                        .fillMaxWidth()
+                        .animateContentSize(),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    senseTags.forEach { value ->
+                        Text(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(if (value.selected) ThemeHeronic.colors.secondary else ThemeHeronic.colors.secondaryVariant)
+                                .padding(horizontal = 14.dp, vertical = 8.dp)
+                                .clickableNoRipple { onDeleteSenseTag(value.code) },
+                            text = value.name,
+                            color = if (value.selected) ThemeHeronic.colors.primary else ThemeHeronic.colors.primaryVariant
+                        )
+                    }
+                }
+            } else {
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun StartSection(
+    startDateMillis: Long?,
+    startTimeMillis: Long?,
+    onUpdateStartDateMillis: (Long) -> Unit,
+    onUpdateStartTimeMillis: (Long) -> Unit
+) {
+    Text(
+        modifier = Modifier.padding(
+            top = 16.dp,
+            bottom = 8.dp
+        ),
+        text = stringResource(R.string.title_event_dates_start),
+        color = ThemeHeronic.colors.onPrimaryVariant,
+        style = ThemeHeronic.typography.bodyMedium
+    )
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        ItemForeInterData(
+            modifier = Modifier.weight(1f),
+            textPlaceholder = stringResource(R.string.holder_filters_start_date),
+            placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+            dataB = startDateMillis,
+            interDataB = onUpdateStartDateMillis,
+            trailingIcon = painterResource(R.drawable.ic_arrow)
+        )
+        ItemForeInterTime(
+            modifier = Modifier.weight(1f),
+            textPlaceholder = stringResource(R.string.holder_filters_start_time),
+            placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+            timeB = startTimeMillis,
+            interTimeB = onUpdateStartTimeMillis,
+            trailingIcon = painterResource(R.drawable.ic_arrow)
+        )
+    }
+}
+
+@Composable
+fun EndSection(
+    endDateMillis: Long?,
+    endTimeMillis: Long?,
+    onUpdateEndDateMillis: (Long) -> Unit,
+    onUpdateEndTimeMillis: (Long) -> Unit
+) {
+    Text(
+        modifier = Modifier.padding(
+            top = 16.dp,
+            bottom = 8.dp
+        ),
+        text = stringResource(R.string.title_event_dates_end),
+        color = ThemeHeronic.colors.onPrimaryVariant,
+        style = ThemeHeronic.typography.bodyMedium
+    )
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        ItemForeInterData(
+            modifier = Modifier.weight(1f),
+            textPlaceholder = stringResource(R.string.holder_filters_end_date),
+            placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+            dataB = endDateMillis,
+            interDataB = onUpdateEndDateMillis,
+            trailingIcon = painterResource(R.drawable.ic_arrow)
+        )
+        ItemForeInterTime(
+            modifier = Modifier.weight(1f),
+            textPlaceholder = stringResource(R.string.holder_filters_end_time),
+            placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+            timeB = endTimeMillis,
+            interTimeB = onUpdateEndTimeMillis,
+            trailingIcon = painterResource(R.drawable.ic_arrow)
+        )
+    }
+}
+
+@Composable
+fun LocationSection(
+    markerPlace: TextFieldValue,
+    customPlace: TextFieldValue,
+    onMarkerPlaceClick: () -> Unit,
+    onUpdateCustomPlace: (TextFieldValue) -> Unit
+) {
+    Text(
+        modifier = Modifier.padding(
+            top = 16.dp,
+            bottom = 8.dp
+        ),
+        text = stringResource(R.string.title_event_location),
+        color = ThemeHeronic.colors.onPrimaryVariant,
+        style = ThemeHeronic.typography.bodyMedium
+    )
+
+    ItemInterMap(
+        value = markerPlace,
+        onClick = onMarkerPlaceClick,
+        textPlaceholder = stringResource(R.string.holder_address),
+        placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
+        style = ThemeHeronic.typography.bodyLarge
+    )
+
+    Spacer(Modifier.height(16.dp))
+
+    InputTextField(
+        value = customPlace,
+        onValueChange = onUpdateCustomPlace,
+        placeholder = stringResource(R.string.holder_place),
+        textStyle = ThemeHeronic.typography.bodyLarge,
+        focusedTextColor = ThemeHeronic.colors.onPrimary,
+        unfocusedTextColor = ThemeHeronic.colors.onPrimary,
+        focusedContainerColor = ThemeHeronic.colors.primary,
+        unfocusedContainerColor = ThemeHeronic.colors.primary
+    )
+}
+
+@Composable
+fun SensesSection(
+    onOpenSenses: () -> Unit,
+    senseTags: List<SenseTag>,
+    onSelectSenseTag: (code: String) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.text_filters_values),
+            color = ThemeHeronic.colors.onPrimary,
+            style = ThemeHeronic.typography.titleMedium
+        )
+
+        if (senseTags.isNotEmpty()) {
+            senseTags.forEach { value ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    OutlinedTextFieldApp(
+                        modifier = Modifier.fillMaxWidth(),
+                        containerColor = ThemeHeronic.colors.primary,
+                        value = TextFieldValue(value.name),
+                        readOnly = true,
+                        onValueChange = {},
+                        isEnabledBorder = false,
+                        minLinesForeHeight = 2,
+                        textColor = ThemeHeronic.colors.onPrimary,
+                        trailingIcon = {
+                            Icon(
+                                modifier = Modifier
+                                    .background(
+                                        color = ThemeHeronic.colors.topBarIconBackground,
+                                        shape = CircleShape
+                                    )
+                                    .clip(CircleShape)
+                                    .clickableRipple { onSelectSenseTag(value.code) }
+                                    .padding(8.dp)
+                                    .size(16.dp),
+                                painter = painterResource(R.drawable.ic_cross),
+                                contentDescription = "",
+                                tint = ThemeHeronic.colors.onPrimaryVariant
+                            )
+                        },
+                    )
+                }
+            }
+        } else {
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.default_padding)),
+                text = stringResource(R.string.text_empty_values),
+                textAlign = TextAlign.Center,
+                color = ThemeHeronic.colors.onPrimaryVariant,
+                style = ThemeHeronic.typography.bodyLarge
+            )
+        }
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = dimensionResource(R.dimen.default_padding))
+            .clip(RoundedCornerShape(8.dp))
+            .clickableRipple(onClick = onOpenSenses)
+            .padding(vertical = 12.dp, horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            modifier = Modifier
+                .size(dimensionResource(R.dimen.values_cross_size))
+                .rotate(45f),
+            painter = painterResource(R.drawable.ic_cross),
+            contentDescription = "",
+            tint = ThemeHeronic.colors.secondary
+        )
+
+        Text(
+            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+            text = stringResource(R.string.button_add_value),
+            color = ThemeHeronic.colors.secondary,
+            style = ThemeHeronic.typography.button
+        )
     }
 }

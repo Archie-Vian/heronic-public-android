@@ -144,13 +144,6 @@ private fun ProfileContent(
 ) {
     var selectedActivityType by rememberState { ActivitiesType.CHOSEN }
 
-//    val avatarPainter = rememberAsyncImagePainter(
-//        model = ImageRequest.Builder(LocalContext.current)
-//            .data(avatarUrl ?: R.drawable.ic_avatar)
-//            .crossfade(true)
-//            .build()
-//    )
-
     var isExpandDropMenu by remember { mutableStateOf(false) }
 
     var showBottomSheet by remember { mutableStateOf(false) }
