@@ -5,6 +5,8 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.core.text.isDigitsOnly
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -50,6 +52,7 @@ enum class NewMeetingContentState {
 
 data class NewMeetingScreenState(
     val contentState: NewMeetingContentState = NewMeetingContentState.DESCRIPTION,
+    val searchSenseTagValue: TextFieldValue = TextFieldValue(),
     val title: TextFieldValue = TextFieldValue(),
     val description: TextFieldValue = TextFieldValue(),
     val startDateMillis: Long? = null,
@@ -80,25 +83,32 @@ class NewMeetingViewModel @Inject constructor(
     private val _viewState = MutableStateFlow(NewMeetingScreenState())
     val viewState = _viewState.asStateFlow()
 
+    private var jobSearch: Job? = null
+
     init {
         viewModelScope.launch {
-            senseUseCase.getSenses(
-                startFlow = ::gDLoaderStart,
-                messageFlow = ::message,
-                errorFlow = ::gDLoaderStop,
-                successFlow = { newValue ->
-                    _viewState.update { state ->
-                        state.copy(senseTags = newValue.map {
-                            SenseTag(
-                                it.code,
-                                it.name,
-                                it.highlighted
-                            )
-                        })
-                    }
-                }
-            )
+            getSenses("")
         }
+    }
+
+    suspend fun getSenses(name: String) {
+        senseUseCase.getSenses(
+            name = name,
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { newValue ->
+                _viewState.update { state ->
+                    state.copy(senseTags = newValue.map {
+                        SenseTag(
+                            it.code,
+                            it.name,
+                            it.highlighted
+                        )
+                    })
+                }
+            }
+        )
     }
 
     fun makeMessage(message: String) {
@@ -335,5 +345,14 @@ class NewMeetingViewModel @Inject constructor(
     fun backToCalendar() {
         NewMeetingContentState.clear()
         goBackStack()
+    }
+
+    fun updateSearchValue(newValue: TextFieldValue) {
+        jobSearch?.cancel()
+        jobSearch = viewModelScope.launch {
+            _viewState.update { it.copy(searchSenseTagValue = newValue) }
+            delay(500L)
+            getSenses(newValue.text)
+        }
     }
 }

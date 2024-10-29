@@ -13,6 +13,7 @@ class SenseUseCase @Inject constructor(
     private val TAG = javaClass.simpleName
 
     suspend fun getSenses(
+        name: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
@@ -21,7 +22,7 @@ class SenseUseCase @Inject constructor(
         getRequest(
             tag = TAG,
             context = context,
-            result = api::getSenses,
+            result = { api.getSenses(name) },
             startFlow = startFlow,
             messageFlow = messageFlow,
             errorFlow = errorFlow,

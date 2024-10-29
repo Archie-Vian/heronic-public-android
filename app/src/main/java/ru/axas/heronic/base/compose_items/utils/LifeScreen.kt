@@ -10,14 +10,14 @@ import androidx.lifecycle.LifecycleOwner
 
 @Composable
 fun LifeScreen(
-    onCreate: ()-> Unit = {},
-    onStart: ()-> Unit = {},
-    onResume: ()-> Unit = {},
-    onPause: ()-> Unit = {},
-    onStop: ()-> Unit = {},
-    onDestroy: ()-> Unit = {},
-    onAny: ()-> Unit = {},
-){
+    onCreate: () -> Unit = {},
+    onStart: () -> Unit = {},
+    onResume: () -> Unit = {},
+    onPause: () -> Unit = {},
+    onStop: () -> Unit = {},
+    onDestroy: () -> Unit = {},
+    onAny: () -> Unit = {},
+) {
     OnLifecycleEvent { owner, event ->
         when (event) {
             Lifecycle.Event.ON_CREATE -> onCreate()

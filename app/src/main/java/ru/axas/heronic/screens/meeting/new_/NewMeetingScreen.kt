@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -35,6 +36,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -188,7 +190,9 @@ private fun NewMeetingContent(
                 senseTags = viewState.senseTags,
                 onDeleteSenseTag = viewModel::selectSenseTag,
                 onBackClick = viewModel::prevState,
-                onSaveClick = viewModel::prevState
+                onSaveClick = viewModel::prevState,
+                searchSenseTag = viewState.searchSenseTagValue,
+                onSearchSenseTagChange = viewModel::updateSearchValue
             )
         }
     }
@@ -567,7 +571,9 @@ private fun MeetingSensesScreen(
     senseTags: List<SenseTag>,
     onDeleteSenseTag: (code: String) -> Unit,
     onBackClick: () -> Unit,
-    onSaveClick: () -> Unit
+    onSaveClick: () -> Unit,
+    searchSenseTag: TextFieldValue,
+    onSearchSenseTagChange: (TextFieldValue) -> Unit
 ) {
     BackHandler(onBack = onBackClick)
 
@@ -577,7 +583,7 @@ private fun MeetingSensesScreen(
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
-                text = stringResource(R.string.title_new_meeting),
+                text = stringResource(R.string.title_senses),
                 textStyle = ThemeHeronic.typography.titleSmall,
                 onBackClick = onBackClick
             )
@@ -604,6 +610,17 @@ private fun MeetingSensesScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
         ) {
+            InputTextField(
+                modifier = Modifier.padding(top = 16.dp),
+                value = searchSenseTag,
+                onValueChange = onSearchSenseTagChange,
+                placeholder = "Поиск",
+                textStyle = ThemeHeronic.typography.bodyLarge,
+                focusedTextColor = ThemeHeronic.colors.onPrimary,
+                unfocusedTextColor = ThemeHeronic.colors.onPrimary,
+                focusedContainerColor = ThemeHeronic.colors.primary,
+                unfocusedContainerColor = ThemeHeronic.colors.primary,
+            )
             if (senseTags.isNotEmpty()) {
                 FlowRow(
                     modifier = Modifier

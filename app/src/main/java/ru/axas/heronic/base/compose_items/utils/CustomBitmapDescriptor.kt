@@ -14,7 +14,12 @@ fun bitmapDescriptorFromVector(
 
     // retrieve the actual drawable
     val drawable = ContextCompat.getDrawable(context, vectorResId) ?: return null
-    drawable.setBounds(0, 0, (drawable.intrinsicWidth * scale).toInt(), (drawable.intrinsicHeight * scale).toInt())
+    drawable.setBounds(
+        0,
+        0,
+        (drawable.intrinsicWidth * scale).toInt(),
+        (drawable.intrinsicHeight * scale).toInt()
+    )
     val bm = Bitmap.createBitmap(
         (drawable.intrinsicWidth * scale).toInt(),
         (drawable.intrinsicHeight * scale).toInt(),
