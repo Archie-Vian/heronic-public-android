@@ -46,6 +46,24 @@ enum class FiltersContentState {
     }
 }
 
+//class FiltersContentState {
+//    private var currentIndex = 0
+//
+//    private fun currentState() = Value.entries[currentIndex]
+//
+//    fun nextState() {
+//        if (currentIndex + 1 < Value.entries.size) currentIndex++ else currentIndex = 0
+//    }
+//
+//    fun prevState() {
+//        if (currentIndex - 1 >= 0) currentIndex-- else currentIndex = Value.entries.size - 1
+//    }
+//
+//    enum class Value {
+//        FILTERS, SENSES
+//    }
+//}
+
 data class FiltersScreenState(
     val contentState: FiltersContentState = FiltersContentState.init(),
     val searchSenseValue: TextFieldValue = TextFieldValue(),
@@ -123,7 +141,7 @@ class FiltersScreenViewModel @Inject constructor(
                 endPrice = TextFieldValue(),
                 isMeetingsOpen = false,
                 isMeetingsCheck = false,
-                senses = emptyList()
+                senses = it.senses.map { sense -> sense.copy(selected = false) }
             )
         }
     }
