@@ -25,7 +25,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -75,7 +74,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.screens.meeting.new_.model.SenseTag
+import ru.axas.heronic.screens.filters_screen.model.SenseTag
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class NewMeetingScreen(
@@ -798,7 +797,7 @@ fun SensesSection(
         )
 
         if (senseTags.isNotEmpty()) {
-            senseTags.forEach { value ->
+            senseTags.forEach { sense ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -807,7 +806,7 @@ fun SensesSection(
                     OutlinedTextFieldApp(
                         modifier = Modifier.fillMaxWidth(),
                         containerColor = ThemeHeronic.colors.primary,
-                        value = TextFieldValue(value.name),
+                        value = TextFieldValue(sense.name),
                         readOnly = true,
                         onValueChange = {},
                         isEnabledBorder = false,
@@ -821,7 +820,7 @@ fun SensesSection(
                                         shape = CircleShape
                                     )
                                     .clip(CircleShape)
-                                    .clickableRipple { onSelectSenseTag(value.code) }
+                                    .clickableRipple { onSelectSenseTag(sense.code) }
                                     .padding(8.dp)
                                     .size(16.dp),
                                 painter = painterResource(R.drawable.ic_cross),

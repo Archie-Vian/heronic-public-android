@@ -19,7 +19,7 @@ import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.CreateMeetingBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
-import ru.axas.heronic.screens.meeting.new_.model.SenseTag
+import ru.axas.heronic.screens.filters_screen.model.SenseTag
 import javax.inject.Inject
 
 enum class NewMeetingContentState {
@@ -307,7 +307,7 @@ class NewMeetingViewModel @Inject constructor(
                     errorFlow = ::gDLoaderStop,
                     successFlow = {
                         showMessage()
-                        NewMeetingContentState.clear()
+//                        NewMeetingContentState.clear()
                         goBackStack()
                     }
                 )
@@ -343,7 +343,7 @@ class NewMeetingViewModel @Inject constructor(
     }
 
     fun backToCalendar() {
-        NewMeetingContentState.clear()
+//        NewMeetingContentState.clear()
         goBackStack()
     }
 
@@ -354,5 +354,10 @@ class NewMeetingViewModel @Inject constructor(
             delay(500L)
             getSenses(newValue.text)
         }
+    }
+
+    override fun onCleared() {
+        NewMeetingContentState.clear()
+        super.onCleared()
     }
 }

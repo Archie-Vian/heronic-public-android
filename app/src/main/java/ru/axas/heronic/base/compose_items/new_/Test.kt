@@ -24,7 +24,7 @@ fun Test(modifier: Modifier = Modifier) {
             .fillMaxSize()
             .background(Color.Yellow)
     ) {
-        InputTextField(
+        InputTextField1(
             value = value,
             onValueChange = { value = it },
             placeholder = "Поиск"

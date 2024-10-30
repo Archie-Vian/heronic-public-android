@@ -1,9 +1,12 @@
 package ru.axas.heronic.screens.filters_screen
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -23,9 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,25 +37,25 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TextDropMenu
+import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TopPanelBackWithReset
+import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
-import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class FiltersScreen(
@@ -72,66 +72,58 @@ class FiltersScreen(
         val viewModel = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 
-        when (val state = viewState) {
-            FiltersScreenState.Init -> {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
-            }
+//        Box(
+//            modifier = Modifier.fillMaxSize(),
+//            contentAlignment = Alignment.Center
+//        ) {
+//            CircularProgressIndicator()
+//        }
 
-            is FiltersScreenState.Success -> {
-                FiltersScreenContent(
-                    onClickBack = viewModel::goBackStack,
-                    regions = state.regions
-                )
-            }
-        }
+        FiltersScreenContent(
+            viewModel = viewModel,
+            viewState = viewState
+        )
 
-        LaunchedEffect(key1 = Unit) { // viewState.regions
+        LaunchedEffect(key1 = Unit) {
             viewModel.getRegions()
         }
     }
 }
 
-@Preview(showBackground = true)
 @Composable
 private fun FiltersScreenContent(
-    matchCounter: Int = 10,
-    onClickBack: () -> Unit = {},
-    regions: List<Region> = emptyList()
+    viewModel: FiltersScreenViewModel,
+    viewState: FiltersScreenState,
+) {
+    when (viewState.contentState) {
+        FiltersContentState.FILTERS -> {
+            FiltersScreenLocal(
+                viewModel = viewModel,
+                viewState = viewState,
+            )
+        }
+
+        FiltersContentState.SENSES -> {
+            SensesScreen(
+                viewModel = viewModel,
+                viewState = viewState,
+//                senses = viewState.senseTags,
+//                onSenseDelete = viewModel::selectSenseTag,
+//                onBackClick = viewModel::prevState,
+//                onSaveClick = viewModel::prevState,
+//                searchSense = viewState.searchSenseTagValue,
+//                onSearchSenseChange = viewModel::updateSearchValue
+            )
+        }
+    }
+}
+
+@Composable
+private fun FiltersScreenLocal(
+    viewModel: FiltersScreenViewModel,
+    viewState: FiltersScreenState,
 ) {
     val imeHelp = LocalFocusManager.current
-
-    var region by rememberState { TextFieldValue() }
-    var dateStart by rememberState<Long?> { null }
-    var dateEnd by rememberState<Long?> { null }
-    var timeStart by rememberState<Long?> { null }
-    var timeEnd by rememberState<Long?> { null }
-    var priceFrom by rememberState { TextFieldValue() }
-    var priceTo by rememberState { TextFieldValue() }
-    var isOpenMeetings by rememberState { false }
-    var isExamMeetings by rememberState { false }
-    var valuesList = remember { mutableStateListOf(TextFieldValue("sadq"), TextFieldValue("1234")) }
-
-//    var tempValue by rememberState {TextFieldValue()}
-//
-//    var showValueDialog by rememberState {false}
-
-    fun allClear() {
-        region = TextFieldValue()
-        dateStart = null
-        dateEnd = null
-        timeStart = null
-        timeEnd = null
-        priceFrom = TextFieldValue()
-        priceTo = TextFieldValue()
-        isOpenMeetings = false
-        isExamMeetings = false
-        valuesList = mutableStateListOf<TextFieldValue>()
-    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -140,8 +132,8 @@ private fun FiltersScreenContent(
             TopPanelBackWithReset(
                 modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
                 titleText = stringResource(R.string.text_filters_title),
-                onBackClick = onClickBack,
-                onResetClick = { allClear() }
+                onBackClick = viewModel::goBackStack,
+                onResetClick = viewModel::clearScreenState
             )
         },
         bottomBar = {
@@ -149,7 +141,7 @@ private fun FiltersScreenContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_filters_apply, matchCounter),
+                text = "Применить",
                 onClick = { /*TODO*/ },
                 backgroundColor = ThemeHeronic.colors.secondary
             )
@@ -177,13 +169,13 @@ private fun FiltersScreenContent(
                     style = ThemeHeronic.typography.titleMedium
                 )
 
-                /*Регионы*/
+                // Регионы
                 TextDropMenu(
-                    items = regions.map { it.name },
-                    fieldHolder = { item, expanded ->
+                    items = viewState.regions.map { it.name },
+                    fieldHolder = { _, _ ->
                         OutlinedTextFieldApp(
                             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
-                            value = region,
+                            value = viewState.currentRegion,
                             onValueChange = {},
                             readOnly = true,
                             minLinesForeHeight = 1,
@@ -205,7 +197,7 @@ private fun FiltersScreenContent(
                             sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
                         )
                     },
-                    checkItem = { region = TextFieldValue(it) },
+                    checkItem = viewModel::updateCurrentRegion,
                     itemDropMenu = {
                         Text(
                             modifier = Modifier.fillMaxWidth(),
@@ -218,7 +210,7 @@ private fun FiltersScreenContent(
                     }
                 )
 
-                /*Даты начала и конца*/
+                // Даты начала и конца
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -228,19 +220,19 @@ private fun FiltersScreenContent(
                     ItemForeInterData(
                         modifier = Modifier.weight(1f),
                         textPlaceholder = stringResource(R.string.holder_filters_start_date),
-                        dataB = dateStart,
-                        interDataB = { dateStart = it }
+                        dataB = viewState.startDate,
+                        interDataB = viewModel::updateStartDate
                     )
 
                     ItemForeInterData(
                         modifier = Modifier.weight(1f),
                         textPlaceholder = stringResource(R.string.holder_filters_end_date),
-                        dataB = dateEnd,
-                        interDataB = { dateEnd = it }
+                        dataB = viewState.endDate,
+                        interDataB = viewModel::updateEndDate
                     )
                 }
 
-                /*Время начала и конца*/
+                // Время начала и конца
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -250,19 +242,19 @@ private fun FiltersScreenContent(
                     ItemForeInterTime(
                         modifier = Modifier.weight(1f),
                         textPlaceholder = stringResource(R.string.holder_filters_start_time),
-                        timeB = timeStart,
-                        interTimeB = { timeStart = it }
+                        timeB = viewState.startTime,
+                        interTimeB = viewModel::updateStartTime
                     )
 
                     ItemForeInterTime(
                         modifier = Modifier.weight(1f),
                         textPlaceholder = stringResource(R.string.holder_filters_end_time),
-                        timeB = timeEnd,
-                        interTimeB = { timeEnd = it }
+                        timeB = viewState.endTime,
+                        interTimeB = viewModel::updateEndTime
                     )
                 }
 
-                /*Цена*/
+                // Цена
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -272,8 +264,8 @@ private fun FiltersScreenContent(
                     OutlinedTextFieldApp(
                         modifier = Modifier.weight(1f),
                         containerColor = ThemeHeronic.colors.primary,
-                        value = priceFrom,
-                        onValueChange = { priceFrom = it },
+                        value = viewState.startPrice,
+                        onValueChange = viewModel::updateStartPrice,
                         placeholder = {
                             Text(
                                 text = stringResource(R.string.holder_filters_payment_from),
@@ -293,8 +285,8 @@ private fun FiltersScreenContent(
                     OutlinedTextFieldApp(
                         modifier = Modifier.weight(1f),
                         containerColor = ThemeHeronic.colors.primary,
-                        value = priceTo,
-                        onValueChange = { priceTo = it },
+                        value = viewState.endPrice,
+                        onValueChange = viewModel::updateEndPrice,
                         placeholder = {
                             Text(
                                 text = stringResource(R.string.holder_filters_payment_to),
@@ -312,7 +304,7 @@ private fun FiltersScreenContent(
                     )
                 }
 
-                /*Открытые встречи*/
+                // Открытые встречи
                 SwitchRow(
                     modifier = Modifier
                         .padding(horizontal = dimensionResource(R.dimen.default_padding))
@@ -320,24 +312,24 @@ private fun FiltersScreenContent(
                             top = dimensionResource(R.dimen.default_padding),
                             bottom = dimensionResource(R.dimen.small_def_padding)
                         ),
-                    isCheck = isOpenMeetings,
-                    onSwitch = { isOpenMeetings = it },
+                    isCheck = viewState.isMeetingsOpen,
+                    onSwitch = viewModel::updateIsMeetingOpen,
                     text = stringResource(R.string.text_filters_open),
                     style = ThemeHeronic.typography.bodyLarge
                 )
 
-                /*Встречи с проверкой*/
+                // Встречи с проверкой
                 SwitchRow(
                     modifier = Modifier
                         .padding(horizontal = dimensionResource(R.dimen.default_padding))
                         .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                    isCheck = isExamMeetings,
-                    onSwitch = { isExamMeetings = it },
+                    isCheck = viewState.isMeetingsCheck,
+                    onSwitch = viewModel::updateIsMeetingCheck,
                     text = stringResource(R.string.text_filters_examination),
                     style = ThemeHeronic.typography.bodyLarge
                 )
 
-                /*Ценности*/
+                // Ценности
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -353,18 +345,18 @@ private fun FiltersScreenContent(
                         style = ThemeHeronic.typography.titleMedium
                     )
 
-                    if (valuesList.isNotEmpty()) {
-                        valuesList.forEachIndexed { index, value ->
+                    val senses by rememberUpdatedState(viewState.senses.filter { it.selected })
+
+                    if (senses.isNotEmpty()) {
+                        senses.forEach { sense ->
                             OutlinedTextFieldApp(
                                 modifier = Modifier.fillMaxWidth(),
                                 containerColor = ThemeHeronic.colors.primary,
-                                value = value,
-                                onValueChange = { currentValue ->
-                                    valuesList[index] = currentValue
-                                },
+                                value = TextFieldValue(sense.name),
+                                onValueChange = {},
                                 isEnabledBorder = false,
                                 minLinesForeHeight = 2,
-                                textColor = ThemeHeronic.colors.onPrimaryVariant,
+                                textColor = ThemeHeronic.colors.onPrimary,
                                 trailingIcon = {
                                     Icon(
                                         modifier = Modifier
@@ -373,9 +365,7 @@ private fun FiltersScreenContent(
                                                 shape = CircleShape
                                             )
                                             .clip(CircleShape)
-                                            .clickableRipple {
-                                                valuesList.remove(value)
-                                            }
+                                            .clickableRipple { viewModel.selectSense(sense.code) }
                                             .padding(8.dp)
                                             .size(16.dp),
                                         painter = painterResource(R.drawable.ic_cross),
@@ -397,14 +387,12 @@ private fun FiltersScreenContent(
                         )
                     }
 
-                    /*Добавить ценность.*/
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .padding(top = 16.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .clickableRipple {
-                                valuesList.add(TextFieldValue())
-                            }
+                            .clickableRipple(viewModel::nextState)
                             .padding(vertical = 12.dp, horizontal = 16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -425,6 +413,96 @@ private fun FiltersScreenContent(
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SensesScreen(
+    viewModel: FiltersScreenViewModel,
+    viewState: FiltersScreenState
+) {
+    val senses by rememberUpdatedState(viewState.senses)
+
+    BackHandler(onBack = viewModel::prevState)
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = ThemeHeronic.colors.primary,
+        topBar = {
+            TopPanelBack(
+                modifier = Modifier,
+                text = stringResource(R.string.title_senses),
+                textStyle = ThemeHeronic.typography.titleSmall,
+                onBackClick = viewModel::prevState
+            )
+        },
+        bottomBar = {
+            ButtonApp(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.default_padding)),
+                text = stringResource(R.string.button_save),
+                backgroundColor = ThemeHeronic.colors.secondary,
+                onClick = viewModel::prevState
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    top = innerPadding.calculateTopPadding(),
+                    bottom = innerPadding.calculateBottomPadding()
+                )
+                .background(ThemeHeronic.colors.notificationsBackground)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = dimensionResource(R.dimen.default_padding))
+        ) {
+            InputTextField(
+                modifier = Modifier.padding(top = 16.dp),
+                value = viewState.searchSenseValue,
+                onValueChange = viewModel::updateSearchSenseValue,
+                placeholder = "Поиск",
+                textStyle = ThemeHeronic.typography.bodyLarge,
+                focusedTextColor = ThemeHeronic.colors.onPrimary,
+                unfocusedTextColor = ThemeHeronic.colors.onPrimary,
+                focusedContainerColor = ThemeHeronic.colors.primary,
+                unfocusedContainerColor = ThemeHeronic.colors.primary,
+            )
+            if (senses.isNotEmpty()) {
+                FlowRow(
+                    modifier = Modifier
+                        .padding(vertical = dimensionResource(R.dimen.default_padding))
+                        .fillMaxWidth()
+                        .animateContentSize(),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    senses.forEach { sense ->
+                        Text(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(if (sense.selected) ThemeHeronic.colors.secondary else ThemeHeronic.colors.secondaryVariant)
+                                .padding(horizontal = 14.dp, vertical = 8.dp)
+                                .clickableNoRipple { viewModel.selectSense(sense.code) },
+                            text = sense.name,
+                            color = if (sense.selected) ThemeHeronic.colors.primary else ThemeHeronic.colors.primaryVariant
+                        )
+                    }
+                }
+            } else {
+                Text(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(dimensionResource(R.dimen.default_padding)),
+                    text = "Ценности не найдены",
+                    textAlign = TextAlign.Center,
+                    color = ThemeHeronic.colors.onPrimaryVariant,
+                    style = ThemeHeronic.typography.bodyLarge
+                )
             }
         }
     }

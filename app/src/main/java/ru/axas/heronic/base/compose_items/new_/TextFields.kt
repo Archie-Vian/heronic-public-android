@@ -11,12 +11,10 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,11 +37,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
-import ru.axas.heronic.ui.theme.LocalColors
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
-fun PhoneTextField(
+fun PhoneTextField1(
     modifier: Modifier = Modifier,
     phoneNumber: TextFieldValue,
     phoneNumberChange: (TextFieldValue) -> Unit,
@@ -88,7 +85,7 @@ fun PhoneTextField(
 }
 
 @Composable
-fun InputTextField(
+fun InputTextField1(
     modifier: Modifier = Modifier,
     value: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
@@ -155,7 +152,7 @@ fun InputTextField(
 }
 
 @Composable
-fun PasswordInputTextField(
+fun PasswordInputTextField1(
     modifier: Modifier = Modifier,
     value: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
