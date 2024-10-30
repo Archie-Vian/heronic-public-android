@@ -81,9 +81,10 @@ fun MapScreen(
             gDSetGeo(address)
         }
     ).let {
-        getLocationDevice(context = context, localGeo = {
-            gDCurrentPosition(LatLng(it.first, it.second))
-        })
+        getLocationDevice(
+            context = context,
+            localGeo = { gDCurrentPosition(LatLng(it.first, it.second)) }
+        )
     }
 
     var isChoosed by rememberState { false }

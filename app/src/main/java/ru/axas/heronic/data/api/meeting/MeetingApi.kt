@@ -32,6 +32,7 @@ interface MeetingApi {
     @GET("meeting/highlighted/{userId}")
     suspend fun getHighlightedMeetings(@Path("userId") userId: String): Response<RudApi<List<CalendarMeeting>>>
 
+    // Создать встречу
     @POST("meeting/create")
     suspend fun createMeeting(@Body body: CreateMeetingBody): Response<RudApi<Unit>>
 }

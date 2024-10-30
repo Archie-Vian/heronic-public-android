@@ -3,19 +3,18 @@ package ru.axas.heronic.models.api
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
-// наверное занулить, т.к. можно использовать разное количество фильтров
 @Serializable
 data class FilterMeetingBody(
     @SerializedName("region")
-    val regionCode: String,
+    val regionCode: String? = null,
     val minDate: String,
     val maxDate: String,
-    val minTime: String,
-    val maxTime: String,
-    val minFee: Int,
-    val maxFee: Int,
-    val validated: Boolean,
-    val senseTagCodes: List<String>
+    val minTime: String? = null,
+    val maxTime: String? = null,
+    val minFee: Int? = null,
+    val maxFee: Int? = null,
+    val validated: Boolean? = null,
+    val senseTagCodes: List<String>? = null
 ) {
     companion object {
         val mock = FilterMeetingBody(

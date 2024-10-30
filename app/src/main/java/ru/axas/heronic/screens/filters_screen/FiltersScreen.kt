@@ -22,7 +22,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -38,9 +37,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.InputTextField
@@ -53,66 +49,50 @@ import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TopPanelBackWithReset
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
-import ru.axas.heronic.base.extensions.getQualifiedName
-import ru.axas.heronic.base.extensions.hiltViewModelApp
-import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
-class FiltersScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
-) {
-    companion object {
-        private val keyName = object {}::class.getQualifiedName + "/"
-        val route = keyName.setNameNavArguments()
-        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
-    }
-
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
-        val viewModel = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
-        val viewState by viewModel.viewState.collectAsState()
-
-//        Box(
-//            modifier = Modifier.fillMaxSize(),
-//            contentAlignment = Alignment.Center
-//        ) {
-//            CircularProgressIndicator()
-//        }
-
-        FiltersScreenContent(
-            viewModel = viewModel,
-            viewState = viewState
-        )
-
-        LaunchedEffect(key1 = Unit) {
-            viewModel.getRegions()
-        }
-    }
-}
+//@Deprecated("")
+//private class FiltersScreen(
+//    private val navBuilder: NavGraphBuilder,
+//    private val navController: NavHostController
+//) {
+//    companion object {
+//        private val keyName = object {}::class.getQualifiedName + "/"
+//        val route = keyName.setNameNavArguments()
+//        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
+//    }
+//
+//    fun addRoute() = navBuilder.composable(route = route) { entry ->
+//        val viewModel = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
+//        val viewState by viewModel.viewState.collectAsState()
+//
+//        FiltersScreenContent(
+//            viewModel = viewModel,
+//            viewState = viewState
+//        )
+//    }
+//}
 
 @Composable
-private fun FiltersScreenContent(
+fun FiltersScreenContent(
     viewModel: FiltersScreenViewModel,
-    viewState: FiltersScreenState,
+    onBackClick: () -> Unit
 ) {
+    val viewState by viewModel.viewState.collectAsState()
+
     when (viewState.contentState) {
         FiltersContentState.FILTERS -> {
             FiltersScreenLocal(
                 viewModel = viewModel,
                 viewState = viewState,
+                onBackClick = onBackClick
             )
         }
 
         FiltersContentState.SENSES -> {
             SensesScreen(
                 viewModel = viewModel,
-                viewState = viewState,
-//                senses = viewState.senseTags,
-//                onSenseDelete = viewModel::selectSenseTag,
-//                onBackClick = viewModel::prevState,
-//                onSaveClick = viewModel::prevState,
-//                searchSense = viewState.searchSenseTagValue,
-//                onSearchSenseChange = viewModel::updateSearchValue
+                viewState = viewState
             )
         }
     }
@@ -122,17 +102,21 @@ private fun FiltersScreenContent(
 private fun FiltersScreenLocal(
     viewModel: FiltersScreenViewModel,
     viewState: FiltersScreenState,
+    onBackClick: () -> Unit
 ) {
     val imeHelp = LocalFocusManager.current
+
+    BackHandler(onBack = onBackClick)
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = ThemeHeronic.colors.primary,
         topBar = {
             TopPanelBackWithReset(
-                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                modifier = Modifier.padding(horizontal = 16.dp),
                 titleText = stringResource(R.string.text_filters_title),
-                onBackClick = viewModel::goBackStack,
+                onBackClick = onBackClick,
+//                onBackClick = viewModel::goBackStack,
                 onResetClick = viewModel::clearScreenState
             )
         },
@@ -140,9 +124,9 @@ private fun FiltersScreenLocal(
             ButtonApp(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.default_padding)),
+                    .padding(16.dp),
                 text = "Применить",
-                onClick = { /*TODO*/ },
+                onClick = onBackClick,
                 backgroundColor = ThemeHeronic.colors.secondary
             )
         }

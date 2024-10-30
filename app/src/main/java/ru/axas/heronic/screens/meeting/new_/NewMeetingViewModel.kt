@@ -19,7 +19,7 @@ import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.CreateMeetingBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
-import ru.axas.heronic.screens.filters_screen.model.SenseTag
+import ru.axas.heronic.models.ui.SenseTag
 import javax.inject.Inject
 
 enum class NewMeetingContentState {

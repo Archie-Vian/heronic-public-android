@@ -39,7 +39,6 @@ import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.calendar_screen.CalendarScreen
 import ru.axas.heronic.screens.edit_profile_screen.EditProfileScreen
-import ru.axas.heronic.screens.filters_screen.FiltersScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
 import ru.axas.heronic.screens.meeting.new_.NewMeetingScreen
@@ -140,7 +139,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 route = GraphApp.MAIN_GRAPH.name
             ) {
                 MainHomeScreen(this, navController).addRoute()
-                FiltersScreen(this, navController).addRoute()
+//                FiltersScreen(this, navController).addRoute()
                 ProfileScreen(this, navController).addRoute()
                 EditProfileScreen(this, navController).addRoute()
                 AboutDeveloperScreen(this, navController).addRoute()

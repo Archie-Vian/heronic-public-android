@@ -8,19 +8,23 @@ import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.models.api.Meeting
 import javax.inject.Inject
 
+data class MapViewState(
+    val meeting: Meeting? = null
+)
+
 @HiltViewModel
 class MapScreenViewModel @Inject constructor(
 
-): BaseViewModel() {
+) : BaseViewModel() {
     private var _meetingShortInfo = MutableStateFlow<Meeting?>(null)
     val meetingShortInfo = _meetingShortInfo.asStateFlow()
 
-    fun setNewMeetingInfo(meeting: Meeting){
+    fun setNewMeetingInfo(meeting: Meeting) {
         _meetingShortInfo.value = meeting
         logE("Show meeting")
     }
 
-    fun releaseMeetingInfo (){
+    fun releaseMeetingInfo() {
         _meetingShortInfo.value = null
         logE("Release meeting")
     }

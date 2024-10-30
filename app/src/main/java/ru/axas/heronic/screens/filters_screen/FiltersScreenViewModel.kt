@@ -15,7 +15,7 @@ import ru.axas.heronic.domain.use_case.UseCaseRegion
 import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
-import ru.axas.heronic.screens.filters_screen.model.SenseTag
+import ru.axas.heronic.models.ui.SenseTag
 import javax.inject.Inject
 
 enum class FiltersContentState {
@@ -45,24 +45,6 @@ enum class FiltersContentState {
         }
     }
 }
-
-//class FiltersContentState {
-//    private var currentIndex = 0
-//
-//    private fun currentState() = Value.entries[currentIndex]
-//
-//    fun nextState() {
-//        if (currentIndex + 1 < Value.entries.size) currentIndex++ else currentIndex = 0
-//    }
-//
-//    fun prevState() {
-//        if (currentIndex - 1 >= 0) currentIndex-- else currentIndex = Value.entries.size - 1
-//    }
-//
-//    enum class Value {
-//        FILTERS, SENSES
-//    }
-//}
 
 data class FiltersScreenState(
     val contentState: FiltersContentState = FiltersContentState.init(),
@@ -98,7 +80,7 @@ class FiltersScreenViewModel @Inject constructor(
         }
     }
 
-    suspend fun getRegions() {
+    private suspend fun getRegions() {
         regionUseCase.getRegions(
             startFlow = ::gDLoaderStart,
             messageFlow = ::message,

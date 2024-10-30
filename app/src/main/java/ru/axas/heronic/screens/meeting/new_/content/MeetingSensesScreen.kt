@@ -28,7 +28,7 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.clickableNoRipple
-import ru.axas.heronic.screens.filters_screen.model.SenseTag
+import ru.axas.heronic.models.ui.SenseTag
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @OptIn(ExperimentalLayoutApi::class)

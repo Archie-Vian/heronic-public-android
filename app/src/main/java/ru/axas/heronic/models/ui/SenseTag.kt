@@ -1,4 +1,4 @@
-package ru.axas.heronic.screens.filters_screen.model
+package ru.axas.heronic.models.ui
 
 data class SenseTag(
     val code: String,

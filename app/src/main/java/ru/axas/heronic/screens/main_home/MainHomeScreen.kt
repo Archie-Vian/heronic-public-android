@@ -14,7 +14,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,10 +28,10 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
-import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.screens.filters_screen.FiltersScreenContent
+import ru.axas.heronic.screens.filters_screen.FiltersScreenViewModel
 import ru.axas.heronic.screens.main_home.maps.MapScreen
 import ru.axas.heronic.screens.main_home.maps.MapScreenViewModel
 import ru.axas.heronic.screens.main_home.video_scroller.VideoScroller
@@ -55,90 +54,104 @@ class MainHomeScreen(
     }
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->
-        val mainModel = hiltViewModelApp<MainHomeScreenViewModel>(navController, entry)
-        val scrollerModel = hiltViewModelApp<VideoScrollerViewModel>(navController, entry)
-        val mapModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)
-        val currentMeeting by mapModel.meetingShortInfo.collectAsState()
+        val mainViewModel = hiltViewModelApp<MainHomeScreenViewModel>(navController, entry)
+        val videoViewModel = hiltViewModelApp<VideoScrollerViewModel>(navController, entry)
+        val mapViewModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)
+        val filtersViewModel = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
 
         MainHomeContent(
-            scrollerViewModel = scrollerModel,
-            currentMeeting = currentMeeting,
-            setNewInfo = mapModel::setNewMeetingInfo,
-            releaseInfo = mapModel::releaseMeetingInfo,
-            onClickFilters = mainModel::goToFilters,
-            onClickNotification = mainModel::goToNotification
+            mainViewModel = mainViewModel,
+            videoViewModel = videoViewModel,
+            mapViewModel = mapViewModel,
+            filtersViewModel = filtersViewModel
         )
     }
 }
 
 @Composable
 private fun MainHomeContent(
-    scrollerViewModel: VideoScrollerViewModel,
-    currentMeeting: Meeting?,
-    setNewInfo: (Meeting) -> Unit,
-    releaseInfo: () -> Unit,
-    onClickFilters: () -> Unit,
-    onClickNotification: () -> Unit
+    mainViewModel: MainHomeScreenViewModel,
+    videoViewModel: VideoScrollerViewModel,
+    mapViewModel: MapScreenViewModel,
+    filtersViewModel: FiltersScreenViewModel
 ) {
-    var isVideo by rememberState { true }
+    val viewState by mainViewModel.viewState.collectAsState()
+    val prevContentState = viewState.prevContentState
+    val currentContentState = viewState.currentContentState
+    val currentMeeting by mapViewModel.meetingShortInfo.collectAsState()
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        if (isVideo) {
-            VideoScroller(viewModel = scrollerViewModel)
-        } else {
-            MapScreen(
-                currentMeeting = currentMeeting,
-                setNewInfo = setNewInfo,
-                releaseInfo = releaseInfo,
-                onBackClick = {
-                    isVideo = !isVideo
-                }
-            )
-        }
-
-        MainScreenControls(
-            onClickNotification = onClickNotification,
-            onClickMap = { isVideo = !isVideo },
-            onClickFilters = onClickFilters,
-            isVideo = isVideo
-        )
-    }
+//    Box(modifier = Modifier.fillMaxSize()) {
+//        if (isVideo) {
+//            VideoScroller(viewModel = videoViewModel)
+//        } else {
+//            MapScreen(
+//                currentMeeting = currentMeeting,
+//                setNewInfo = setNewInfo,
+//                releaseInfo = releaseInfo,
+//                onBackClick = { isVideo = !isVideo }
+//            )
+//        }
+//
+//        MainScreenControls(
+//            onNotificationClick = mainViewModel::goToNotification,
+//            onMapClick = mainViewModel::goToMap,
+//            onFiltersClick = mainViewModel::goToFilters,
+//            isVideo = isVideo
+//        )
+//    }
 
     Box(
         modifier = Modifier
             .systemBarsPadding()
             .fillMaxSize()
-//            .padding(bottom = dimensionResource(R.dimen.nav_bottom_bar_height))
     ) {
-        Box {
-            if (isVideo) {
-                VideoScroller(viewModel = scrollerViewModel)
-            } else {
+        when (currentContentState) {
+            MainHomeContentState.VIDEO -> {
+                VideoScroller(viewModel = videoViewModel)
+            }
+
+            MainHomeContentState.MAP -> {
                 MapScreen(
                     currentMeeting = currentMeeting,
-                    setNewInfo = setNewInfo,
-                    releaseInfo = releaseInfo,
-                    onBackClick = {
-                        isVideo = !isVideo
-                    }
+                    setNewInfo = mapViewModel::setNewMeetingInfo,
+                    releaseInfo = mapViewModel::releaseMeetingInfo,
+                    onBackClick = mainViewModel::goToVideo
                 )
             }
 
+            MainHomeContentState.FILTERS -> {
+                FiltersScreenContent(
+                    viewModel = filtersViewModel,
+                    onBackClick = {
+                        when (prevContentState) {
+                            MainHomeContentState.VIDEO -> mainViewModel.goToVideo()
+                            MainHomeContentState.MAP -> mainViewModel.goToMap()
+                            MainHomeContentState.FILTERS -> mainViewModel.goToFilters()
+                            null -> error("Unknown MainHomeContentState")
+                        }
+                    }
+                )
+            }
+        }
+
+        if (currentContentState != MainHomeContentState.FILTERS) {
+            val isVideo = currentContentState == MainHomeContentState.VIDEO
             MainScreenControls(
-                onClickNotification = onClickNotification,
-                onClickMap = { isVideo = !isVideo },
-                onClickFilters = onClickFilters,
+                onNotificationClick = mainViewModel::goToNotification,
+                onMapClick = if (isVideo) mainViewModel::goToMap else mainViewModel::goToVideo,
+                onFiltersClick = mainViewModel::goToFilters,
                 isVideo = isVideo
             )
         }
     }
 }
 
+// TopBar
 @Composable
 private fun MainScreenControls(
-    onClickNotification: () -> Unit = { logE("press on notification") },
-    onClickFilters: () -> Unit = { logE("press on filters") },
-    onClickMap: () -> Unit = { logE("press on map") },
+    onNotificationClick: () -> Unit = { logE("press on notification") },
+    onFiltersClick: () -> Unit = { logE("press on filters") },
+    onMapClick: () -> Unit = { logE("press on map") },
     isVideo: Boolean = true
 ) {
     Row(
@@ -153,7 +166,7 @@ private fun MainScreenControls(
                 .size(dimensionResource(R.dimen.scroller_icon_size))
                 .clip(CircleShape)
                 .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-                .clickableRipple { onClickNotification() }
+                .clickableRipple(onNotificationClick)
         ) {
             Icon(
                 modifier = Modifier
@@ -172,7 +185,7 @@ private fun MainScreenControls(
                     .size(dimensionResource(R.dimen.scroller_icon_size))
                     .clip(CircleShape)
                     .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-                    .clickableRipple { onClickFilters() }
+                    .clickableRipple(onFiltersClick)
             ) {
                 Icon(
                     modifier = Modifier
@@ -189,7 +202,7 @@ private fun MainScreenControls(
                     .size(dimensionResource(R.dimen.scroller_icon_size))
                     .clip(CircleShape)
                     .background(ThemeHeronic.colors.onPrimary.copy(.4f))
-                    .clickableRipple { onClickMap() }
+                    .clickableRipple(onMapClick)
             ) {
                 Icon(
                     modifier = Modifier

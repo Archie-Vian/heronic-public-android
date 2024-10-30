@@ -50,7 +50,7 @@ import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.logE
-import ru.axas.heronic.screens.filters_screen.model.SenseTag
+import ru.axas.heronic.models.ui.SenseTag
 import ru.axas.heronic.screens.meeting.new_.NewMeetingScreenState
 import ru.axas.heronic.screens.meeting.new_.NewMeetingViewModel
 import ru.axas.heronic.ui.theme.ThemeHeronic
