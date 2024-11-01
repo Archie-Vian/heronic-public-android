@@ -203,25 +203,25 @@ fun BottomNavigationBar(navController: NavHostController) {
 }
 
 val LIST_BAR = listOf(
-    //Главный
+    // Главный
     LevelDestinationBar(
         route = MainHomeScreen.route,
         iconIdOn = R.drawable.ic_heronic_logo,
         iconText = "home"
     ),
-    //Календарь
+    // Календарь
     LevelDestinationBar(
         route = CalendarScreen.route,
         iconIdOn = R.drawable.ic_calendar,
         iconText = "calendar"
     ),
-    //Поиск
+    // Поиск
     LevelDestinationBar(
         route = null,
         iconIdOn = R.drawable.ic_search,
         iconText = "search"
     ),
-    //Профиль
+    // Профиль
     LevelDestinationBar(
         route = ProfileScreen.route,
         iconIdOn = R.drawable.ic_profile,

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -80,32 +79,32 @@ class MeetingScreen(
     fun addRoute() = navBuilder.composable(route = route) { entry ->
         val viewModel = hiltViewModelApp<MeetingViewModel>(navController, entry)
 
-        MeetingContent(
+//        MeetingContent(
 //            viewModel = viewModel,
-            onCloseClick = {},
-            onShareClick = {},
-            onDeclineMeetingClick = {},
-            onAcceptMeetingClick = {},
-            onBuyClick = {}
-        )
+//            onCloseClick = {},
+//            onShareClick = {},
+//            onDeclineMeetingClick = {},
+//            onAcceptMeetingClick = {},
+//            onBuyClick = {}
+//        )
     }
 }
 
 @Preview
 @Composable
 private fun MeetingContentPreview() {
-    MeetingContent({}, {}, {}, {}, {})
+    MeetingContent(isMy = false)
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MeetingContent(
 //    viewModel: MeetingViewModel,
-    onCloseClick: () -> Unit,
-    onShareClick: () -> Unit,
-    onDeclineMeetingClick: () -> Unit,
-    onAcceptMeetingClick: () -> Unit,
-    onBuyClick: () -> Unit
+    isMy: Boolean,
+    onCloseClick: () -> Unit = {},
+    onShareClick: () -> Unit = {},
+    onDeclineMeetingClick: () -> Unit = {},
+    onAcceptMeetingClick: () -> Unit = {},
+    onBuyClick: () -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
     val density = LocalDensity.current
@@ -141,24 +140,39 @@ private fun MeetingContent(
             )
         },
         bottomBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                ButtonApp(
-                    modifier = Modifier.weight(1f),
-                    text = stringResource(R.string.decline_meeting_text),
-                    backgroundColor = ThemeHeronic.colors.lightGrey,
-                    onClick = onDeclineMeetingClick
-                )
-                ButtonApp(
-                    modifier = Modifier.weight(1f),
-                    text = stringResource(R.string.accept_meeting_text),
-                    backgroundColor = ThemeHeronic.colors.secondary,
-                    onClick = onAcceptMeetingClick
-                )
+            if (!isMy) {
+                // Приду / Не приду
+                var willCome by rememberState { false }
+                if (willCome) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        ButtonApp(
+                            modifier = Modifier.weight(1f),
+                            text = stringResource(R.string.decline_meeting_text),
+                            backgroundColor = ThemeHeronic.colors.lightGrey,
+                            onClick = { willCome = !willCome }
+                        )
+                        ButtonApp(
+                            modifier = Modifier.weight(1f),
+                            text = stringResource(R.string.here_meeting_text),
+                            backgroundColor = ThemeHeronic.colors.secondary,
+                            onClick = { /* TODO */ }
+                        )
+                    }
+                } else {
+                    ButtonApp(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        text = stringResource(R.string.accept_meeting_text),
+                        backgroundColor = ThemeHeronic.colors.secondary,
+                        onClick = { willCome = !willCome }
+                    )
+                }
             }
         }
     ) { innerPadding ->
@@ -234,25 +248,31 @@ private fun MeetingContent(
 
             Spacer(Modifier.height(16.dp))
 
-            ButtonApp(
-                modifier = Modifier.weight(1f),
-                text = "Пригласить участников",
-                contentColor = ThemeHeronic.colors.secondary,
-                backgroundColor = ThemeHeronic.colors.primary,
-                onClick = { /*TODO*/ }
-            )
+            if (isMy) {
+                ButtonApp(
+                    modifier = Modifier.weight(1f),
+                    text = "Пригласить участников",
+                    contentColor = ThemeHeronic.colors.secondary,
+                    backgroundColor = ThemeHeronic.colors.primary,
+                    onClick = { /*TODO*/ }
+                )
+            }
 
             MembersSection(
                 sectionTitle = "Участники (${tempState.members.size + 1})",
                 organizer = tempState.organizer,
+                isMy = isMy,
                 members = tempState.members
             )
 
-            MembersSection(
-                sectionTitle = "Ожидают подтверждения (${tempState.expectMembers.size})",
-                isExpect = true,
-                members = tempState.expectMembers
-            )
+            if (isMy) {
+                MembersSection(
+                    sectionTitle = "Ожидают подтверждения (${tempState.expectMembers.size})",
+                    isExpect = true,
+                    isMy = isMy,
+                    members = tempState.expectMembers
+                )
+            }
         }
     }
 }
@@ -373,10 +393,11 @@ private fun DateAndLocationSection(
 
 @Composable
 private fun MembersSection(
+    isMy: Boolean,
     sectionTitle: String,
+    members: List<Member>,
     organizer: Member? = null,
     isExpect: Boolean = false,
-    members: List<Member>
 ) {
     Text(
         modifier = Modifier
@@ -395,7 +416,8 @@ private fun MembersSection(
                 fullName = organizer.run { "$lastName $firstName" },
                 about = organizer.about,
                 nickname = organizer.nickname,
-                isOrganizer = true
+                isOrganizer = true,
+                isMy = isMy,
             )
             // TODO - Divider
         }
@@ -404,7 +426,8 @@ private fun MembersSection(
                 fullName = member.run { "$lastName $firstName" },
                 about = member.about,
                 nickname = member.nickname,
-                isExpect = isExpect
+                isExpect = isExpect,
+                isMy = isMy,
             )
         }
     }
@@ -415,6 +438,7 @@ private fun InfoRow(
     fullName: String,
     about: String,
     nickname: String,
+    isMy: Boolean,
     isOrganizer: Boolean = false,
     isExpect: Boolean = false,
     action1: () -> Unit = {},
@@ -462,7 +486,7 @@ private fun InfoRow(
                 style = ThemeHeronic.typography.caption,
                 color = ThemeHeronic.colors.secondary
             )
-        } else {
+        } else if (isMy) {
             // TODO - общая компонента с передачей списка объектов
             // Action(@DrawableRes iconResId: Int, text: String, run: () -> Unit)
 

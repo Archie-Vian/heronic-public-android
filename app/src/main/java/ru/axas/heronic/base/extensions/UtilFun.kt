@@ -102,3 +102,5 @@ fun Context.findActivity(): Activity? = when (this) {
     is ContextWrapper -> baseContext.findActivity()
     else -> null
 }
+
+fun Boolean.ifTrue(run: () -> Unit) = if (this) run() else Unit
