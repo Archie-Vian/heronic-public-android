@@ -180,7 +180,6 @@ private fun MeetingContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(bottom = innerPadding.calculateBottomPadding())
-                .background(ThemeHeronic.colors.notificationsBackground)
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
                 .verticalScroll(scrollState)
         ) {
