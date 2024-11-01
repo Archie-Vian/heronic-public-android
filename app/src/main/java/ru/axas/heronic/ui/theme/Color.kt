@@ -30,6 +30,8 @@ val NotificationsBackground = Color(0xFFF8F8FB)
 val CalendarGrey = Color(0xFFF0F0F0)
 val ProfileTabsBackground = Color(0xFFF2F2F8)
 val TopBarIconBackground = Black.copy(0.05f)
+val MemberNameColor = Color(0xFF453D55)
+val MemberDescriptionColor = Color(0xFF8077A6)
 
 val LightPalette = ColorsScheme(
     primary = White,
@@ -46,5 +48,7 @@ val LightPalette = ColorsScheme(
     notificationsBackground = NotificationsBackground,
     calendarGrey = CalendarGrey,
     profileTabsBackground = ProfileTabsBackground,
-    topBarIconBackground = TopBarIconBackground
+    topBarIconBackground = TopBarIconBackground,
+    memberNameColor = MemberNameColor,
+    memberDescriptionColor = MemberDescriptionColor
 )

@@ -4,7 +4,7 @@ data class Member(
     val id: String,
     val firstName: String,
     val lastName: String,
-    val about: String? = null,
+    val about: String,
     val nickname: String,
-    val isOrganizer: Boolean? = false
+    val isOrganizer: Boolean = false
 )

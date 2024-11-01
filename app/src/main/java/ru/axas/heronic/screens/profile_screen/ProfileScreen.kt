@@ -328,6 +328,7 @@ private fun LazyListScope.infoSection(
     }
 }
 
+// TODO - вынести как отдельный компонент
 @Composable
 fun AnimateExpandableFlowRow(
     isSensesExpanded: Boolean,
@@ -337,9 +338,7 @@ fun AnimateExpandableFlowRow(
     var totalHeight by remember { mutableStateOf(0) }
 
     Layout(
-        modifier = Modifier
-            .padding(vertical = dimensionResource(R.dimen.default_padding))
-            .animateContentSize(),
+        modifier = Modifier.animateContentSize(),
         content = { content() },
     ) { measurables, constraints ->
 

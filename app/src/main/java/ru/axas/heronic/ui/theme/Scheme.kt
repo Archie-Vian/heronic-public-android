@@ -23,7 +23,9 @@ data class ColorsScheme(
     val notificationsBackground: Color,
     val calendarGrey: Color,
     val profileTabsBackground: Color,
-    val topBarIconBackground: Color
+    val topBarIconBackground: Color,
+    val memberNameColor: Color,
+    val memberDescriptionColor: Color,
 )
 
 @Immutable

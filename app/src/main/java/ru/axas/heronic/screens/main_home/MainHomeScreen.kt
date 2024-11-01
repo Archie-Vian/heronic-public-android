@@ -80,26 +80,6 @@ private fun MainHomeContent(
     val currentContentState = viewState.currentContentState
     val currentMeeting by mapViewModel.meetingShortInfo.collectAsState()
 
-//    Box(modifier = Modifier.fillMaxSize()) {
-//        if (isVideo) {
-//            VideoScroller(viewModel = videoViewModel)
-//        } else {
-//            MapScreen(
-//                currentMeeting = currentMeeting,
-//                setNewInfo = setNewInfo,
-//                releaseInfo = releaseInfo,
-//                onBackClick = { isVideo = !isVideo }
-//            )
-//        }
-//
-//        MainScreenControls(
-//            onNotificationClick = mainViewModel::goToNotification,
-//            onMapClick = mainViewModel::goToMap,
-//            onFiltersClick = mainViewModel::goToFilters,
-//            isVideo = isVideo
-//        )
-//    }
-
     Box(
         modifier = Modifier
             .systemBarsPadding()
