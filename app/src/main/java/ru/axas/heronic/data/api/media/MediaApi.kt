@@ -13,10 +13,17 @@ import ru.axas.heronic.models.api.RudApi
 
 interface MediaApi {
     @Multipart
-    @POST("file")
+    @POST("file") // TODO аа вот откуда ошибка с типом image (возможно)
+    // TODO uploadImage вместо uploadAvatar
     suspend fun uploadAvatar(
         @Part body: MultipartBody.Part?
-    ): Response<RudApi<MediaResult>> // avatarId
+    ): Response<RudApi<MediaResult>>
+
+    @Multipart
+    @POST("file")
+    suspend fun uploadVideo(
+        @Part body: MultipartBody.Part?
+    ): Response<RudApi<MediaResult>>
 
     @GET("file/{avatarId}")
     suspend fun getAvatar(

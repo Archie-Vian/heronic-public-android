@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 rootProject.name = "Heronic"
 include(":app")
 include(":video_trimmer")
+include(":video_compressor")

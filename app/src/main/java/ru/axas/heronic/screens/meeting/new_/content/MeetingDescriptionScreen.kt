@@ -1,7 +1,5 @@
 package ru.axas.heronic.screens.meeting.new_.content
 
-import android.graphics.Bitmap
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -54,10 +52,6 @@ fun MeetingDescriptionScreen(
     viewModel: NewMeetingViewModel,
     viewState: NewMeetingScreenState,
     makeMessage: (String) -> Unit = {},
-    imageHeader: Any? = null,
-    onDeleteHeader: () -> Unit = {},
-    changeHeader: (Bitmap) -> Unit = {},
-    uploadHeader: (Uri) -> Unit = {},
     onBackClick: () -> Unit = {},
     onNextClick: () -> Unit = {}
 ) {
@@ -172,10 +166,7 @@ fun MeetingDescriptionScreen(
                                 shape = CircleShape
                             )
                             .clip(CircleShape)
-                            .clickable {
-                                onDeleteHeader()
-                                headerBitmap = null
-                            }
+                            .clickable { /* TODO */ }
                             .padding(4.dp),
                         painter = painterResource(R.drawable.ic_cross),
                         tint = ThemeHeronic.colors.onPrimaryVariant,
@@ -215,7 +206,7 @@ fun MeetingDescriptionScreen(
     if (alertGetImage) {
         CropCamera(
             onCropBitmap = { headerBitmap = it },
-            onCropFilePath = { /*TODO*/ },
+            onCropFilePath = viewModel::updateCoverOriginalPath,
             onDismiss = { alertGetImage = false }
         )
     }

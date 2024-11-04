@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
 import com.canhub.cropper.CropImageContract
 import com.canhub.cropper.CropImageContractOptions
 import com.canhub.cropper.CropImageOptions
@@ -76,12 +75,11 @@ fun CropCamera(
     }
 }
 
-@Preview
 @Composable
 fun TrimVideo(
     modifier: Modifier = Modifier,
-    onNext: () -> Unit = {},
-    onDismiss: () -> Unit = {}
+    onNext: (videoPath: String) -> Unit,
+    onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
     var uri by rememberState<Uri?> { null }
@@ -117,7 +115,7 @@ fun TrimVideo(
 @Composable
 private fun OpenTrimActivity(
     videoUri: String,
-    onNext: () -> Unit,
+    onNext: (videoPath: String) -> Unit,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -137,7 +135,7 @@ private fun OpenTrimActivity(
                 logD("TrimVideo [trimmed uri] = $uri")
                 logD("TrimVideo: Video size:: ${(length / 1024)}")
 
-                onNext()
+                onNext(filepath)
 
                 Toast.makeText(
                     context,

@@ -29,7 +29,7 @@ class MediaUseCase @Inject constructor(
         val response = try {
             mediaApi.uploadAvatar(body = body)
         } catch (e: Exception) {
-            logE("newAvatar 1 ${e.message.toString()}")
+            logE("${::uploadAvatar.name} 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
             messageFlow.invoke(context.getString(R.string.text_something_wrong))
@@ -38,7 +38,7 @@ class MediaUseCase @Inject constructor(
 
         if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
-            logE("newAvatar 2", errorMessage.toString())
+            logE("${::uploadAvatar.name} 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
             errorFlow.invoke()
             messageFlow.invoke(errorFlowMessage)
@@ -46,7 +46,47 @@ class MediaUseCase @Inject constructor(
         }
 
         if (response.body()?.status != "SUCCESS") {
-            logE("newAvatar 3", response.body()?.description)
+            logE("${::uploadAvatar.name} 3", response.body()?.description)
+            errorFlow.invoke()
+            messageFlow.invoke(
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
+            )
+        } else {
+            response.body()?.data?.let {
+                successFlow(it)
+            }
+        }
+    }
+
+    suspend fun uploadVideo(
+        body: MultipartBody.Part,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (MediaResult) -> Unit,
+    ) {
+        startFlow.invoke()
+        val response = try {
+            mediaApi.uploadVideo(body = body)
+        } catch (e: Exception) {
+            logE("${::uploadVideo.name} 1 ${e.message.toString()}")
+            e.printStackTrace()
+            errorFlow.invoke()
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
+            return
+        }
+
+        if (!response.isSuccessful) {
+            val errorMessage = response.errorBodyToMap()
+            logE("${::uploadVideo.name} 2", errorMessage.toString())
+            val errorFlowMessage = errorMessage.description ?: response.code().toString()
+            errorFlow.invoke()
+            messageFlow.invoke(errorFlowMessage)
+            return
+        }
+
+        if (response.body()?.status != "SUCCESS") {
+            logE("${::uploadVideo.name} 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
                 response.body()?.description ?: context.getString(R.string.text_something_wrong)
@@ -69,7 +109,7 @@ class MediaUseCase @Inject constructor(
         val response = try {
             mediaApi.getAvatar(avatarId)
         } catch (e: Exception) {
-            logE("getAvatar 1 ${e.message.toString()}")
+            logE("${::getAvatar.name} 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
             messageFlow.invoke(context.getString(R.string.text_something_wrong))
@@ -78,7 +118,7 @@ class MediaUseCase @Inject constructor(
 
         if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
-            logE("getAvatar 2", errorMessage.toString())
+            logE("${::getAvatar.name} 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
             errorFlow.invoke()
             messageFlow.invoke(errorFlowMessage)
@@ -92,7 +132,7 @@ class MediaUseCase @Inject constructor(
                     val type = serializer<RudApi<Unit>>()
                     val result = Json.decodeFromString(type, json)
                     if (result.status != "SUCCESS") {
-                        logE("getAvatar 3", result.description)
+                        logE("${::getAvatar.name} 3", result.description)
                         errorFlow.invoke()
                         messageFlow.invoke(
                             result.description ?: context.getString(R.string.text_something_wrong)

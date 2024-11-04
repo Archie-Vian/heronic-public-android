@@ -5,8 +5,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import id.zelory.compressor.Compressor
-import id.zelory.compressor.constraint.default
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -75,11 +73,12 @@ class EditProfileViewModel @Inject constructor(
     fun updateAvatar(imagePath: String, context: Context) {
         viewModelScope.launch {
             val type = "image/jpeg"
-            val file = File(imagePath)
-            val compressedImageFile = Compressor.compress(context, file) {
-                default(quality = 100)
-            }
-            val imagePart: MultipartBody.Part = compressedImageFile.path.let { path ->
+//            val file = File(imagePath)
+//            val compressedImageFile = Compressor.compress(context, file) {
+//                default(quality = 100)
+//            }
+//            val imagePart: MultipartBody.Part = compressedImageFile.path.let { path ->
+            val imagePart: MultipartBody.Part = imagePath.let { path ->
                 val pictureFile = File(path)
                 logE("path = ${pictureFile.path}")
                 logE("size = ${pictureFile.length() / 1024} KB")
@@ -107,7 +106,7 @@ class EditProfileViewModel @Inject constructor(
                     messageFlow = ::message,
                     errorFlow = ::gDLoaderStop,
                     successFlow = { newValue ->
-                        message("Фото добавлено (${compressedImageFile.length() / 1024} KB)\nID = ${newValue.avatarId}")
+//                        message("Фото добавлено (${compressedImageFile.length() / 1024} KB)\nID = ${newValue.avatarId}")
                         _viewState.update { state ->
                             when (state) {
                                 EditProfileScreenState.Init -> state

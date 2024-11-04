@@ -12,13 +12,17 @@ import ru.axas.heronic.ui.theme.HeronicTheme
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             HeronicTheme {
-                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 1.1f)) {
+                CompositionLocalProvider(
+                    LocalDensity provides Density(
+                        LocalDensity.current.density,
+                        1.1f
+                    )
+                ) {
                     NavGraph()
                 }
             }

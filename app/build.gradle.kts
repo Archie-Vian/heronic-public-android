@@ -110,8 +110,14 @@ dependencies {
     // Video Trimmer (internal lib)
     implementation(project(":video_trimmer"))
 
-    // Compressor
-    implementation("id.zelory:compressor:3.0.1")
+    // Image Compressor
+//    implementation("id.zelory:compressor:3.0.1")
+
+    // Video Compressor (internal lib)
+    implementation(project(":video_compressor"))
+
+    // Permissions from Accompanist
+//    implementation("")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
