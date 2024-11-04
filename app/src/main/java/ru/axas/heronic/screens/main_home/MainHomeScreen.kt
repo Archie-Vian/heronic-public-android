@@ -30,12 +30,12 @@ import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.screens.filters_screen.FiltersScreenContent
-import ru.axas.heronic.screens.filters_screen.FiltersScreenViewModel
-import ru.axas.heronic.screens.main_home.maps.MapScreen
-import ru.axas.heronic.screens.main_home.maps.MapScreenViewModel
-import ru.axas.heronic.screens.main_home.video_scroller.VideoScroller
-import ru.axas.heronic.screens.main_home.video_scroller.VideoScrollerViewModel
+import ru.axas.heronic.screens.main_home.filter.FiltersScreenContent
+import ru.axas.heronic.screens.main_home.filter.FiltersScreenViewModel
+import ru.axas.heronic.screens.main_home.map.MapScreen
+import ru.axas.heronic.screens.main_home.map.MapScreenViewModel
+import ru.axas.heronic.screens.main_home.video.VideoScroller
+import ru.axas.heronic.screens.main_home.video.VideoScrollerViewModel
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class MainHomeScreen(

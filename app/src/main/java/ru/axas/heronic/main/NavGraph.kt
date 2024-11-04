@@ -37,16 +37,16 @@ import ru.axas.heronic.models.local.GlobalDataObserver
 import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
-import ru.axas.heronic.screens.calendar_screen.CalendarScreen
-import ru.axas.heronic.screens.edit_profile_screen.EditProfileScreen
+import ru.axas.heronic.screens.calendar.CalendarScreen
+import ru.axas.heronic.screens.profile.edit.EditProfileScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
-import ru.axas.heronic.screens.main_home.notifications.NotificationScreen
-import ru.axas.heronic.screens.meeting.new_.NewMeetingScreen
-import ru.axas.heronic.screens.profile_screen.ProfileScreen
-import ru.axas.heronic.screens.profile_screen.settings_screen.SettingsScreen
+import ru.axas.heronic.screens.main_home.notification.NotificationScreen
+import ru.axas.heronic.screens.meeting.create.NewMeetingScreen
+import ru.axas.heronic.screens.profile.detail.ProfileScreen
+import ru.axas.heronic.screens.profile.settings.SettingsScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
 import ru.axas.heronic.screens.splash.Splash
-import ru.axas.heronic.screens.verification_screen.VerificationScreen
+import ru.axas.heronic.screens.verification.VerificationScreen
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 enum class GraphApp {

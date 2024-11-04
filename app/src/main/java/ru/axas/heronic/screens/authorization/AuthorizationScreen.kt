@@ -93,8 +93,8 @@ private fun AuthorizationContent(
         exit = fadeOut()
     ) {
         CodeInterScreen(
-            onClickButton = onClickSendCode,
-            onClickBack = onClickBack,
+            onButtonClick = onClickSendCode,
+            onBackClick = onClickBack,
             counterValue = resetCounterValue,
             phoneNumber = phoneSuccessForeSend,
         )

@@ -44,14 +44,12 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 fun CodeInterScreen(
     phoneNumber: String = "",
     counterValue: String = "",
-    onClickBack: () -> Unit = {},
-    onClickButton: (String, StatusCode) -> Unit = { _, _ -> },
+    onBackClick: () -> Unit = {},
+    onButtonClick: (String, StatusCode) -> Unit = { _, _ -> },
     triggerLightText: Int = 4
 ) {
     var imeVisible by rememberState { false }
-    BackPressHandler(onBackPressed = {
-        if (imeVisible) imeVisible = false else onClickBack()
-    })
+    BackPressHandler { if (imeVisible) imeVisible = false else onBackClick() }
 
     var codeInter by rememberState { "" }
     var statusCode by rememberState { StatusCode.NO_READY }
@@ -67,7 +65,10 @@ fun CodeInterScreen(
     val enableCode = codeInter.length == triggerLightText
     val enableCounter = counterValue == "00"
 
-    LaunchedEffect(key1 = enableCode, key2 = enableCounter, block = {
+    LaunchedEffect(
+        key1 = enableCode,
+        key2 = enableCounter
+    ) {
         statusCode = if (enableCode) {
             StatusCode.SEND
         } else if (enableCounter) {
@@ -75,13 +76,9 @@ fun CodeInterScreen(
         } else {
             StatusCode.NO_READY
         }
-    })
-
-    val sendCodeUnit = remember(statusCode, codeInter) {
-        {
-            onClickButton(codeInter, statusCode)
-        }
     }
+
+    val sendCodeUnit = remember(statusCode, codeInter) { { onButtonClick(codeInter, statusCode) } }
 
     Box {
         Column(
@@ -132,7 +129,7 @@ fun CodeInterScreen(
                         backgroundColor = ThemeHeronic.colors.primary,
                         contentPrimaryColor = ThemeHeronic.colors.secondary,
                         enabled = enableCounter,
-                        onClick = { onClickButton(codeInter, statusCode) }
+                        onClick = { onButtonClick(codeInter, statusCode) }
                     )
                 }
 
@@ -159,11 +156,11 @@ fun CodeInterScreen(
         TopPanelBack(
             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
             text = stringResource(R.string.text_title_code),
-            onBackClick = onClickBack
+            onBackClick = onBackClick
         )
     }
-    
-    LaunchedEffect(Unit) { onClickButton("", StatusCode.NO_READY) }
+
+    LaunchedEffect(Unit) { onButtonClick("", StatusCode.NO_READY) }
 }
 
 @Composable
@@ -183,27 +180,23 @@ fun FieldsForCode(
         verticalAlignment = Alignment.CenterVertically
     ) {
         OtpTextField(
-            Modifier
+            modifier = Modifier
                 .focusRequester(focusRequester)
-                .width(dimensionResource(R.dimen.aut_code_frame_width))
-//                .height(dimensionResource(R.dimen.aut_code_height))
-            ,
+                .width(dimensionResource(R.dimen.aut_code_frame_width)),
             otpText = codeInter,
             background = backgroundColor,
             otpCount = 4,
             indicatorUnFocusedColor = Color.Transparent,
             indicatorFocusedColor = Color.Transparent,
-            onOtpTextChange = {
-                inputCodeInter(it)
-            },
-            keyboardActions = KeyboardActions(onSend = {
-                onClickSend.invoke()
-                imeHelp.clearFocus()
-            })
+            onOtpTextChange = inputCodeInter,
+            keyboardActions = KeyboardActions(
+                onSend = {
+                    onClickSend.invoke()
+                    imeHelp.clearFocus()
+                }
+            )
         )
     }
 
-    LaunchedEffect(key1 = Unit, block = {
-        focusRequester.requestFocus()
-    })
+    LaunchedEffect(key1 = Unit) { focusRequester.requestFocus() }
 }
