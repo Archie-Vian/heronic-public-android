@@ -28,6 +28,7 @@ class NewMeetingScreen(
         fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     fun addRoute() = navBuilder.composable(route = route) { entry ->
         val viewModel = hiltViewModelApp<NewMeetingViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
@@ -125,13 +126,13 @@ private fun NewMeetingContent(
 //            }
 
 //            if (isPermissionGranted) {
-                MeetingPromoScreen(
-                    onNext = { videoPath ->
-                        viewModel.updatePromoOriginalPath(videoPath)
-                        viewModel.nextState()
-                    },
-                    onDismiss = viewModel::prevState
-                )
+            MeetingPromoScreen(
+                onNext = { videoPath ->
+                    viewModel.updatePromoOriginalPath(videoPath)
+                    viewModel.nextState()
+                },
+                onDismiss = viewModel::prevState
+            )
 //            }
         }
 

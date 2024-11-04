@@ -13,12 +13,10 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -26,9 +24,7 @@ import com.canhub.cropper.CropImageContract
 import com.canhub.cropper.CropImageContractOptions
 import com.canhub.cropper.CropImageOptions
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.base.utils.logD
 import ru.axas.heronic.base.utils.logE
-import ru.axas.heronic.base.utils.logV
 import ru.axas.video_trimmer.utils.TrimVideo
 import java.io.File
 
@@ -66,7 +62,7 @@ fun CropCamera(
             }
         }
 
-    SideEffect {
+    LaunchedEffect(Unit) {
         val cropOptions = CropImageContractOptions(
             null,
             CropImageOptions(imageSourceIncludeGallery = false)
@@ -77,7 +73,6 @@ fun CropCamera(
 
 @Composable
 fun TrimVideo(
-    modifier: Modifier = Modifier,
     onNext: (videoPath: String) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -90,11 +85,11 @@ fun TrimVideo(
             val data = result.data
             if (result.resultCode == Activity.RESULT_OK && data != null) {
                 data.data?.let {
-                    logV("TrimVideo: Video path:: $it")
+//                    logV("TrimVideo: Video path:: $it")
                     uri = it
                 } ?: Toast.makeText(context, "video uri is null", Toast.LENGTH_SHORT).show()
             } else {
-                logE("TrimVideo: takeVideoResultLauncher data is null")
+//                logE("TrimVideo: takeVideoResultLauncher data is null")
                 onDismiss()
             }
         }
@@ -132,8 +127,8 @@ private fun OpenTrimActivity(
                 val file = File(filepath)
                 val length = file.length()
 
-                logD("TrimVideo [trimmed uri] = $uri")
-                logD("TrimVideo: Video size:: ${(length / 1024)}")
+//                logD("TrimVideo [trimmed uri] = $uri")
+//                logD("TrimVideo: Video size:: ${(length / 1024)}")
 
                 onNext(filepath)
 
@@ -143,12 +138,12 @@ private fun OpenTrimActivity(
                     Toast.LENGTH_SHORT
                 ).show()
             } else {
-                logV("Не сохранено")
+//                logV("Не сохранено")
                 onDismiss()
             }
         }
 
-    SideEffect {
+    LaunchedEffect(Unit) {
         TrimVideo
             .activity(videoUri)
             .setTitle("Обработка видео")

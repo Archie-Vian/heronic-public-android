@@ -1,6 +1,5 @@
 package ru.axas.video_compressor
 
-import android.content.Context
 import android.media.MediaMetadataRetriever
 import android.os.Environment
 import android.util.Log
@@ -9,7 +8,11 @@ import com.arthenica.ffmpegkit.FFmpegKitConfig
 import com.arthenica.ffmpegkit.ReturnCode
 import java.io.File
 
-class VideoCompression(private val context: Context) {
+/**
+ * Respect to [cvivek07](https://github.com/cvivek07/FFmpegVideoCompressor)
+ */
+
+class VideoCompression {
     private var status = NONE
     private var errorMessage = "Compression Failed!"
 
@@ -193,9 +196,7 @@ class VideoCompression(private val context: Context) {
         }
     }
 
-    /**
-     * Executing ffmpeg binary
-     */
+    // Executing ffmpeg binary
     private fun execFFmpegBinary(
         command: Array<String>,
         inputPath: String?,
@@ -221,7 +222,6 @@ class VideoCompression(private val context: Context) {
                             TAG,
                             "Finished command : ffmpeg " + command.contentToString()
                         )
-
                         listener?.compressionFinished(
                             SUCCESS,
                             true,
@@ -255,7 +255,6 @@ class VideoCompression(private val context: Context) {
                                 returnCode
                             )
                         )
-
                     }
                 }
             }

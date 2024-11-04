@@ -111,7 +111,7 @@ dependencies {
     implementation(project(":video_trimmer"))
 
     // Image Compressor
-//    implementation("id.zelory:compressor:3.0.1")
+    implementation("id.zelory:compressor:3.0.1")
 
     // Video Compressor (internal lib)
     implementation(project(":video_compressor"))

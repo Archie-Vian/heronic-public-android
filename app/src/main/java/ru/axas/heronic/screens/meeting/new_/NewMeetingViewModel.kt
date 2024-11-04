@@ -5,6 +5,8 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.core.text.isDigitsOnly
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import id.zelory.compressor.Compressor
+import id.zelory.compressor.constraint.default
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -108,12 +110,10 @@ class NewMeetingViewModel @Inject constructor(
 
     private suspend fun uploadCover(imagePath: String, context: Context): String {
         val type = "image/jpeg"
-//        val file = File(imagePath)
-//        val compressedImageFile = Compressor.compress(context, file) {
-//            default(quality = 100)
-//        }
-//        val imagePart: MultipartBody.Part = compressedImageFile.path.let { path ->
-        val imagePart: MultipartBody.Part = imagePath.let { path ->
+        val file = File(imagePath)
+        val compressedImageFile = Compressor.compress(context, file) { default() }
+        val imagePart: MultipartBody.Part = compressedImageFile.path.let { path ->
+//            val imagePart: MultipartBody.Part = imagePath.let { path ->
             val pictureFile = File(path)
             logE("path = ${pictureFile.path}")
             logE("size = ${pictureFile.length() / 1024} KB")
@@ -132,7 +132,7 @@ class NewMeetingViewModel @Inject constructor(
             messageFlow = ::message,
             errorFlow = ::gDLoaderStop,
             successFlow = { (newValue) ->
-//                message("Фото загружено (${compressedImageFile.length() / 1024} KB)\nID = $coverId")
+                message("Фото загружено (${compressedImageFile.length() / 1024} KB)\nID = $coverId")
                 _viewState.update { state -> state.copy(coverId = newValue) }
                 coverId = newValue
             }
@@ -170,7 +170,7 @@ class NewMeetingViewModel @Inject constructor(
                     message("Компрессия... $progress%")
                 }
             }
-            VideoCompression(context).startCompressing(
+            VideoCompression().startCompressing(
                 inputPath = videoPath,
                 listener = listener
             )
@@ -180,10 +180,8 @@ class NewMeetingViewModel @Inject constructor(
         val videoFile: File
         val videoPart: MultipartBody.Part = outputPath.let { path ->
             videoFile = File(path)
-            logE("path = ${videoFile.path}")
             logE("size = ${videoFile.length() / 1024} KB")
-            val requestBody: RequestBody =
-                videoFile.asRequestBody(type.toMediaTypeOrNull())
+            val requestBody: RequestBody = videoFile.asRequestBody(type.toMediaTypeOrNull())
 
             MultipartBody.Part.createFormData(
                 "file",
