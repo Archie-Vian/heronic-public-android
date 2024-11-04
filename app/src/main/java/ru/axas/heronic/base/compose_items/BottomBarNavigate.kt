@@ -171,7 +171,8 @@ fun RowScope.NavBottomBarItem(
     ) {
         val animationProgress: Float by animateFloatAsState(
             targetValue = if (selected) 1f else 0f,
-            animationSpec = tween(ItemAnimationDurationMillis), label = ""
+            animationSpec = tween(ItemAnimationDurationMillis),
+            label = ""
         )
 
 //        if (route == MainChatScreen.route
@@ -215,8 +216,8 @@ private fun NavBottomBarItemBaselineLayout(
     labelText: String?,
     animationProgress: Float
 ) {
-    val colorContent = if (selected) NavigateCurrent.colors.contentSelectColor else
-        NavigateCurrent.colors.contentUnselectColor
+    val colorContent = if (selected) NavigateCurrent.colors.contentSelectColor
+    else NavigateCurrent.colors.contentUnselectColor
 
     Layout({
         Box(modifier = Modifier.layoutId(IconLayoutIdTag)) {
@@ -239,15 +240,12 @@ private fun NavBottomBarItemBaselineLayout(
                     .layoutId(LabelLayoutIdTag)
                     .padding(horizontal = NavigationBarItemHorizontalPadding / 2)
             ) {
-
                 val textStyleInit = NavigateCurrent.textStyle
                 val textStyle = remember { mutableStateOf(textStyleInit) }
                 val readyToDraw = remember { mutableStateOf(false) }
                 Text(
                     style = textStyle.value,
-                    modifier = Modifier.drawWithContent {
-                        if (readyToDraw.value) drawContent()
-                    },
+                    modifier = Modifier.drawWithContent { if (readyToDraw.value) drawContent() },
                     softWrap = false,
                     color = colorContent,
                     text = labelText,

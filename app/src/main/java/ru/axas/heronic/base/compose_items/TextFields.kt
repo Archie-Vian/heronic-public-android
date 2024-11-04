@@ -59,10 +59,12 @@ fun PhoneTextField(
             imeAction = ImeAction.Next,
             keyboardType = KeyboardType.Phone
         ),
-        keyboardActions = KeyboardActions(onNext = {
-            if (phoneNumber.text.isNotBlank()) onClickNext()
-            imeHelp.clearFocus()
-        }),
+        keyboardActions = KeyboardActions(
+            onNext = {
+                if (phoneNumber.text.isNotBlank()) onClickNext()
+                imeHelp.clearFocus()
+            }
+        ),
         singleLine = true,
         textStyle = ThemeHeronic.typography.bodyMedium,
         colors = TextFieldDefaults.colors(
@@ -89,15 +91,9 @@ fun InputTextField(
     supportingText: String = "",
     singleLine: Boolean = true,
     placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    unfocusedTextColor: Color = ThemeHeronic.colors.onPrimary,
-    disabledTextColor: Color = ThemeHeronic.colors.onPrimary,
-    focusedTextColor: Color = ThemeHeronic.colors.onPrimary,
-    focusedContainerColor: Color = ThemeHeronic.colors.textFieldColor,
-    unfocusedContainerColor: Color = ThemeHeronic.colors.textFieldColor,
-    disabledContainerColor: Color = ThemeHeronic.colors.textFieldColor,
-    focusedIndicatorColor: Color = Color.Transparent,
-    unfocusedIndicatorColor: Color = Color.Transparent,
-    disabledIndicatorColor: Color = Color.Transparent,
+    textColor: Color = ThemeHeronic.colors.onPrimary,
+    containerColor: Color = ThemeHeronic.colors.textFieldColor,
+    indicatorColor: Color = Color.Transparent,
     supportingColor: Color = ThemeHeronic.colors.onPrimaryVariant,
     supportingStyle: TextStyle = ThemeHeronic.typography.caption,
     textStyle: TextStyle = ThemeHeronic.typography.bodyMedium,
@@ -126,22 +122,24 @@ fun InputTextField(
                 imeAction = ImeAction.Next,
                 keyboardType = keyboardType
             ),
-            keyboardActions = KeyboardActions(onNext = {
-                if (value.text.isNotBlank()) onClickNext()
-                imeHelp.clearFocus()
-            }),
+            keyboardActions = KeyboardActions(
+                onNext = {
+                    if (value.text.isNotBlank()) onClickNext()
+                    imeHelp.clearFocus()
+                }
+            ),
             singleLine = singleLine,
             textStyle = textStyle,
             colors = TextFieldDefaults.colors(
-                unfocusedTextColor = unfocusedTextColor,
-                disabledTextColor = disabledTextColor,
-                focusedTextColor = focusedTextColor,
-                focusedContainerColor = focusedContainerColor,
-                unfocusedContainerColor = unfocusedContainerColor,
-                disabledContainerColor = disabledContainerColor,
-                focusedIndicatorColor = focusedIndicatorColor,
-                unfocusedIndicatorColor = unfocusedIndicatorColor,
-                disabledIndicatorColor = disabledIndicatorColor
+                unfocusedTextColor = textColor,
+                disabledTextColor = textColor,
+                focusedTextColor = textColor,
+                focusedContainerColor = containerColor,
+                unfocusedContainerColor = containerColor,
+                disabledContainerColor = containerColor,
+                focusedIndicatorColor = indicatorColor,
+                unfocusedIndicatorColor = indicatorColor,
+                disabledIndicatorColor = indicatorColor
             )
         )
         if (supportingText.isNotBlank()) {
@@ -166,15 +164,9 @@ fun PasswordInputTextField(
     onClickNext: () -> Unit = {},
     placeholder: String = "",
     placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    unfocusedTextColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    disabledTextColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    focusedTextColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    focusedContainerColor: Color = ThemeHeronic.colors.textFieldColor,
-    unfocusedContainerColor: Color = ThemeHeronic.colors.textFieldColor,
-    disabledContainerColor: Color = ThemeHeronic.colors.textFieldColor,
-    focusedIndicatorColor: Color = Color.Transparent,
-    unfocusedIndicatorColor: Color = Color.Transparent,
-    disabledIndicatorColor: Color = Color.Transparent,
+    textColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    containerColor: Color = ThemeHeronic.colors.textFieldColor,
+    indicatorColor: Color = Color.Transparent,
     keyboardType: KeyboardType = KeyboardType.Password,
     trailingIconColor: Color = ThemeHeronic.colors.onPrimaryVariant
 ) {
@@ -214,22 +206,24 @@ fun PasswordInputTextField(
             imeAction = ImeAction.Next,
             keyboardType = keyboardType
         ),
-        keyboardActions = KeyboardActions(onNext = {
-            if (value.text.isNotBlank()) onClickNext()
-            imeHelp.clearFocus()
-        }),
+        keyboardActions = KeyboardActions(
+            onNext = {
+                if (value.text.isNotBlank()) onClickNext()
+                imeHelp.clearFocus()
+            }
+        ),
         singleLine = true,
         textStyle = ThemeHeronic.typography.bodyMedium,
         colors = TextFieldDefaults.colors(
-            unfocusedTextColor = unfocusedTextColor,
-            disabledTextColor = disabledTextColor,
-            focusedTextColor = focusedTextColor,
-            focusedContainerColor = focusedContainerColor,
-            unfocusedContainerColor = unfocusedContainerColor,
-            disabledContainerColor = disabledContainerColor,
-            focusedIndicatorColor = focusedIndicatorColor,
-            unfocusedIndicatorColor = unfocusedIndicatorColor,
-            disabledIndicatorColor = disabledIndicatorColor
+            unfocusedTextColor = textColor,
+            disabledTextColor = textColor,
+            focusedTextColor = textColor,
+            focusedContainerColor = containerColor,
+            unfocusedContainerColor = containerColor,
+            disabledContainerColor = containerColor,
+            focusedIndicatorColor = indicatorColor,
+            unfocusedIndicatorColor = indicatorColor,
+            disabledIndicatorColor = indicatorColor
         )
     )
 }
