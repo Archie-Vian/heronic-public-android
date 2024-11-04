@@ -7,7 +7,7 @@ import ru.axas.heronic.models.api.Notification.Info
 import ru.axas.heronic.models.api.Notification.Invite
 import javax.inject.Inject
 
-class UseCaseNotification @Inject constructor(
+class NotificationUseCase @Inject constructor(
     private val api: NotificationApi,
     @ApplicationContext private val context: Context
 ) {

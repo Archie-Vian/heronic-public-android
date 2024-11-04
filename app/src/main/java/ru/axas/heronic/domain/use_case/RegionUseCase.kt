@@ -6,7 +6,7 @@ import ru.axas.heronic.data.api.region.RegionApi
 import ru.axas.heronic.models.api.Region
 import javax.inject.Inject
 
-class UseCaseRegion @Inject constructor(
+class RegionUseCase @Inject constructor(
     private val api: RegionApi,
     @ApplicationContext private val context: Context
 ) {

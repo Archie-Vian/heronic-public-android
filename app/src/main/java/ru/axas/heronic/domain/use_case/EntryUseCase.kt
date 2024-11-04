@@ -14,7 +14,7 @@ import ru.axas.heronic.models.api.GettingUsername
 import ru.axas.heronic.models.api.User
 import javax.inject.Inject
 
-class UseCaseEntry @Inject constructor(
+class EntryUseCase @Inject constructor(
     private val api: EntryApi,
     @ApplicationContext private val context: Context
 ) {

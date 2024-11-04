@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.domain.use_case.SenseUseCase
-import ru.axas.heronic.domain.use_case.UseCaseRegion
+import ru.axas.heronic.domain.use_case.RegionUseCase
 import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
@@ -64,7 +64,7 @@ data class FiltersScreenState(
 
 @HiltViewModel
 class FiltersScreenViewModel @Inject constructor(
-    private val regionUseCase: UseCaseRegion,
+    private val regionUseCase: RegionUseCase,
     private val senseUseCase: SenseUseCase
 ) : BaseViewModel() {
 

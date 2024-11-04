@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
-import ru.axas.heronic.domain.use_case.UseCaseEntry
+import ru.axas.heronic.domain.use_case.EntryUseCase
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.main_home.MainHomeScreen
@@ -19,7 +19,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class RegistrationViewModel @Inject constructor(
-    private val api: UseCaseEntry,
+    private val api: EntryUseCase,
     private val prefs: DataStorePrefs
 ): BaseViewModel(){
 

@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
-import ru.axas.heronic.domain.use_case.UseCaseEntry
+import ru.axas.heronic.domain.use_case.EntryUseCase
 import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.local.StatusCode
 import ru.axas.heronic.models.local.gDLoaderStart
@@ -24,7 +24,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AuthorizationViewModel @Inject constructor(
-    private val api: UseCaseEntry,
+    private val api: EntryUseCase,
     private val prefs: DataStorePrefs
 ): BaseViewModel() {
     private var viewModelJob: CompletableJob? = null
