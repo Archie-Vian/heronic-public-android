@@ -82,10 +82,8 @@ fun MeetingSensesScreen(
                 onValueChange = onSearchSenseTagChange,
                 placeholder = "Поиск",
                 textStyle = ThemeHeronic.typography.bodyLarge,
-                focusedTextColor = ThemeHeronic.colors.onPrimary,
-                unfocusedTextColor = ThemeHeronic.colors.onPrimary,
-                focusedContainerColor = ThemeHeronic.colors.primary,
-                unfocusedContainerColor = ThemeHeronic.colors.primary,
+                textColor = ThemeHeronic.colors.onPrimary,
+                containerColor = ThemeHeronic.colors.primary,
             )
             if (senseTags.isNotEmpty()) {
                 FlowRow(
@@ -118,11 +116,6 @@ fun MeetingSensesScreen(
                     color = ThemeHeronic.colors.onPrimaryVariant,
                     style = ThemeHeronic.typography.bodyLarge
                 )
-//                CircularProgressIndicator(
-//                    modifier = Modifier
-//                        .fillMaxWidth()
-//                        .padding(16.dp)
-//                )
             }
         }
     }

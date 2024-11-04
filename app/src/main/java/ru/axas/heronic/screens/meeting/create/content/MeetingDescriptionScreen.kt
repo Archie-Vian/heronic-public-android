@@ -111,9 +111,7 @@ fun MeetingDescriptionScreen(
                 onValueChange = viewModel::updateTitle,
                 placeholder = stringResource(R.string.holder_title),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                focusedContainerColor = ThemeHeronic.colors.primary,
-                disabledContainerColor = ThemeHeronic.colors.primary,
-                unfocusedContainerColor = ThemeHeronic.colors.primary,
+                containerColor = ThemeHeronic.colors.primary,
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 
@@ -130,9 +128,7 @@ fun MeetingDescriptionScreen(
                 supportingText = "${viewState.description.text.length}/$descriptionLimiter",
                 placeholder = stringResource(R.string.holder_description),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                focusedContainerColor = ThemeHeronic.colors.primary,
-                disabledContainerColor = ThemeHeronic.colors.primary,
-                unfocusedContainerColor = ThemeHeronic.colors.primary,
+                containerColor = ThemeHeronic.colors.primary,
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 

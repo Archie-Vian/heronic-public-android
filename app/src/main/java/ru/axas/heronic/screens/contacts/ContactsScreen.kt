@@ -93,10 +93,8 @@ fun ContactsScreen(
                     onValueChange = onSearchSenseTagChange,
                     placeholder = "Поиск",
                     textStyle = ThemeHeronic.typography.bodyLarge,
-                    focusedTextColor = ThemeHeronic.colors.onPrimary,
-                    unfocusedTextColor = ThemeHeronic.colors.onPrimary,
-                    focusedContainerColor = ThemeHeronic.colors.textFieldColor,
-                    unfocusedContainerColor = ThemeHeronic.colors.textFieldColor,
+                    textColor = ThemeHeronic.colors.onPrimary,
+                    containerColor = ThemeHeronic.colors.textFieldColor,
                 )
             }
         }

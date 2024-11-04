@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -207,8 +208,8 @@ private fun ProfileContent(
                             modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
                             expanded = isExpandDropMenu,
                             onDismiss = { isExpandDropMenu = false },
-                            onTrack = {/*TODO*/ },
-                            onAdd = {/*TODO*/ },
+                            onTrack = { /*TODO*/ },
+                            onAdd = { /*TODO*/ },
                             content = { drawIconButton() }
                         )
                     }
@@ -512,56 +513,27 @@ private fun LazyListScope.activitySection(
                 ),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            @Composable
-            fun RowTab(
-                @StringRes textResId: Int,
-                type: ActivitiesType,
-            ) {
-                val getBackgroundColor =
-                    @Composable { expected: ActivitiesType, actual: ActivitiesType ->
-                        if (expected == actual) ThemeHeronic.colors.primary else ThemeHeronic.colors.profileTabsBackground
-                    }
-                val getContentColor =
-                    @Composable { expected: ActivitiesType, actual: ActivitiesType ->
-                        if (expected == actual) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant
-                    }
-
-                Box(
-                    modifier = Modifier
-                        .padding(4.dp)
-                        .clip(ThemeHeronic.shape.smallAll)
-                        .background(getBackgroundColor(selectedActivityType, type))
-                        .clickableNoRipple {
-                            onTabSelect(type)
-                        }
-                        .padding(vertical = 8.dp)
-                        .weight(1f)
-                ) {
-                    Text(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = stringResource(textResId),
-                        maxLines = 1,
-                        textAlign = TextAlign.Center,
-                        style = ThemeHeronic.typography.bodyLarge,
-                        color = getContentColor(selectedActivityType, type)
-                    )
-                }
-            }
-
-            RowTab(
+            ActivitySectionRowTab(
                 textResId = R.string.button_profile_activity_chosen,
-                type = ActivitiesType.CHOSEN
+                activityType = ActivitiesType.CHOSEN,
+                selectedActivityType = selectedActivityType,
+                onTabSelect = onTabSelect
+
             )
 
-            RowTab(
+            ActivitySectionRowTab(
                 textResId = R.string.button_profile_activity_recent,
-                type = ActivitiesType.RECENT
+                activityType = ActivitiesType.RECENT,
+                selectedActivityType = selectedActivityType,
+                onTabSelect = onTabSelect
             )
 
             if (isMy) {
-                RowTab(
+                ActivitySectionRowTab(
                     textResId = R.string.button_profile_activity_my,
-                    type = ActivitiesType.MY
+                    activityType = ActivitiesType.MY,
+                    selectedActivityType = selectedActivityType,
+                    onTabSelect = onTabSelect
                 )
             }
         }
@@ -605,6 +577,42 @@ private fun LazyListScope.activitySection(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun RowScope.ActivitySectionRowTab(
+    @StringRes textResId: Int,
+    activityType: ActivitiesType,
+    selectedActivityType: ActivitiesType,
+    onTabSelect: (ActivitiesType) -> Unit
+) {
+    val getBackgroundColor =
+        @Composable { expected: ActivitiesType, actual: ActivitiesType ->
+            if (expected == actual) ThemeHeronic.colors.primary else ThemeHeronic.colors.profileTabsBackground
+        }
+    val getContentColor =
+        @Composable { expected: ActivitiesType, actual: ActivitiesType ->
+            if (expected == actual) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant
+        }
+
+    Box(
+        modifier = Modifier
+            .padding(4.dp)
+            .clip(ThemeHeronic.shape.smallAll)
+            .background(getBackgroundColor(selectedActivityType, activityType))
+            .clickableNoRipple { onTabSelect(activityType) }
+            .padding(vertical = 8.dp)
+            .weight(1f)
+    ) {
+        Text(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(textResId),
+            maxLines = 1,
+            textAlign = TextAlign.Center,
+            style = ThemeHeronic.typography.bodyLarge,
+            color = getContentColor(selectedActivityType, activityType)
+        )
     }
 }
 

@@ -146,11 +146,9 @@ fun MeetingDetailsScreen(
                 onValueChange = { viewModel.updateMaxParticipants(it) },
                 placeholder = "Максимальное количество участников",
                 textStyle = ThemeHeronic.typography.bodyLarge,
-                focusedTextColor = ThemeHeronic.colors.onPrimary,
-                unfocusedTextColor = ThemeHeronic.colors.onPrimary,
+                textColor = ThemeHeronic.colors.onPrimary,
                 keyboardType = KeyboardType.Number,
-                focusedContainerColor = ThemeHeronic.colors.primary,
-                unfocusedContainerColor = ThemeHeronic.colors.primary,
+                containerColor = ThemeHeronic.colors.primary,
             )
 
             // Мероприятие со взносом
@@ -202,11 +200,9 @@ fun MeetingDetailsScreen(
                 onValueChange = { viewModel.updateFee(it) },
                 placeholder = stringResource(R.string.holder_sum),
                 textStyle = ThemeHeronic.typography.bodyLarge,
-                focusedTextColor = ThemeHeronic.colors.onPrimary,
-                unfocusedTextColor = ThemeHeronic.colors.onPrimary,
+                textColor = ThemeHeronic.colors.onPrimary,
                 keyboardType = KeyboardType.Number,
-                focusedContainerColor = ThemeHeronic.colors.primary,
-                unfocusedContainerColor = ThemeHeronic.colors.primary,
+                containerColor = ThemeHeronic.colors.primary,
             )
 
             // Ценности
@@ -353,10 +349,8 @@ private fun LocationSection(
         onValueChange = onUpdateCustomPlace,
         placeholder = stringResource(R.string.holder_place),
         textStyle = ThemeHeronic.typography.bodyLarge,
-        focusedTextColor = ThemeHeronic.colors.onPrimary,
-        unfocusedTextColor = ThemeHeronic.colors.onPrimary,
-        focusedContainerColor = ThemeHeronic.colors.primary,
-        unfocusedContainerColor = ThemeHeronic.colors.primary
+        textColor = ThemeHeronic.colors.onPrimary,
+        containerColor = ThemeHeronic.colors.primary,
     )
 }
 
