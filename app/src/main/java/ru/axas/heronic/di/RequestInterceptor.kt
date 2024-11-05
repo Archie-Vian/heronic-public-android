@@ -5,6 +5,7 @@ import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import ru.axas.heronic.base.extensions.objectToJson
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.models.api.ErrorApi
 import ru.axas.heronic.models.api.RudApi
@@ -20,8 +21,10 @@ class RequestInterceptor(private val prefs: DataStorePrefs) : Interceptor {
 //                addHeader("Content-Type", "application/json")
 
                 // TODO token раскомментировать
-                if (token != null)
+                if (token != null) {
+                    logE("token = $token")
                     addHeader("Authorization", token)
+                }
 
                 // TODO а этот закомментировать
 //                addHeader("Authorization", "Bearer $fakeToken")

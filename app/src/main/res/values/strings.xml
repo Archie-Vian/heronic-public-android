@@ -1,5 +1,70 @@
 <resources>
+    <!-- Пример
+    <string name="НазваниеЭкрана_Действие">Текст</string>
+    -->
+
+    <!-- App Name -->
     <string name="app_name">Heronic</string>
+
+    <!-- ProfileScreen -->
+    <string name="profile_detail_track_events">Отслеживать события</string>
+    <string name="profile_detail_add_to_contacts">Добавить в контакты</string>
+    <string name="profile_detail_notifications">Уведомления</string>
+    <string name="profile_detail_edit_profile">Редактировать профиль</string>
+    <string name="profile_detail_tracking">Отслеживаемое</string>
+    <string name="profile_detail_edit_status">Редактировать статус</string>
+    <string name="profile_detail_settings">Настройки</string>
+    <string name="profile_detail_share">Поделиться</string>
+    <string name="profile_detail_senses">Ценности</string>
+    <string name="profile_detail_see_all_senses">Смотреть все</string>
+    <string name="profile_detail_hide_senses">Скрыть</string>
+    <string name="profile_detail_activity">Активность</string>
+    <string name="profile_detail_favorite_meetings">Избранные</string>
+    <string name="profile_detail_recent_meetings">Недавние</string>
+    <string name="profile_detail_my_meetings">Мои</string>
+    <string name="profile_detail_delete_meeting">Удалить</string>
+    <string name="profile_detail_input_new_status">Введите текст</string>
+    <string name="profile_detail_done">Готово</string>
+
+    <!-- EditProfileScreen -->
+    <string name="profile_edit_title">Редактирование профиля</string>
+    <string name="profile_edit_add_photo">Добавить фото</string>
+    <string name="profile_edit_nickname_long">Никнейм</string>
+    <string name="profile_edit_nickname_short">Ник</string>
+    <string name="profile_edit_save">Сохранить</string>
+    <string name="profile_edit_personal_data">Личные данные</string>
+    <string name="profile_edit_first_name">Имя</string>
+    <string name="profile_edit_last_name">Фамилия</string>
+    <string name="profile_edit_middle_name">Отчество</string>
+    <string name="profile_edit_change_password">Смена пароля</string>
+    <string name="profile_edit_login">Логин</string>
+    <string name="profile_edit_password">Пароль</string>
+    <string name="profile_edit_confirm_password">Подтвердите пароль</string>
+    <string name="profile_edit_change">Изменить</string>
+
+    <!-- SettingsScreen -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_edit_profile">Редактировать профиль</string>
+    <string name="settings_verify_profile">Подтвердить профиль</string>
+    <string name="settings_change_phone_number">Изменить номер телефона</string>
+    <string name="settings_about_app">О приложении</string>
+    <string name="settings_user_agreement">Соглашение пользователей</string>
+    <string name="settings_privacy_policy">Политика конфиденциальности</string>
+    <string name="settings_about_developer">О разработчике</string>
+    <string name="settings_notifications">Уведомления</string>
+    <string name="settings_logout">Выйти из аккаунта</string>
+    <string name="settings_delete_account">Удалить аккаунт</string>
+
+    <!-- AboutDeveloperScreen -->
+    <string name="about_developer_title">О разработчике</string>
+    <string name="about_developer_developed">Разработано совместно с digital-студией</string>
+    <string name="about_developer_version">Версия %1$s</string>
+    <string name="about_developer_contact">Связаться с разработчиком</string>
+    <string name="about_developer_feedback">Оставить отзыв</string>
+    <string name="about_developer_privacy_policy">Политика конфиденциальности</string>
+    <string name="about_developer_terms_of_use">Условия использования</string>
+
+
     <string name="text_signUp_title">Регистрация</string>
     <string name="text_signIn_title">Вход</string>
     <string name="text_signUp_check">Уже есть аккаунт?</string>
@@ -136,8 +201,6 @@
     <string name="holder_sum">Сумма</string>
 
 
-
-
     <string name="intent_link_tg">tg://resolve?domain=</string>
     <string name="intent_link_tg_https">https://t.me/</string>
     <string name="iAXAS">iAXAS</string>
@@ -152,7 +215,6 @@
     <string name="holder_week_day_sat">сб</string>
     <string name="holder_week_day_sun">вс</string>
     <string name="text_delete_activity">Удалить</string>
-    <string name="settings_privacy_policy">Политика конфиденциальности</string>
     <string name="settings_terms_of_use">Условия использования</string>
     <string name="accept_meeting_text">Я приду</string>
     <string name="decline_meeting_text">Я не приду!</string>

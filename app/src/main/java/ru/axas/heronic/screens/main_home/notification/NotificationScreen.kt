@@ -31,6 +31,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -103,44 +104,44 @@ private fun NotificationContent(
             )
         }
     ) { innerPadding ->
-        /*Сделать пагинацию, если изменят бэк*/
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(
-                    top = innerPadding.calculateTopPadding(),
-                    bottom = innerPadding.calculateBottomPadding()
-                ),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            contentPadding = PaddingValues(vertical = 12.dp)
-        ) {
-            items(notifications, key = { item -> item.id }) { item ->
-                NotificationItem(item)
+        if (notifications.isNotEmpty()) {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(
+                        top = innerPadding.calculateTopPadding(),
+                        bottom = innerPadding.calculateBottomPadding()
+                    ),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(vertical = 12.dp)
+            ) {
+                items(notifications, key = { item -> item.id }) { item ->
+                    NotificationItem(item)
+                }
             }
+        } else {
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        top = innerPadding.calculateTopPadding(),
+                        bottom = innerPadding.calculateBottomPadding()
+                    )
+                    .padding(top = 12.dp),
+                text = "Уведомлений нет",
+                textAlign = TextAlign.Center,
+                color = ThemeHeronic.colors.onPrimaryVariant,
+                style = ThemeHeronic.typography.bodyLarge
+            )
         }
     }
 }
 
 @Composable
-fun NotificationItem(notification: Notification) {
+private fun NotificationItem(notification: Notification) {
     val avatarPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
-            .data(
-                R.drawable.ic_avatar
-//                when (notification) {
-//                    is NotificationInfo -> {
-//                        notification.userAvatar ?: R.drawable.ic_avatar
-//                    }
-//
-//                    NotificationType.MODERATION -> {
-//                        notification.userAvatar ?: R.drawable.ic_avatar
-//                    }
-//
-//                    NotificationType.INFO -> {
-//                        if (notification.eventId != null) R.drawable.ic_event_placeholder else R.drawable.ic_system_message
-//                    }
-//                }
-            )
+            .data(R.drawable.ic_avatar)
             .crossfade(true)
             .build()
     )
@@ -179,7 +180,7 @@ fun NotificationItem(notification: Notification) {
             when (notification) {
                 is Notification.Invite -> {
                     var isGo by rememberState { false }
-                    //заголовок
+                    // Заголовок
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -188,7 +189,7 @@ fun NotificationItem(notification: Notification) {
                         color = ThemeHeronic.colors.secondary,
                         style = ThemeHeronic.typography.titleSmall2
                     )
-                    //Сообщение
+                    // Сообщение
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -197,7 +198,7 @@ fun NotificationItem(notification: Notification) {
                         color = ThemeHeronic.colors.onPrimary,
                         style = ThemeHeronic.typography.span
                     )
-                    //Название мероприятия
+                    // Название мероприятия
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -206,7 +207,7 @@ fun NotificationItem(notification: Notification) {
                         color = ThemeHeronic.colors.onPrimary,
                         style = ThemeHeronic.typography.titleSmall
                     )
-                    //Через сколько времени
+                    // Через сколько времени
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -215,12 +216,11 @@ fun NotificationItem(notification: Notification) {
                         color = ThemeHeronic.colors.lightGrey,
                         style = ThemeHeronic.typography.bodyLarge
                     )
-                    //Кнопка "пойду"
+                    // Кнопка "пойду"
                     ButtonApp(
                         modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
-                        text = if (!isGo) stringResource(R.string.button_i_will_go) else stringResource(
-                            R.string.button_i_wont_go
-                        ),
+                        text = if (!isGo) stringResource(R.string.button_i_will_go)
+                        else stringResource(R.string.button_i_wont_go),
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
                         contentColor = ThemeHeronic.colors.primary,
                         backgroundColor = ThemeHeronic.colors.secondary,
@@ -310,7 +310,7 @@ fun NotificationItem(notification: Notification) {
 //                }
 
                 is Notification.Info -> {
-                    //заголовок
+                    // Заголовок
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -319,7 +319,7 @@ fun NotificationItem(notification: Notification) {
                         color = ThemeHeronic.colors.onPrimary,
                         style = ThemeHeronic.typography.titleSmall2
                     )
-                    //Сообщение
+                    // Сообщение
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
