@@ -30,7 +30,6 @@ import androidx.compose.ui.draw.paint
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
@@ -41,6 +40,7 @@ import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
@@ -99,7 +99,7 @@ private fun NotificationContent(
         containerColor = ThemeHeronic.colors.notificationsBackground,
         topBar = {
             TopPanelBack(
-                text = stringResource(R.string.button_notification),
+                text = R.string.notification_screen_title.asString(),
                 onBackClick = onClickBack
             )
         }
@@ -219,8 +219,8 @@ private fun NotificationItem(notification: Notification) {
                     // Кнопка "пойду"
                     ButtonApp(
                         modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
-                        text = if (!isGo) stringResource(R.string.button_i_will_go)
-                        else stringResource(R.string.button_i_wont_go),
+                        text = if (!isGo) R.string.notification_screen_go.asString()
+                        else R.string.notification_screen_not_go.asString(),
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
                         contentColor = ThemeHeronic.colors.primary,
                         backgroundColor = ThemeHeronic.colors.secondary,

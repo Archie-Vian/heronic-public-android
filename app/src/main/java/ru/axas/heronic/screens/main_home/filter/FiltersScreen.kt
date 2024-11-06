@@ -47,6 +47,7 @@ import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TextDropMenu
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TopPanelBackWithReset
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.ui.theme.ThemeHeronic
@@ -114,7 +115,7 @@ private fun FiltersScreenLocal(
         topBar = {
             TopPanelBackWithReset(
                 modifier = Modifier.padding(horizontal = 16.dp),
-                titleText = stringResource(R.string.text_filters_title),
+                titleText = R.string.filters_screen_title.asString(),
                 onBackClick = onBackClick,
 //                onBackClick = viewModel::goBackStack,
                 onResetClick = viewModel::clearScreenState
@@ -148,7 +149,7 @@ private fun FiltersScreenLocal(
                             horizontal = dimensionResource(R.dimen.default_padding),
                             vertical = dimensionResource(R.dimen.small_def_padding)
                         ),
-                    text = stringResource(R.string.text_filters_params),
+                    text = R.string.filters_screen_parameters.asString(),
                     color = ThemeHeronic.colors.onPrimary,
                     style = ThemeHeronic.typography.titleMedium
                 )
@@ -166,7 +167,7 @@ private fun FiltersScreenLocal(
                             maxLines = 1,
                             placeholder = {
                                 Text(
-                                    text = stringResource(R.string.holder_filters_region),
+                                    text = R.string.filters_screen_region.asString(),
                                     color = ThemeHeronic.colors.onPrimary.copy(alpha = .4f),
                                     style = ThemeHeronic.typography.bodyLarge
                                 )
@@ -203,14 +204,14 @@ private fun FiltersScreenLocal(
                 ) {
                     ItemForeInterData(
                         modifier = Modifier.weight(1f),
-                        textPlaceholder = stringResource(R.string.holder_filters_start_date),
+                        textPlaceholder = R.string.filters_screen_start_date.asString(),
                         dataB = viewState.startDate,
                         interDataB = viewModel::updateStartDate
                     )
 
                     ItemForeInterData(
                         modifier = Modifier.weight(1f),
-                        textPlaceholder = stringResource(R.string.holder_filters_end_date),
+                        textPlaceholder = R.string.filters_screen_end_date.asString(),
                         dataB = viewState.endDate,
                         interDataB = viewModel::updateEndDate
                     )
@@ -225,14 +226,14 @@ private fun FiltersScreenLocal(
                 ) {
                     ItemForeInterTime(
                         modifier = Modifier.weight(1f),
-                        textPlaceholder = stringResource(R.string.holder_filters_start_time),
+                        textPlaceholder = R.string.filters_screen_start_time.asString(),
                         timeB = viewState.startTime,
                         interTimeB = viewModel::updateStartTime
                     )
 
                     ItemForeInterTime(
                         modifier = Modifier.weight(1f),
-                        textPlaceholder = stringResource(R.string.holder_filters_end_time),
+                        textPlaceholder = R.string.filters_screen_end_time.asString(),
                         timeB = viewState.endTime,
                         interTimeB = viewModel::updateEndTime
                     )
@@ -252,7 +253,7 @@ private fun FiltersScreenLocal(
                         onValueChange = viewModel::updateStartPrice,
                         placeholder = {
                             Text(
-                                text = stringResource(R.string.holder_filters_payment_from),
+                                text = R.string.filters_screen_start_fee.asString(),
                                 color = ThemeHeronic.colors.onPrimary.copy(.4f)
                             )
                         },
@@ -273,7 +274,7 @@ private fun FiltersScreenLocal(
                         onValueChange = viewModel::updateEndPrice,
                         placeholder = {
                             Text(
-                                text = stringResource(R.string.holder_filters_payment_to),
+                                text = R.string.filters_screen_end_fee.asString(),
                                 color = ThemeHeronic.colors.onPrimary.copy(.4f)
                             )
                         },
@@ -298,7 +299,7 @@ private fun FiltersScreenLocal(
                         ),
                     isCheck = viewState.isMeetingsOpen,
                     onSwitch = viewModel::updateIsMeetingOpen,
-                    text = stringResource(R.string.text_filters_open),
+                    text = R.string.filters_screen_open_meetings.asString(),
                     style = ThemeHeronic.typography.bodyLarge
                 )
 
@@ -309,7 +310,7 @@ private fun FiltersScreenLocal(
                         .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                     isCheck = viewState.isMeetingsCheck,
                     onSwitch = viewModel::updateIsMeetingCheck,
-                    text = stringResource(R.string.text_filters_examination),
+                    text = R.string.filters_screen_meetings_with_check.asString(),
                     style = ThemeHeronic.typography.bodyLarge
                 )
 
@@ -324,7 +325,7 @@ private fun FiltersScreenLocal(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.text_filters_values),
+                        text = R.string.filters_screen_senses.asString(),
                         color = ThemeHeronic.colors.onPrimary,
                         style = ThemeHeronic.typography.titleMedium
                     )
@@ -364,7 +365,7 @@ private fun FiltersScreenLocal(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_empty_values),
+                            text = R.string.filters_screen_empty_senses.asString(),
                             textAlign = TextAlign.Center,
                             color = ThemeHeronic.colors.onPrimaryVariant,
                             style = ThemeHeronic.typography.bodyLarge
@@ -391,7 +392,7 @@ private fun FiltersScreenLocal(
 
                         Text(
                             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                            text = stringResource(R.string.button_add_value),
+                            text = R.string.filters_screen_add_sense.asString(),
                             color = ThemeHeronic.colors.secondary,
                             style = ThemeHeronic.typography.button
                         )
@@ -418,7 +419,7 @@ private fun SensesScreen(
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
-                text = stringResource(R.string.title_senses),
+                text = R.string.filters_screen_senses.asString(),
                 textStyle = ThemeHeronic.typography.titleSmall,
                 onBackClick = viewModel::prevState
             )
@@ -428,7 +429,7 @@ private fun SensesScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_save),
+                text = R.string.filters_screen_save.asString(),
                 backgroundColor = ThemeHeronic.colors.secondary,
                 onClick = viewModel::prevState
             )

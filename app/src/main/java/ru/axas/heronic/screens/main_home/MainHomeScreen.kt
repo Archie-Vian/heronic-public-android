@@ -34,8 +34,8 @@ import ru.axas.heronic.screens.main_home.filter.FiltersScreenContent
 import ru.axas.heronic.screens.main_home.filter.FiltersScreenViewModel
 import ru.axas.heronic.screens.main_home.map.MapScreen
 import ru.axas.heronic.screens.main_home.map.MapScreenViewModel
-import ru.axas.heronic.screens.main_home.video.VideoScroller
-import ru.axas.heronic.screens.main_home.video.VideoScrollerViewModel
+import ru.axas.heronic.screens.main_home.video.VideoScreen
+import ru.axas.heronic.screens.main_home.video.VideoViewModel
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class MainHomeScreen(
@@ -55,7 +55,7 @@ class MainHomeScreen(
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->
         val mainViewModel = hiltViewModelApp<MainHomeScreenViewModel>(navController, entry)
-        val videoViewModel = hiltViewModelApp<VideoScrollerViewModel>(navController, entry)
+        val videoViewModel = hiltViewModelApp<VideoViewModel>(navController, entry)
         val mapViewModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)
         val filtersViewModel = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
 
@@ -71,7 +71,7 @@ class MainHomeScreen(
 @Composable
 private fun MainHomeContent(
     mainViewModel: MainHomeScreenViewModel,
-    videoViewModel: VideoScrollerViewModel,
+    videoViewModel: VideoViewModel,
     mapViewModel: MapScreenViewModel,
     filtersViewModel: FiltersScreenViewModel
 ) {
@@ -87,7 +87,7 @@ private fun MainHomeContent(
     ) {
         when (currentContentState) {
             MainHomeContentState.VIDEO -> {
-                VideoScroller(viewModel = videoViewModel)
+                VideoScreen(viewModel = videoViewModel)
             }
 
             MainHomeContentState.MAP -> {
@@ -153,7 +153,7 @@ private fun MainScreenControls(
                     .align(Alignment.Center)
                     .padding(dimensionResource(R.dimen.small_def_padding) / 2),
                 painter = painterResource(R.drawable.ic_bell),
-                contentDescription = stringResource(R.string.button_notification),
+                contentDescription = "Уведомления",
                 tint = ThemeHeronic.colors.primary
             )
         }
@@ -172,7 +172,7 @@ private fun MainScreenControls(
                         .align(Alignment.Center)
                         .padding(dimensionResource(R.dimen.small_def_padding) / 2),
                     painter = painterResource(R.drawable.ic_filters),
-                    contentDescription = stringResource(R.string.button_filter),
+                    contentDescription = "Фильтры",
                     tint = ThemeHeronic.colors.primary
                 )
             }
@@ -189,7 +189,7 @@ private fun MainScreenControls(
                         .align(Alignment.Center)
                         .padding(dimensionResource(R.dimen.small_def_padding) / 2),
                     painter = if (isVideo) painterResource(R.drawable.ic_map) else painterResource(R.drawable.ic_video),
-                    contentDescription = stringResource(R.string.button_map),
+                    contentDescription = "Карта",
                     tint = ThemeHeronic.colors.primary
                 )
             }

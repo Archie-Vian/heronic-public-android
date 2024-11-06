@@ -39,7 +39,7 @@ data class VideoScreenState(
 }
 
 @HiltViewModel
-class VideoScrollerViewModel @Inject constructor(
+class VideoViewModel @Inject constructor(
     private val videoUseCase: MeetingUseCase
 ) : BaseViewModel() {
     private val _viewState = MutableStateFlow(VideoScreenState())

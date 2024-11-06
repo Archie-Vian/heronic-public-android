@@ -65,6 +65,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.findActivity
 import ru.axas.heronic.base.utils.logE
@@ -75,9 +76,9 @@ import ru.axas.heronic.ui.effect.ResetAnimationEffect
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
-fun VideoScroller(
+fun VideoScreen(
     modifier: Modifier = Modifier,
-    viewModel: VideoScrollerViewModel
+    viewModel: VideoViewModel
 ) {
     Box(
         modifier = modifier
@@ -101,9 +102,9 @@ fun VideoScroller(
 }
 
 @Composable
-fun VideoPager(
+private fun VideoPager(
     state: VideoScreenState,
-    viewModel: VideoScrollerViewModel
+    viewModel: VideoViewModel
 ) {
     val pagerState = rememberPagerState(pageCount = { state.videos.size })
 
@@ -175,7 +176,7 @@ fun VideoPager(
                                 .background(ThemeHeronic.colors.onPrimary.copy(.4f)),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            /*Потом заменить на аватарку*/
+                            // Потом заменить на аватарку
                             Box(
                                 modifier = Modifier
                                     .padding(start = dimensionResource(R.dimen.small_def_padding))
@@ -186,7 +187,7 @@ fun VideoPager(
                                 Icon(
                                     modifier = Modifier.align(Alignment.Center),
                                     painter = painterResource(R.drawable.ic_heronic_logo),
-                                    contentDescription = stringResource(R.string.avatar),
+                                    contentDescription = "Аватар",
                                     tint = ThemeHeronic.colors.secondary
                                 )
                             }
@@ -201,7 +202,7 @@ fun VideoPager(
 
                     ButtonApp(
                         modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
-                        text = stringResource(R.string.button_details),
+                        text = R.string.video_screen_more_details.asString(),
                         contentColor = ThemeHeronic.colors.primary,
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
                         backgroundColor = ThemeHeronic.colors.secondary,
@@ -219,10 +220,10 @@ fun VideoPager(
 
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
-fun VideoCard(
+private fun VideoCard(
     player: Player?,
     video: MeetingPromo,
-    viewModel: VideoScrollerViewModel
+    viewModel: VideoViewModel
 ) {
     val context = LocalContext.current
 
@@ -279,7 +280,7 @@ fun VideoCard(
 }
 
 @Composable
-fun VideoThumbnail(video: MeetingPromo) {
+private fun VideoThumbnail(video: MeetingPromo) {
     Image(
 //        painter = rememberAsyncImagePainter(
 //            model = video.videoPreviewUrl,
@@ -293,9 +294,9 @@ fun VideoThumbnail(video: MeetingPromo) {
 }
 
 @Composable
-fun Player(
+private fun Player(
     playerView: PlayerView,
-    viewModel: VideoScrollerViewModel,
+    viewModel: VideoViewModel,
     modifier: Modifier = Modifier,
     aspectRatio: Float,
 ) {
@@ -372,7 +373,7 @@ fun Player(
 
 @Composable
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-fun rememberPlayerView(player: Player): PlayerView {
+private fun rememberPlayerView(player: Player): PlayerView {
     val context = LocalContext.current
     val playerView = remember {
         PlayerView(context).apply {
@@ -396,7 +397,7 @@ fun rememberPlayerView(player: Player): PlayerView {
 }
 
 @Composable
-fun PlayerListener(
+private fun PlayerListener(
     player: Player,
     onEvent: (Int) -> Unit
 ) {
@@ -420,7 +421,7 @@ fun PlayerListener(
 }
 
 @Composable
-fun ComposableLifecycle(
+private fun ComposableLifecycle(
     lifeCycleOwner: LifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current,
     onEvent: (LifecycleOwner, Lifecycle.Event) -> Unit
 ) {
