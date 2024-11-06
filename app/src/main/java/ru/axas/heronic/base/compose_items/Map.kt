@@ -119,7 +119,7 @@ fun MapAddress(
                     .fillMaxWidth()
                     .background(Color.Transparent),
             ) {
-                //Кнопка назад
+                // Кнопка назад
                 Box(
                     modifier = Modifier
                         .padding(
@@ -141,7 +141,7 @@ fun MapAddress(
                     )
                 }
 
-                //Адрес
+                // Адрес
                 Box(
                     modifier = Modifier
                         .padding(dimensionResource(R.dimen.default_padding))
@@ -251,7 +251,7 @@ fun MapAddress(
         }
 
         ButtonApp(
-            text = stringResource(R.string.button_ready),
+            text = stringResource(R.string.common_done),
             onClick = onNext,
             contentColor = ThemeHeronic.colors.primary,
             backgroundColor = ThemeHeronic.colors.secondary,

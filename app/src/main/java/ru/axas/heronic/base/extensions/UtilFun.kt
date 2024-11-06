@@ -113,4 +113,7 @@ fun Boolean.ifTrue(run: () -> Unit) = if (this) run() else Unit
 fun @receiver:StringRes Int.asString() = stringResource(this)
 
 @Composable
+fun @receiver:StringRes Int.asString(vararg formatArgs: Any) = stringResource(this, *formatArgs)
+
+@Composable
 fun @receiver:DrawableRes Int.asPainter() = painterResource(this)

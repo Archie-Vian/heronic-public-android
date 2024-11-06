@@ -6,7 +6,7 @@ import ru.axas.heronic.base.compose_items.TrimVideo
 
 @Preview
 @Composable
-fun MeetingPromoScreen(
+fun NewMeetingPromoScreen(
     onNext: (videoPath: String) -> Unit = {},
     onDismiss: () -> Unit = {}
 ) {

@@ -31,7 +31,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
@@ -47,6 +46,7 @@ import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.logE
@@ -56,7 +56,7 @@ import ru.axas.heronic.screens.meeting.create.NewMeetingViewModel
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
-fun MeetingDetailsScreen(
+fun NewMeetingDetailsScreen(
     viewModel: NewMeetingViewModel,
     viewState: NewMeetingScreenState,
     onBackClick: () -> Unit = {},
@@ -79,7 +79,7 @@ fun MeetingDetailsScreen(
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
-                text = stringResource(R.string.title_new_meeting),
+                text = R.string.new_meeting_screen_title.asString(),
                 textStyle = ThemeHeronic.typography.titleSmall,
                 onBackClick = onBackClick
             )
@@ -89,7 +89,7 @@ fun MeetingDetailsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
-                text = stringResource(R.string.button_save),
+                text = R.string.new_meeting_screen_save.asString(),
                 backgroundColor = ThemeHeronic.colors.secondary,
                 onClick = onNextClick
             )
@@ -137,14 +137,14 @@ fun MeetingDetailsScreen(
                 modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                 isCheck = viewState.isValidated,
                 onSwitch = viewModel::updateIsValidated,
-                text = "Мероприятие с проверкой",
+                text = R.string.new_meeting_screen_meeting_with_check.asString(),
                 style = ThemeHeronic.typography.bodyLarge
             )
 
             InputTextField(
                 value = viewState.maxParticipants,
                 onValueChange = { viewModel.updateMaxParticipants(it) },
-                placeholder = "Максимальное количество участников",
+                placeholder = R.string.new_meeting_screen_max_members.asString(),
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 textColor = ThemeHeronic.colors.onPrimary,
                 keyboardType = KeyboardType.Number,
@@ -156,7 +156,7 @@ fun MeetingDetailsScreen(
                 modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
                 isCheck = viewState.hasFee,
                 onSwitch = viewModel::updateHasFee,
-                text = "Мероприятие со взносом",
+                text = R.string.new_meeting_screen_meeting_with_fee.asString(),
                 style = ThemeHeronic.typography.bodyLarge
             )
 
@@ -164,7 +164,7 @@ fun MeetingDetailsScreen(
             SwitchRow(
                 isCheck = viewState.isClosed,
                 onSwitch = viewModel::updateIsClosed,
-                text = "Закрытое мероприятие",
+                text = R.string.new_meeting_screen_private_meeting.asString(),
                 style = ThemeHeronic.typography.bodyLarge
             )
 
@@ -173,7 +173,7 @@ fun MeetingDetailsScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.title_event_contribution),
+                    text = R.string.new_meeting_screen_fee_for_party.asString(),
                     color = ThemeHeronic.colors.onPrimaryVariant,
                     style = ThemeHeronic.typography.bodyMedium
                 )
@@ -198,7 +198,7 @@ fun MeetingDetailsScreen(
             InputTextField(
                 value = viewState.fee,
                 onValueChange = { viewModel.updateFee(it) },
-                placeholder = stringResource(R.string.holder_sum),
+                placeholder = R.string.new_meeting_screen_fee_amount.asString(),
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 textColor = ThemeHeronic.colors.onPrimary,
                 keyboardType = KeyboardType.Number,
@@ -249,7 +249,7 @@ private fun StartSection(
             top = 16.dp,
             bottom = 8.dp
         ),
-        text = stringResource(R.string.title_event_dates_start),
+        text = R.string.new_meeting_screen_start.asString(),
         color = ThemeHeronic.colors.onPrimaryVariant,
         style = ThemeHeronic.typography.bodyMedium
     )
@@ -260,7 +260,7 @@ private fun StartSection(
     ) {
         ItemForeInterData(
             modifier = Modifier.weight(1f),
-            textPlaceholder = stringResource(R.string.holder_filters_start_date),
+            textPlaceholder = R.string.new_meeting_screen_start_date.asString(),
             placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
             dataB = startDateMillis,
             interDataB = onUpdateStartDateMillis,
@@ -268,7 +268,7 @@ private fun StartSection(
         )
         ItemForeInterTime(
             modifier = Modifier.weight(1f),
-            textPlaceholder = stringResource(R.string.holder_filters_start_time),
+            textPlaceholder = R.string.new_meeting_screen_start_time.asString(),
             placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
             timeB = startTimeMillis,
             interTimeB = onUpdateStartTimeMillis,
@@ -289,7 +289,7 @@ private fun EndSection(
             top = 16.dp,
             bottom = 8.dp
         ),
-        text = stringResource(R.string.title_event_dates_end),
+        text = R.string.new_meeting_screen_end.asString(),
         color = ThemeHeronic.colors.onPrimaryVariant,
         style = ThemeHeronic.typography.bodyMedium
     )
@@ -300,7 +300,7 @@ private fun EndSection(
     ) {
         ItemForeInterData(
             modifier = Modifier.weight(1f),
-            textPlaceholder = stringResource(R.string.holder_filters_end_date),
+            textPlaceholder = R.string.new_meeting_screen_end_date.asString(),
             placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
             dataB = endDateMillis,
             interDataB = onUpdateEndDateMillis,
@@ -308,7 +308,7 @@ private fun EndSection(
         )
         ItemForeInterTime(
             modifier = Modifier.weight(1f),
-            textPlaceholder = stringResource(R.string.holder_filters_end_time),
+            textPlaceholder = R.string.new_meeting_screen_end_time.asString(),
             placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
             timeB = endTimeMillis,
             interTimeB = onUpdateEndTimeMillis,
@@ -329,7 +329,7 @@ private fun LocationSection(
             top = 16.dp,
             bottom = 8.dp
         ),
-        text = stringResource(R.string.title_event_location),
+        text = R.string.new_meeting_screen_location.asString(),
         color = ThemeHeronic.colors.onPrimaryVariant,
         style = ThemeHeronic.typography.bodyMedium
     )
@@ -337,7 +337,7 @@ private fun LocationSection(
     ItemInterMap(
         value = markerPlace,
         onClick = onMarkerPlaceClick,
-        textPlaceholder = stringResource(R.string.holder_address),
+        textPlaceholder = R.string.new_meeting_screen_address.asString(),
         placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
         style = ThemeHeronic.typography.bodyLarge
     )
@@ -347,7 +347,7 @@ private fun LocationSection(
     InputTextField(
         value = customPlace,
         onValueChange = onUpdateCustomPlace,
-        placeholder = stringResource(R.string.holder_place),
+        placeholder = R.string.new_meeting_screen_place.asString(),
         textStyle = ThemeHeronic.typography.bodyLarge,
         textColor = ThemeHeronic.colors.onPrimary,
         containerColor = ThemeHeronic.colors.primary,
@@ -367,7 +367,7 @@ private fun SensesSection(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            text = stringResource(R.string.text_filters_values),
+            text = R.string.new_meeting_screen_senses.asString(),
             color = ThemeHeronic.colors.onPrimary,
             style = ThemeHeronic.typography.titleMedium
         )
@@ -412,7 +412,7 @@ private fun SensesSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.text_empty_values),
+                text = R.string.new_meeting_screen_empty_senses.asString(),
                 textAlign = TextAlign.Center,
                 color = ThemeHeronic.colors.onPrimaryVariant,
                 style = ThemeHeronic.typography.bodyLarge
@@ -440,7 +440,7 @@ private fun SensesSection(
 
         Text(
             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-            text = stringResource(R.string.button_add_value),
+            text = R.string.new_meeting_screen_add_sense.asString(),
             color = ThemeHeronic.colors.secondary,
             style = ThemeHeronic.typography.button
         )

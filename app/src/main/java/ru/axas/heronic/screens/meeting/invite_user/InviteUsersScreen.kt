@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -36,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.screens.contacts.model.User
@@ -88,7 +88,7 @@ fun InviteUsersScreen(
             Column {
                 TopPanelBack(
                     modifier = Modifier,
-                    text = stringResource(R.string.title_senses),
+                    text = R.string.invite_users_screen_title.asString(),
                     textStyle = ThemeHeronic.typography.titleSmall,
                     onBackClick = onBackClick
                 )
@@ -96,7 +96,7 @@ fun InviteUsersScreen(
                     modifier = Modifier.padding(16.dp),
                     value = searchSenseTag,
                     onValueChange = onSearchSenseTagChange,
-                    placeholder = "Поиск",
+                    placeholder = R.string.invite_users_screen_search.asString(),
                     textStyle = ThemeHeronic.typography.bodyLarge,
                     textColor = ThemeHeronic.colors.onPrimary,
                     containerColor = ThemeHeronic.colors.textFieldColor,
@@ -129,7 +129,7 @@ fun InviteUsersScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(dimensionResource(R.dimen.default_padding)),
-                        text = "Пользователи не найдены",
+                        text = R.string.invite_users_screen_not_found.asString(),
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.onPrimaryVariant,
                         style = ThemeHeronic.typography.bodyLarge

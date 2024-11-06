@@ -54,6 +54,7 @@ import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CommonTopBar
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
@@ -93,7 +94,7 @@ class MeetingScreen(
 @Preview
 @Composable
 private fun MeetingContentPreview() {
-    MeetingContent(isMy = false)
+    MeetingContent(isMy = true)
 }
 
 @Composable
@@ -152,13 +153,13 @@ private fun MeetingContent(
                     ) {
                         ButtonApp(
                             modifier = Modifier.weight(1f),
-                            text = stringResource(R.string.decline_meeting_text),
+                            text = R.string.meeting_screen_not_go.asString(),
                             backgroundColor = ThemeHeronic.colors.lightGrey,
                             onClick = { willCome = !willCome }
                         )
                         ButtonApp(
                             modifier = Modifier.weight(1f),
-                            text = stringResource(R.string.here_meeting_text),
+                            text = R.string.meeting_screen_here.asString(),
                             backgroundColor = ThemeHeronic.colors.secondary,
                             onClick = { /* TODO */ }
                         )
@@ -168,7 +169,7 @@ private fun MeetingContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
-                        text = stringResource(R.string.accept_meeting_text),
+                        text = R.string.meeting_screen_go.asString(),
                         backgroundColor = ThemeHeronic.colors.secondary,
                         onClick = { willCome = !willCome }
                     )
@@ -226,12 +227,11 @@ private fun MeetingContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 8.dp)
-                    .clickableNoRipple {
-                        isDescriptionHide = !isDescriptionHide
-                    },
+                    .clickableNoRipple { isDescriptionHide = !isDescriptionHide },
                 text = if (currentDescriptionLines > maxDescriptionLines)
-                    stringResource(R.string.hide)
-                else stringResource(R.string.show),
+                    R.string.meeting_screen_collapse_description.asString()
+                else
+                    R.string.meeting_screen_expand_description.asString(),
                 color = ThemeHeronic.colors.secondary,
                 style = ThemeHeronic.typography.button
             )
@@ -250,7 +250,7 @@ private fun MeetingContent(
             if (isMy) {
                 ButtonApp(
                     modifier = Modifier.weight(1f),
-                    text = "Пригласить участников",
+                    text = R.string.meeting_screen_invite_members.asString(),
                     contentColor = ThemeHeronic.colors.secondary,
                     backgroundColor = ThemeHeronic.colors.primary,
                     onClick = { /*TODO*/ }
@@ -258,7 +258,7 @@ private fun MeetingContent(
             }
 
             MembersSection(
-                sectionTitle = "Участники (${tempState.members.size + 1})",
+                sectionTitle = R.string.meeting_screen_members.asString(tempState.members.size + 1),
                 organizer = tempState.organizer,
                 isMy = isMy,
                 members = tempState.members
@@ -266,7 +266,7 @@ private fun MeetingContent(
 
             if (isMy) {
                 MembersSection(
-                    sectionTitle = "Ожидают подтверждения (${tempState.expectMembers.size})",
+                    sectionTitle = R.string.meeting_screen_expect_members.asString(tempState.expectMembers.size),
                     isExpect = true,
                     isMy = isMy,
                     members = tempState.expectMembers
@@ -287,7 +287,7 @@ private fun SensesSection(senses: List<SenseTag>) {
                 top = 16.dp,
                 bottom = 8.dp
             ),
-        text = stringResource(R.string.meetings_tags_title),
+        text = R.string.meeting_screen_senses.asString(),
         style = ThemeHeronic.typography.titleMedium
     )
 
@@ -318,9 +318,9 @@ private fun SensesSection(senses: List<SenseTag>) {
                 isSensesExpanded = !isSensesExpanded
             },
         text = if (isSensesExpanded)
-            stringResource(R.string.hide)
+            R.string.meeting_screen_hide_senses.asString()
         else
-            stringResource(R.string.show),
+            R.string.meeting_screen_see_all_senses.asString(),
         color = ThemeHeronic.colors.secondary,
         style = ThemeHeronic.typography.button
     )
@@ -481,25 +481,22 @@ private fun InfoRow(
         }
         if (isOrganizer) {
             Text(
-                text = "Организатор",
+                text = R.string.meeting_screen_organizer.asString(),
                 style = ThemeHeronic.typography.caption,
                 color = ThemeHeronic.colors.secondary
             )
         } else if (isMy) {
-            // TODO - общая компонента с передачей списка объектов
-            // Action(@DrawableRes iconResId: Int, text: String, run: () -> Unit)
-
             var isExpandDropMenu by rememberState { false }
             val actions = if (isExpect) {
                 listOf(
                     DropMenuAction(
                         iconResId = R.drawable.ic_like_in_meeting,
-                        title = "Подтвердить",
+                        title = R.string.meeting_screen_confirm.asString(),
                         action = action1
                     ),
                     DropMenuAction(
                         iconResId = R.drawable.ic_dislike_in_meeting,
-                        title = "Отклонить",
+                        title = R.string.meeting_screen_decline.asString(),
                         action = action2
                     )
                 )
@@ -507,12 +504,12 @@ private fun InfoRow(
                 listOf(
                     DropMenuAction(
                         iconResId = R.drawable.ic_person_in_meeting,
-                        title = "Назначить ответственным",
+                        title = R.string.meeting_screen_make_responsible.asString(),
                         action = action1
                     ),
                     DropMenuAction(
                         iconResId = R.drawable.ic_trash_in_meeting,
-                        title = "Удалить",
+                        title = R.string.meeting_screen_delete_member.asString(),
                         action = action2
                     )
                 )

@@ -42,13 +42,14 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CropCamera
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreenState
 import ru.axas.heronic.screens.meeting.create.NewMeetingViewModel
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
-fun MeetingDescriptionScreen(
+fun NewMeetingDescriptionScreen(
     viewModel: NewMeetingViewModel,
     viewState: NewMeetingScreenState,
     makeMessage: (String) -> Unit = {},
@@ -68,7 +69,7 @@ fun MeetingDescriptionScreen(
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
-                text = stringResource(R.string.title_new_meeting),
+                text = R.string.new_meeting_screen_title.asString(),
                 textStyle = ThemeHeronic.typography.titleSmall,
                 onBackClick = onBackClick
             )
@@ -78,7 +79,7 @@ fun MeetingDescriptionScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_record_promo),
+                text = R.string.new_meeting_screen_record_promo.asString(),
                 backgroundColor = ThemeHeronic.colors.secondary,
                 onClick = onNextClick
             )
@@ -101,7 +102,7 @@ fun MeetingDescriptionScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.title_new_meeting_desc),
+                text = R.string.new_meeting_screen_think.asString(),
                 textAlign = TextAlign.Center,
                 style = ThemeHeronic.typography.titleMedium
             )
@@ -109,7 +110,7 @@ fun MeetingDescriptionScreen(
             InputTextField(
                 value = viewState.title,
                 onValueChange = viewModel::updateTitle,
-                placeholder = stringResource(R.string.holder_title),
+                placeholder = R.string.new_meeting_screen_meeting_title.asString(),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                 containerColor = ThemeHeronic.colors.primary,
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
@@ -126,7 +127,7 @@ fun MeetingDescriptionScreen(
                 },
                 singleLine = false,
                 supportingText = "${viewState.description.text.length}/$descriptionLimiter",
-                placeholder = stringResource(R.string.holder_description),
+                placeholder = R.string.new_meeting_screen_meeting_description.asString(),
                 placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
                 containerColor = ThemeHeronic.colors.primary,
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
@@ -190,7 +191,7 @@ fun MeetingDescriptionScreen(
 
                     Text(
                         modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
-                        text = stringResource(R.string.text_card_header),
+                        text = R.string.new_meeting_screen_add_cover.asString(),
                         style = ThemeHeronic.typography.button,
                         color = ThemeHeronic.colors.secondary
                     )

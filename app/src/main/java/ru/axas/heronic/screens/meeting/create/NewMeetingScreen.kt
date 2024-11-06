@@ -13,10 +13,10 @@ import androidx.navigation.compose.composable
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.screens.meeting.create.content.MeetingDescriptionScreen
-import ru.axas.heronic.screens.meeting.create.content.MeetingDetailsScreen
-import ru.axas.heronic.screens.meeting.create.content.MeetingPromoScreen
-import ru.axas.heronic.screens.meeting.create.content.MeetingSensesScreen
+import ru.axas.heronic.screens.meeting.create.content.NewMeetingDescriptionScreen
+import ru.axas.heronic.screens.meeting.create.content.NewMeetingDetailsScreen
+import ru.axas.heronic.screens.meeting.create.content.NewMeetingPromoScreen
+import ru.axas.heronic.screens.meeting.create.content.NewMeetingSensesScreen
 
 class NewMeetingScreen(
     private val navBuilder: NavGraphBuilder,
@@ -50,7 +50,7 @@ private fun NewMeetingContent(
 ) {
     when (viewState.contentState) {
         NewMeetingContentState.DESCRIPTION -> {
-            MeetingDescriptionScreen(
+            NewMeetingDescriptionScreen(
                 viewModel = viewModel,
                 viewState = viewState,
                 makeMessage = makeMessage,
@@ -126,7 +126,7 @@ private fun NewMeetingContent(
 //            }
 
 //            if (isPermissionGranted) {
-            MeetingPromoScreen(
+            NewMeetingPromoScreen(
                 onNext = { videoPath ->
                     viewModel.updatePromoOriginalPath(videoPath)
                     viewModel.nextState()
@@ -138,7 +138,7 @@ private fun NewMeetingContent(
 
         NewMeetingContentState.DETAILS -> {
             val context = LocalContext.current
-            MeetingDetailsScreen(
+            NewMeetingDetailsScreen(
                 viewModel = viewModel,
                 viewState = viewState,
                 onBackClick = viewModel::prevState,
@@ -148,7 +148,7 @@ private fun NewMeetingContent(
         }
 
         NewMeetingContentState.SENSES -> {
-            MeetingSensesScreen(
+            NewMeetingSensesScreen(
                 senseTags = viewState.senseTags,
                 onDeleteSenseTag = viewModel::selectSenseTag,
                 onBackClick = viewModel::prevState,

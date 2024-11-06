@@ -35,7 +35,7 @@
 
     <!-- EditProfileScreen -->
     <string name="edit_profile_screen_title">Редактирование профиля</string>
-    <string name="edit_profile_screen_add_photo">добавить фото</string>
+    <string name="edit_profile_screen_add_photo">добавить\nфото</string>
     <string name="edit_profile_screen_nickname_long">Никнейм</string>
     <string name="edit_profile_screen_nickname_short">Ник</string>
     <string name="edit_profile_screen_save">Сохранить</string>
@@ -71,8 +71,63 @@
     <string name="about_developer_privacy_policy">Политика конфиденциальности</string>
     <string name="about_developer_terms_of_use">Условия использования</string>
 
+    <!-- NewMeetingScreen -->
+    <string name="new_meeting_screen_title">Новое мероприятие</string>
+    <string name="new_meeting_screen_think">Придумай заголовок\nи описание мероприятия</string>
+    <string name="new_meeting_screen_meeting_title">Заголовок</string>
+    <string name="new_meeting_screen_meeting_description">Описание</string>
+    <string name="new_meeting_screen_add_cover">Добавить шапку карточки</string>
+    <string name="new_meeting_screen_record_promo">Продолжить</string>
+    <string name="new_meeting_screen_start">Начало</string>
+    <string name="new_meeting_screen_start_date">Дата начала</string>
+    <string name="new_meeting_screen_start_time">Время начала</string>
+    <string name="new_meeting_screen_end">Окончание</string>
+    <string name="new_meeting_screen_end_date">Дата окончания</string>
+    <string name="new_meeting_screen_end_time">Время окончания</string>
+    <string name="new_meeting_screen_location">Локация</string>
+    <string name="new_meeting_screen_address">Адрес</string>
+    <string name="new_meeting_screen_place">Место</string>
+    <string name="new_meeting_screen_meeting_with_check">Мероприятие с проверкой</string>
+    <string name="new_meeting_screen_max_members">Максимальное количество участников</string>
+    <string name="new_meeting_screen_meeting_with_fee">Мероприятие со взносом</string>
+    <string name="new_meeting_screen_private_meeting">Закрытое мероприятие</string>
+    <string name="new_meeting_screen_fee_for_party">Взнос для участия</string>
+    <string name="new_meeting_screen_fee_amount">Сумма</string>
+    <string name="new_meeting_screen_senses">Ценности</string>
+    <string name="new_meeting_screen_empty_senses">Выберите список ценностей, если хотите получить более подходящий результат</string>
+    <string name="new_meeting_screen_add_sense">Добавить ценность</string>
+    <string name="new_meeting_screen_save">Сохранить</string>
+    <string name="new_meeting_screen_done">Готово</string>
+    <string name="new_meeting_screen_search_senses">Поиск</string>
+    <string name="new_meeting_screen_senses_not_found">Ценности не найдены</string>
+
+    <!-- MeetingScreen -->
+    <string name="meeting_screen_expand_description">Развернуть</string>
+    <string name="meeting_screen_collapse_description">Свернуть</string>
+    <string name="meeting_screen_senses">Ценности</string>
+    <string name="meeting_screen_empty_senses">Пока нет ценностей</string>
+    <string name="meeting_screen_see_all_senses">Смотреть все</string>
+    <string name="meeting_screen_hide_senses">Скрыть</string>
+    <string name="meeting_screen_invite_members">Пригласить участников</string>
+    <string name="meeting_screen_members">Участники (%1$s)</string>
+    <string name="meeting_screen_organizer">Организатор</string>
+    <string name="meeting_screen_make_responsible">Назначить ответственным</string>
+    <string name="meeting_screen_delete_member">Удалить</string>
+    <string name="meeting_screen_expect_members">Ожидают подтверждения (%1$s)</string>
+    <string name="meeting_screen_confirm">Подтвердить</string>
+    <string name="meeting_screen_decline">Отклонить</string>
+    <string name="meeting_screen_go">Я приду</string>
+    <string name="meeting_screen_not_go">Я не приду</string>
+    <string name="meeting_screen_here">Я на месте</string>
+
+    <!-- InviteUsersScreen -->
+    <string name="invite_users_screen_title">Приглашение на мероприятие</string>
+    <string name="invite_users_screen_search">Поиск</string>
+    <string name="invite_users_screen_not_found">Пользователи не найдены</string>
 
 
+    <!-- Common TODO (for example: done, save, search, etc...) -->
+    <!-- Example: name="common_..." -->
 
     <string name="text_signUp_title">Регистрация</string>
     <string name="text_signIn_title">Вход</string>
@@ -120,16 +175,8 @@
     <string name="button_map">Карта</string>
     <string name="avatar">Аватар</string>
     <string name="button_details">Подробнее</string>
-    <string name="nav_bar_home">Главная</string>
-    <string name="nav_bar_calendar">Календарь</string>
-    <string name="nav_bar_search">Поиск</string>
-    <string name="nav_bar_profile">Профиль</string>
     <string name="button_i_will_go">Я пойду!</string>
-    <string name="button_accept">Принять</string>
-    <string name="button_refuse">Отказаться</string>
     <string name="button_i_wont_go">Не пойду</string>
-    <string name="meet_short_info_time">Через %1$s дней</string>
-    <string name="meet_short_info_participants">%1$s человек из %2$s</string>
     <string name="button_filters_reset">Сбросить</string>
     <string name="text_filters_title">Фильтры</string>
     <string name="text_filters_params">Параметры</string>
@@ -143,39 +190,8 @@
     <string name="text_filters_open">Открытые встречи</string>
     <string name="text_filters_examination">Встречи с проверкой</string>
     <string name="text_filters_values">Ценности</string>
-    <string name="button_filters_apply">(%1$s) Применить</string>
     <string name="text_empty_values">Выберите список ценностей, если хотите получить более подходящий результат</string>
     <string name="button_add_value">Добавить ценность</string>
-    <string name="button_add">Добавить</string>
-    <string name="button_profile_see_all">Смотреть все</string>
-    <string name="button_profile_hide">Свернуть</string>
-    <string name="text_profile_activity">Активность</string>
-    <string name="text_profile_empty_activity">Пока нет активностей</string>
-    <string name="text_profile_empty_values">Пока нет ценностей</string>
-    <string name="button_profile_activity_chosen">Избранное</string>
-    <string name="button_profile_activity_recent">Недавнее</string>
-    <string name="text_profile_track_activity">Отслеживать события</string>
-    <string name="text_profile_add_contact">Добавить в контакты</string>
-    <string name="text_profile_notifications">Уведомления</string>
-    <string name="text_profile_edit">Редактировать профиль</string>
-    <string name="text_profile_tracked">Отслеживаемое</string>
-    <string name="text_profile_status_edit">Редактировать статус</string>
-    <string name="text_profile_settings">Настройки</string>
-    <string name="text_profile_share">Поделиться</string>
-    <string name="button_profile_activity_my">Мои</string>
-    <string name="text_settings_title">Настройки</string>
-    <string name="text_settings_verify_profile">Подтвердить профиль</string>
-    <string name="text_settings_edit_phone">Изменить номер телефона</string>
-    <string name="text_settings_about_app">О приложении</string>
-    <string name="text_settings_user_agreement">Соглашение пользователей</string>
-    <string name="text_settings_policy">Политика конфиденциальности</string>
-    <string name="text_settings_about_dev">О разработчике</string>
-    <string name="text_leave_account">Выйти из аккаунта</string>
-    <string name="text_delete_account">Удалить аккаунт</string>
-    <string name="text_edit_profile_title">Редактирование профиля</string>
-    <string name="text_edit_profile_nickname">Никнейм</string>
-    <string name="text_edit_profile_personal">Личные данные</string>
-    <string name="text_edit_profile_change">Смена пароля</string>
     <string name="button_save">Сохранить</string>
     <string name="error_empty_nick_name">Введите ник</string>
     <string name="error_empty_first_name">Введите имя</string>
@@ -184,12 +200,10 @@
     <string name="error_empty_password">Введите пароль</string>
     <string name="error_empty_confirm_password">Повторите пароль</string>
     <string name="error_password_match">Пароли не совпадают</string>
-    <string name="text_application_developed">Разработано совместно с digital-студией</string>
-    <string name="text_app_version">Версия %1$s</string>,
-    <string name="button_contact_dev">Связаться с разработчиком</string>
-    <string name="button_leave_comment">Оставить отзыв</string>
-    <string name="holder_inter_text">Введите текст</string>
-    <string name="button_ready">Готово</string>
+
+    <string name="holder_inter_text">Введите текст</string> <!-- TODO - это чтоб потом заменить inter в имени классов-->
+
+    <string name="common_done">Готово</string>
     <string name="title_new_meeting">Новое мероприятие</string>
     <string name="title_new_meeting_desc">Придумайте заголовок и описание мероприятия</string>
     <string name="title_senses">Ценности</string>
@@ -204,8 +218,6 @@
     <string name="title_event_location">Локация</string>
     <string name="holder_address">Адрес</string>
     <string name="holder_place">Место</string>
-    <string name="text_event_check">Мероприятие с проверкой</string>
-    <string name="text_event_contr">Мероприятие со взносом</string>
     <string name="title_event_contribution">Взнос для участия</string>
     <string name="holder_sum">Сумма</string>
 
@@ -215,16 +227,7 @@
     <string name="iAXAS">iAXAS</string>
     <string name="intent_link_market">market://details?id=</string>
     <string name="intent_link_market_https">https://play.google.com/store/apps/details?id=</string>
-    <string name="text_profile_status_edit_tittle">Редактировать статус</string>
-    <string name="holder_week_day_mon">пн</string>
-    <string name="holder_week_day_tue">вт</string>
-    <string name="holder_week_day_wed">ср</string>
-    <string name="holder_week_day_thu">чт</string>
-    <string name="holder_week_day_fri">пт</string>
-    <string name="holder_week_day_sat">сб</string>
-    <string name="holder_week_day_sun">вс</string>
     <string name="text_delete">Удалить</string>
-    <string name="settings_terms_of_use">Условия использования</string>
     <string name="accept_meeting_text">Я приду</string>
     <string name="decline_meeting_text">Я не приду!</string>
     <string name="here_meeting_text">Я на месте</string>

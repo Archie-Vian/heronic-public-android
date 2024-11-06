@@ -27,13 +27,14 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.models.ui.SenseTag
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun MeetingSensesScreen(
+fun NewMeetingSensesScreen(
     senseTags: List<SenseTag>,
     onDeleteSenseTag: (code: String) -> Unit,
     onBackClick: () -> Unit,
@@ -49,7 +50,7 @@ fun MeetingSensesScreen(
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
-                text = stringResource(R.string.title_senses),
+                text = R.string.new_meeting_screen_senses.asString(),
                 textStyle = ThemeHeronic.typography.titleSmall,
                 onBackClick = onBackClick
             )
@@ -59,7 +60,7 @@ fun MeetingSensesScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_save),
+                text = R.string.new_meeting_screen_save.asString(),
                 backgroundColor = ThemeHeronic.colors.secondary,
                 onClick = onSaveClick
             )
@@ -80,7 +81,7 @@ fun MeetingSensesScreen(
                 modifier = Modifier.padding(top = 16.dp),
                 value = searchSenseTag,
                 onValueChange = onSearchSenseTagChange,
-                placeholder = "Поиск",
+                placeholder = R.string.new_meeting_screen_search_senses.asString(),
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 textColor = ThemeHeronic.colors.onPrimary,
                 containerColor = ThemeHeronic.colors.primary,
@@ -111,7 +112,7 @@ fun MeetingSensesScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.default_padding)),
-                    text = "Ценности не найдены",
+                    text = R.string.new_meeting_screen_senses_not_found.asString(),
                     textAlign = TextAlign.Center,
                     color = ThemeHeronic.colors.onPrimaryVariant,
                     style = ThemeHeronic.typography.bodyLarge
