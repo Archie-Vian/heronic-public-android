@@ -44,6 +44,7 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CropCamera
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
@@ -64,8 +65,6 @@ class EditProfileScreen(
     fun addRoute() = navBuilder.composable(route = route) { entry ->
         val viewModel = hiltViewModelApp<EditProfileViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
-
-
 
         when (val state = viewState) {
             EditProfileScreenState.Init -> {
@@ -140,7 +139,7 @@ private fun EditProfileContent(
         containerColor = ThemeHeronic.colors.notificationsBackground,
         topBar = {
             TopPanelBack(
-                text = stringResource(R.string.text_edit_profile_title),
+                text = R.string.edit_profile_screen_title.asString(),
                 onBackClick = onBackClick
             )
         }
@@ -257,7 +256,7 @@ private fun AvatarSection(
                 )
                 Text(
                     modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
-                    text = stringResource(R.string.text_add_avatar),
+                    text = R.string.edit_profile_screen_add_photo.asString(),
                     color = ThemeHeronic.colors.secondary,
                     textAlign = TextAlign.Center,
                     style = ThemeHeronic.typography.caption
@@ -276,7 +275,7 @@ private fun NicknameSection(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(
             modifier = Modifier.fillMaxWidth(),
-            text = stringResource(R.string.text_edit_profile_nickname),
+            text = R.string.edit_profile_screen_nickname_long.asString(),
             color = ThemeHeronic.colors.onPrimary,
             style = ThemeHeronic.typography.titleMedium
         )
@@ -285,7 +284,7 @@ private fun NicknameSection(
             containerColor = ThemeHeronic.colors.primary,
             value = nickname,
             onValueChange = onNicknameChange,
-            placeholder = { Text(text = stringResource(R.string.placeholder_nickname)) },
+            placeholder = { Text(text = R.string.edit_profile_screen_nickname_short.asString()) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -295,7 +294,7 @@ private fun NicknameSection(
 
         ButtonApp(
             modifier = Modifier.fillMaxWidth(),
-            text = stringResource(R.string.button_save),
+            text = R.string.edit_profile_screen_save.asString(),
             onClick = onSaveClick,
             backgroundColor = ThemeHeronic.colors.secondary
         )
@@ -315,7 +314,7 @@ private fun FioSection(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(
             modifier = Modifier.fillMaxWidth(),
-            text = stringResource(R.string.text_edit_profile_personal),
+            text = R.string.edit_profile_screen_personal_data.asString(),
             color = ThemeHeronic.colors.onPrimary,
             style = ThemeHeronic.typography.titleMedium
         )
@@ -324,7 +323,7 @@ private fun FioSection(
             containerColor = ThemeHeronic.colors.primary,
             value = firstName,
             onValueChange = onFirstNameChange,
-            placeholder = { Text(text = stringResource(R.string.placeholder_first_name)) },
+            placeholder = { Text(text = R.string.edit_profile_screen_first_name.asString()) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -336,7 +335,7 @@ private fun FioSection(
             containerColor = ThemeHeronic.colors.primary,
             value = lastName,
             onValueChange = onLastNameChange,
-            placeholder = { Text(text = stringResource(R.string.placeholder_last_name)) },
+            placeholder = { Text(text = R.string.edit_profile_screen_last_name.asString()) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -348,7 +347,7 @@ private fun FioSection(
             containerColor = ThemeHeronic.colors.primary,
             value = middleName,
             onValueChange = onMiddleNameChange,
-            placeholder = { Text(text = stringResource(R.string.placeholder_middle_name)) },
+            placeholder = { Text(text = R.string.edit_profile_screen_middle_name.asString()) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -358,7 +357,7 @@ private fun FioSection(
 
         ButtonApp(
             modifier = Modifier.fillMaxWidth(),
-            text = stringResource(R.string.button_save),
+            text = R.string.edit_profile_screen_save.asString(),
             onClick = onSaveClick,
             backgroundColor = ThemeHeronic.colors.secondary
         )
@@ -378,7 +377,7 @@ private fun PasswordSection(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(
             modifier = Modifier.fillMaxWidth(),
-            text = stringResource(R.string.text_edit_profile_change),
+            text = R.string.edit_profile_screen_change_password.asString(),
             color = ThemeHeronic.colors.onPrimary,
             style = ThemeHeronic.typography.titleMedium
         )
@@ -387,7 +386,7 @@ private fun PasswordSection(
             containerColor = ThemeHeronic.colors.primary,
             value = login,
             onValueChange = onLoginChange,
-            placeholder = { Text(text = stringResource(R.string.placeholder_login)) },
+            placeholder = { Text(text = R.string.edit_profile_screen_login.asString()) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -399,7 +398,7 @@ private fun PasswordSection(
             containerColor = ThemeHeronic.colors.primary,
             value = password,
             onValueChange = onPasswordChange,
-            placeholder = { Text(text = stringResource(R.string.placeholder_password)) },
+            placeholder = { Text(text = R.string.edit_profile_screen_password.asString()) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -411,7 +410,7 @@ private fun PasswordSection(
             containerColor = ThemeHeronic.colors.primary,
             value = confirmPassword,
             onValueChange = onConfirmPasswordChange,
-            placeholder = { Text(text = stringResource(R.string.placeholder_confirm_password)) },
+            placeholder = { Text(text = R.string.edit_profile_screen_confirm_password.asString()) },
             minLinesForeHeight = 2,
             noActiveBorderColor = ThemeHeronic.colors.primary,
             borderColor = ThemeHeronic.colors.secondary,
@@ -421,7 +420,7 @@ private fun PasswordSection(
 
         ButtonApp(
             modifier = Modifier.fillMaxWidth(),
-            text = stringResource(R.string.button_save),
+            text = R.string.edit_profile_screen_change.asString(),
             onClick = onSaveClick,
             backgroundColor = ThemeHeronic.colors.secondary
         )

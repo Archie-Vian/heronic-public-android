@@ -29,13 +29,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import ru.axas.heronic.R
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 //@Composable
@@ -124,6 +124,7 @@ fun <T> TextDropMenu(
     }
 }
 
+// TODO - после преобразования в CommonDropMenu убрать R.string отсюда
 @Composable
 fun DropMenuProfileNotMy(
     modifier: Modifier = Modifier,
@@ -157,7 +158,7 @@ fun DropMenuProfileNotMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_profile_track_activity)
+                            text = R.string.profile_screen_track_events.asString()
                         )
                     }
                 },
@@ -180,7 +181,7 @@ fun DropMenuProfileNotMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_profile_add_contact)
+                            text = R.string.profile_screen_add_to_contacts.asString()
                         )
                     }
                 },
@@ -231,7 +232,7 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_profile_notifications)
+                            text = R.string.profile_screen_notifications.asString()
                         )
                     }
                 },
@@ -254,7 +255,7 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_profile_edit)
+                            text = R.string.profile_screen_edit_profile.asString()
                         )
                     }
                 },
@@ -277,7 +278,7 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_profile_tracked)
+                            text = R.string.profile_screen_tracking.asString()
                         )
                     }
                 },
@@ -300,7 +301,7 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_profile_status_edit)
+                            text = R.string.profile_screen_edit_status.asString()
                         )
                     }
                 },
@@ -323,7 +324,7 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_profile_settings)
+                            text = R.string.profile_screen_settings.asString()
                         )
                     }
                 },
@@ -346,7 +347,7 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_profile_share)
+                            text = R.string.profile_screen_share.asString()
                         )
                     }
                 },
@@ -392,7 +393,7 @@ fun DropMenuDeleteActivity(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = stringResource(R.string.text_delete_activity)
+                            text = R.string.text_delete.asString()
                         )
                     }
                 },

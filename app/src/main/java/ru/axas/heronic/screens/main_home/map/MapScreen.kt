@@ -38,6 +38,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
@@ -54,6 +55,7 @@ import ru.axas.heronic.base.compose_items.DropMenuDeleteActivity
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.compose_items.utils.bitmapDescriptorFromVector
 import ru.axas.heronic.base.compose_items.utils.getLocationDevice
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.models.api.Author
@@ -170,6 +172,7 @@ fun MapScreen(
 }
 
 @OptIn(ExperimentalLayoutApi::class)
+@Preview
 @Composable
 fun MeetingShortInfo(
     modifier: Modifier = Modifier,
@@ -197,7 +200,7 @@ fun MeetingShortInfo(
                     .fillMaxWidth()
                     .fillMaxHeight(.35f)
                     .paint(
-                        painterResource(R.drawable.dota_temp),
+                        painter = painterResource(R.drawable.dota_temp),
                         contentScale = ContentScale.FillBounds
                     )
             )
@@ -215,9 +218,9 @@ fun MeetingShortInfo(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    //Заменить потом на нормальный подсчёт времени
+                    // TODO - Заменить потом на нормальный подсчёт времени
                     Text(
-                        text = stringResource(R.string.meet_short_info_time, "12"),
+                        text = stringResource(R.string.meeting_short_info_time, "12"),
                         color = ThemeHeronic.colors.captionRed,
                         style = ThemeHeronic.typography.caption
                     )
@@ -250,7 +253,7 @@ fun MeetingShortInfo(
                     style = ThemeHeronic.typography.titleMedium
                 )
 
-                //Добавить линку на тэг когда будет понятно куда направлять
+                // TODO - Добавить линку на тэг когда будет понятно куда направлять
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -266,7 +269,7 @@ fun MeetingShortInfo(
                                     vertical = 4.dp,
                                     horizontal = 12.dp
                                 ),
-                            text = tag.name ?: "null", // Имя тега не должно быть null
+                            text = tag.name,
                             color = ThemeHeronic.colors.onPrimary,
                             style = ThemeHeronic.typography.caption,
                             maxLines = 3,
@@ -275,7 +278,7 @@ fun MeetingShortInfo(
                     }
                 }
 
-                //Добавить аватарки участников, когда их можно будет получать
+                // TODO - Добавить аватарки участников, когда их можно будет получать
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -283,7 +286,7 @@ fun MeetingShortInfo(
                 ) {
                     Text(
                         text = stringResource(
-                            R.string.meet_short_info_participants,
+                            R.string.meeting_short_info_members,
                             meeting.currentParticipants ?: "",
                             meeting.maxParticipants ?: ""
                         ),
@@ -296,7 +299,7 @@ fun MeetingShortInfo(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(dimensionResource(R.dimen.meet_short_info_button_height)),
-                    text = stringResource(R.string.button_i_will_go),
+                    text = R.string.meeting_short_info_i_go.asString(),
                     contentColor = ThemeHeronic.colors.secondary,
                     backgroundColor = ThemeHeronic.colors.secondary.copy(alpha = .15f),
                     onClick = { /*TODO*/ }
@@ -375,7 +378,7 @@ val tempMeetings: List<Meeting> = listOf(
         id = "1",
         name = "Всем приветик",
         description = "Описание",
-        author = Author("1", fullName = "Alex", "Gooool", nickname = "Alex228"),
+        author = Author("1", "Alex", "Gooool", "Alex228"),
         latitude = 60.064258,
         longitude = 30.465577,
         currentParticipants = 3,
@@ -404,7 +407,7 @@ val tempMeetings: List<Meeting> = listOf(
         id = "2",
         name = "Катаем в дотку",
         description = "Описание",
-        author = Author("1", fullName = "Alex", "Gooool", nickname = "SteLeNa"),
+        author = Author("1", "Alex", "Gooool", "SteLeNa"),
         latitude = 60.064258,
         longitude = 30.465577,
         currentParticipants = 3,

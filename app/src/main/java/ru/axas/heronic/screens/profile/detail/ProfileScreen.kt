@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -55,7 +56,6 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
@@ -69,6 +69,7 @@ import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.DropMenuProfileMy
 import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
@@ -427,7 +428,7 @@ private fun LazyListScope.sensesSection(
     item {
         Text(
             modifier = Modifier.fillMaxWidth(),
-            text = stringResource(R.string.text_filters_values),
+            text = R.string.profile_screen_senses.asString(),
             style = ThemeHeronic.typography.titleMedium
         )
     }
@@ -435,7 +436,7 @@ private fun LazyListScope.sensesSection(
     if (senses.isNotEmpty()) {
         item {
             AnimateExpandableFlowRow(isSensesExpanded = isSensesExpanded) {
-                senses.forEachIndexed { index, sense ->
+                senses.forEach { sense ->
                     Text(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
@@ -455,7 +456,7 @@ private fun LazyListScope.sensesSection(
                         .padding(bottom = dimensionResource(R.dimen.default_padding))
                         .fillMaxWidth()
                         .clickableNoRipple(onClick = onButtonClick),
-                    text = stringResource(R.string.button_profile_see_all),
+                    text = R.string.profile_screen_see_all_senses.asString(),
                     color = ThemeHeronic.colors.secondary.copy(alpha = .5f),
                     style = ThemeHeronic.typography.button
                 )
@@ -467,7 +468,7 @@ private fun LazyListScope.sensesSection(
                         .padding(bottom = dimensionResource(R.dimen.default_padding))
                         .fillMaxWidth()
                         .clickableNoRipple(onClick = onButtonClick),
-                    text = stringResource(R.string.button_profile_hide),
+                    text = R.string.profile_screen_hide_senses.asString(),
                     color = ThemeHeronic.colors.secondary.copy(alpha = .5f),
                     style = ThemeHeronic.typography.button
                 )
@@ -477,7 +478,7 @@ private fun LazyListScope.sensesSection(
         item {
             Text(
                 modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                text = stringResource(R.string.text_profile_empty_values),
+                text = R.string.profile_screen_empty_senses.asString(),
                 textAlign = TextAlign.Center,
                 color = ThemeHeronic.colors.onPrimaryVariant,
                 style = ThemeHeronic.typography.bodyLarge
@@ -497,7 +498,7 @@ private fun LazyListScope.activitySection(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.text_profile_activity),
+            text = R.string.profile_screen_activity.asString(),
             color = ThemeHeronic.colors.onPrimary,
             style = ThemeHeronic.typography.titleMedium
         )
@@ -514,7 +515,7 @@ private fun LazyListScope.activitySection(
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             ActivitySectionRowTab(
-                textResId = R.string.button_profile_activity_chosen,
+                textResId = R.string.profile_screen_favorite_meetings,
                 activityType = ActivitiesType.CHOSEN,
                 selectedActivityType = selectedActivityType,
                 onTabSelect = onTabSelect
@@ -522,7 +523,7 @@ private fun LazyListScope.activitySection(
             )
 
             ActivitySectionRowTab(
-                textResId = R.string.button_profile_activity_recent,
+                textResId = R.string.profile_screen_recent_meetings,
                 activityType = ActivitiesType.RECENT,
                 selectedActivityType = selectedActivityType,
                 onTabSelect = onTabSelect
@@ -530,7 +531,7 @@ private fun LazyListScope.activitySection(
 
             if (isMy) {
                 ActivitySectionRowTab(
-                    textResId = R.string.button_profile_activity_my,
+                    textResId = R.string.profile_screen_my_meetings,
                     activityType = ActivitiesType.MY,
                     selectedActivityType = selectedActivityType,
                     onTabSelect = onTabSelect
@@ -544,7 +545,7 @@ private fun LazyListScope.activitySection(
             item {
                 Text(
                     modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                    text = stringResource(R.string.text_profile_empty_activity),
+                    text = R.string.profile_screen_empty_meetings.asString(),
                     textAlign = TextAlign.Center,
                     color = ThemeHeronic.colors.onPrimaryVariant,
                     style = ThemeHeronic.typography.bodyLarge
@@ -569,7 +570,7 @@ private fun LazyListScope.activitySection(
                 item {
                     Text(
                         modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                        text = stringResource(R.string.text_profile_empty_activity),
+                        text = R.string.profile_screen_empty_meetings.asString(),
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.onPrimaryVariant,
                         style = ThemeHeronic.typography.bodyLarge
@@ -587,14 +588,17 @@ private fun RowScope.ActivitySectionRowTab(
     selectedActivityType: ActivitiesType,
     onTabSelect: (ActivitiesType) -> Unit
 ) {
-    val getBackgroundColor =
-        @Composable { expected: ActivitiesType, actual: ActivitiesType ->
-            if (expected == actual) ThemeHeronic.colors.primary else ThemeHeronic.colors.profileTabsBackground
-        }
-    val getContentColor =
-        @Composable { expected: ActivitiesType, actual: ActivitiesType ->
-            if (expected == actual) ThemeHeronic.colors.secondary else ThemeHeronic.colors.onPrimaryVariant
-        }
+    @Composable
+    fun getBackgroundColor(expected: ActivitiesType, actual: ActivitiesType): Color {
+        return if (expected == actual) ThemeHeronic.colors.primary
+        else ThemeHeronic.colors.profileTabsBackground
+    }
+
+    @Composable
+    fun getContentColor(expected: ActivitiesType, actual: ActivitiesType): Color {
+        return if (expected == actual) ThemeHeronic.colors.secondary
+        else ThemeHeronic.colors.onPrimaryVariant
+    }
 
     Box(
         modifier = Modifier
@@ -607,7 +611,7 @@ private fun RowScope.ActivitySectionRowTab(
     ) {
         Text(
             modifier = Modifier.fillMaxWidth(),
-            text = stringResource(textResId),
+            text = textResId.asString(),
             maxLines = 1,
             textAlign = TextAlign.Center,
             style = ThemeHeronic.typography.bodyLarge,
@@ -652,17 +656,16 @@ private fun BottomSheet(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = stringResource(R.string.text_profile_status_edit_tittle),
+                    text = R.string.profile_screen_edit_status.asString(),
                     style = ThemeHeronic.typography.titleLarge,
                     textAlign = TextAlign.Center
                 )
 
                 Icon(
-                    modifier = Modifier
-                        .clickable {
-                            onDismiss()
-                            newStatus = TextFieldValue()
-                        },
+                    modifier = Modifier.clickable {
+                        onDismiss()
+                        newStatus = TextFieldValue()
+                    },
                     painter = painterResource(R.drawable.ic_cross),
                     contentDescription = "",
                     tint = ThemeHeronic.colors.onPrimary
@@ -682,13 +685,13 @@ private fun BottomSheet(
                 isPlaceholderCollapse = false,
                 placeholder = {
                     Text(
-                        text = stringResource(R.string.holder_inter_text),
+                        text = R.string.profile_screen_input_new_status.asString(),
                         color = ThemeHeronic.colors.onPrimaryVariant
                     )
                 },
                 trailingIcon = {
-                    if (newStatus.text.isNotBlank()) Box(
-                        modifier = Modifier
+                    if (newStatus.text.isNotBlank()) {
+                        Box(modifier = Modifier
                             .clip(CircleShape)
                             .size(dimensionResource(R.dimen.icon_standard_size))
                             .paint(
@@ -700,7 +703,8 @@ private fun BottomSheet(
                                 indication = ripple(),
                                 onClick = { newStatus = TextFieldValue() }
                             )
-                    )
+                        )
+                    }
                 },
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text
@@ -709,7 +713,7 @@ private fun BottomSheet(
             )
 
             ButtonApp(
-                text = stringResource(R.string.button_ready),
+                text = R.string.profile_screen_done_status.asString(),
                 onClick = {
                     saveNewStatus(newStatus.text)
                     onDismiss()

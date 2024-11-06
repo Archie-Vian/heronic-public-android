@@ -5,11 +5,15 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.net.Uri
 import android.provider.OpenableColumns
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisallowComposableCalls
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
@@ -104,3 +108,9 @@ fun Context.findActivity(): Activity? = when (this) {
 }
 
 fun Boolean.ifTrue(run: () -> Unit) = if (this) run() else Unit
+
+@Composable
+fun @receiver:StringRes Int.asString() = stringResource(this)
+
+@Composable
+fun @receiver:DrawableRes Int.asPainter() = painterResource(this)

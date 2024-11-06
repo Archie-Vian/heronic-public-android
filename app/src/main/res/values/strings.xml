@@ -7,40 +7,47 @@
     <string name="app_name">Heronic</string>
 
     <!-- ProfileScreen -->
-    <string name="profile_detail_track_events">Отслеживать события</string>
-    <string name="profile_detail_add_to_contacts">Добавить в контакты</string>
-    <string name="profile_detail_notifications">Уведомления</string>
-    <string name="profile_detail_edit_profile">Редактировать профиль</string>
-    <string name="profile_detail_tracking">Отслеживаемое</string>
-    <string name="profile_detail_edit_status">Редактировать статус</string>
-    <string name="profile_detail_settings">Настройки</string>
-    <string name="profile_detail_share">Поделиться</string>
-    <string name="profile_detail_senses">Ценности</string>
-    <string name="profile_detail_see_all_senses">Смотреть все</string>
-    <string name="profile_detail_hide_senses">Скрыть</string>
-    <string name="profile_detail_activity">Активность</string>
-    <string name="profile_detail_favorite_meetings">Избранные</string>
-    <string name="profile_detail_recent_meetings">Недавние</string>
-    <string name="profile_detail_my_meetings">Мои</string>
-    <string name="profile_detail_delete_meeting">Удалить</string>
-    <string name="profile_detail_input_new_status">Введите текст</string>
-    <string name="profile_detail_done">Готово</string>
+    <string name="profile_screen_track_events">Отслеживать события</string>
+    <string name="profile_screen_add_to_contacts">Добавить в контакты</string>
+    <string name="profile_screen_notifications">Уведомления</string>
+    <string name="profile_screen_edit_profile">Редактировать профиль</string>
+    <string name="profile_screen_tracking">Отслеживаемое</string>
+    <string name="profile_screen_edit_status">Редактировать статус</string>
+    <string name="profile_screen_settings">Настройки</string>
+    <string name="profile_screen_share">Поделиться</string>
+    <string name="profile_screen_senses">Ценности</string>
+    <string name="profile_screen_empty_senses">Пока нет ценностей</string>
+    <string name="profile_screen_see_all_senses">Смотреть все</string>
+    <string name="profile_screen_hide_senses">Скрыть</string>
+    <string name="profile_screen_activity">Активность</string>
+    <string name="profile_screen_empty_meetings">Пока нет встреч</string>
+    <string name="profile_screen_favorite_meetings">Избранные</string>
+    <string name="profile_screen_recent_meetings">Недавние</string>
+    <string name="profile_screen_my_meetings">Мои</string>
+    <string name="profile_screen_delete_meeting">Удалить</string>
+    <string name="profile_screen_input_new_status">Введите текст</string>
+    <string name="profile_screen_done_status">Готово</string>
+    
+    <!-- MeetingShortInfo -->
+    <string name="meeting_short_info_time">Через %1$s дней</string>
+    <string name="meeting_short_info_members">%1$s человек из %2$s</string>
+    <string name="meeting_short_info_i_go">Я пойду!</string>
 
     <!-- EditProfileScreen -->
-    <string name="profile_edit_title">Редактирование профиля</string>
-    <string name="profile_edit_add_photo">Добавить фото</string>
-    <string name="profile_edit_nickname_long">Никнейм</string>
-    <string name="profile_edit_nickname_short">Ник</string>
-    <string name="profile_edit_save">Сохранить</string>
-    <string name="profile_edit_personal_data">Личные данные</string>
-    <string name="profile_edit_first_name">Имя</string>
-    <string name="profile_edit_last_name">Фамилия</string>
-    <string name="profile_edit_middle_name">Отчество</string>
-    <string name="profile_edit_change_password">Смена пароля</string>
-    <string name="profile_edit_login">Логин</string>
-    <string name="profile_edit_password">Пароль</string>
-    <string name="profile_edit_confirm_password">Подтвердите пароль</string>
-    <string name="profile_edit_change">Изменить</string>
+    <string name="edit_profile_screen_title">Редактирование профиля</string>
+    <string name="edit_profile_screen_add_photo">добавить фото</string>
+    <string name="edit_profile_screen_nickname_long">Никнейм</string>
+    <string name="edit_profile_screen_nickname_short">Ник</string>
+    <string name="edit_profile_screen_save">Сохранить</string>
+    <string name="edit_profile_screen_personal_data">Личные данные</string>
+    <string name="edit_profile_screen_first_name">Имя</string>
+    <string name="edit_profile_screen_last_name">Фамилия</string>
+    <string name="edit_profile_screen_middle_name">Отчество</string>
+    <string name="edit_profile_screen_change_password">Смена пароля</string>
+    <string name="edit_profile_screen_login">Логин</string>
+    <string name="edit_profile_screen_password">Пароль</string>
+    <string name="edit_profile_screen_confirm_password">Подтвердите пароль</string>
+    <string name="edit_profile_screen_change">Изменить</string>
 
     <!-- SettingsScreen -->
     <string name="settings_title">Настройки</string>
@@ -63,6 +70,7 @@
     <string name="about_developer_feedback">Оставить отзыв</string>
     <string name="about_developer_privacy_policy">Политика конфиденциальности</string>
     <string name="about_developer_terms_of_use">Условия использования</string>
+
 
 
     <string name="text_signUp_title">Регистрация</string>
@@ -214,7 +222,7 @@
     <string name="holder_week_day_fri">пт</string>
     <string name="holder_week_day_sat">сб</string>
     <string name="holder_week_day_sun">вс</string>
-    <string name="text_delete_activity">Удалить</string>
+    <string name="text_delete">Удалить</string>
     <string name="settings_terms_of_use">Условия использования</string>
     <string name="accept_meeting_text">Я приду</string>
     <string name="decline_meeting_text">Я не приду!</string>
