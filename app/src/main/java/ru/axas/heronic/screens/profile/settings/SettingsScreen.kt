@@ -44,6 +44,7 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.utils.LifeScreen
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
@@ -64,16 +65,16 @@ class SettingsScreen(
         val viewModel = hiltViewModelApp<SettingsViewModel>(navController, entry)
 
         SettingsContent(
-            onClickBack = viewModel::goBackStack,
-            onClickEditProfile = viewModel::goToEditProfile,
-            onClickVerifyProfile = {},
-            onClickEditPhone = {},
-            onClickAboutApp = {},
-            onClickUserAgreement = {},
-            onClickPolicy = {},
-            onClickAboutDev = viewModel::goToAboutDeveloper,
-            onClickLeave = viewModel::executeExitUser,
-            onClickDelete = {},
+            onBackClick = viewModel::goBackStack,
+            onEditProfileClick = viewModel::goToEditProfile,
+            onVerifyProfileClick = {},
+            onEditPhoneClick = {},
+            onAboutAppClick = {},
+            onUserAgreementClick = {},
+            onPolicyClick = {},
+            onAboutDevClick = viewModel::goToAboutDeveloper,
+            onLeaveClick = viewModel::executeExitUser,
+            onDeleteClick = {},
         )
     }
 }
@@ -81,16 +82,16 @@ class SettingsScreen(
 @Preview(showBackground = true)
 @Composable
 private fun SettingsContent(
-    onClickBack: () -> Unit = {},
-    onClickEditProfile: () -> Unit = {},
-    onClickVerifyProfile: () -> Unit = {},
-    onClickEditPhone: () -> Unit = {},
-    onClickAboutApp: () -> Unit = {},
-    onClickUserAgreement: () -> Unit = {},
-    onClickPolicy: () -> Unit = {},
-    onClickAboutDev: () -> Unit = {},
-    onClickLeave: () -> Unit = {},
-    onClickDelete: () -> Unit = {},
+    onBackClick: () -> Unit = {},
+    onEditProfileClick: () -> Unit = {},
+    onVerifyProfileClick: () -> Unit = {},
+    onEditPhoneClick: () -> Unit = {},
+    onAboutAppClick: () -> Unit = {},
+    onUserAgreementClick: () -> Unit = {},
+    onPolicyClick: () -> Unit = {},
+    onAboutDevClick: () -> Unit = {},
+    onLeaveClick: () -> Unit = {},
+    onDeleteClick: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val sendIntent: Intent = Intent().apply {
@@ -114,8 +115,8 @@ private fun SettingsContent(
         containerColor = ThemeHeronic.colors.notificationsBackground,
         topBar = {
             TopPanelBack(
-                text = stringResource(R.string.text_settings_title),
-                onBackClick = onClickBack
+                text = R.string.settings_screen_title.asString(),
+                onBackClick = onBackClick
             )
         }
     ) { innerPadding ->
@@ -130,38 +131,38 @@ private fun SettingsContent(
             verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
             RowButtonSetting(
-                text = stringResource(R.string.text_profile_edit),
-                onClick = onClickEditProfile,
+                text = R.string.settings_screen_edit_profile.asString(),
+                onClick = onEditProfileClick,
             )
 
             RowButtonSetting(
-                text = stringResource(R.string.text_settings_verify_profile),
-                onClick = onClickVerifyProfile,
+                text = R.string.settings_screen_verify_profile.asString(),
+                onClick = onVerifyProfileClick,
             )
 
             RowButtonSetting(
-                text = stringResource(R.string.text_settings_edit_phone),
-                onClick = onClickEditPhone,
+                text = R.string.settings_screen_change_phone_number.asString(),
+                onClick = onEditPhoneClick,
             )
 
             RowButtonSetting(
-                text = stringResource(R.string.text_settings_about_app),
-                onClick = onClickAboutApp,
+                text = R.string.settings_screen_about_app.asString(),
+                onClick = onAboutAppClick,
             )
 
             RowButtonSetting(
-                text = stringResource(R.string.text_settings_user_agreement),
-                onClick = onClickUserAgreement,
+                text = R.string.settings_screen_user_agreement.asString(),
+                onClick = onUserAgreementClick,
             )
 
             RowButtonSetting(
-                text = stringResource(R.string.text_settings_policy),
-                onClick = onClickPolicy,
+                text = R.string.settings_screen_privacy_policy.asString(),
+                onClick = onPolicyClick,
             )
 
             RowButtonSetting(
-                text = stringResource(R.string.text_settings_about_dev),
-                onClick = onClickAboutDev,
+                text = R.string.settings_screen_about_developer.asString(),
+                onClick = onAboutDevClick,
             )
 
             SwitchRow(
@@ -169,19 +170,19 @@ private fun SettingsContent(
                     .background(ThemeHeronic.colors.primary)
                     .padding(16.dp),
                 isCheck = isNotificationOn,
-                text = stringResource(R.string.button_notification),
+                text = R.string.settings_screen_notifications.asString(),
                 onSwitch = { context.startActivity(notificationIntent) },
                 style = ThemeHeronic.typography.bodyMedium
             )
 
             DestructAccountSetting(
-                textResId = R.string.text_leave_account,
-                onClick = onClickLeave
+                textResId = R.string.settings_screen_logout,
+                onClick = onLeaveClick
             )
 
             DestructAccountSetting(
-                textResId = R.string.text_delete_account,
-                onClick = onClickDelete
+                textResId = R.string.settings_screen_delete_account,
+                onClick = onDeleteClick
             )
         }
     }

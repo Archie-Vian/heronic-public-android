@@ -50,17 +50,17 @@
     <string name="edit_profile_screen_change">Изменить</string>
 
     <!-- SettingsScreen -->
-    <string name="settings_title">Настройки</string>
-    <string name="settings_edit_profile">Редактировать профиль</string>
-    <string name="settings_verify_profile">Подтвердить профиль</string>
-    <string name="settings_change_phone_number">Изменить номер телефона</string>
-    <string name="settings_about_app">О приложении</string>
-    <string name="settings_user_agreement">Соглашение пользователей</string>
-    <string name="settings_privacy_policy">Политика конфиденциальности</string>
-    <string name="settings_about_developer">О разработчике</string>
-    <string name="settings_notifications">Уведомления</string>
-    <string name="settings_logout">Выйти из аккаунта</string>
-    <string name="settings_delete_account">Удалить аккаунт</string>
+    <string name="settings_screen_title">Настройки</string>
+    <string name="settings_screen_edit_profile">Редактировать профиль</string>
+    <string name="settings_screen_verify_profile">Подтвердить профиль</string>
+    <string name="settings_screen_change_phone_number">Изменить номер телефона</string>
+    <string name="settings_screen_about_app">О приложении</string>
+    <string name="settings_screen_user_agreement">Соглашение пользователей</string>
+    <string name="settings_screen_privacy_policy">Политика конфиденциальности</string>
+    <string name="settings_screen_about_developer">О разработчике</string>
+    <string name="settings_screen_notifications">Уведомления</string>
+    <string name="settings_screen_logout">Выйти из аккаунта</string>
+    <string name="settings_screen_delete_account">Удалить аккаунт</string>
 
     <!-- AboutDeveloperScreen -->
     <string name="about_developer_title">О разработчике</string>
@@ -70,6 +70,7 @@
     <string name="about_developer_feedback">Оставить отзыв</string>
     <string name="about_developer_privacy_policy">Политика конфиденциальности</string>
     <string name="about_developer_terms_of_use">Условия использования</string>
+
 
 
 

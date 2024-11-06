@@ -36,6 +36,7 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonRowOutLine
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.utils.rememberOpenIntentUrl
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
@@ -59,8 +60,8 @@ class AboutDeveloperScreen(
         val uriHandler = rememberOpenIntentUrl()
 
         AboutDeveloperContent(
-            clickBack = viewModel::goBackStack,
-            clickOnContactDeveloper = {
+            onBackClick = viewModel::goBackStack,
+            onContactDeveloperClick = {
                 if (!uriHandler.invoke(
                         context.getString(R.string.intent_link_tg),
                         context.getString(R.string.iAXAS)
@@ -72,7 +73,7 @@ class AboutDeveloperScreen(
                     )
                 }
             },
-            clickOnLeaveComment = {
+            onLeaveCommentClick = {
 //                if (!uriHandler.invoke(context.getString(R.string.intent_link_market), context.packageName))
 //                    uriHandler.invoke(context.getString(R.string.intent_link_market_https), context.packageName)
             },
@@ -83,9 +84,9 @@ class AboutDeveloperScreen(
 @Preview(showBackground = true)
 @Composable
 private fun AboutDeveloperContent(
-    clickBack: () -> Unit = {},
-    clickOnContactDeveloper: () -> Unit = {},
-    clickOnLeaveComment: () -> Unit = {}
+    onBackClick: () -> Unit = {},
+    onContactDeveloperClick: () -> Unit = {},
+    onLeaveCommentClick: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -94,9 +95,9 @@ private fun AboutDeveloperContent(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         TopPanelBack(
-            text = stringResource(R.string.text_settings_about_dev),
+            text = R.string.about_developer_title.asString(),
             containerColor = ThemeHeronic.colors.primary,
-            onBackClick = clickBack
+            onBackClick = onBackClick
         )
 
         Box(
@@ -123,7 +124,7 @@ private fun AboutDeveloperContent(
                 textAlign = TextAlign.Center,
                 style = ThemeHeronic.typography.bodyMedium,
                 color = AboutDevGrey,
-                text = stringResource(R.string.text_application_developed)
+                text = R.string.about_developer_developed.asString()
             )
 
             // image
@@ -146,7 +147,7 @@ private fun AboutDeveloperContent(
                 textAlign = TextAlign.Center,
                 style = ThemeHeronic.typography.bodyMedium,
                 color = AboutDevGrey,
-                text = stringResource(R.string.text_app_version, BuildConfig.VERSION_NAME)
+                text = stringResource(R.string.about_developer_version, BuildConfig.VERSION_NAME)
             )
 
             RowButtonDev(
@@ -154,8 +155,8 @@ private fun AboutDeveloperContent(
                     .fillMaxWidth()
                     .padding(top = dimensionResource(R.dimen.default_padding))
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_contact_dev),
-                onClick = clickOnContactDeveloper,
+                text = R.string.about_developer_contact.asString(),
+                onClick = onContactDeveloperClick,
                 image = painterResource(R.drawable.ic_email_info),
             )
 
@@ -163,8 +164,8 @@ private fun AboutDeveloperContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.button_leave_comment),
-                onClick = clickOnLeaveComment,
+                text = R.string.about_developer_feedback.asString(),
+                onClick = onLeaveCommentClick,
                 image = painterResource(R.drawable.ic_like),
                 contentColor = ThemeHeronic.colors.secondary,
                 borderColor = ThemeHeronic.colors.secondary
@@ -181,7 +182,7 @@ private fun AboutDeveloperContent(
                     modifier = Modifier.fillMaxWidth(),
                     style = ThemeHeronic.typography.bodyMedium,
                     color = AboutDevGrey,
-                    text = stringResource(R.string.settings_privacy_policy),
+                    text = R.string.about_developer_privacy_policy.asString(),
                     textDecoration = TextDecoration.Underline
                 )
 
@@ -189,7 +190,7 @@ private fun AboutDeveloperContent(
                     modifier = Modifier.fillMaxWidth(),
                     style = ThemeHeronic.typography.bodyMedium,
                     color = AboutDevGrey,
-                    text = stringResource(R.string.settings_terms_of_use),
+                    text = R.string.about_developer_terms_of_use.asString(),
                     textDecoration = TextDecoration.Underline
                 )
             }
