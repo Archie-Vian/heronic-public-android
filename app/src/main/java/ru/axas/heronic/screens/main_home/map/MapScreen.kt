@@ -36,7 +36,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -298,7 +297,7 @@ fun MeetingShortInfo(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(dimensionResource(R.dimen.meet_short_info_button_height)),
-                    text = R.string.meeting_short_info_i_go.asString(),
+                    text = R.string.meeting_short_info_go.asString(),
                     contentColor = ThemeHeronic.colors.secondary,
                     backgroundColor = ThemeHeronic.colors.secondary.copy(alpha = .15f),
                     onClick = { /*TODO*/ }

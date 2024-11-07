@@ -32,7 +32,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
@@ -117,7 +116,6 @@ private fun FiltersScreenLocal(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 titleText = R.string.filters_screen_title.asString(),
                 onBackClick = onBackClick,
-//                onBackClick = viewModel::goBackStack,
                 onResetClick = viewModel::clearScreenState
             )
         },
@@ -126,7 +124,7 @@ private fun FiltersScreenLocal(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
-                text = "Применить",
+                text = R.string.filters_screen_apply.asString(),
                 onClick = onBackClick,
                 backgroundColor = ThemeHeronic.colors.secondary
             )

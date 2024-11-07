@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -239,7 +241,7 @@ private fun Week(
                         modifier = Modifier
                             .weight(1f)
                             .background(ThemeHeronic.colors.calendarGrey),
-                        text = "Д",
+                        text = "Д", // TODO - убрать в локализацию
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.onPrimary
                     )
@@ -248,7 +250,7 @@ private fun Week(
                         modifier = Modifier
                             .weight(1f)
                             .background(ThemeHeronic.colors.secondary),
-                        text = "Н",
+                        text = "Н", // TODO - убрать в локализацию
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.primary
                     )
@@ -257,7 +259,7 @@ private fun Week(
                         modifier = Modifier
                             .weight(1f)
                             .background(ThemeHeronic.colors.calendarGrey),
-                        text = "M",
+                        text = "M", // TODO - убрать в локализацию
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.onPrimary
                     )
@@ -380,9 +382,7 @@ private fun BoxScope.CustomWeekDay(
         Box(
             modifier = Modifier
                 .height(
-                    dimensionResource(R.dimen.calendar_week_cell_height) * 12 + dimensionResource(
-                        R.dimen.calendar_week_hour_height
-                    ) * 12
+                    dimensionResource(R.dimen.calendar_week_cell_height) * 12 + dimensionResource(R.dimen.calendar_week_hour_height) * 12
                 )
                 .fillMaxWidth()
                 .drawBehind {

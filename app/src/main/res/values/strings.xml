@@ -31,7 +31,7 @@
     <!-- MeetingShortInfo -->
     <string name="meeting_short_info_time">Через %1$s дней</string>
     <string name="meeting_short_info_members">%1$s человек из %2$s</string>
-    <string name="meeting_short_info_i_go">Я пойду!</string>
+    <string name="meeting_short_info_go">Я пойду</string>
 
     <!-- EditProfileScreen -->
     <string name="edit_profile_screen_title">Редактирование профиля</string>
@@ -221,46 +221,13 @@
     <string name="common_reset">Сбросить</string>
 
 
-    <string name="text_signUp_title">Регистрация</string>
-    <string name="text_signIn_title">Вход</string>
-    <string name="text_signUp_check">Уже есть аккаунт?</string>
-    <string name="text_signUp_login">Войти</string>
-    <string name="button_get_code">Получить код</string>
-    <string name="text_signIn_check">Впервые с нами?</string>
-    <string name="text_signIn_signUp">Зарегистрироваться</string>
-    <string name="text_agreement_start">"Даю "</string>
-    <string name="text_agreement">согласие</string>
-    <string name="text_agreement_end">" на обработку персональных данных"</string>
-
     <string name="pas_vis_toggle">Переключение видимости пароля</string>
     <string name="text_exit_app">Хотите выйти из приложения?</string>
 
-    <string name="text_title_code">Подтверждение телефона</string>
-    <string name="text_code_from_sms">Введите код из СМС</string>
-    <string name="text_send_code_to">"Отправили код на номер %1$s"</string>
-    <string name="text_send_code_again">"Отправить код повторно "</string>
-    <string name="text_after">"через %1$s"</string>
-    <string name="text_registration_title">Регистрация</string>
-    <string name="text_user_data_title">Укажите ваши данные</string>
-    <string name="text_add_avatar">добавить \n фото</string>
-    <string name="placeholder_nickname">Ник</string>
-    <string name="placeholder_first_name">Имя</string>
-    <string name="placeholder_last_name">Фамилия</string>
-    <string name="placeholder_middle_name">Отчество</string>,
-    <string name="placeholder_tell_about_yourself">Расскажите о себе</string>
-    <string name="placeholder_confirm_password">Подтвердите пароль</string>
-    <string name="text_verification_title">Верификация пользователя</string>
-    <string name="text_lets_intro">Давай знакомиться</string>
-    <string name="text_take_selfie">Сделай селфи с запоминающимся жестом</string>
-    <string name="text_gesture_info">Этим жестом ты сможешь воспользоваться, если решишь восстановить запись</string>
-    <string name="text_add_photo">Добавить фото</string>
-    <string name="button_verify_later">Подтвердить позже</string>
-    <string name="button_verify_next">Привет!</string>
     <string name="text_something_wrong">Что-то пошло не так</string>
     <string name="text_missing_permission">Отсутствуют необходимые разрешения</string>
     <string name="button_open_camera">Открыть камеру</string>
     <string name="button_open_galery">Открыть галерею</string>
-    <string name="button_add_value">Добавить ценность</string>
     <string name="error_empty_nick_name">Введите ник</string>
     <string name="error_empty_first_name">Введите имя</string>
     <string name="error_empty_last_name">Введите фамилию</string>
@@ -269,7 +236,6 @@
     <string name="error_empty_confirm_password">Повторите пароль</string>
     <string name="error_password_match">Пароли не совпадают</string>
 
-    <string name="holder_inter_text">Введите текст</string> <!-- TODO - это чтоб потом заменить inter в имени классов-->
     <string name="holder_symbol_limit">Вы превысили лимит символов</string>
     <string name="intent_link_tg">tg://resolve?domain=</string>
     <string name="intent_link_tg_https">https://t.me/</string>

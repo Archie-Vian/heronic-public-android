@@ -1,0 +1,251 @@
+<resources>
+    <!-- Пример
+    <string name="НазваниеЭкрана_Действие">Текст</string>
+    -->
+
+    <!-- App Name -->
+    <string name="app_name">Heronic</string>
+
+    <!-- ProfileScreen -->
+    <string name="profile_screen_track_events">Отслеживать события</string>
+    <string name="profile_screen_add_to_contacts">Добавить в контакты</string>
+    <string name="profile_screen_notifications">Уведомления</string>
+    <string name="profile_screen_edit_profile">Редактировать профиль</string>
+    <string name="profile_screen_tracking">Отслеживаемое</string>
+    <string name="profile_screen_edit_status">Редактировать статус</string>
+    <string name="profile_screen_settings">Настройки</string>
+    <string name="profile_screen_share">Поделиться</string>
+    <string name="profile_screen_senses">Ценности</string>
+    <string name="profile_screen_empty_senses">Пока нет ценностей</string>
+    <string name="profile_screen_see_all_senses">Смотреть все</string>
+    <string name="profile_screen_hide_senses">Скрыть</string>
+    <string name="profile_screen_activity">Активность</string>
+    <string name="profile_screen_empty_meetings">Пока нет встреч</string>
+    <string name="profile_screen_favorite_meetings">Избранные</string>
+    <string name="profile_screen_recent_meetings">Недавние</string>
+    <string name="profile_screen_my_meetings">Мои</string>
+    <string name="profile_screen_delete_meeting">Удалить</string>
+    <string name="profile_screen_input_new_status">Введите текст</string>
+    <string name="profile_screen_done_status">Готово</string>
+
+    <!-- MeetingShortInfo -->
+    <string name="meeting_short_info_time">Через %1$s дней</string>
+    <string name="meeting_short_info_members">%1$s человек из %2$s</string>
+    <string name="meeting_short_info_go">Я пойду</string>
+
+    <!-- EditProfileScreen -->
+    <string name="edit_profile_screen_title">Редактирование профиля</string>
+    <string name="edit_profile_screen_add_photo">добавить\nфото</string>
+    <string name="edit_profile_screen_nickname_long">Никнейм</string>
+    <string name="edit_profile_screen_nickname_short">Ник</string>
+    <string name="edit_profile_screen_save">Сохранить</string>
+    <string name="edit_profile_screen_personal_data">Личные данные</string>
+    <string name="edit_profile_screen_first_name">Имя</string>
+    <string name="edit_profile_screen_last_name">Фамилия</string>
+    <string name="edit_profile_screen_middle_name">Отчество</string>
+    <string name="edit_profile_screen_change_password">Смена пароля</string>
+    <string name="edit_profile_screen_login">Логин</string>
+    <string name="edit_profile_screen_password">Пароль</string>
+    <string name="edit_profile_screen_confirm_password">Подтвердите пароль</string>
+    <string name="edit_profile_screen_change">Изменить</string>
+
+    <!-- SettingsScreen -->
+    <string name="settings_screen_title">Настройки</string>
+    <string name="settings_screen_edit_profile">Редактировать профиль</string>
+    <string name="settings_screen_verify_profile">Подтвердить профиль</string>
+    <string name="settings_screen_change_phone_number">Изменить номер телефона</string>
+    <string name="settings_screen_about_app">О приложении</string>
+    <string name="settings_screen_user_agreement">Соглашение пользователей</string>
+    <string name="settings_screen_privacy_policy">Политика конфиденциальности</string>
+    <string name="settings_screen_about_developer">О разработчике</string>
+    <string name="settings_screen_notifications">Уведомления</string>
+    <string name="settings_screen_logout">Выйти из аккаунта</string>
+    <string name="settings_screen_delete_account">Удалить аккаунт</string>
+
+    <!-- AboutDeveloperScreen -->
+    <string name="about_developer_title">О разработчике</string>
+    <string name="about_developer_developed">Разработано совместно с digital-студией</string>
+    <string name="about_developer_version">Версия %1$s</string>
+    <string name="about_developer_contact">Связаться с разработчиком</string>
+    <string name="about_developer_feedback">Оставить отзыв</string>
+    <string name="about_developer_privacy_policy">Политика конфиденциальности</string>
+    <string name="about_developer_terms_of_use">Условия использования</string>
+
+    <!-- NewMeetingScreen -->
+    <string name="new_meeting_screen_title">Новое мероприятие</string>
+    <string name="new_meeting_screen_think">Придумайте заголовок\nи описание мероприятия</string>
+    <string name="new_meeting_screen_meeting_title">Заголовок</string>
+    <string name="new_meeting_screen_meeting_description">Описание</string>
+    <string name="new_meeting_screen_add_cover">Добавить шапку карточки</string>
+    <string name="new_meeting_screen_record_promo">Продолжить</string>
+    <string name="new_meeting_screen_start">Начало</string>
+    <string name="new_meeting_screen_start_date">Дата начала</string>
+    <string name="new_meeting_screen_start_time">Время начала</string>
+    <string name="new_meeting_screen_end">Окончание</string>
+    <string name="new_meeting_screen_end_date">Дата окончания</string>
+    <string name="new_meeting_screen_end_time">Время окончания</string>
+    <string name="new_meeting_screen_location">Локация</string>
+    <string name="new_meeting_screen_address">Адрес</string>
+    <string name="new_meeting_screen_place">Место</string>
+    <string name="new_meeting_screen_meeting_with_check">Мероприятие с проверкой</string>
+    <string name="new_meeting_screen_max_members">Максимальное количество участников</string>
+    <string name="new_meeting_screen_meeting_with_fee">Мероприятие со взносом</string>
+    <string name="new_meeting_screen_private_meeting">Закрытое мероприятие</string>
+    <string name="new_meeting_screen_fee_for_party">Взнос для участия</string>
+    <string name="new_meeting_screen_fee_amount">Сумма</string>
+    <string name="new_meeting_screen_senses">Ценности</string>
+    <string name="new_meeting_screen_empty_senses">Выберите список ценностей, если хотите получить более подходящий результат</string>
+    <string name="new_meeting_screen_add_sense">Добавить ценность</string>
+    <string name="new_meeting_screen_save">Сохранить</string>
+    <string name="new_meeting_screen_done">Готово</string>
+    <string name="new_meeting_screen_search_senses">Поиск</string>
+    <string name="new_meeting_screen_senses_not_found">Ценности не найдены</string>
+
+    <!-- MeetingScreen -->
+    <string name="meeting_screen_expand_description">Развернуть</string>
+    <string name="meeting_screen_collapse_description">Свернуть</string>
+    <string name="meeting_screen_senses">Ценности</string>
+    <string name="meeting_screen_empty_senses">Пока нет ценностей</string>
+    <string name="meeting_screen_see_all_senses">Смотреть все</string>
+    <string name="meeting_screen_hide_senses">Скрыть</string>
+    <string name="meeting_screen_invite_members">Пригласить участников</string>
+    <string name="meeting_screen_members">Участники (%1$s)</string>
+    <string name="meeting_screen_organizer">Организатор</string>
+    <string name="meeting_screen_make_responsible">Назначить ответственным</string>
+    <string name="meeting_screen_delete_member">Удалить</string>
+    <string name="meeting_screen_expect_members">Ожидают подтверждения (%1$s)</string>
+    <string name="meeting_screen_confirm">Подтвердить</string>
+    <string name="meeting_screen_decline">Отклонить</string>
+    <string name="meeting_screen_go">Я приду</string>
+    <string name="meeting_screen_not_go">Я не приду</string>
+    <string name="meeting_screen_here">Я на месте</string>
+
+    <!-- InviteUsersScreen -->
+    <string name="invite_users_screen_title">Приглашение на мероприятие</string>
+    <string name="invite_users_screen_search">Поиск</string>
+    <string name="invite_users_screen_not_found">Пользователи не найдены</string>
+
+    <!-- VideoScreen -->
+    <string name="video_screen_more_details">Подробнее</string>
+
+    <!-- NotificationScreen -->
+    <string name="notification_screen_title">Уведомления</string>
+    <string name="notification_screen_go">Я пойду</string>
+    <string name="notification_screen_not_go">Я не пойду</string>
+    <string name="notification_screen_accept">Принять</string>
+    <string name="notification_screen_refuse">Отказаться</string>
+    <string name="notification_screen_time">Через %1$s дней</string>
+
+    <!-- FiltersScreen -->
+    <string name="filters_screen_title">Фильтры</string>
+    <string name="filters_screen_reset">Сбросить</string>
+    <string name="filters_screen_parameters">Параметры</string>
+    <string name="filters_screen_region">Регион</string>
+    <string name="filters_screen_start_date">Дата начала</string>
+    <string name="filters_screen_end_date">Дата окончания</string>
+    <string name="filters_screen_start_time">Время начала</string>
+    <string name="filters_screen_end_time">Время окончания</string>
+    <string name="filters_screen_start_fee">Взнос от</string>
+    <string name="filters_screen_end_fee">Взнос до</string>
+    <string name="filters_screen_open_meetings">Открытые встречи</string>
+    <string name="filters_screen_meetings_with_check">Встречи с проверкой</string>
+    <string name="filters_screen_senses">Ценности</string>
+    <string name="filters_screen_empty_senses">Выберите список ценностей, если хотите получить более подходящий результат</string>
+    <string name="filters_screen_add_sense">Добавить ценность</string>
+    <string name="filters_screen_apply">Применить</string>
+    <string name="filters_screen_search_senses">Поиск</string>
+    <string name="filters_screen_senses_not_found">Ценности не найдены</string>
+    <string name="filters_screen_save">Сохранить</string>
+
+    <!-- RegistrationScreen -->
+    <string name="registration_screen_title">Регистрация</string>
+    <string name="registration_screen_provide_your_data">Укажите ваши данные</string>
+    <string name="registration_screen_add_photo">добавить\nфото</string>
+    <string name="registration_screen_nickname">Ник</string>
+    <string name="registration_screen_first_name">Имя</string>
+    <string name="registration_screen_last_name">Фамилия</string>
+    <string name="registration_screen_middle_name">Отчество</string>
+    <string name="registration_screen_tell_about_yourself">Расскажите о себе</string>
+    <string name="registration_screen_login">Логин</string>
+    <string name="registration_screen_password">Пароль</string>
+    <string name="registration_screen_confirm_password">Подтвердите пароль</string>
+    <string name="registration_screen_continue">Продолжить</string>
+
+    <!-- PhoneInterScreen -->
+    <string name="phone_inter_screen_title_registration">Регистрация</string>
+    <string name="phone_inter_screen_title_login">Вход</string>
+    <string name="phone_inter_screen_login_field">Логин</string>
+    <string name="phone_inter_screen_password">Пароль</string>
+    <string name="phone_inter_screen_phone_mask">(###) ###-##-##</string>
+    <string name="phone_inter_screen_agree_1">"Даю "</string>
+    <string name="phone_inter_screen_agree_2">согласие</string>
+    <string name="phone_inter_screen_agree_3">" на обработку персональных данных"</string>
+    <string name="phone_inter_screen_have_account">Уже есть аккаунт?</string>
+    <string name="phone_inter_screen_login_link">Войти</string>
+    <string name="phone_inter_screen_have_not_account">Впервые с нами?</string>
+    <string name="phone_inter_screen_register">Зарегистрироваться</string>
+    <string name="phone_inter_screen_get_code">Получить код</string>
+    <string name="phone_inter_screen_login_button">Войти</string>
+
+    <!-- CodeInterScreen -->
+    <string name="code_inter_screen_title">Подтверждение телефона</string>
+    <string name="code_inter_screen_from_sms">Введите код из СМС</string>
+    <string name="code_inter_screen_send_code_to">Отправили код на номер %1$s</string>
+    <string name="code_inter_screen_send_code_again">"Отправить код повторно "</string>
+    <string name="code_inter_screen_send_code_again_after">через %1$s</string>
+    <string name="code_inter_screen_continue">Продолжить</string>
+
+    <!-- VerificationScreen -->
+    <string name="verification_screen_title">Верификация пользователя</string>
+    <string name="verification_screen_lets_intro">Давай знакомиться</string>
+    <string name="verification_screen_take_selfie">Сделай селфи с запоминающимся жестом</string>
+    <string name="verification_screen_gesture_info">Этим жестом ты сможешь воспользоваться, если решишь восстановить запись</string>
+    <string name="verification_screen_add_photo">Добавить фото</string>
+    <string name="verification_screen_verify_later">Подтвердить позже</string>
+    <string name="verification_screen_verify_next">Привет!</string>
+
+
+    <!-- Common TODO (for example: done, save, search, etc...) -->
+    <!-- Example: name="common_..." -->
+    <!-- TODO - выстроить в алфавитном порядке (a-z) -->
+    <string name="common_collapse">Свернуть</string>
+    <string name="common_expand">Развернуть</string>
+    <string name="common_hide">Скрыть</string>
+    <string name="common_show">Показать</string>
+    <string name="common_done">Готово</string>
+    <string name="common_delete">Удалить</string>
+    <string name="common_cancel">Отмена</string>
+    <string name="common_login">Логин</string>
+    <string name="common_password">Пароль</string>
+    <string name="common_continue">Продолжить</string>
+    <string name="common_reset">Сбросить</string>
+
+
+    <string name="pas_vis_toggle">Переключение видимости пароля</string>
+    <string name="text_exit_app">Хотите выйти из приложения?</string>
+
+    <string name="text_something_wrong">Что-то пошло не так</string>
+    <string name="text_missing_permission">Отсутствуют необходимые разрешения</string>
+    <string name="button_open_camera">Открыть камеру</string>
+    <string name="button_open_galery">Открыть галерею</string>
+    <string name="error_empty_nick_name">Введите ник</string>
+    <string name="error_empty_first_name">Введите имя</string>
+    <string name="error_empty_last_name">Введите фамилию</string>
+    <string name="error_empty_login">Введите логин</string>
+    <string name="error_empty_password">Введите пароль</string>
+    <string name="error_empty_confirm_password">Повторите пароль</string>
+    <string name="error_password_match">Пароли не совпадают</string>
+
+    <string name="holder_symbol_limit">Вы превысили лимит символов</string>
+    <string name="intent_link_tg">tg://resolve?domain=</string>
+    <string name="intent_link_tg_https">https://t.me/</string>
+    <string name="iAXAS">iAXAS</string>
+    <string name="intent_link_market">market://details?id=</string>
+    <string name="intent_link_market_https">https://play.google.com/store/apps/details?id=</string>
+
+    <!-- Snackbar TODO -->
+    <!-- Example: name="snackbar_..." -->
+    <string name="successful_password">Пароль обновлен</string>
+    <string name="successful_personal">Личные данные обновлены</string>
+    <string name="successful_nickname">Никнейм обновлен</string>
+</resources>
