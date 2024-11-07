@@ -38,6 +38,7 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CropCamera
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
@@ -58,12 +59,12 @@ class VerificationScreen(
         val viewModel = hiltViewModelApp<VerificationViewModel>(navController, entry)
 
         VerificationContent(
-            onDeleteGesture = viewModel::clearGesture,
+            onGestureDelete = viewModel::clearGesture,
             changeGesture = viewModel::setGesture,
             uploadGesture = {/*TODO*/ },
             nextWithGesture = {/*TODO*/ },
             newtWithoutGesture = {/*TODO*/ },
-            onClickBack = viewModel::goBackStack
+            onBackClick = viewModel::goBackStack
         )
     }
 }
@@ -71,12 +72,12 @@ class VerificationScreen(
 @Preview(showBackground = true)
 @Composable
 private fun VerificationContent(
-    onDeleteGesture: () -> Unit = {},
+    onGestureDelete: () -> Unit = {},
     changeGesture: (Bitmap) -> Unit = {},
     uploadGesture: (Uri) -> Unit = {},
     nextWithGesture: () -> Unit = {},
     newtWithoutGesture: () -> Unit = {},
-    onClickBack: () -> Unit = {}
+    onBackClick: () -> Unit = {}
 ) {
     var alertGetImage by remember { mutableStateOf(false) }
     var gestureBitmap: ImageBitmap? by remember { mutableStateOf(null) }
@@ -100,7 +101,7 @@ private fun VerificationContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_lets_intro),
+                    text = R.string.verification_screen_lets_intro.asString(),
                     style = ThemeHeronic.typography.titleMedium,
                     textAlign = TextAlign.Center
                 )
@@ -109,7 +110,7 @@ private fun VerificationContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_take_selfie),
+                    text = R.string.verification_screen_take_selfie.asString(),
                     style = ThemeHeronic.typography.titleSmall2,
                     textAlign = TextAlign.Center
                 )
@@ -119,7 +120,7 @@ private fun VerificationContent(
                         .fillMaxWidth()
                         .padding(horizontal = dimensionResource(R.dimen.default_padding))
                         .padding(bottom = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_gesture_info),
+                    text = R.string.verification_screen_gesture_info.asString(),
                     style = ThemeHeronic.typography.titleSmall2,
                     textAlign = TextAlign.Center
                 )
@@ -156,7 +157,7 @@ private fun VerificationContent(
                                 .align(Alignment.TopEnd)
                                 .padding(dimensionResource(R.dimen.default_padding) / 2)
                                 .clickable {
-                                    onDeleteGesture()
+                                    onGestureDelete()
                                     gestureBitmap = null
                                 },
                             painter = painterResource(R.drawable.ic_cross),
@@ -185,7 +186,7 @@ private fun VerificationContent(
 
                         Text(
                             modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
-                            text = stringResource(R.string.text_add_photo),
+                            text = R.string.verification_screen_add_photo.asString(),
                             style = ThemeHeronic.typography.button,
                             color = ThemeHeronic.colors.secondary
                         )
@@ -198,7 +199,7 @@ private fun VerificationContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.button_verify_later),
+                    text = R.string.verification_screen_verify_later.asString(),
                     onClick = newtWithoutGesture,
                     backgroundColor = ThemeHeronic.colors.primary,
                     contentColor = ThemeHeronic.colors.secondary
@@ -208,7 +209,7 @@ private fun VerificationContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.button_verify_next),
+                    text = R.string.verification_screen_verify_next.asString(),
                     onClick = nextWithGesture,
                     enabled = gestureBitmap != null,
                     backgroundDisableColor = ThemeHeronic.colors.secondaryVariant,
@@ -221,8 +222,8 @@ private fun VerificationContent(
 
         TopPanelBack(
             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.text_verification_title),
-            onBackClick = onClickBack
+            text = R.string.verification_screen_title.asString(),
+            onBackClick = onBackClick
         )
     }
 

@@ -57,7 +57,6 @@ class AuthorizationScreen(
     }
 }
 
-@Preview(showBackground = true)
 @Composable
 private fun AuthorizationContent(
     phoneSuccessForeSend: String = "",

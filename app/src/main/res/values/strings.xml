@@ -27,7 +27,7 @@
     <string name="profile_screen_delete_meeting">Удалить</string>
     <string name="profile_screen_input_new_status">Введите текст</string>
     <string name="profile_screen_done_status">Готово</string>
-    
+
     <!-- MeetingShortInfo -->
     <string name="meeting_short_info_time">Через %1$s дней</string>
     <string name="meeting_short_info_members">%1$s человек из %2$s</string>
@@ -157,6 +157,53 @@
     <string name="filters_screen_senses_not_found">Ценности не найдены</string>
     <string name="filters_screen_save">Сохранить</string>
 
+    <!-- RegistrationScreen -->
+    <string name="registration_screen_title">Регистрация</string>
+    <string name="registration_screen_provide_your_data">Укажите ваши данные</string>
+    <string name="registration_screen_add_photo">добавить\nфото</string>
+    <string name="registration_screen_nickname">Ник</string>
+    <string name="registration_screen_first_name">Имя</string>
+    <string name="registration_screen_last_name">Фамилия</string>
+    <string name="registration_screen_middle_name">Отчество</string>
+    <string name="registration_screen_tell_about_yourself">Расскажите о себе</string>
+    <string name="registration_screen_login">Логин</string>
+    <string name="registration_screen_password">Пароль</string>
+    <string name="registration_screen_confirm_password">Подтвердите пароль</string>
+    <string name="registration_screen_continue">Продолжить</string>
+
+    <!-- PhoneInterScreen -->
+    <string name="phone_inter_screen_title_registration">Регистрация</string>
+    <string name="phone_inter_screen_title_login">Вход</string>
+    <string name="phone_inter_screen_login_field">Логин</string>
+    <string name="phone_inter_screen_password">Пароль</string>
+    <string name="phone_inter_screen_phone_mask">(###) ###-##-##</string>
+    <string name="phone_inter_screen_agree_1">"Даю "</string>
+    <string name="phone_inter_screen_agree_2">согласие</string>
+    <string name="phone_inter_screen_agree_3">" на обработку персональных данных"</string>
+    <string name="phone_inter_screen_have_account">Уже есть аккаунт?</string>
+    <string name="phone_inter_screen_login_link">Войти</string>
+    <string name="phone_inter_screen_have_not_account">Впервые с нами?</string>
+    <string name="phone_inter_screen_register">Зарегистрироваться</string>
+    <string name="phone_inter_screen_get_code">Получить код</string>
+    <string name="phone_inter_screen_login_button">Войти</string>
+
+    <!-- CodeInterScreen -->
+    <string name="code_inter_screen_title">Подтверждение телефона</string>
+    <string name="code_inter_screen_from_sms">Введите код из СМС</string>
+    <string name="code_inter_screen_send_code_to">Отправили код на номер %1$s</string>
+    <string name="code_inter_screen_send_code_again">"Отправить код повторно "</string>
+    <string name="code_inter_screen_send_code_again_after">через %1$s</string>
+    <string name="code_inter_screen_continue">Продолжить</string>
+
+    <!-- VerificationScreen -->
+    <string name="verification_screen_title">Верификация пользователя</string>
+    <string name="verification_screen_lets_intro">Давай знакомиться</string>
+    <string name="verification_screen_take_selfie">Сделай селфи с запоминающимся жестом</string>
+    <string name="verification_screen_gesture_info">Этим жестом ты сможешь воспользоваться, если решишь восстановить запись</string>
+    <string name="verification_screen_add_photo">Добавить фото</string>
+    <string name="verification_screen_verify_later">Подтвердить позже</string>
+    <string name="verification_screen_verify_next">Привет!</string>
+
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
@@ -171,6 +218,8 @@
     <string name="common_login">Логин</string>
     <string name="common_password">Пароль</string>
     <string name="common_continue">Продолжить</string>
+    <string name="common_reset">Сбросить</string>
+
 
     <string name="text_signUp_title">Регистрация</string>
     <string name="text_signIn_title">Вход</string>
@@ -211,22 +260,7 @@
     <string name="text_missing_permission">Отсутствуют необходимые разрешения</string>
     <string name="button_open_camera">Открыть камеру</string>
     <string name="button_open_galery">Открыть галерею</string>
-    <string name="button_filters_reset">Сбросить</string>
-    <string name="text_filters_title">Фильтры</string>
-    <string name="text_filters_params">Параметры</string>
-    <string name="holder_filters_region">Регион</string>
-    <string name="holder_filters_start_date">Дата начала</string>
-    <string name="holder_filters_end_date">Дата окончания</string>
-    <string name="holder_filters_start_time">Время начала</string>
-    <string name="holder_filters_end_time">Время окончания</string>
-    <string name="holder_filters_payment_from">Взнос от</string>
-    <string name="holder_filters_payment_to">Взнос до</string>
-    <string name="text_filters_open">Открытые встречи</string>
-    <string name="text_filters_examination">Встречи с проверкой</string>
-    <string name="text_filters_values">Ценности</string>
-    <string name="text_empty_values">Выберите список ценностей, если хотите получить более подходящий результат</string>
     <string name="button_add_value">Добавить ценность</string>
-    <string name="button_save">Сохранить</string>
     <string name="error_empty_nick_name">Введите ник</string>
     <string name="error_empty_first_name">Введите имя</string>
     <string name="error_empty_last_name">Введите фамилию</string>
@@ -236,26 +270,7 @@
     <string name="error_password_match">Пароли не совпадают</string>
 
     <string name="holder_inter_text">Введите текст</string> <!-- TODO - это чтоб потом заменить inter в имени классов-->
-
-
-    <string name="title_new_meeting">Новое мероприятие</string>
-    <string name="title_new_meeting_desc">Придумайте заголовок и описание мероприятия</string>
-    <string name="title_senses">Ценности</string>
-    <string name="holder_title">Заголовок</string>
-    <string name="holder_description">Описание</string>,
     <string name="holder_symbol_limit">Вы превысили лимит символов</string>
-    <string name="text_card_header">Добавить шапку карточки</string>
-    <string name="button_enter">Войти</string>
-    <string name="button_record_promo">Записать промо</string>
-    <string name="title_event_dates_start">Начало</string>
-    <string name="title_event_dates_end">Окончание</string>
-    <string name="title_event_location">Локация</string>
-    <string name="holder_address">Адрес</string>
-    <string name="holder_place">Место</string>
-    <string name="title_event_contribution">Взнос для участия</string>
-    <string name="holder_sum">Сумма</string>
-
-
     <string name="intent_link_tg">tg://resolve?domain=</string>
     <string name="intent_link_tg_https">https://t.me/</string>
     <string name="iAXAS">iAXAS</string>

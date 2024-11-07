@@ -220,7 +220,7 @@ fun MeetingShortInfo(
                 ) {
                     // TODO - Заменить потом на нормальный подсчёт времени
                     Text(
-                        text = stringResource(R.string.meeting_short_info_time, "12"),
+                        text = R.string.meeting_short_info_time.asString("12"),
                         color = ThemeHeronic.colors.captionRed,
                         style = ThemeHeronic.typography.caption
                     )
@@ -285,8 +285,7 @@ fun MeetingShortInfo(
                         .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                 ) {
                     Text(
-                        text = stringResource(
-                            R.string.meeting_short_info_members,
+                        text = R.string.meeting_short_info_members.asString(
                             meeting.currentParticipants ?: "",
                             meeting.maxParticipants ?: ""
                         ),

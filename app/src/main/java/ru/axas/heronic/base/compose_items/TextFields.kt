@@ -39,7 +39,7 @@ fun PhoneTextField(
     modifier: Modifier = Modifier,
     phoneNumber: TextFieldValue,
     phoneNumberChange: (TextFieldValue) -> Unit,
-    onClickNext: () -> Unit
+    onNextClick: () -> Unit
 ) {
     val imeHelp = LocalFocusManager.current
 
@@ -61,7 +61,7 @@ fun PhoneTextField(
         ),
         keyboardActions = KeyboardActions(
             onNext = {
-                if (phoneNumber.text.isNotBlank()) onClickNext()
+                if (phoneNumber.text.isNotBlank()) onNextClick()
                 imeHelp.clearFocus()
             }
         ),
@@ -164,7 +164,7 @@ fun PasswordInputTextField(
     onClickNext: () -> Unit = {},
     placeholder: String = "",
     placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    textColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    textColor: Color = ThemeHeronic.colors.onPrimary,
     containerColor: Color = ThemeHeronic.colors.textFieldColor,
     indicatorColor: Color = Color.Transparent,
     keyboardType: KeyboardType = KeyboardType.Password,

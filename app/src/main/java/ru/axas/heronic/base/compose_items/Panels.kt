@@ -80,7 +80,7 @@ fun TopPanelBack(
 fun TopPanelBackWithReset(
     modifier: Modifier = Modifier,
     titleText: String = "",
-    resetText: String = stringResource(R.string.button_filters_reset),
+    resetText: String = stringResource(R.string.common_reset),
     onBackClick: () -> Unit = {},
     onResetClick: () -> Unit = {},
     contentColor: Color = ThemeHeronic.colors.onPrimary,

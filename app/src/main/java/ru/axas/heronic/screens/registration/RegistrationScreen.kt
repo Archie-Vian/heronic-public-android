@@ -33,7 +33,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -47,6 +46,7 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CropCamera
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
@@ -144,7 +144,7 @@ private fun RegistrationContent(
         containerColor = ThemeHeronic.colors.primary,
         topBar = {
             TopPanelBack(
-                text = stringResource(R.string.text_registration_title),
+                text = R.string.registration_screen_title.asString(),
                 onBackClick = onBackClick
             )
         }
@@ -159,7 +159,7 @@ private fun RegistrationContent(
         ) {
             Text(
                 modifier = Modifier.padding(vertical = dimensionResource(R.dimen.default_padding)),
-                text = stringResource(R.string.text_user_data_title),
+                text = R.string.registration_screen_provide_your_data.asString(),
                 style = ThemeHeronic.typography.titleMedium
             )
 
@@ -179,7 +179,7 @@ private fun RegistrationContent(
                     avatarBitmap?.let {
                         Image(
                             modifier = Modifier.fillMaxSize(),
-                            bitmap = avatarBitmap!!,
+                            bitmap = it,
                             contentDescription = "Cropping image",
                             contentScale = ContentScale.Crop
                         )
@@ -199,7 +199,7 @@ private fun RegistrationContent(
                             )
                             Text(
                                 modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
-                                text = stringResource(R.string.text_add_avatar),
+                                text = R.string.registration_screen_add_photo.asString(),
                                 color = ThemeHeronic.colors.secondary,
                                 textAlign = TextAlign.Center,
                                 style = ThemeHeronic.typography.caption
@@ -212,12 +212,12 @@ private fun RegistrationContent(
             Spacer(Modifier.height(16.dp))
 
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                //Ник
+                // Ник
                 OutlinedTextFieldApp(
                     value = nickNameValue,
                     onValueChange = { nickNameValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.placeholder_nickname))
+                        Text(text = R.string.registration_screen_nickname.asString())
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -225,12 +225,12 @@ private fun RegistrationContent(
                     maxLines = 1
                 )
 
-                //Имя
+                // Имя
                 OutlinedTextFieldApp(
                     value = firstNameValue,
                     onValueChange = { firstNameValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.placeholder_first_name))
+                        Text(text = R.string.registration_screen_first_name.asString())
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -238,12 +238,12 @@ private fun RegistrationContent(
                     maxLines = 1
                 )
 
-                //Фамилия
+                // Фамилия
                 OutlinedTextFieldApp(
                     value = lastNameValue,
                     onValueChange = { lastNameValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.placeholder_last_name))
+                        Text(text = R.string.registration_screen_last_name.asString())
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -251,12 +251,12 @@ private fun RegistrationContent(
                     maxLines = 1
                 )
 
-                //Отчество
+                // Отчество
                 OutlinedTextFieldApp(
                     value = middleNameValue,
                     onValueChange = { middleNameValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.placeholder_middle_name))
+                        Text(text = R.string.registration_screen_middle_name.asString())
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -264,24 +264,24 @@ private fun RegistrationContent(
                     maxLines = 1
                 )
 
-                //Расскажите о себе
+                // Расскажите о себе
                 OutlinedTextFieldApp(
                     value = aboutMyselfValue,
                     onValueChange = { aboutMyselfValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.placeholder_tell_about_yourself))
+                        Text(text = R.string.registration_screen_tell_about_yourself.asString())
                     },
                     minLinesForeHeight = 6,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
                     borderColor = ThemeHeronic.colors.secondary
                 )
 
-                //Логин
+                // Логин
                 OutlinedTextFieldApp(
                     value = loginValue,
                     onValueChange = { loginValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.common_login))
+                        Text(text = R.string.registration_screen_login.asString())
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -289,12 +289,12 @@ private fun RegistrationContent(
                     maxLines = 1
                 )
 
-                //Пароль
+                // Пароль
                 OutlinedTextFieldApp(
                     value = passwordValue,
                     onValueChange = { passwordValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.common_password))
+                        Text(text = R.string.registration_screen_password.asString())
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -302,12 +302,12 @@ private fun RegistrationContent(
                     maxLines = 1
                 )
 
-                //Подтвердить пароль
+                // Подтвердить пароль
                 OutlinedTextFieldApp(
                     value = confirmPasswordValue,
                     onValueChange = { confirmPasswordValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.placeholder_confirm_password))
+                        Text(text = R.string.registration_screen_confirm_password.asString())
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -318,10 +318,10 @@ private fun RegistrationContent(
 
             Spacer(Modifier.height(16.dp))
 
-            //замокал строку из постмэна
+            // Замокал строку из постмэна
             ButtonApp(
                 modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.common_continue),
+                text = R.string.registration_screen_continue.asString(),
                 onClick = {
                     onSendData(
                         "f5122fd4-274b-42c7-8708-02415bdceaa2",

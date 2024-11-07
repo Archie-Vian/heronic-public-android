@@ -147,7 +147,7 @@ private fun AboutDeveloperContent(
                 textAlign = TextAlign.Center,
                 style = ThemeHeronic.typography.bodyMedium,
                 color = AboutDevGrey,
-                text = stringResource(R.string.about_developer_version, BuildConfig.VERSION_NAME)
+                text = R.string.about_developer_version.asString(BuildConfig.VERSION_NAME)
             )
 
             RowButtonDev(

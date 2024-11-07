@@ -4,7 +4,6 @@ import androidx.compose.foundation.text.ClickableText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -19,24 +18,23 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Composable
 fun AnnotatedClickableTextAgree(
-    modifier: Modifier = Modifier
+    text1: String,
+    text2: String,
+    text3: String,
+    modifier: Modifier = Modifier,
+    agreementUrl: String = "https://example.com/terms"
 ) {
-    val agreementUrl = "https://example.com/terms"
     val uriHandler = LocalUriHandler.current
 
     val annotatedText = buildAnnotatedString {
-        withStyle(style = SpanStyle(color = ThemeHeronic.colors.onPrimaryVariant)){
-            append(
-                stringResource(R.string.text_agreement_start)
-            )
+        withStyle(style = SpanStyle(color = ThemeHeronic.colors.onPrimaryVariant)) {
+            append(text1)
         }
         withStyle(style = SpanStyle(color = ThemeHeronic.colors.secondary)) {
-            appendLink(stringResource(R.string.text_agreement), agreementUrl)
+            appendLink(text2, agreementUrl)
         }
-        withStyle(style = SpanStyle(color = ThemeHeronic.colors.onPrimaryVariant)){
-            append(
-                stringResource(R.string.text_agreement_end)
-            )
+        withStyle(style = SpanStyle(color = ThemeHeronic.colors.onPrimaryVariant)) {
+            append(text3)
         }
     }
 

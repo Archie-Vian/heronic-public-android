@@ -26,7 +26,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import ru.axas.heronic.R
@@ -35,6 +34,7 @@ import ru.axas.heronic.base.compose_items.ButtonCounter
 import ru.axas.heronic.base.compose_items.OtpTextField
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.utils.BackPressHandler
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.models.local.StatusCode
 import ru.axas.heronic.ui.theme.ThemeHeronic
@@ -96,14 +96,14 @@ fun CodeInterScreen(
                     .weight(1f)
             ) {
                 Text(
-                    text = stringResource(R.string.text_code_from_sms),
+                    text = R.string.code_inter_screen_from_sms.asString(),
                     style = ThemeHeronic.typography.titleMedium,
                     textAlign = TextAlign.Center
                 )
 
                 Text(
                     modifier = Modifier.padding(dimensionResource(R.dimen.default_padding)),
-                    text = stringResource(R.string.text_send_code_to, phoneNumber),
+                    text = R.string.code_inter_screen_send_code_to.asString(phoneNumber),
                     style = ThemeHeronic.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
@@ -121,11 +121,9 @@ fun CodeInterScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     ButtonCounter(
-                        textPrimary = stringResource(R.string.text_send_code_again),
-                        textSecondary = if (counterValue == "00") "" else stringResource(
-                            R.string.text_after,
-                            counterValue
-                        ),
+                        textPrimary = R.string.code_inter_screen_send_code_again.asString(),
+                        textSecondary = if (counterValue == "00") ""
+                        else R.string.code_inter_screen_send_code_again_after.asString(counterValue),
                         backgroundColor = ThemeHeronic.colors.primary,
                         contentPrimaryColor = ThemeHeronic.colors.secondary,
                         enabled = enableCounter,
@@ -145,7 +143,7 @@ fun CodeInterScreen(
                 modifier = Modifier
                     .padding(dimensionResource(R.dimen.default_padding))
                     .fillMaxWidth(),
-                text = stringResource(R.string.common_continue),
+                text = R.string.code_inter_screen_continue.asString(),
                 enabled = true,
                 backgroundColor = ThemeHeronic.colors.secondary,
                 contentColor = ThemeHeronic.colors.primary,
@@ -155,7 +153,7 @@ fun CodeInterScreen(
 
         TopPanelBack(
             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
-            text = stringResource(R.string.text_title_code),
+            text = R.string.code_inter_screen_title.asString(),
             onBackClick = onBackClick
         )
     }
