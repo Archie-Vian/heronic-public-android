@@ -73,7 +73,7 @@
 
     <!-- NewMeetingScreen -->
     <string name="new_meeting_screen_title">Новое мероприятие</string>
-    <string name="new_meeting_screen_think">Придумай заголовок\nи описание мероприятия</string>
+    <string name="new_meeting_screen_think">Придумайте заголовок\nи описание мероприятия</string>
     <string name="new_meeting_screen_meeting_title">Заголовок</string>
     <string name="new_meeting_screen_meeting_description">Описание</string>
     <string name="new_meeting_screen_add_cover">Добавить шапку карточки</string>
@@ -160,6 +160,17 @@
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
+    <!-- TODO - выстроить в алфавитном порядке (a-z) -->
+    <string name="common_collapse">Свернуть</string>
+    <string name="common_expand">Развернуть</string>
+    <string name="common_hide">Скрыть</string>
+    <string name="common_show">Показать</string>
+    <string name="common_done">Готово</string>
+    <string name="common_delete">Удалить</string>
+    <string name="common_cancel">Отмена</string>
+    <string name="common_login">Логин</string>
+    <string name="common_password">Пароль</string>
+    <string name="common_continue">Продолжить</string>
 
     <string name="text_signUp_title">Регистрация</string>
     <string name="text_signIn_title">Вход</string>
@@ -171,11 +182,10 @@
     <string name="text_agreement_start">"Даю "</string>
     <string name="text_agreement">согласие</string>
     <string name="text_agreement_end">" на обработку персональных данных"</string>
-    <string name="placeholder_login">Логин</string>
-    <string name="placeholder_password">Пароль</string>
+
     <string name="pas_vis_toggle">Переключение видимости пароля</string>
     <string name="text_exit_app">Хотите выйти из приложения?</string>
-    <string name="button_code_continue">Продолжить</string>
+
     <string name="text_title_code">Подтверждение телефона</string>
     <string name="text_code_from_sms">Введите код из СМС</string>
     <string name="text_send_code_to">"Отправили код на номер %1$s"</string>
@@ -201,14 +211,6 @@
     <string name="text_missing_permission">Отсутствуют необходимые разрешения</string>
     <string name="button_open_camera">Открыть камеру</string>
     <string name="button_open_galery">Открыть галерею</string>
-    <string name="button_cancel">Отмена</string>
-    <string name="button_notification">Уведомления</string>
-    <string name="button_filter">Фильтры</string>
-    <string name="button_map">Карта</string>
-    <string name="avatar">Аватар</string>
-    <string name="button_details">Подробнее</string>
-    <string name="button_i_will_go">Я пойду!</string>
-    <string name="button_i_wont_go">Не пойду</string>
     <string name="button_filters_reset">Сбросить</string>
     <string name="text_filters_title">Фильтры</string>
     <string name="text_filters_params">Параметры</string>
@@ -235,7 +237,7 @@
 
     <string name="holder_inter_text">Введите текст</string> <!-- TODO - это чтоб потом заменить inter в имени классов-->
 
-    <string name="common_done">Готово</string>
+
     <string name="title_new_meeting">Новое мероприятие</string>
     <string name="title_new_meeting_desc">Придумайте заголовок и описание мероприятия</string>
     <string name="title_senses">Ценности</string>
@@ -259,13 +261,9 @@
     <string name="iAXAS">iAXAS</string>
     <string name="intent_link_market">market://details?id=</string>
     <string name="intent_link_market_https">https://play.google.com/store/apps/details?id=</string>
-    <string name="text_delete">Удалить</string>
-    <string name="accept_meeting_text">Я приду</string>
-    <string name="decline_meeting_text">Я не приду!</string>
-    <string name="here_meeting_text">Я на месте</string>
-    <string name="hide">Свернуть</string>
-    <string name="show">Показать</string>
-    <string name="meetings_tags_title">Ценности</string>
+
+    <!-- Snackbar TODO -->
+    <!-- Example: name="snackbar_..." -->
     <string name="successful_password">Пароль обновлен</string>
     <string name="successful_personal">Личные данные обновлены</string>
     <string name="successful_nickname">Никнейм обновлен</string>

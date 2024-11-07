@@ -171,14 +171,14 @@ fun InterPhoneScreen(
                         InputTextField(
                             value = loginValue,
                             onValueChange = { loginValue = it },
-                            placeholder = stringResource(R.string.placeholder_login),
+                            placeholder = stringResource(R.string.common_login),
                             keyboardType = KeyboardType.Text
                         )
                         PasswordInputTextField(
                             modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
                             value = passwordValue,
                             onValueChange = { passwordValue = it },
-                            placeholder = stringResource(R.string.placeholder_password),
+                            placeholder = stringResource(R.string.common_password),
                             keyboardType = KeyboardType.Password
                         )
                     }

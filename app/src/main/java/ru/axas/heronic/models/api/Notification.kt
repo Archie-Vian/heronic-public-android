@@ -33,10 +33,3 @@ sealed class Notification {
         }
     }
 }
-
-
-//enum class NotificationType(message: String) {
-//    INVITE("приглашает вас посетить мероприятие"),
-//    MODERATION("приглашает вас стать модератором мероприятия"),
-//    INFO("Скоро начнётся")
-//}

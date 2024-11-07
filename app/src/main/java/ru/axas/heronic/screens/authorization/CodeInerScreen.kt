@@ -145,7 +145,7 @@ fun CodeInterScreen(
                 modifier = Modifier
                     .padding(dimensionResource(R.dimen.default_padding))
                     .fillMaxWidth(),
-                text = stringResource(R.string.button_code_continue),
+                text = stringResource(R.string.common_continue),
                 enabled = true,
                 backgroundColor = ThemeHeronic.colors.secondary,
                 contentColor = ThemeHeronic.colors.primary,

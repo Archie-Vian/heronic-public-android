@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,26 +61,13 @@ class NotificationScreen(
         val viewModel = hiltViewModelApp<NotificationViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 
-        when (val state = viewState) {
-            NotificationScreenState.Init -> {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
+        NotificationContent(
+            onClickBack = viewModel::goBackStack,
+            notifications = buildList {
+                addAll(viewState.notifications)
+                addAll(viewState.invites)
             }
-
-            is NotificationScreenState.Success -> {
-                NotificationContent(
-                    onClickBack = viewModel::goBackStack,
-                    notifications = buildList {
-                        addAll(state.notifications)
-                        addAll(state.invites)
-                    }
-                )
-            }
-        }
+        )
 
         LaunchedEffect(key1 = Unit) {
             viewModel.getNotifications()

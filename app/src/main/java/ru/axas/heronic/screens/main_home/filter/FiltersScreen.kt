@@ -450,7 +450,7 @@ private fun SensesScreen(
                 modifier = Modifier.padding(top = 16.dp),
                 value = viewState.searchSenseValue,
                 onValueChange = viewModel::updateSearchSenseValue,
-                placeholder = "Поиск",
+                placeholder = R.string.filters_screen_search_senses.asString(),
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 textColor = ThemeHeronic.colors.onPrimary,
                 containerColor = ThemeHeronic.colors.primary,
@@ -481,7 +481,7 @@ private fun SensesScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.default_padding)),
-                    text = "Ценности не найдены",
+                    text = R.string.filters_screen_senses_not_found.asString(),
                     textAlign = TextAlign.Center,
                     color = ThemeHeronic.colors.onPrimaryVariant,
                     style = ThemeHeronic.typography.bodyLarge

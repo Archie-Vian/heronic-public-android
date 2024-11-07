@@ -26,6 +26,9 @@
       <SelectionState runConfigName="PrevInviteUsersScreen">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
+      <SelectionState runConfigName="andro.StudioProjects.Heronic.Android.Heronic.app~1">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
     </selectionStates>
   </component>
 </project>

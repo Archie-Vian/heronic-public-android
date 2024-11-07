@@ -179,7 +179,7 @@ fun DialogGetImageNew(
                     modifier = Modifier
                         .padding(top = dimensionResource(R.dimen.default_padding) / 2)
                         .fillMaxWidth(),
-                    text = stringResource(R.string.button_cancel), onClick = onDismiss
+                    text = stringResource(R.string.common_cancel), onClick = onDismiss
                 )
             }
         }
@@ -259,7 +259,7 @@ fun DialogGetMultiImageNew(
                     modifier = Modifier
                         .padding(top = dimensionResource(R.dimen.default_padding) / 2)
                         .fillMaxWidth(),
-                    text = stringResource(R.string.button_cancel), onClick = onDismiss
+                    text = stringResource(R.string.common_cancel), onClick = onDismiss
                 )
             }
         }

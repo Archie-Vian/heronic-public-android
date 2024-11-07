@@ -281,7 +281,7 @@ private fun RegistrationContent(
                     value = loginValue,
                     onValueChange = { loginValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.placeholder_login))
+                        Text(text = stringResource(R.string.common_login))
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -294,7 +294,7 @@ private fun RegistrationContent(
                     value = passwordValue,
                     onValueChange = { passwordValue = it },
                     placeholder = {
-                        Text(text = stringResource(R.string.placeholder_password))
+                        Text(text = stringResource(R.string.common_password))
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.primary,
@@ -321,7 +321,7 @@ private fun RegistrationContent(
             //замокал строку из постмэна
             ButtonApp(
                 modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.button_code_continue),
+                text = stringResource(R.string.common_continue),
                 onClick = {
                     onSendData(
                         "f5122fd4-274b-42c7-8708-02415bdceaa2",

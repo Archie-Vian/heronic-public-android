@@ -393,7 +393,7 @@ fun DropMenuDeleteActivity(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.text_delete.asString()
+                            text = R.string.common_delete.asString()
                         )
                     }
                 },
