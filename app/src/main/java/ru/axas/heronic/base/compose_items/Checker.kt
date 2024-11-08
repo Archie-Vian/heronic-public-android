@@ -18,12 +18,12 @@ fun CheckerApp(
     onCheckedChange: ((Boolean) -> Unit)? = null,
     enabled: Boolean = true,
     colors: CheckboxColors = CheckboxDefaults.colors(
-        checkedColor = ThemeHeronic.colors.primary,
-        uncheckedColor = ThemeHeronic.colors.primaryVariant,
-        checkmarkColor = ThemeHeronic.colors.secondary,
-        disabledIndeterminateColor = ThemeHeronic.colors.primaryVariant,
-        disabledUncheckedColor = ThemeHeronic.colors.primaryVariant,
-        disabledCheckedColor = ThemeHeronic.colors.primaryVariant
+        checkedColor = ThemeHeronic.colors.backgroundPrimary,
+        uncheckedColor = ThemeHeronic.colors.textSecondary,
+        checkmarkColor = ThemeHeronic.colors.pink100,
+        disabledIndeterminateColor = ThemeHeronic.colors.textSecondary,
+        disabledUncheckedColor = ThemeHeronic.colors.textSecondary,
+        disabledCheckedColor = ThemeHeronic.colors.textSecondary
     ),
 ) {
     CompositionLocalProvider(LocalMinimumInteractiveComponentEnforcement provides false) {

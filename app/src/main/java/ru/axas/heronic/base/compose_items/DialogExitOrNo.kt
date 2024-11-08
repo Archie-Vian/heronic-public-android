@@ -33,7 +33,7 @@ fun DialogExitOrNo(
 
         Column(modifier = Modifier
             .clip(ThemeHeronic.shape.mediumAll)
-            .background(ThemeHeronic.colors.primary)
+            .background(ThemeHeronic.colors.backgroundPrimary)
             .padding(dimensionResource(R.dimen.default_padding))) {
 
             Text(modifier = Modifier
@@ -42,7 +42,7 @@ fun DialogExitOrNo(
                 textAlign = TextAlign.Center,
                 text = title,
                 style = ThemeHeronic.typography.titleLarge,
-                color = ThemeHeronic.colors.onPrimary)
+                color = ThemeHeronic.colors.textPrimary)
 
             Row(modifier = Modifier.fillMaxWidth()) {
                 TextButton(modifier = Modifier

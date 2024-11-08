@@ -27,13 +27,13 @@ fun AnnotatedClickableTextAgree(
     val uriHandler = LocalUriHandler.current
 
     val annotatedText = buildAnnotatedString {
-        withStyle(style = SpanStyle(color = ThemeHeronic.colors.onPrimaryVariant)) {
+        withStyle(style = SpanStyle(color = ThemeHeronic.colors.textSecondary)) {
             append(text1)
         }
-        withStyle(style = SpanStyle(color = ThemeHeronic.colors.secondary)) {
+        withStyle(style = SpanStyle(color = ThemeHeronic.colors.pink100)) {
             appendLink(text2, agreementUrl)
         }
-        withStyle(style = SpanStyle(color = ThemeHeronic.colors.onPrimaryVariant)) {
+        withStyle(style = SpanStyle(color = ThemeHeronic.colors.textSecondary)) {
             append(text3)
         }
     }
@@ -42,7 +42,7 @@ fun AnnotatedClickableTextAgree(
         modifier = modifier,
         text = annotatedText,
         style = TextStyle(
-            color = ThemeHeronic.colors.onPrimaryVariant,
+            color = ThemeHeronic.colors.textSecondary,
             fontFamily = FontFamily(Font(R.font.roboto_regular)),
             fontSize = 12.sp,
             fontWeight = FontWeight.W400

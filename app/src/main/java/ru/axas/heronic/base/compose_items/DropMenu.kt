@@ -52,7 +52,7 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 //                Icon(
 //                    painter = painterResource(R.drawable.ic_bell),
 //                    contentDescription = "",
-//                    tint = ThemeHeronic.colors.secondary
+//                    tint = ThemeHeronic.colors.pink100
 //                )
 //                Text(
 //                    modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
@@ -100,7 +100,7 @@ fun <T> TextDropMenu(
         }
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.primary)
+                .background(ThemeHeronic.colors.backgroundPrimary)
                 .heightIn(max = maxHeight.dp)
                 .width(with(LocalDensity.current) { dropDownWidth.toDp() }),
             properties = PopupProperties(focusable = false),
@@ -138,7 +138,7 @@ fun DropMenuProfileNotMy(
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.primary)
+                .background(ThemeHeronic.colors.backgroundPrimary)
                 .clip(ThemeHeronic.shape.smallAll),
             expanded = expanded,
             onDismissRequest = onDismiss,
@@ -154,7 +154,7 @@ fun DropMenuProfileNotMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_bell),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
@@ -177,7 +177,7 @@ fun DropMenuProfileNotMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
@@ -212,7 +212,7 @@ fun DropMenuProfileMy(
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.primary)
+                .background(ThemeHeronic.colors.backgroundPrimary)
                 .clip(ThemeHeronic.shape.smallAll),
             expanded = expanded,
             onDismissRequest = onDismiss,
@@ -228,7 +228,7 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_bell),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
@@ -251,7 +251,7 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
@@ -274,7 +274,7 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
@@ -297,7 +297,7 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_edit),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
@@ -320,7 +320,7 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_settings),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
@@ -343,7 +343,7 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_share),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
@@ -373,7 +373,7 @@ fun DropMenuDeleteActivity(
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.primary)
+                .background(ThemeHeronic.colors.backgroundPrimary)
                 .clip(ThemeHeronic.shape.smallAll),
             expanded = expanded,
             onDismissRequest = onDismiss,
@@ -389,7 +389,7 @@ fun DropMenuDeleteActivity(
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),

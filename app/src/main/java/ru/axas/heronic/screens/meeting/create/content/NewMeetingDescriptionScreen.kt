@@ -65,7 +65,7 @@ fun NewMeetingDescriptionScreen(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.primary,
+        containerColor = ThemeHeronic.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
@@ -80,7 +80,7 @@ fun NewMeetingDescriptionScreen(
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
                 text = R.string.new_meeting_screen_record_promo.asString(),
-                backgroundColor = ThemeHeronic.colors.secondary,
+                backgroundColor = ThemeHeronic.colors.pink100,
                 onClick = onNextClick
             )
         }
@@ -92,7 +92,7 @@ fun NewMeetingDescriptionScreen(
                     top = innerPadding.calculateTopPadding(),
                     bottom = innerPadding.calculateBottomPadding()
                 )
-                .background(ThemeHeronic.colors.notificationsBackground)
+                .background(ThemeHeronic.colors.backgroundSecondary)
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -111,8 +111,8 @@ fun NewMeetingDescriptionScreen(
                 value = viewState.title,
                 onValueChange = viewModel::updateTitle,
                 placeholder = R.string.new_meeting_screen_meeting_title.asString(),
-                placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                containerColor = ThemeHeronic.colors.primary,
+                placeholderColor = ThemeHeronic.colors.textSecondary,
+                containerColor = ThemeHeronic.colors.backgroundPrimary,
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 
@@ -128,8 +128,8 @@ fun NewMeetingDescriptionScreen(
                 singleLine = false,
                 supportingText = "${viewState.description.text.length}/$descriptionLimiter",
                 placeholder = R.string.new_meeting_screen_meeting_description.asString(),
-                placeholderColor = ThemeHeronic.colors.onPrimaryVariant,
-                containerColor = ThemeHeronic.colors.primary,
+                placeholderColor = ThemeHeronic.colors.textSecondary,
+                containerColor = ThemeHeronic.colors.backgroundPrimary,
                 textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 
@@ -141,7 +141,7 @@ fun NewMeetingDescriptionScreen(
                         .clip(ThemeHeronic.shape.smallAll)
                         .border(
                             width = dimensionResource(R.dimen.line_height),
-                            color = ThemeHeronic.colors.secondary,
+                            color = ThemeHeronic.colors.pink100,
                             shape = ThemeHeronic.shape.smallAll
                         )
                 ) {
@@ -159,14 +159,14 @@ fun NewMeetingDescriptionScreen(
                             .padding(dimensionResource(R.dimen.default_padding) / 2)
                             .size(20.dp)
                             .background(
-                                color = ThemeHeronic.colors.primary.copy(alpha = 0.8f),
+                                color = ThemeHeronic.colors.backgroundPrimary.copy(alpha = 0.8f),
                                 shape = CircleShape
                             )
                             .clip(CircleShape)
                             .clickable { /* TODO */ }
                             .padding(4.dp),
                         painter = painterResource(R.drawable.ic_cross),
-                        tint = ThemeHeronic.colors.onPrimaryVariant,
+                        tint = ThemeHeronic.colors.textSecondary,
                         contentDescription = "remove gesture photo"
                     )
                 }
@@ -175,7 +175,7 @@ fun NewMeetingDescriptionScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            color = ThemeHeronic.colors.primary,
+                            color = ThemeHeronic.colors.backgroundPrimary,
                             shape = RoundedCornerShape(8.dp)
                         )
                         .clip(RoundedCornerShape(8.dp))
@@ -186,14 +186,14 @@ fun NewMeetingDescriptionScreen(
                     Icon(
                         painter = painterResource(R.drawable.ic_image),
                         contentDescription = "add photo",
-                        tint = ThemeHeronic.colors.secondary
+                        tint = ThemeHeronic.colors.pink100
                     )
 
                     Text(
                         modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
                         text = R.string.new_meeting_screen_add_cover.asString(),
                         style = ThemeHeronic.typography.button,
-                        color = ThemeHeronic.colors.secondary
+                        color = ThemeHeronic.colors.pink100
                     )
                 }
             }

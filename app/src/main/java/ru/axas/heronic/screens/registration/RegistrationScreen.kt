@@ -141,7 +141,7 @@ private fun RegistrationContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.primary,
+        containerColor = ThemeHeronic.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 text = R.string.registration_screen_title.asString(),
@@ -167,14 +167,14 @@ private fun RegistrationContent(
                 modifier = Modifier
                     .padding(vertical = dimensionResource(R.dimen.default_padding))
                     .size(dimensionResource(R.dimen.avatar_background_size))
-                    .background(ThemeHeronic.colors.primary)
+                    .background(ThemeHeronic.colors.backgroundPrimary)
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .clip(CircleShape)
                         .clickableRipple { alertGetImage = true }
-                        .background(color = ThemeHeronic.colors.secondary.copy(alpha = .15f))
+                        .background(color = ThemeHeronic.colors.pink100.copy(alpha = .15f))
                 ) {
                     avatarBitmap?.let {
                         Image(
@@ -194,13 +194,13 @@ private fun RegistrationContent(
                                     .paint(
                                         painter = painterResource(R.drawable.ic_photo),
                                         contentScale = ContentScale.Fit,
-                                        colorFilter = ColorFilter.tint(ThemeHeronic.colors.secondary)
+                                        colorFilter = ColorFilter.tint(ThemeHeronic.colors.pink100)
                                     )
                             )
                             Text(
                                 modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
                                 text = R.string.registration_screen_add_photo.asString(),
-                                color = ThemeHeronic.colors.secondary,
+                                color = ThemeHeronic.colors.pink100,
                                 textAlign = TextAlign.Center,
                                 style = ThemeHeronic.typography.caption
                             )
@@ -220,8 +220,8 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_nickname.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.primary,
-                    borderColor = ThemeHeronic.colors.secondary,
+                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
 
@@ -233,8 +233,8 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_first_name.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.primary,
-                    borderColor = ThemeHeronic.colors.secondary,
+                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
 
@@ -246,8 +246,8 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_last_name.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.primary,
-                    borderColor = ThemeHeronic.colors.secondary,
+                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
 
@@ -259,8 +259,8 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_middle_name.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.primary,
-                    borderColor = ThemeHeronic.colors.secondary,
+                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
 
@@ -272,8 +272,8 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_tell_about_yourself.asString())
                     },
                     minLinesForeHeight = 6,
-                    noActiveBorderColor = ThemeHeronic.colors.primary,
-                    borderColor = ThemeHeronic.colors.secondary
+                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    borderColor = ThemeHeronic.colors.pink100
                 )
 
                 // Логин
@@ -284,8 +284,8 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_login.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.primary,
-                    borderColor = ThemeHeronic.colors.secondary,
+                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
 
@@ -297,8 +297,8 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_password.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.primary,
-                    borderColor = ThemeHeronic.colors.secondary,
+                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
 
@@ -310,8 +310,8 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_confirm_password.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.primary,
-                    borderColor = ThemeHeronic.colors.secondary,
+                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
             }
@@ -336,8 +336,8 @@ private fun RegistrationContent(
                         context
                     )
                 },
-                backgroundColor = ThemeHeronic.colors.secondary,
-                contentColor = ThemeHeronic.colors.primary,
+                backgroundColor = ThemeHeronic.colors.pink100,
+                contentColor = ThemeHeronic.colors.backgroundPrimary,
             )
         }
     }

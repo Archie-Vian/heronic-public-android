@@ -52,7 +52,7 @@ class NotificationViewModel @Inject constructor(
                     },
                     invites = List(10) {
                         Invite(
-                            id = it.toString(), eventName = "Приглашение №$it", author = Author(
+                            id = (it + 20).toString(), eventName = "Приглашение №$it", author = Author(
                                 id = it.toString(),
                                 fullName = "Иван",
                                 status = "Временный",

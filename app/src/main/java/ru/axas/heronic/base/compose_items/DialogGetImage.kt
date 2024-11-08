@@ -67,7 +67,7 @@ import ru.axas.heronic.ui.theme.ThemeHeronic
 //                modifier = Modifier
 //                    .wrapContentHeight()
 //                    .clip(ThemeHeronic.shape.mediumAll)
-//                    .background(ThemeHeronic.colors.primary)
+//                    .background(ThemeHeronic.colors.backgroundPrimary)
 //                    .padding(dimensionResource(R.dimen.default_padding))
 //            ) {
 //                ButtonRowOutLine(
@@ -152,7 +152,7 @@ fun DialogGetImageNew(
                 modifier = Modifier
                     .wrapContentHeight()
                     .clip(ThemeHeronic.shape.mediumAll)
-                    .background(ThemeHeronic.colors.primary)
+                    .background(ThemeHeronic.colors.backgroundPrimary)
                     .padding(dimensionResource(R.dimen.default_padding))
             ) {
                 ButtonRowOutLine(
@@ -232,7 +232,7 @@ fun DialogGetMultiImageNew(
                 modifier = Modifier
                     .wrapContentHeight()
                     .clip(ThemeHeronic.shape.mediumAll)
-                    .background(ThemeHeronic.colors.primary)
+                    .background(ThemeHeronic.colors.backgroundPrimary)
                     .padding(dimensionResource(R.dimen.default_padding))
             ) {
                 ButtonRowOutLine(

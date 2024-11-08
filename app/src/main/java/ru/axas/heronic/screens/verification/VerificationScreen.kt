@@ -88,7 +88,7 @@ private fun VerificationContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = dimensionResource(R.dimen.top_panel_height))
-                .background(ThemeHeronic.colors.primary)
+                .background(ThemeHeronic.colors.backgroundPrimary)
         ) {
             Column(
                 modifier = Modifier
@@ -141,7 +141,7 @@ private fun VerificationContent(
                             .clip(ThemeHeronic.shape.smallAll)
                             .border(
                                 width = dimensionResource(R.dimen.line_height),
-                                color = ThemeHeronic.colors.secondary,
+                                color = ThemeHeronic.colors.pink100,
                                 shape = ThemeHeronic.shape.smallAll
                             )
                     ) {
@@ -162,7 +162,7 @@ private fun VerificationContent(
                                     gestureBitmap = null
                                 },
                             painter = painterResource(R.drawable.ic_cross),
-                            tint = ThemeHeronic.colors.onPrimaryVariant,
+                            tint = ThemeHeronic.colors.textSecondary,
                             contentDescription = "remove gesture photo"
                         )
                     }
@@ -171,7 +171,7 @@ private fun VerificationContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
-                                color = ThemeHeronic.colors.notificationsBackground,
+                                color = ThemeHeronic.colors.backgroundSecondary,
                                 shape = RoundedCornerShape(8.dp)
                             )
                             .clip(RoundedCornerShape(8.dp))
@@ -182,14 +182,14 @@ private fun VerificationContent(
                         Icon(
                             painter = painterResource(R.drawable.ic_image),
                             contentDescription = "add photo",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
 
                         Text(
                             modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
                             text = R.string.verification_screen_add_photo.asString(),
                             style = ThemeHeronic.typography.button,
-                            color = ThemeHeronic.colors.secondary
+                            color = ThemeHeronic.colors.pink100
                         )
                     }
                 }
@@ -202,8 +202,8 @@ private fun VerificationContent(
                         .padding(horizontal = dimensionResource(R.dimen.default_padding)),
                     text = R.string.verification_screen_verify_later.asString(),
                     onClick = newtWithoutGesture,
-                    backgroundColor = ThemeHeronic.colors.primary,
-                    contentColor = ThemeHeronic.colors.secondary
+                    backgroundColor = ThemeHeronic.colors.backgroundPrimary,
+                    contentColor = ThemeHeronic.colors.pink100
                 )
 
                 ButtonApp(
@@ -213,10 +213,10 @@ private fun VerificationContent(
                     text = R.string.verification_screen_verify_next.asString(),
                     onClick = nextWithGesture,
                     enabled = gestureBitmap != null,
-                    backgroundDisableColor = ThemeHeronic.colors.secondaryVariant,
-                    contentDisableColor = ThemeHeronic.colors.primary,
-                    backgroundColor = ThemeHeronic.colors.secondary,
-                    contentColor = ThemeHeronic.colors.primary
+                    backgroundDisableColor = ThemeHeronic.colors.pink20,
+                    contentDisableColor = ThemeHeronic.colors.onPink20,
+                    backgroundColor = ThemeHeronic.colors.pink100,
+                    contentColor = ThemeHeronic.colors.onPink100
                 )
             }
         }

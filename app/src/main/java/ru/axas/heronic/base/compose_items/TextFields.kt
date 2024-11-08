@@ -51,7 +51,7 @@ fun PhoneTextField(
         onValueChange = phoneNumberChange,
         placeholder = {
             Text(
-                color = ThemeHeronic.colors.onPrimaryVariant,
+                color = ThemeHeronic.colors.textSecondary,
                 text = "+7"
             )
         },
@@ -68,9 +68,9 @@ fun PhoneTextField(
         singleLine = true,
         textStyle = ThemeHeronic.typography.bodyMedium,
         colors = TextFieldDefaults.colors(
-            unfocusedTextColor = ThemeHeronic.colors.onPrimaryVariant,
-            disabledTextColor = ThemeHeronic.colors.onPrimaryVariant,
-            focusedTextColor = ThemeHeronic.colors.onPrimaryVariant,
+            unfocusedTextColor = ThemeHeronic.colors.textSecondary,
+            disabledTextColor = ThemeHeronic.colors.textSecondary,
+            focusedTextColor = ThemeHeronic.colors.textSecondary,
             focusedContainerColor = ThemeHeronic.colors.textField,
             unfocusedContainerColor = ThemeHeronic.colors.textField,
             disabledContainerColor = ThemeHeronic.colors.textField,
@@ -90,11 +90,11 @@ fun InputTextField(
     placeholder: String = "",
     supportingText: String = "",
     singleLine: Boolean = true,
-    placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    textColor: Color = ThemeHeronic.colors.onPrimary,
+    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
+    textColor: Color = ThemeHeronic.colors.textPrimary,
     containerColor: Color = ThemeHeronic.colors.textField,
     indicatorColor: Color = Color.Transparent,
-    supportingColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    supportingColor: Color = ThemeHeronic.colors.textSecondary,
     supportingStyle: TextStyle = ThemeHeronic.typography.caption,
     textStyle: TextStyle = ThemeHeronic.typography.bodyMedium,
     keyboardType: KeyboardType = KeyboardType.Text
@@ -163,12 +163,12 @@ fun PasswordInputTextField(
     onValueChange: (TextFieldValue) -> Unit,
     onClickNext: () -> Unit = {},
     placeholder: String = "",
-    placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    textColor: Color = ThemeHeronic.colors.onPrimary,
+    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
+    textColor: Color = ThemeHeronic.colors.textPrimary,
     containerColor: Color = ThemeHeronic.colors.textField,
     indicatorColor: Color = Color.Transparent,
     keyboardType: KeyboardType = KeyboardType.Password,
-    trailingIconColor: Color = ThemeHeronic.colors.onPrimaryVariant
+    trailingIconColor: Color = ThemeHeronic.colors.textSecondary
 ) {
     val imeHelp = LocalFocusManager.current
     var showPassword by remember { mutableStateOf(false) }

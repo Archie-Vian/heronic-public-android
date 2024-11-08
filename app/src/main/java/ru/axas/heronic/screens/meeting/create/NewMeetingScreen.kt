@@ -1,8 +1,6 @@
 package ru.axas.heronic.screens.meeting.create
 
-import android.os.Build
 import androidx.activity.compose.BackHandler
-import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,7 +26,6 @@ class NewMeetingScreen(
         fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
     }
 
-    @RequiresApi(Build.VERSION_CODES.R)
     fun addRoute() = navBuilder.composable(route = route) { entry ->
         val viewModel = hiltViewModelApp<NewMeetingViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
@@ -41,7 +38,6 @@ class NewMeetingScreen(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.R)
 @Composable
 private fun NewMeetingContent(
     viewModel: NewMeetingViewModel,
@@ -72,7 +68,7 @@ private fun NewMeetingContent(
 //                    Text(
 //                        text = "Видео",
 //                        style = ThemeHeronic.typography.titleLarge,
-//                        color = ThemeHeronic.colors.onPrimary
+//                        color = ThemeHeronic.colors.textPrimary
 //                    )
 //                }
 //                Row(

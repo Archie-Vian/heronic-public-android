@@ -2,21 +2,15 @@ package ru.axas.heronic.base.compose_items
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,8 +32,8 @@ fun TopPanelBack(
     modifier: Modifier = Modifier,
     text: String = "",
     onBackClick: () -> Unit = { },
-    contentColor: Color = ThemeHeronic.colors.onPrimary,
-    containerColor: Color = ThemeHeronic.colors.primary,
+    contentColor: Color = ThemeHeronic.colors.textPrimary,
+    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
@@ -54,13 +48,13 @@ fun TopPanelBack(
         Icon(
             modifier = Modifier
                 .clip(CircleShape)
-                .background(ThemeHeronic.colors.topBarIconBackground)
+                .background(ThemeHeronic.colors.topIconBackground)
                 .rotate(180f)
                 .clickableRipple(onClick = onBackClick)
                 .padding(8.dp),
             painter = painterResource(R.drawable.ic_arrow),
             contentDescription = "Click back",
-            tint = ThemeHeronic.colors.onPrimary
+            tint = ThemeHeronic.colors.topIconTint
         )
 
         Text(
@@ -83,8 +77,8 @@ fun TopPanelBackWithReset(
     resetText: String = stringResource(R.string.common_reset),
     onBackClick: () -> Unit = {},
     onResetClick: () -> Unit = {},
-    contentColor: Color = ThemeHeronic.colors.onPrimary,
-    containerColor: Color = ThemeHeronic.colors.primary,
+    contentColor: Color = ThemeHeronic.colors.textPrimary,
+    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
@@ -100,13 +94,13 @@ fun TopPanelBackWithReset(
             Icon(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(ThemeHeronic.colors.topBarIconBackground)
+                    .background(ThemeHeronic.colors.topIconBackground)
                     .rotate(180f)
                     .clickableRipple(onClick = onBackClick)
                     .padding(8.dp),
                 painter = painterResource(R.drawable.ic_arrow),
                 contentDescription = "Click back",
-                tint = ThemeHeronic.colors.onPrimary
+                tint = ThemeHeronic.colors.topIconTint
             )
 
             Text(
@@ -126,58 +120,58 @@ fun TopPanelBackWithReset(
                 .clickableRipple(onClick = onResetClick)
                 .padding(4.dp),
             text = resetText,
-            color = ThemeHeronic.colors.secondary,
+            color = ThemeHeronic.colors.pink100,
             style = ThemeHeronic.typography.titleSmall
         )
     }
 }
 
-@Composable
-fun TopPanelWithDrop(
-    modifier: Modifier = Modifier,
-    containerColor: Color = ThemeHeronic.colors.primary,
-    onBackClick: () -> Unit = {},
-    content: @Composable() (RowScope.() -> Unit),
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(dimensionResource(R.dimen.top_panel_height))
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null,
-                onClick = onBackClick
-            )
-            .background(containerColor)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Box(
-            modifier = Modifier
-                .size(dimensionResource(R.dimen.profile_top_panel_button_size))
-                .clip(CircleShape)
-                .background(ThemeHeronic.colors.onPrimary.copy(alpha = .05f))
-        ) {
-            Icon(
-                modifier = Modifier
-                    .background(
-                        color = ThemeHeronic.colors.topBarIconBackground,
-                        shape = CircleShape
-                    )
-                    .padding(8.dp)
-                    .rotate(180f),
-                painter = painterResource(R.drawable.ic_arrow),
-                contentDescription = "Click back",
-                tint = ThemeHeronic.colors.onPrimary
-            )
-        }
-
-        content.invoke(this)
-    }
-}
+//@Composable
+//fun TopPanelWithDrop(
+//    modifier: Modifier = Modifier,
+//    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
+//    onBackClick: () -> Unit = {},
+//    content: @Composable() (RowScope.() -> Unit),
+//) {
+//    val interactionSource = remember { MutableInteractionSource() }
+//
+//    Row(
+//        modifier = modifier
+//            .fillMaxWidth()
+//            .height(dimensionResource(R.dimen.top_panel_height))
+//            .clickable(
+//                interactionSource = interactionSource,
+//                indication = null,
+//                onClick = onBackClick
+//            )
+//            .background(containerColor)
+//            .padding(horizontal = 16.dp),
+//        verticalAlignment = Alignment.CenterVertically,
+//        horizontalArrangement = Arrangement.SpaceBetween
+//    ) {
+//        Box(
+//            modifier = Modifier
+//                .size(dimensionResource(R.dimen.profile_top_panel_button_size))
+//                .clip(CircleShape)
+//                .background(ThemeHeronic.colors.textPrimary.copy(alpha = .05f))
+//        ) {
+//            Icon(
+//                modifier = Modifier
+//                    .background(
+//                        color = ThemeHeronic.colors.topIconBackground,
+//                        shape = CircleShape
+//                    )
+//                    .padding(8.dp)
+//                    .rotate(180f),
+//                painter = painterResource(R.drawable.ic_arrow),
+//                contentDescription = "Click back",
+//                tint = ThemeHeronic.colors.textPrimary
+//            )
+//        }
+//
+//        content.invoke(this)
+//    }
+//}
 
 @Composable
 fun CommonTopBar(
@@ -189,10 +183,10 @@ fun CommonTopBar(
     @DrawableRes rightIconId: Int? = null,
     onLeftClick: () -> Unit = {},
     onRightClick: () -> Unit = {},
-    leftIconBackground: Color = ThemeHeronic.colors.topBarIconBackground,
-    rightIconBackground: Color = ThemeHeronic.colors.topBarIconBackground,
-    contentColor: Color = ThemeHeronic.colors.onPrimary,
-    containerColor: Color = ThemeHeronic.colors.primary,
+    leftIconBackground: Color = ThemeHeronic.colors.topIconBackground,
+    rightIconBackground: Color = ThemeHeronic.colors.topIconBackground,
+    contentColor: Color = ThemeHeronic.colors.textPrimary,
+    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
 ) {
     Row(
         modifier = modifier
@@ -212,7 +206,7 @@ fun CommonTopBar(
                     .padding(8.dp),
                 painter = painterResource(it),
                 contentDescription = "Left icon click",
-                tint = ThemeHeronic.colors.onPrimary
+                tint = ThemeHeronic.colors.topIconTint
             )
         }
 
@@ -233,7 +227,7 @@ fun CommonTopBar(
                     .padding(8.dp),
                 painter = painterResource(it),
                 contentDescription = "Right icon click",
-                tint = ThemeHeronic.colors.onPrimary
+                tint = ThemeHeronic.colors.topIconTint
             )
         }
     }
@@ -247,8 +241,8 @@ fun CommonTopBar(
     textAlign: TextAlign = TextAlign.Start,
     leftContent: (@Composable () -> Unit)? = null,
     rightContent: (@Composable () -> Unit)? = null,
-    contentColor: Color = ThemeHeronic.colors.onPrimary,
-    containerColor: Color = ThemeHeronic.colors.primary,
+    contentColor: Color = ThemeHeronic.colors.textPrimary,
+    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
 ) {
     Row(
         modifier = modifier

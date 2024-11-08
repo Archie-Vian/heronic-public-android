@@ -153,12 +153,12 @@ private fun VideoPager(
                     Box(
                         modifier = Modifier
                             .clip(ThemeHeronic.shape.smallAll)
-                            .background(ThemeHeronic.colors.onPrimary.copy(.4f))
+                            .background(ThemeHeronic.colors.textPrimary.copy(.4f))
                     ) {
                         Text(
                             modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding)),
                             text = "Комментарий к видео №$index",
-                            color = ThemeHeronic.colors.primary,
+                            color = ThemeHeronic.colors.backgroundPrimary,
                             textAlign = TextAlign.Start
                         )
                     }
@@ -173,7 +173,7 @@ private fun VideoPager(
                         Row(
                             modifier = Modifier
                                 .clip(ThemeHeronic.shape.largeAll)
-                                .background(ThemeHeronic.colors.onPrimary.copy(.4f)),
+                                .background(ThemeHeronic.colors.textPrimary.copy(.4f)),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             // Потом заменить на аватарку
@@ -188,14 +188,14 @@ private fun VideoPager(
                                     modifier = Modifier.align(Alignment.Center),
                                     painter = painterResource(R.drawable.ic_heronic_logo),
                                     contentDescription = "Аватар",
-                                    tint = ThemeHeronic.colors.secondary
+                                    tint = ThemeHeronic.colors.pink100
                                 )
                             }
 
                             Text(
                                 modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding) / 2),
                                 text = "@никнейм автора",
-                                color = ThemeHeronic.colors.secondary
+                                color = ThemeHeronic.colors.pink100
                             )
                         }
                     }
@@ -203,9 +203,9 @@ private fun VideoPager(
                     ButtonApp(
                         modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
                         text = R.string.video_screen_more_details.asString(),
-                        contentColor = ThemeHeronic.colors.primary,
+                        contentColor = ThemeHeronic.colors.backgroundPrimary,
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
-                        backgroundColor = ThemeHeronic.colors.secondary,
+                        backgroundColor = ThemeHeronic.colors.pink100,
                         contentPadding = PaddingValues(
                             vertical = dimensionResource(R.dimen.small_def_padding) / 2,
                             horizontal = dimensionResource(R.dimen.default_padding)

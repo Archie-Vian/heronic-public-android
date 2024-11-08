@@ -39,7 +39,6 @@ import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.screens.contacts.model.User
-import ru.axas.heronic.ui.theme.CalendarBorderWhite
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Preview
@@ -83,7 +82,7 @@ fun InviteUsersScreen(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.primary,
+        containerColor = ThemeHeronic.colors.backgroundPrimary,
         topBar = {
             Column {
                 TopPanelBack(
@@ -98,7 +97,7 @@ fun InviteUsersScreen(
                     onValueChange = onSearchSenseTagChange,
                     placeholder = R.string.invite_users_screen_search.asString(),
                     textStyle = ThemeHeronic.typography.bodyLarge,
-                    textColor = ThemeHeronic.colors.onPrimary,
+                    textColor = ThemeHeronic.colors.textPrimary,
                     containerColor = ThemeHeronic.colors.textField,
                 )
             }
@@ -131,7 +130,7 @@ fun InviteUsersScreen(
                             .padding(dimensionResource(R.dimen.default_padding)),
                         text = R.string.invite_users_screen_not_found.asString(),
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.onPrimaryVariant,
+                        color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.bodyLarge
                     )
                 }
@@ -151,7 +150,7 @@ private fun UserCard(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(ThemeHeronic.colors.primary)
+            .background(ThemeHeronic.colors.backgroundPrimary)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -162,7 +161,7 @@ private fun UserCard(
                 .clip(CircleShape)
                 .clickableNoRipple { added = !added },
             painter = painterResource(if (added) R.drawable.ic_add_in_invite_users else R.drawable.ic_delete_in_invite_users),
-            tint = if (added) ThemeHeronic.colors.secondary else CalendarBorderWhite,
+            tint = if (added) ThemeHeronic.colors.pink100 else ThemeHeronic.colors.backgroundSecondary,
             contentDescription = null
         )
         Image(
@@ -180,21 +179,21 @@ private fun UserCard(
             Text(
                 text = fullName,
                 style = ThemeHeronic.typography.titleSmall,
-                color = ThemeHeronic.colors.memberNameColor,
+                color = ThemeHeronic.colors.textPrimary,
                 maxLines = 1
             )
             if (about.isNotBlank()) {
                 Text(
                     text = about,
                     style = ThemeHeronic.typography.caption,
-                    color = ThemeHeronic.colors.memberDescriptionColor,
+                    color = ThemeHeronic.colors.textSecondary,
                     maxLines = 3
                 )
             }
             Text(
                 text = "@$nickname",
                 style = ThemeHeronic.typography.caption2,
-                color = ThemeHeronic.colors.secondary,
+                color = ThemeHeronic.colors.pink100,
                 maxLines = 1
             )
         }

@@ -82,7 +82,7 @@ private fun NotificationContent(
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.notificationsBackground,
+        containerColor = ThemeHeronic.colors.backgroundSecondary,
         topBar = {
             TopPanelBack(
                 text = R.string.notification_screen_title.asString(),
@@ -116,7 +116,7 @@ private fun NotificationContent(
                     .padding(top = 12.dp),
                 text = "Уведомлений нет",
                 textAlign = TextAlign.Center,
-                color = ThemeHeronic.colors.onPrimaryVariant,
+                color = ThemeHeronic.colors.textSecondary,
                 style = ThemeHeronic.typography.bodyLarge
             )
         }
@@ -136,7 +136,7 @@ private fun NotificationItem(notification: Notification) {
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                color = ThemeHeronic.colors.primary,
+                color = ThemeHeronic.colors.backgroundPrimary,
                 shape = RoundedCornerShape(16.dp)
             )
             .padding(dimensionResource(R.dimen.default_padding))
@@ -145,7 +145,7 @@ private fun NotificationItem(notification: Notification) {
             modifier = Modifier
                 .size(dimensionResource(R.dimen.notification_avatar_size))
                 .clip(CircleShape)
-                .background(ThemeHeronic.colors.secondary)
+                .background(ThemeHeronic.colors.pink100)
         ) {
             Box(
                 modifier = Modifier
@@ -172,7 +172,7 @@ private fun NotificationItem(notification: Notification) {
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = notification.author.nickname,
-                        color = ThemeHeronic.colors.secondary,
+                        color = ThemeHeronic.colors.pink100,
                         style = ThemeHeronic.typography.titleSmall2
                     )
                     // Сообщение
@@ -181,7 +181,7 @@ private fun NotificationItem(notification: Notification) {
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = Notification.Invite.message,
-                        color = ThemeHeronic.colors.onPrimary,
+                        color = ThemeHeronic.colors.textPrimary,
                         style = ThemeHeronic.typography.span
                     )
                     // Название мероприятия
@@ -190,7 +190,7 @@ private fun NotificationItem(notification: Notification) {
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = notification.eventName,
-                        color = ThemeHeronic.colors.onPrimary,
+                        color = ThemeHeronic.colors.textPrimary,
                         style = ThemeHeronic.typography.titleSmall
                     )
                     // Через сколько времени
@@ -199,7 +199,7 @@ private fun NotificationItem(notification: Notification) {
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = "через ${notification.date} дней", // заменить на timestamp
-                        color = ThemeHeronic.colors.lightGrey,
+                        color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.bodyLarge
                     )
                     // Кнопка "пойду"
@@ -208,8 +208,8 @@ private fun NotificationItem(notification: Notification) {
                         text = if (!isGo) R.string.notification_screen_go.asString()
                         else R.string.notification_screen_not_go.asString(),
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
-                        contentColor = ThemeHeronic.colors.primary,
-                        backgroundColor = ThemeHeronic.colors.secondary,
+                        contentColor = ThemeHeronic.colors.backgroundPrimary,
+                        backgroundColor = ThemeHeronic.colors.pink100,
                         contentPadding = PaddingValues(
                             horizontal = dimensionResource(R.dimen.default_padding),
                             vertical = dimensionResource(R.dimen.small_def_padding) / 2
@@ -226,7 +226,7 @@ private fun NotificationItem(notification: Notification) {
 //                            .fillMaxWidth()
 //                            .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
 //                        text = notification.userName ?: "",
-//                        color = ThemeHeronic.colors.secondary,
+//                        color = ThemeHeronic.colors.pink100,
 //                        style = ThemeHeronic.typography.titleSmall2
 //                    )
 //                    //Сообщение
@@ -235,7 +235,7 @@ private fun NotificationItem(notification: Notification) {
 //                            .fillMaxWidth()
 //                            .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
 //                        text = notification.message ?: "",
-//                        color = ThemeHeronic.colors.onPrimary,
+//                        color = ThemeHeronic.colors.textPrimary,
 //                        style = ThemeHeronic.typography.span
 //                    )
 //                    //Название мероприятия
@@ -244,7 +244,7 @@ private fun NotificationItem(notification: Notification) {
 //                            .fillMaxWidth()
 //                            .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
 //                        text = notification.eventName ?: "",
-//                        color = ThemeHeronic.colors.onPrimary,
+//                        color = ThemeHeronic.colors.textPrimary,
 //                        style = ThemeHeronic.typography.titleSmall
 //                    )
 //                    //Через сколько времени
@@ -263,8 +263,8 @@ private fun NotificationItem(notification: Notification) {
 //                                modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
 //                                text = stringResource(R.string.button_accept),
 //                                shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
-//                                contentColor = ThemeHeronic.colors.primary,
-//                                backgroundColor = ThemeHeronic.colors.secondary,
+//                                contentColor = ThemeHeronic.colors.backgroundPrimary,
+//                                backgroundColor = ThemeHeronic.colors.pink100,
 //                                contentPadding = PaddingValues(
 //                                    horizontal = dimensionResource(R.dimen.default_padding),
 //                                    vertical = dimensionResource(R.dimen.small_def_padding) / 2
@@ -280,7 +280,7 @@ private fun NotificationItem(notification: Notification) {
 //                                    .padding(start = dimensionResource(R.dimen.small_def_padding)),
 //                                text = stringResource(R.string.button_refuse),
 //                                shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
-//                                contentColor = ThemeHeronic.colors.primary,
+//                                contentColor = ThemeHeronic.colors.backgroundPrimary,
 //                                backgroundColor = ThemeHeronic.colors.greyNotification,
 //                                contentPadding = PaddingValues(
 //                                    horizontal = dimensionResource(R.dimen.default_padding),
@@ -302,7 +302,7 @@ private fun NotificationItem(notification: Notification) {
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = notification.eventName,
-                        color = ThemeHeronic.colors.onPrimary,
+                        color = ThemeHeronic.colors.textPrimary,
                         style = ThemeHeronic.typography.titleSmall2
                     )
                     // Сообщение
@@ -311,7 +311,7 @@ private fun NotificationItem(notification: Notification) {
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = Notification.Info.message,
-                        color = ThemeHeronic.colors.onPrimary,
+                        color = ThemeHeronic.colors.textPrimary,
                         style = ThemeHeronic.typography.span
                     )
                 }

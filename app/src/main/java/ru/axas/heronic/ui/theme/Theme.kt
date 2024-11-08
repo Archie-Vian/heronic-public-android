@@ -1,6 +1,7 @@
 package ru.axas.heronic.ui.theme
 
 import android.app.Activity
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
@@ -10,7 +11,7 @@ import androidx.core.view.WindowCompat
 
 @Composable
 fun HeronicTheme(
-    colors: ColorsScheme = LightPalette,
+    colors: ColorsScheme = if (isSystemInDarkTheme()) DarkPalette else LightPalette,
     typography: TypographyScheme = HeronicTypography.Typography,
     shape: ShapeScheme = HeronicShapes.Shapes,
     content: @Composable () -> Unit
@@ -22,7 +23,7 @@ fun HeronicTheme(
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            window.statusBarColor = colors.primary.toArgb()
+            window.statusBarColor = colors.backgroundPrimary.toArgb()
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
         }
     }

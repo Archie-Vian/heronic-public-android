@@ -45,7 +45,7 @@ private fun SplashScreen() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ThemeHeronic.colors.primary)
+            .background(ThemeHeronic.colors.backgroundPrimary)
     ) {
         Box(
             modifier = Modifier
@@ -54,8 +54,8 @@ private fun SplashScreen() {
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_heronic_logo),
-                contentDescription = "splah",
-                tint = ThemeHeronic.colors.secondary
+                contentDescription = "splash",
+                tint = ThemeHeronic.colors.pink100
             )
         }
     }

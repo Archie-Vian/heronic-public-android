@@ -115,7 +115,7 @@ private fun MeetingContent(
     val scrollOffset = min(1f, (scrollState.value / (headerImageHeightPx - topBarHeightPx)))
     val topBarContainerColor = Color.White.copy(alpha = scrollOffset)
     val topBarIconBackground = if (scrollOffset == 1f)
-        ThemeHeronic.colors.topBarIconBackground
+        ThemeHeronic.colors.topIconBackground
     else
         Color.White.copy(0.59f)
 
@@ -127,7 +127,7 @@ private fun MeetingContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.primary,
+        containerColor = ThemeHeronic.colors.backgroundPrimary,
         topBar = {
             CommonTopBar(
                 leftIconId = R.drawable.ic_cross,
@@ -153,13 +153,13 @@ private fun MeetingContent(
                         ButtonApp(
                             modifier = Modifier.weight(1f),
                             text = R.string.meeting_screen_not_go.asString(),
-                            backgroundColor = ThemeHeronic.colors.lightGrey,
+                            backgroundColor = ThemeHeronic.colors.textSecondary,
                             onClick = { willCome = !willCome }
                         )
                         ButtonApp(
                             modifier = Modifier.weight(1f),
                             text = R.string.meeting_screen_here.asString(),
-                            backgroundColor = ThemeHeronic.colors.secondary,
+                            backgroundColor = ThemeHeronic.colors.pink100,
                             onClick = { /* TODO */ }
                         )
                     }
@@ -169,7 +169,7 @@ private fun MeetingContent(
                             .fillMaxWidth()
                             .padding(16.dp),
                         text = R.string.meeting_screen_go.asString(),
-                        backgroundColor = ThemeHeronic.colors.secondary,
+                        backgroundColor = ThemeHeronic.colors.pink100,
                         onClick = { willCome = !willCome }
                     )
                 }
@@ -205,7 +205,7 @@ private fun MeetingContent(
                 )
                 ButtonApp(
                     text = tempState.price.toString(),
-                    backgroundColor = ThemeHeronic.colors.secondary,
+                    backgroundColor = ThemeHeronic.colors.pink100,
                     onClick = onBuyClick,
                     shape = CircleShape
                 )
@@ -231,7 +231,7 @@ private fun MeetingContent(
                     R.string.meeting_screen_collapse_description.asString()
                 else
                     R.string.meeting_screen_expand_description.asString(),
-                color = ThemeHeronic.colors.secondary,
+                color = ThemeHeronic.colors.pink100,
                 style = ThemeHeronic.typography.button
             )
 
@@ -250,8 +250,8 @@ private fun MeetingContent(
                 ButtonApp(
                     modifier = Modifier.weight(1f),
                     text = R.string.meeting_screen_invite_members.asString(),
-                    contentColor = ThemeHeronic.colors.secondary,
-                    backgroundColor = ThemeHeronic.colors.primary,
+                    contentColor = ThemeHeronic.colors.pink100,
+                    backgroundColor = ThemeHeronic.colors.backgroundPrimary,
                     onClick = { /*TODO*/ }
                 )
             }
@@ -295,7 +295,7 @@ private fun SensesSection(senses: List<SenseTag>) {
             Text(
                 modifier = Modifier
                     .background(
-                        color = ThemeHeronic.colors.secondary,
+                        color = ThemeHeronic.colors.pink100,
                         shape = RoundedCornerShape(8.dp)
                     )
                     .padding(
@@ -304,7 +304,7 @@ private fun SensesSection(senses: List<SenseTag>) {
                     ),
                 text = sense.name,
                 style = ThemeHeronic.typography.span,
-                color = ThemeHeronic.colors.primary,
+                color = ThemeHeronic.colors.backgroundPrimary,
             )
         }
     }
@@ -320,7 +320,7 @@ private fun SensesSection(senses: List<SenseTag>) {
             R.string.meeting_screen_hide_senses.asString()
         else
             R.string.meeting_screen_see_all_senses.asString(),
-        color = ThemeHeronic.colors.secondary,
+        color = ThemeHeronic.colors.pink100,
         style = ThemeHeronic.typography.button
     )
 }
@@ -345,23 +345,23 @@ private fun DateAndLocationSection(
             Icon(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(ThemeHeronic.colors.secondaryVariant)
+                    .background(ThemeHeronic.colors.pink20)
                     .padding(8.dp),
                 painter = painterResource(iconResId),
                 contentDescription = null,
-                tint = ThemeHeronic.colors.secondary
+                tint = ThemeHeronic.colors.pink100
             )
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = title,
                     style = ThemeHeronic.typography.bodyMedium,
-                    color = ThemeHeronic.colors.onPrimaryVariant,
+                    color = ThemeHeronic.colors.textSecondary,
                     maxLines = 1
                 )
                 Text(
                     text = description,
                     style = ThemeHeronic.typography.bodyMedium,
-                    color = ThemeHeronic.colors.onPrimary,
+                    color = ThemeHeronic.colors.textPrimary,
                     maxLines = 1
                 )
             }
@@ -460,21 +460,21 @@ private fun InfoRow(
             Text(
                 text = fullName,
                 style = ThemeHeronic.typography.titleSmall,
-                color = ThemeHeronic.colors.memberNameColor,
+                color = ThemeHeronic.colors.textPrimary,
                 maxLines = 1
             )
             if (about.isNotBlank()) {
                 Text(
                     text = about,
                     style = ThemeHeronic.typography.caption,
-                    color = ThemeHeronic.colors.memberDescriptionColor,
+                    color = ThemeHeronic.colors.textSecondary,
                     maxLines = 3
                 )
             }
             Text(
                 text = "@$nickname",
                 style = ThemeHeronic.typography.caption2,
-                color = ThemeHeronic.colors.secondary,
+                color = ThemeHeronic.colors.pink100,
                 maxLines = 1
             )
         }
@@ -482,7 +482,7 @@ private fun InfoRow(
             Text(
                 text = R.string.meeting_screen_organizer.asString(),
                 style = ThemeHeronic.typography.caption,
-                color = ThemeHeronic.colors.secondary
+                color = ThemeHeronic.colors.pink100
             )
         } else if (isMy) {
             var isExpandDropMenu by rememberState { false }
@@ -523,8 +523,8 @@ private fun InfoRow(
                     FilledTonalIconButton(
                         modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
                         colors = IconButtonDefaults.iconButtonColors(
-                            containerColor = ThemeHeronic.colors.onPrimary.copy(.4f),
-                            contentColor = ThemeHeronic.colors.primary
+                            containerColor = ThemeHeronic.colors.textPrimary.copy(.4f),
+                            contentColor = ThemeHeronic.colors.backgroundPrimary
                         ),
                         onClick = { isExpandDropMenu = true }
                     ) {
@@ -560,7 +560,7 @@ private fun CommonDropMenu(
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.primary)
+                .background(ThemeHeronic.colors.backgroundPrimary)
                 .clip(ThemeHeronic.shape.smallAll),
             expanded = expanded,
             onDismissRequest = onDismiss,
@@ -579,12 +579,12 @@ private fun CommonDropMenu(
                                 modifier = Modifier.size(24.dp),
                                 painter = painterResource(iconResId),
                                 contentDescription = null,
-                                tint = ThemeHeronic.colors.secondary
+                                tint = ThemeHeronic.colors.pink100
                             )
                             Text(
                                 text = title,
                                 style = ThemeHeronic.typography.bodyMedium,
-                                color = ThemeHeronic.colors.onPrimary
+                                color = ThemeHeronic.colors.textPrimary
                             )
                         }
                     },

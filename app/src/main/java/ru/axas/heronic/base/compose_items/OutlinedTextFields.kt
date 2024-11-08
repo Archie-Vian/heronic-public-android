@@ -62,12 +62,10 @@ fun OtpTextField(
     otpCount: Int,
     onOtpTextChange: (String) -> Unit,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    background: Color = ThemeHeronic.colors.primary,
-    contentColor: Color = ThemeHeronic.colors.onPrimary,
+    background: Color = ThemeHeronic.colors.textField,
+    contentColor: Color = ThemeHeronic.colors.textPrimary,
     border: Dp = 0.dp,
     shape: Shape = RoundedCornerShape(8.dp),
-    indicatorUnFocusedColor: Color = ThemeHeronic.colors.secondary.copy(.8f),
-    indicatorFocusedColor: Color = ThemeHeronic.colors.secondary,
 ) {
     LaunchedEffect(Unit) {
         if (otpText.length > otpCount) {
@@ -101,8 +99,6 @@ fun OtpTextField(
                         border = border,
                         shape = shape,
                         contentColor = contentColor,
-                        indicatorUnfocusedColor = indicatorUnFocusedColor,
-                        indicatorFocusedColor = indicatorFocusedColor,
                     )
                     Box(modifier = Modifier.width(10.dp))
                 }
@@ -116,17 +112,13 @@ private fun CodeFieldBoxChar(
     modifier: Modifier = Modifier,
     text: String,
     index: Int,
-    background: Color = ThemeHeronic.colors.primary,
-    indicatorUnfocusedColor: Color = ThemeHeronic.colors.secondary.copy(.8f),
-    indicatorFocusedColor: Color = ThemeHeronic.colors.secondary,
-    contentColor: Color = ThemeHeronic.colors.onPrimary,
+    background: Color = ThemeHeronic.colors.backgroundPrimary,
+    contentColor: Color = ThemeHeronic.colors.textPrimary,
     style: TextStyle = ThemeHeronic.typography.titleLarge,
     shape: Shape = RoundedCornerShape(8.dp),
     sizeBoxHeight: Dp = dimensionResource(R.dimen.aut_code_height),
-    sizeBoxWidth: Dp = dimensionResource(R.dimen.aut_code_width),
     border: Dp = dimensionResource(R.dimen.line_height),
 ) {
-    val isFocused = text.length == index
     val char = when {
         index == text.length -> "|"
         index > text.length -> ""
@@ -134,24 +126,21 @@ private fun CodeFieldBoxChar(
     }
     var alpha by remember { mutableStateOf(0.5f) }
 
-    LaunchedEffect(key1 = Unit, block = {
-        while (true) {
-            delay(500)
-            alpha = if (alpha > 0.1f) 0f else 0.5f
+    LaunchedEffect(
+        key1 = Unit,
+        block = {
+            while (true) {
+                delay(500)
+                alpha = if (alpha > 0.1f) 0f else 0.5f
+            }
         }
-    })
+    )
 
     Box(
         modifier = modifier
             .width(sizeBoxHeight)
-//            .size(
-//                width = sizeBoxHeight,
-//                height = sizeBoxWidth
-//            )
             .clip(shape)
-            .border(
-                border = BorderStroke(border, ThemeHeronic.colors.primary)
-            )
+            .border(BorderStroke(border, ThemeHeronic.colors.backgroundPrimary))
             .background(background)
             .padding(vertical = 8.dp),
         contentAlignment = Alignment.Center
@@ -194,13 +183,13 @@ fun OutlinedTextFieldApp(
     alignmentText: Alignment.Vertical = Alignment.Top,
     paddingVerticalForeText: Dp = 12.dp,
     paddingHorizontalForeText: Dp = 16.dp,
-    textColor: Color = ThemeHeronic.colors.onPrimary,
-    borderColor: Color = ThemeHeronic.colors.onPrimary,
-    noActiveColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    noActiveBorderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    disabledColor: Color = ThemeHeronic.colors.onPrimaryVariant,
-    placeholderContainerColor: Color = ThemeHeronic.colors.primary,
-    attentionColor: Color = ThemeHeronic.colors.attentionContent,
+    textColor: Color = ThemeHeronic.colors.textPrimary,
+    borderColor: Color = ThemeHeronic.colors.textPrimary,
+    noActiveColor: Color = ThemeHeronic.colors.textSecondary,
+    noActiveBorderColor: Color = ThemeHeronic.colors.textSecondary,
+    disabledColor: Color = ThemeHeronic.colors.textSecondary,
+    placeholderContainerColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    attentionColor: Color = ThemeHeronic.colors.attentionRed,
     shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
     containerColor: Color = ThemeHeronic.colors.textField,
     containerColorCommon: Color = containerColor.copy(0F),

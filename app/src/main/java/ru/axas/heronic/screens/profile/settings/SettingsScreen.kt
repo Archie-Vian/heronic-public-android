@@ -112,7 +112,7 @@ private fun SettingsContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.notificationsBackground,
+        containerColor = ThemeHeronic.colors.backgroundSecondary,
         topBar = {
             TopPanelBack(
                 text = R.string.settings_screen_title.asString(),
@@ -167,7 +167,7 @@ private fun SettingsContent(
 
             SwitchRow(
                 modifier = Modifier
-                    .background(ThemeHeronic.colors.primary)
+                    .background(ThemeHeronic.colors.backgroundPrimary)
                     .padding(16.dp),
                 isCheck = isNotificationOn,
                 text = R.string.settings_screen_notifications.asString(),
@@ -193,8 +193,8 @@ private fun RowButtonSetting(
     modifier: Modifier = Modifier,
     text: String,
     onClick: () -> Unit,
-    contentColor: Color = ThemeHeronic.colors.onPrimary,
-    containerColor: Color = ThemeHeronic.colors.primary,
+    contentColor: Color = ThemeHeronic.colors.textPrimary,
+    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
     shape: Shape = RectangleShape,
     styleContent: TextStyle = ThemeHeronic.typography.bodyMedium,
 ) {
@@ -242,10 +242,10 @@ fun DestructAccountSetting(
                 role = Role.Button,
                 onClick = onClick
             )
-            .background(ThemeHeronic.colors.primary)
+            .background(ThemeHeronic.colors.backgroundPrimary)
             .padding(16.dp),
         text = stringResource(textResId),
         style = ThemeHeronic.typography.bodyMedium,
-        color = ThemeHeronic.colors.secondary
+        color = ThemeHeronic.colors.pink100
     )
 }

@@ -46,8 +46,8 @@ fun TopPanelBackWithDone(
     titleText: String = "",
     onClickBack: () -> Unit = {},
     onClickDone: () -> Unit = {},
-    contentColor: Color = ThemeHeronic.colors.onPrimary,
-    containerColor: Color = ThemeHeronic.colors.primary,
+    contentColor: Color = ThemeHeronic.colors.textPrimary,
+    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
     textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
@@ -64,7 +64,7 @@ fun TopPanelBackWithDone(
             Icon(
                 modifier = Modifier
                     .background(
-                        color = ThemeHeronic.colors.arrowIconBackground,
+                        color = ThemeHeronic.colors.topIconBackground,
                         shape = CircleShape
                     )
                     .clip(CircleShape)
@@ -73,7 +73,7 @@ fun TopPanelBackWithDone(
                     .padding(8.dp),
                 painter = painterResource(R.drawable.ic_arrow),
                 contentDescription = "Click back",
-                tint = ThemeHeronic.colors.onPrimary
+                tint = ThemeHeronic.colors.textPrimary
             )
 
             Text(
@@ -89,7 +89,7 @@ fun TopPanelBackWithDone(
             Icon(
                 modifier = Modifier
                     .background(
-                        color = ThemeHeronic.colors.arrowIconBackground,
+                        color = ThemeHeronic.colors.topIconBackground,
                         shape = CircleShape
                     )
                     .clip(CircleShape)
@@ -97,7 +97,7 @@ fun TopPanelBackWithDone(
                     .padding(8.dp),
                 painter = painterResource(R.drawable.ic_done),
                 contentDescription = "Click done",
-                tint = ThemeHeronic.colors.onPrimary
+                tint = ThemeHeronic.colors.textPrimary
             )
         }
     }

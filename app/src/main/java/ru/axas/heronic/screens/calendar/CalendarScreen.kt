@@ -24,8 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -68,8 +66,6 @@ import ru.axas.heronic.base.extensions.transformToRu
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.local.MyDayOfWeek
-import ru.axas.heronic.ui.theme.CalendarBorderWhite
-import ru.axas.heronic.ui.theme.CalendarDatePurple
 import ru.axas.heronic.ui.theme.ThemeHeronic
 import java.time.LocalDate
 import java.time.YearMonth
@@ -161,7 +157,7 @@ private fun Week(
         modifier = Modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            .background(ThemeHeronic.colors.primary),
+            .background(ThemeHeronic.colors.backgroundPrimary),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row(
@@ -180,7 +176,7 @@ private fun Week(
                     .clickable(onClick = goToNew),
                 painter = painterResource(R.drawable.ic_new_meeting),
                 contentDescription = "",
-                tint = ThemeHeronic.colors.secondary
+                tint = ThemeHeronic.colors.pink100
             )
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -202,13 +198,13 @@ private fun Week(
                             },
                         painter = painterResource(R.drawable.ic_arrow_long),
                         contentDescription = "",
-                        tint = CalendarDatePurple
+                        tint = ThemeHeronic.colors.purple
                     )
 
                     Text(
                         modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
                         text = "${state.firstVisibleWeek.days.first().date.transformToRu()} - ${state.firstVisibleWeek.days.last().date.transformToRu()}",
-                        color = ThemeHeronic.colors.secondary,
+                        color = ThemeHeronic.colors.pink100,
                         style = ThemeHeronic.typography.titleSmall2
                     )
 
@@ -227,7 +223,7 @@ private fun Week(
                             },
                         painter = painterResource(R.drawable.ic_arrow_long),
                         contentDescription = "",
-                        tint = CalendarDatePurple
+                        tint = ThemeHeronic.colors.purple
                     )
                 }
 
@@ -240,28 +236,28 @@ private fun Week(
                     Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.calendarGrey),
+                            .background(ThemeHeronic.colors.backgroundSecondary),
                         text = "Д", // TODO - убрать в локализацию
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.onPrimary
+                        color = ThemeHeronic.colors.textPrimary
                     )
 
                     Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.secondary),
+                            .background(ThemeHeronic.colors.pink100),
                         text = "Н", // TODO - убрать в локализацию
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.primary
+                        color = ThemeHeronic.colors.backgroundPrimary
                     )
 
                     Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.calendarGrey),
+                            .background(ThemeHeronic.colors.backgroundSecondary),
                         text = "M", // TODO - убрать в локализацию
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.onPrimary
+                        color = ThemeHeronic.colors.textPrimary
                     )
                 }
             }
@@ -280,7 +276,7 @@ private fun Week(
                     ),
                 painter = painterResource(R.drawable.ic_trashcan),
                 contentDescription = "",
-                tint = if (isDragStart) ThemeHeronic.colors.secondary else CalendarDatePurple
+                tint = if (isDragStart) ThemeHeronic.colors.pink100 else ThemeHeronic.colors.purple
             )
         }
         Box(modifier = Modifier.fillMaxWidth()) {
@@ -298,7 +294,7 @@ private fun Week(
                             .padding(top = dimensionResource(R.dimen.calendar_week_cell_height))
                             .height(dimensionResource(R.dimen.calendar_week_hour_height)),
                         text = if (i < 10) "0$i" else i.toString(),
-                        color = CalendarDatePurple,
+                        color = ThemeHeronic.colors.purple,
                         style = ThemeHeronic.typography.caption
                     )
                 }
@@ -318,7 +314,7 @@ private fun Week(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ThemeHeronic.colors.primary.copy(alpha = .5f))
+            .background(ThemeHeronic.colors.backgroundPrimary.copy(alpha = .5f))
             .zIndex(if (isDragStart) 0f else -1f),
         contentAlignment = Alignment.TopCenter
     ) {
@@ -345,7 +341,7 @@ private fun Week(
                     .size(24.dp),
                 painter = painterResource(R.drawable.ic_trashcan),
                 contentDescription = "",
-                tint = ThemeHeronic.colors.secondary
+                tint = ThemeHeronic.colors.pink100
             )
         }
     }
@@ -369,16 +365,17 @@ private fun BoxScope.CustomWeekDay(
         ) {
             Text(
                 text = day.date.dayOfMonth.toString(),
-                color = CalendarDatePurple,
+                color = ThemeHeronic.colors.purple,
                 style = ThemeHeronic.typography.calendarDateNumber
             )
             Text(
                 text = MyDayOfWeek().getDayText(day.date.dayOfWeek.toString()),
-                color = CalendarDatePurple,
+                color = ThemeHeronic.colors.purple,
                 style = ThemeHeronic.typography.calendarDateName
             )
         }
 
+        val drawLineColor = ThemeHeronic.colors.backgroundSecondary
         Box(
             modifier = Modifier
                 .height(
@@ -388,21 +385,21 @@ private fun BoxScope.CustomWeekDay(
                 .drawBehind {
                     //border bottom
                     drawLine(
-                        color = CalendarBorderWhite,
+                        color = drawLineColor,
                         start = Offset(x = 0f, size.height - borderSize.toPx() / 2),
                         end = Offset(size.width, size.height - borderSize.toPx() / 2),
                         strokeWidth = borderSize.toPx()
                     )
                     //border top
                     drawLine(
-                        color = CalendarBorderWhite,
+                        color = drawLineColor,
                         start = Offset(x = 0f, y = 0f + borderSize.toPx() / 2),
                         end = Offset(size.width, 0f + borderSize.toPx() / 2),
                         strokeWidth = borderSize.toPx()
                     )
                     //border right
                     drawLine(
-                        color = CalendarBorderWhite,
+                        color = drawLineColor,
                         start = Offset(x = 0f + borderSize.toPx() / 2, 0f),
                         end = Offset(x = 0f + borderSize.toPx() / 2, size.height),
                         strokeWidth = borderSize.toPx()
@@ -433,7 +430,7 @@ private fun BoxScope.CustomWeekDay(
                             .fillMaxWidth()
                             .border(
                                 width = dimensionResource(R.dimen.line_height),
-                                color = ThemeHeronic.colors.secondary,
+                                color = ThemeHeronic.colors.pink100,
                                 shape = ThemeHeronic.shape.smallAll
                             )
                     ) {
@@ -444,7 +441,7 @@ private fun BoxScope.CustomWeekDay(
                                 .weight(1f)
                                 .fillMaxWidth(),
                             text = meeting.name,
-                            color = ThemeHeronic.colors.onPrimary,
+                            color = ThemeHeronic.colors.textPrimary,
                             style = ThemeHeronic.typography.caption,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -455,7 +452,7 @@ private fun BoxScope.CustomWeekDay(
                                 .padding(bottom = dimensionResource(R.dimen.small_def_padding) / 2)
                                 .fillMaxWidth(),
                             text = Random.nextInt(5, 60).toString(),
-                            color = CalendarDatePurple,
+                            color = ThemeHeronic.colors.purple,
                             style = ThemeHeronic.typography.caption,
                             textAlign = TextAlign.End
                         )

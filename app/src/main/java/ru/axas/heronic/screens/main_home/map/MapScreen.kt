@@ -134,12 +134,12 @@ fun MapScreen(
                             ) {
                                 Text(
                                     text = ("@" + meeting.author?.nickname) ?: "",
-                                    color = ThemeHeronic.colors.primary,
+                                    color = ThemeHeronic.colors.backgroundPrimary,
                                     style = ThemeHeronic.typography.caption2
                                 )
                                 Text(
                                     text = meeting.description ?: "",
-                                    color = ThemeHeronic.colors.primary,
+                                    color = ThemeHeronic.colors.backgroundPrimary,
                                     style = ThemeHeronic.typography.caption2
                                 )
                             }
@@ -191,7 +191,7 @@ fun MeetingShortInfo(
             .height(dimensionResource(R.dimen.meeting_short_info_height))
             .fillMaxWidth()
             .clip(ThemeHeronic.shape.mediumAll)
-            .background(ThemeHeronic.colors.primary)
+            .background(ThemeHeronic.colors.backgroundPrimary)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Box(
@@ -232,13 +232,13 @@ fun MeetingShortInfo(
                             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
                             painter = painterResource(R.drawable.ic_eye),
                             contentDescription = "don't know",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
 
                         Icon(
                             painter = painterResource(R.drawable.ic_cash_dollar),
                             contentDescription = "cash",
-                            tint = ThemeHeronic.colors.secondary
+                            tint = ThemeHeronic.colors.pink100
                         )
                     }
                 }
@@ -248,7 +248,7 @@ fun MeetingShortInfo(
                         .fillMaxWidth()
                         .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                     text = meeting.name ?: "",
-                    color = ThemeHeronic.colors.onPrimary,
+                    color = ThemeHeronic.colors.textPrimary,
                     style = ThemeHeronic.typography.titleMedium
                 )
 
@@ -261,7 +261,7 @@ fun MeetingShortInfo(
                         Text(
                             modifier = Modifier
                                 .background(
-                                    color = ThemeHeronic.colors.notificationsBackground,
+                                    color = ThemeHeronic.colors.backgroundSecondary,
                                     shape = CircleShape
                                 )
                                 .padding(
@@ -269,7 +269,7 @@ fun MeetingShortInfo(
                                     horizontal = 12.dp
                                 ),
                             text = tag.name,
-                            color = ThemeHeronic.colors.onPrimary,
+                            color = ThemeHeronic.colors.textPrimary,
                             style = ThemeHeronic.typography.caption,
                             maxLines = 3,
                             overflow = TextOverflow.Ellipsis
@@ -288,7 +288,7 @@ fun MeetingShortInfo(
                             meeting.currentParticipants ?: "",
                             meeting.maxParticipants ?: ""
                         ),
-                        color = ThemeHeronic.colors.onPrimary.copy(alpha = .5f),
+                        color = ThemeHeronic.colors.textPrimary.copy(alpha = .5f),
                         style = ThemeHeronic.typography.caption
                     )
                 }
@@ -298,8 +298,8 @@ fun MeetingShortInfo(
                         .fillMaxWidth()
                         .height(dimensionResource(R.dimen.meet_short_info_button_height)),
                     text = R.string.meeting_short_info_go.asString(),
-                    contentColor = ThemeHeronic.colors.secondary,
-                    backgroundColor = ThemeHeronic.colors.secondary.copy(alpha = .15f),
+                    contentColor = ThemeHeronic.colors.pink100,
+                    backgroundColor = ThemeHeronic.colors.pink100.copy(alpha = .15f),
                     onClick = { /*TODO*/ }
                 )
             }
@@ -316,7 +316,7 @@ fun MeetingShortInfo(
             Row(
                 modifier = Modifier
                     .clip(ThemeHeronic.shape.largeAll)
-                    .background(ThemeHeronic.colors.onPrimary.copy(alpha = .4f)),
+                    .background(ThemeHeronic.colors.textPrimary.copy(alpha = .4f)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
@@ -325,7 +325,7 @@ fun MeetingShortInfo(
                         .padding(start = dimensionResource(R.dimen.small_def_padding))
                         .clip(CircleShape)
                         .clickableRipple { }
-                        .background(color = ThemeHeronic.colors.secondary.copy(alpha = .4f))
+                        .background(color = ThemeHeronic.colors.pink100.copy(alpha = .4f))
                 ) {
                     Box(
                         modifier = Modifier
@@ -333,14 +333,14 @@ fun MeetingShortInfo(
                             .paint(
                                 painter = avatarPainter,
                                 contentScale = ContentScale.Fit,
-                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.secondary)
+                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.pink100)
                             )
                     )
                 }
                 Text(
                     modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
                     text = meeting.author?.nickname ?: "",
-                    color = ThemeHeronic.colors.primary,
+                    color = ThemeHeronic.colors.backgroundPrimary,
                     style = ThemeHeronic.typography.caption
                 )
             }
@@ -354,8 +354,8 @@ fun MeetingShortInfo(
                     FilledTonalIconButton(
                         modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
                         colors = IconButtonDefaults.iconButtonColors(
-                            containerColor = ThemeHeronic.colors.onPrimary.copy(.4f),
-                            contentColor = ThemeHeronic.colors.primary
+                            containerColor = ThemeHeronic.colors.textPrimary.copy(.4f),
+                            contentColor = ThemeHeronic.colors.backgroundPrimary
                         ),
                         onClick = { isExpandDropMenu = !isExpandDropMenu }
                     ) {

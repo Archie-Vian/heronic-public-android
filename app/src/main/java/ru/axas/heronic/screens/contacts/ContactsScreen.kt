@@ -32,7 +32,6 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.screens.contacts.model.User
-import ru.axas.heronic.ui.theme.CalendarDatePurple
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Preview
@@ -72,7 +71,7 @@ fun ContactsScreen(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.primary,
+        containerColor = ThemeHeronic.colors.backgroundPrimary,
         topBar = {
             Column {
                 CommonTopBar(
@@ -83,7 +82,7 @@ fun ContactsScreen(
                             modifier=Modifier.size(24.dp),
                             painter = painterResource(R.drawable.ic_add_in_contacts),
                             contentDescription = null,
-                            tint = CalendarDatePurple
+                            tint = ThemeHeronic.colors.purple
                         )
                     }
                 )
@@ -93,7 +92,7 @@ fun ContactsScreen(
                     onValueChange = onSearchSenseTagChange,
                     placeholder = "Поиск",
                     textStyle = ThemeHeronic.typography.bodyLarge,
-                    textColor = ThemeHeronic.colors.onPrimary,
+                    textColor = ThemeHeronic.colors.textPrimary,
                     containerColor = ThemeHeronic.colors.textField,
                 )
             }
@@ -126,7 +125,7 @@ fun ContactsScreen(
                             .padding(dimensionResource(R.dimen.default_padding)),
                         text = "Пользователи не найдены",
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.onPrimaryVariant,
+                        color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.bodyLarge
                     )
                 }
@@ -145,7 +144,7 @@ private fun UserCard(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(ThemeHeronic.colors.primary)
+            .background(ThemeHeronic.colors.backgroundPrimary)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -164,21 +163,21 @@ private fun UserCard(
             Text(
                 text = fullName,
                 style = ThemeHeronic.typography.titleSmall,
-                color = ThemeHeronic.colors.memberNameColor,
+                color = ThemeHeronic.colors.textPrimary,
                 maxLines = 1
             )
             if (about.isNotBlank()) {
                 Text(
                     text = about,
                     style = ThemeHeronic.typography.caption,
-                    color = ThemeHeronic.colors.memberDescriptionColor,
+                    color = ThemeHeronic.colors.textSecondary,
                     maxLines = 3
                 )
             }
             Text(
                 text = "@$nickname",
                 style = ThemeHeronic.typography.caption2,
-                color = ThemeHeronic.colors.secondary,
+                color = ThemeHeronic.colors.pink100,
                 maxLines = 1
             )
         }

@@ -63,14 +63,14 @@ fun AlertDatePicker(
 fun ItemForeInterData(
     modifier: Modifier = Modifier,
     textPlaceholder: String,
-    placeholderColor: Color = ThemeHeronic.colors.onPrimary.copy(alpha = .4f),
+    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
     shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
     dataB: Long?,
     interDataB: (Long) -> Unit,
     style: TextStyle = ThemeHeronic.typography.bodyLarge,
-    backgroundColor: Color = ThemeHeronic.colors.primary,
+    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary,
     trailingIcon: Painter? = null,
-    trailingIconColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    trailingIconColor: Color = ThemeHeronic.colors.textSecondary,
     trailingIconRotation: Float = 90f
 ) {
     var alertBirthdate by remember { mutableStateOf(false) }
@@ -114,8 +114,8 @@ fun ItemForeInterData(
         singleLine = true,
         shape = shape,
         textStyle = style,
-        borderColor = ThemeHeronic.colors.primary,
-        noActiveBorderColor = ThemeHeronic.colors.primary.copy(.0f),
+        borderColor = ThemeHeronic.colors.backgroundPrimary,
+        noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary.copy(0f),
         sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
     )
 
@@ -165,14 +165,14 @@ fun AlertTimePicker(
 fun ItemForeInterTime(
     modifier: Modifier = Modifier,
     textPlaceholder: String,
-    placeholderColor: Color = ThemeHeronic.colors.onPrimary.copy(alpha = .4f),
+    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
     shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
     timeB: Long?,
     interTimeB: (Long) -> Unit,
     style: TextStyle = ThemeHeronic.typography.bodyLarge,
-    backgroundColor: Color = ThemeHeronic.colors.primary,
+    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary,
     trailingIcon: Painter? = null,
-    trailingIconColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    trailingIconColor: Color = ThemeHeronic.colors.textSecondary,
     trailingIconRotation: Float = 90f
 ) {
     var alertTime by remember { mutableStateOf(false) }
@@ -216,8 +216,8 @@ fun ItemForeInterTime(
         singleLine = true,
         shape = shape,
         textStyle = style,
-        borderColor = ThemeHeronic.colors.primary,
-        noActiveBorderColor = ThemeHeronic.colors.primary.copy(.0f),
+        borderColor = ThemeHeronic.colors.backgroundPrimary,
+        noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary.copy(0f),
         sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
     )
 

@@ -35,10 +35,10 @@ fun ButtonApp(
     onClick: () -> Unit,
     enabled: Boolean = true,
     shape: Shape = ThemeHeronic.shape.smallAll,
-    backgroundColor: Color = ThemeHeronic.colors.onPrimary,
-    backgroundDisableColor: Color = ThemeHeronic.colors.primary,
-    contentColor: Color = ThemeHeronic.colors.primary,
-    contentDisableColor: Color = ThemeHeronic.colors.onPrimary,
+    backgroundColor: Color = ThemeHeronic.colors.textPrimary,
+    backgroundDisableColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    contentColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    contentDisableColor: Color = ThemeHeronic.colors.textPrimary,
     textStyle: TextStyle = ThemeHeronic.typography.button,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding
 ) {
@@ -75,9 +75,9 @@ fun ButtonCounter(
     onClick: () -> Unit,
     enabled: Boolean = true,
     shape: Shape = ThemeHeronic.shape.smallAll,
-    backgroundColor: Color = ThemeHeronic.colors.onPrimary,
-    contentPrimaryColor: Color = ThemeHeronic.colors.primary,
-    contentSecondaryColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    contentPrimaryColor: Color = ThemeHeronic.colors.textPrimary,
+    contentSecondaryColor: Color = ThemeHeronic.colors.textSecondary,
     textStyle: TextStyle = ThemeHeronic.typography.button
 ) {
     Button(
@@ -119,9 +119,9 @@ fun ButtonRowOutLine(
     text: String,
     contentEnd: (@Composable () -> Unit)? = null,
     contentStart: (@Composable () -> Unit)? = null,
-    contentColor: Color = ThemeHeronic.colors.primary,
+    contentColor: Color = ThemeHeronic.colors.textPrimary,
     borderColor: Color = contentColor,
-    containerColor: Color = ThemeHeronic.colors.secondaryVariant,
+    containerColor: Color = ThemeHeronic.colors.pink20,
     shape: Shape = ThemeHeronic.shape.smallAll,
     textAlign: TextAlign = TextAlign.Center,
     styleContent: TextStyle = ThemeHeronic.typography.button,

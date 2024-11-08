@@ -1,5 +1,7 @@
 package ru.axas.heronic.main
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -95,7 +97,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
         modifier = Modifier
             .systemBarsPadding()
             .fillMaxSize(),
-        containerColor = ThemeHeronic.colors.primary,
+        containerColor = ThemeHeronic.colors.backgroundPrimary,
         bottomBar = {
 //            Box(
 //                modifier = Modifier
@@ -172,8 +174,8 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
 @Composable
 fun CustomSnackBar(
     message: String,
-    containerColor: Color = ThemeHeronic.colors.onPrimary.copy(alpha = .8f),
-    contentColor: Color = ThemeHeronic.colors.primary
+    containerColor: Color = ThemeHeronic.colors.textPrimary.copy(alpha = .8f),
+    contentColor: Color = ThemeHeronic.colors.backgroundPrimary
 ) {
     Snackbar(
         containerColor = containerColor,

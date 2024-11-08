@@ -128,7 +128,7 @@ fun MapAddress(
                         )
                         .size(56.dp)
                         .clip(ThemeHeronic.shape.mediumAll)
-                        .background(ThemeHeronic.colors.primary)
+                        .background(ThemeHeronic.colors.backgroundPrimary)
                         .clickable(onClick = onBackClick)
                 ) {
                     Icon(
@@ -147,7 +147,7 @@ fun MapAddress(
                         .padding(dimensionResource(R.dimen.default_padding))
                         .height(56.dp)
                         .clip(ThemeHeronic.shape.mediumAll)
-                        .background(ThemeHeronic.colors.primary)
+                        .background(ThemeHeronic.colors.backgroundPrimary)
                 ) {
                     Text(
                         modifier = Modifier
@@ -168,7 +168,7 @@ fun MapAddress(
                     .padding(dimensionResource(R.dimen.small_def_padding))
                     .size(dimensionResource(R.dimen.map_contorls_size))
                     .clip(ThemeHeronic.shape.mapControlsAll)
-                    .background(ThemeHeronic.colors.primary)
+                    .background(ThemeHeronic.colors.backgroundPrimary)
                     .clickable(onClick = {
                         scope.launch {
                             cameraPositionState.animate(
@@ -185,7 +185,7 @@ fun MapAddress(
                         .size(16.dp),
                     painter = painterResource(R.drawable.ic_cross),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.onPrimary
+                    tint = ThemeHeronic.colors.textPrimary
                 )
             }
 
@@ -194,7 +194,7 @@ fun MapAddress(
                     .padding(dimensionResource(R.dimen.small_def_padding))
                     .size(dimensionResource(R.dimen.map_contorls_size))
                     .clip(ThemeHeronic.shape.mapControlsAll)
-                    .background(ThemeHeronic.colors.primary)
+                    .background(ThemeHeronic.colors.backgroundPrimary)
                     .clickable(onClick = {
                         scope.launch {
                             cameraPositionState.animate(
@@ -210,7 +210,7 @@ fun MapAddress(
                         .size(20.dp),
                     painter = painterResource(R.drawable.ic_minus),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.onPrimary
+                    tint = ThemeHeronic.colors.textPrimary
                 )
             }
         }
@@ -224,7 +224,7 @@ fun MapAddress(
                 )
                 .size(dimensionResource(R.dimen.map_contorls_size))
                 .clip(ThemeHeronic.shape.mapControlsAll)
-                .background(ThemeHeronic.colors.primary)
+                .background(ThemeHeronic.colors.backgroundPrimary)
                 .clickable(onClick = {
 //                    coordinates = LatLng(LocationServices.getFusedLocationProviderClient(context).lastLocation.result.latitude, LocationServices.getFusedLocationProviderClient(context).lastLocation.result.latitude)
 //                    scope.launch {
@@ -246,15 +246,15 @@ fun MapAddress(
                     .size(20.dp),
                 painter = painterResource(R.drawable.ic_location),
                 contentDescription = "",
-                tint = ThemeHeronic.colors.onPrimary
+                tint = ThemeHeronic.colors.textPrimary
             )
         }
 
         ButtonApp(
             text = stringResource(R.string.common_done),
             onClick = onNext,
-            contentColor = ThemeHeronic.colors.primary,
-            backgroundColor = ThemeHeronic.colors.secondary,
+            contentColor = ThemeHeronic.colors.backgroundPrimary,
+            backgroundColor = ThemeHeronic.colors.pink100,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
@@ -267,12 +267,12 @@ fun MapAddress(
 fun ItemInterMap(
     modifier: Modifier = Modifier,
     textPlaceholder: String = "",
-    placeholderColor: Color = ThemeHeronic.colors.onPrimaryVariant,
+    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
     shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
     value: TextFieldValue,
     onClick: () -> Unit,
     style: TextStyle = ThemeHeronic.typography.bodyLarge,
-    backgroundColor: Color = ThemeHeronic.colors.primary
+    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary
 ) {
     OutlinedTextFieldApp(
         modifier = modifier,
@@ -302,7 +302,7 @@ fun ItemInterMap(
                         .align(Alignment.Center),
                     painter = painterResource(R.drawable.ic_arrow),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.onPrimaryVariant
+                    tint = ThemeHeronic.colors.textSecondary
                 )
             }
         },
@@ -310,8 +310,8 @@ fun ItemInterMap(
         singleLine = true,
         shape = shape,
         textStyle = style,
-        borderColor = ThemeHeronic.colors.primary,
-        noActiveBorderColor = ThemeHeronic.colors.primary.copy(.0f),
+        borderColor = ThemeHeronic.colors.backgroundPrimary,
+        noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary.copy(0f),
         sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
     )
 }

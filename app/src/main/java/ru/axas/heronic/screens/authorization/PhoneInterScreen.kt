@@ -88,7 +88,7 @@ fun InterPhoneScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ThemeHeronic.colors.secondary)
+            .background(ThemeHeronic.colors.pink100)
     ) {
         Box(
             modifier = Modifier
@@ -101,7 +101,7 @@ fun InterPhoneScreen(
                     .size(dimensionResource(R.dimen.reg_logo_size)),
                 painter = painterResource(R.drawable.ic_heronic_logo),
                 contentDescription = "heronic logo",
-                tint = ThemeHeronic.colors.primary
+                tint = ThemeHeronic.colors.backgroundPrimary
             )
         }
         Box(
@@ -109,7 +109,7 @@ fun InterPhoneScreen(
                 .fillMaxWidth()
                 .weight(2f)
                 .clip(ThemeHeronic.shape.mediumTop)
-                .background(ThemeHeronic.colors.primary),
+                .background(ThemeHeronic.colors.backgroundPrimary),
         ) {
             Column(
                 modifier = Modifier
@@ -122,7 +122,7 @@ fun InterPhoneScreen(
                     modifier = Modifier.padding(vertical = dimensionResource(R.dimen.default_padding)),
                     text = if (isSignUp) R.string.phone_inter_screen_title_registration.asString()
                     else R.string.phone_inter_screen_title_login.asString(),
-                    color = ThemeHeronic.colors.onPrimary,
+                    color = ThemeHeronic.colors.textPrimary,
                     style = ThemeHeronic.typography.titleMedium
                 )
 
@@ -194,7 +194,7 @@ fun InterPhoneScreen(
                     Text(
                         text = if (isSignUp) R.string.phone_inter_screen_have_account.asString()
                         else R.string.phone_inter_screen_have_not_account.asString(),
-                        color = ThemeHeronic.colors.onPrimaryVariant,
+                        color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.bodyMedium
                     )
 
@@ -208,7 +208,7 @@ fun InterPhoneScreen(
                             ),
                         text = if (isSignUp) R.string.phone_inter_screen_login_link.asString()
                         else R.string.phone_inter_screen_register.asString(),
-                        color = ThemeHeronic.colors.secondary,
+                        color = ThemeHeronic.colors.pink100,
                         style = ThemeHeronic.typography.button
                     )
                 }
@@ -220,8 +220,8 @@ fun InterPhoneScreen(
                     text = if (isSignUp) R.string.phone_inter_screen_get_code.asString()
                     else R.string.phone_inter_screen_login_button.asString(),
                     enabled = true,
-                    backgroundColor = ThemeHeronic.colors.secondary,
-                    contentColor = ThemeHeronic.colors.primary,
+                    backgroundColor = ThemeHeronic.colors.pink100,
+                    contentColor = ThemeHeronic.colors.backgroundPrimary,
                     onClick = onClickButtonEnter
                 )
             }

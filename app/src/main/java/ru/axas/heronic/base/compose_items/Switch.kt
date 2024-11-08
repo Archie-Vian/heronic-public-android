@@ -10,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
-import ru.axas.heronic.ui.theme.SwitchBackColor
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Preview(showBackground = true)
@@ -27,16 +26,15 @@ fun SwitchApp(
         modifier = modifier,
         enabled = isEnabled,
         colors = SwitchDefaults.colors(
-            checkedThumbColor = ThemeHeronic.colors.primary,
-            checkedTrackColor = ThemeHeronic.colors.secondary,
-            uncheckedThumbColor = ThemeHeronic.colors.onPrimaryVariant,
-            uncheckedTrackColor = SwitchBackColor,
-            disabledCheckedThumbColor = ThemeHeronic.colors.primary.copy(.5f),
-            disabledCheckedTrackColor = ThemeHeronic.colors.onPrimaryVariant,
-            disabledUncheckedThumbColor = ThemeHeronic.colors.primaryVariant.copy(.5f),
-            disabledUncheckedTrackColor = ThemeHeronic.colors.attentionContent,
-            uncheckedBorderColor = ThemeHeronic.colors.onPrimary.copy(.0f)
-
+            checkedThumbColor = ThemeHeronic.colors.backgroundPrimary,
+            checkedTrackColor = ThemeHeronic.colors.pink100,
+            uncheckedThumbColor = ThemeHeronic.colors.textSecondary,
+            uncheckedTrackColor = ThemeHeronic.colors.backgroundSecondary,
+            disabledCheckedThumbColor = ThemeHeronic.colors.backgroundPrimary.copy(.5f),
+            disabledCheckedTrackColor = ThemeHeronic.colors.textSecondary,
+            disabledUncheckedThumbColor = ThemeHeronic.colors.textSecondary.copy(.5f),
+            disabledUncheckedTrackColor = ThemeHeronic.colors.attentionRed,
+            uncheckedBorderColor = ThemeHeronic.colors.textPrimary.copy(.0f)
         )
     )
 }
@@ -49,7 +47,7 @@ fun SwitchRow(
     onSwitch: (Boolean) -> Unit,
     text: String,
 ) {
-    val contentColor = ThemeHeronic.colors.onPrimary
+    val contentColor = ThemeHeronic.colors.textPrimary
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,

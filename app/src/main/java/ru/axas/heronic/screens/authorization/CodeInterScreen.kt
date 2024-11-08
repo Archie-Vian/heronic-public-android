@@ -85,7 +85,7 @@ fun CodeInterScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = dimensionResource(R.dimen.top_panel_height))
-                .background(color = ThemeHeronic.colors.primary)
+                .background(color = ThemeHeronic.colors.backgroundPrimary)
                 .verticalScroll(rememberScrollState())
         ) {
             Column(
@@ -124,8 +124,8 @@ fun CodeInterScreen(
                         textPrimary = R.string.code_inter_screen_send_code_again.asString(),
                         textSecondary = if (counterValue == "00") ""
                         else R.string.code_inter_screen_send_code_again_after.asString(counterValue),
-                        backgroundColor = ThemeHeronic.colors.primary,
-                        contentPrimaryColor = ThemeHeronic.colors.secondary,
+                        backgroundColor = ThemeHeronic.colors.backgroundPrimary,
+                        contentPrimaryColor = ThemeHeronic.colors.pink100,
                         enabled = enableCounter,
                         onClick = { onButtonClick(codeInter, statusCode) }
                     )
@@ -145,8 +145,8 @@ fun CodeInterScreen(
                     .fillMaxWidth(),
                 text = R.string.code_inter_screen_continue.asString(),
                 enabled = true,
-                backgroundColor = ThemeHeronic.colors.secondary,
-                contentColor = ThemeHeronic.colors.primary,
+                backgroundColor = ThemeHeronic.colors.pink100,
+                contentColor = ThemeHeronic.colors.backgroundPrimary,
                 onClick = sendCodeUnit
             )
         }
@@ -184,8 +184,6 @@ fun FieldsForCode(
             otpText = codeInter,
             background = backgroundColor,
             otpCount = 4,
-            indicatorUnFocusedColor = Color.Transparent,
-            indicatorFocusedColor = Color.Transparent,
             onOtpTextChange = inputCodeInter,
             keyboardActions = KeyboardActions(
                 onSend = {
