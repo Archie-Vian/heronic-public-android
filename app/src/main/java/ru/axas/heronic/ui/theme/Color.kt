@@ -46,10 +46,13 @@ val textFieldLight = Color(0xFFF6F6F6)
 val textFieldDark = Color(0xFF40495F)
 
 val backgroundPrimaryLight = Color(0xFFFFFFFF)
-val backgroundPrimaryDark = Color(0xFF373F45)
+val backgroundPrimaryDark = Color(0xFF1F1F1F)
 
-val backgroundSecondaryLight = Color(0xFFF8F8FB)
-val backgroundSecondaryDark = Color(0xFF40495F)
+val backgroundSecondaryLight = Color(0xFFF7F7F7)
+val backgroundSecondaryDark = Color(0xFF282828)
+
+val backgroundTertiaryLight = Color(0xFFFFFFFF) // TODO
+val backgroundTertiaryDark = Color(0xFF404040)
 
 val transparentBackgroundPrimaryLight = Color(0xFFFFFFFF).copy(0f)
 val transparentBackgroundPrimaryDark = Color(0xFF373F45).copy(0f)
@@ -125,6 +128,7 @@ val LightPalette = ColorsScheme(
     textField = textFieldLight,
     backgroundPrimary = backgroundPrimaryLight,
     backgroundSecondary = backgroundSecondaryLight,
+    backgroundTertiary = backgroundTertiaryLight,
     transparentBackgroundPrimary = transparentBackgroundPrimaryLight,
     transparentBackgroundSecondary = transparentBackgroundSecondaryLight,
     onPink100 = onPinkLight100,
@@ -152,6 +156,7 @@ val DarkPalette = ColorsScheme(
     textField = textFieldDark,
     backgroundPrimary = backgroundPrimaryDark,
     backgroundSecondary = backgroundSecondaryDark,
+    backgroundTertiary = backgroundTertiaryDark,
     transparentBackgroundPrimary = transparentBackgroundPrimaryDark,
     transparentBackgroundSecondary = transparentBackgroundSecondaryDark,
     onPink100 = onPinkDark100,

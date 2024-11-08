@@ -34,6 +34,7 @@ data class ColorsScheme(
     val textField: Color,
     val backgroundPrimary: Color,
     val backgroundSecondary: Color,
+    val backgroundTertiary: Color,
     val transparentBackgroundPrimary: Color,
     val transparentBackgroundSecondary: Color,
     val onPink100: Color,

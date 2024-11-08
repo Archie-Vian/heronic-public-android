@@ -62,7 +62,7 @@ class NotificationScreen(
         val viewState by viewModel.viewState.collectAsState()
 
         NotificationContent(
-            onClickBack = viewModel::goBackStack,
+            onBackClick = viewModel::goBackStack,
             notifications = buildList {
                 addAll(viewState.notifications)
                 addAll(viewState.invites)
@@ -78,15 +78,15 @@ class NotificationScreen(
 @Composable
 private fun NotificationContent(
     notifications: List<Notification>,
-    onClickBack: () -> Unit
+    onBackClick : () -> Unit
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundSecondary,
+        containerColor = ThemeHeronic.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 text = R.string.notification_screen_title.asString(),
-                onBackClick = onClickBack
+                onBackClick = onBackClick
             )
         }
     ) { innerPadding ->
@@ -136,7 +136,7 @@ private fun NotificationItem(notification: Notification) {
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                color = ThemeHeronic.colors.backgroundPrimary,
+                color = ThemeHeronic.colors.backgroundSecondary,
                 shape = RoundedCornerShape(16.dp)
             )
             .padding(dimensionResource(R.dimen.default_padding))
@@ -181,7 +181,7 @@ private fun NotificationItem(notification: Notification) {
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = Notification.Invite.message,
-                        color = ThemeHeronic.colors.textPrimary,
+                        color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.span
                     )
                     // Название мероприятия
@@ -198,9 +198,9 @@ private fun NotificationItem(notification: Notification) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = "через ${notification.date} дней", // заменить на timestamp
+                        text = "через ${notification.date} дней", // TODO - заменить на timestamp
                         color = ThemeHeronic.colors.textSecondary,
-                        style = ThemeHeronic.typography.bodyLarge
+                        style = ThemeHeronic.typography.span
                     )
                     // Кнопка "пойду"
                     ButtonApp(
@@ -208,7 +208,7 @@ private fun NotificationItem(notification: Notification) {
                         text = if (!isGo) R.string.notification_screen_go.asString()
                         else R.string.notification_screen_not_go.asString(),
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
-                        contentColor = ThemeHeronic.colors.backgroundPrimary,
+                        contentColor = ThemeHeronic.colors.onPink100,
                         backgroundColor = ThemeHeronic.colors.pink100,
                         contentPadding = PaddingValues(
                             horizontal = dimensionResource(R.dimen.default_padding),

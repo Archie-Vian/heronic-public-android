@@ -48,7 +48,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -153,12 +152,12 @@ private fun VideoPager(
                     Box(
                         modifier = Modifier
                             .clip(ThemeHeronic.shape.smallAll)
-                            .background(ThemeHeronic.colors.textPrimary.copy(.4f))
+                            .background(ThemeHeronic.colors.backgroundTertiary.copy(0.4f))
                     ) {
                         Text(
                             modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding)),
                             text = "Комментарий к видео №$index",
-                            color = ThemeHeronic.colors.backgroundPrimary,
+                            color = ThemeHeronic.colors.textPrimary,
                             textAlign = TextAlign.Start
                         )
                     }
@@ -173,13 +172,14 @@ private fun VideoPager(
                         Row(
                             modifier = Modifier
                                 .clip(ThemeHeronic.shape.largeAll)
-                                .background(ThemeHeronic.colors.textPrimary.copy(.4f)),
-                            verticalAlignment = Alignment.CenterVertically
+                                .background(ThemeHeronic.colors.backgroundTertiary.copy(0.4f))
+                                .padding(4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             // Потом заменить на аватарку
                             Box(
                                 modifier = Modifier
-                                    .padding(start = dimensionResource(R.dimen.small_def_padding))
                                     .size(20.dp)
                                     .clip(CircleShape)
                                     .clickableRipple { logE("press on avatar") }
@@ -193,9 +193,9 @@ private fun VideoPager(
                             }
 
                             Text(
-                                modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding) / 2),
                                 text = "@никнейм автора",
-                                color = ThemeHeronic.colors.pink100
+                                color = ThemeHeronic.colors.pink100,
+                                style = ThemeHeronic.typography.caption2
                             )
                         }
                     }
@@ -203,7 +203,7 @@ private fun VideoPager(
                     ButtonApp(
                         modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
                         text = R.string.video_screen_more_details.asString(),
-                        contentColor = ThemeHeronic.colors.backgroundPrimary,
+                        contentColor = ThemeHeronic.colors.onPink100,
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
                         backgroundColor = ThemeHeronic.colors.pink100,
                         contentPadding = PaddingValues(

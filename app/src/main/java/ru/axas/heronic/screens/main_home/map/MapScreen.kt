@@ -220,7 +220,7 @@ fun MeetingShortInfo(
                     // TODO - Заменить потом на нормальный подсчёт времени
                     Text(
                         text = R.string.meeting_short_info_time.asString("12"),
-                        color = ThemeHeronic.colors.captionRed,
+                        color = ThemeHeronic.colors.pink100,
                         style = ThemeHeronic.typography.caption
                     )
 
@@ -261,7 +261,7 @@ fun MeetingShortInfo(
                         Text(
                             modifier = Modifier
                                 .background(
-                                    color = ThemeHeronic.colors.backgroundSecondary,
+                                    color = ThemeHeronic.colors.backgroundTertiary,
                                     shape = CircleShape
                                 )
                                 .padding(
@@ -288,7 +288,7 @@ fun MeetingShortInfo(
                             meeting.currentParticipants ?: "",
                             meeting.maxParticipants ?: ""
                         ),
-                        color = ThemeHeronic.colors.textPrimary.copy(alpha = .5f),
+                        color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.caption
                     )
                 }
@@ -298,8 +298,8 @@ fun MeetingShortInfo(
                         .fillMaxWidth()
                         .height(dimensionResource(R.dimen.meet_short_info_button_height)),
                     text = R.string.meeting_short_info_go.asString(),
-                    contentColor = ThemeHeronic.colors.pink100,
-                    backgroundColor = ThemeHeronic.colors.pink100.copy(alpha = .15f),
+                    contentColor = ThemeHeronic.colors.onPink100,
+                    backgroundColor = ThemeHeronic.colors.pink100,
                     onClick = { /*TODO*/ }
                 )
             }
@@ -316,7 +316,7 @@ fun MeetingShortInfo(
             Row(
                 modifier = Modifier
                     .clip(ThemeHeronic.shape.largeAll)
-                    .background(ThemeHeronic.colors.textPrimary.copy(alpha = .4f)),
+                    .background(ThemeHeronic.colors.topIconBackground),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
@@ -340,7 +340,7 @@ fun MeetingShortInfo(
                 Text(
                     modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
                     text = meeting.author?.nickname ?: "",
-                    color = ThemeHeronic.colors.backgroundPrimary,
+                    color = ThemeHeronic.colors.textPrimary,
                     style = ThemeHeronic.typography.caption
                 )
             }
@@ -354,8 +354,8 @@ fun MeetingShortInfo(
                     FilledTonalIconButton(
                         modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
                         colors = IconButtonDefaults.iconButtonColors(
-                            containerColor = ThemeHeronic.colors.textPrimary.copy(.4f),
-                            contentColor = ThemeHeronic.colors.backgroundPrimary
+                            containerColor = ThemeHeronic.colors.topIconBackground,
+                            contentColor = ThemeHeronic.colors.topIconTint
                         ),
                         onClick = { isExpandDropMenu = !isExpandDropMenu }
                     ) {

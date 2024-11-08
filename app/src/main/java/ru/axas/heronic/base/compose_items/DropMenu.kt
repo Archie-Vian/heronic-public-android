@@ -158,7 +158,8 @@ fun DropMenuProfileNotMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_track_events.asString()
+                            text = R.string.profile_screen_track_events.asString(),
+                            color = ThemeHeronic.colors.textPrimary
                         )
                     }
                 },
@@ -181,7 +182,8 @@ fun DropMenuProfileNotMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_add_to_contacts.asString()
+                            text = R.string.profile_screen_add_to_contacts.asString(),
+                            color = ThemeHeronic.colors.textPrimary
                         )
                     }
                 },
@@ -232,7 +234,8 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_notifications.asString()
+                            text = R.string.profile_screen_notifications.asString(),
+                            color = ThemeHeronic.colors.textPrimary
                         )
                     }
                 },
@@ -255,7 +258,8 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_edit_profile.asString()
+                            text = R.string.profile_screen_edit_profile.asString(),
+                            color = ThemeHeronic.colors.textPrimary
                         )
                     }
                 },
@@ -278,7 +282,8 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_tracking.asString()
+                            text = R.string.profile_screen_tracking.asString(),
+                            color = ThemeHeronic.colors.textPrimary
                         )
                     }
                 },
@@ -301,7 +306,8 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_edit_status.asString()
+                            text = R.string.profile_screen_edit_status.asString(),
+                            color = ThemeHeronic.colors.textPrimary
                         )
                     }
                 },
@@ -324,7 +330,8 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_settings.asString()
+                            text = R.string.profile_screen_settings.asString(),
+                            color = ThemeHeronic.colors.textPrimary
                         )
                     }
                 },
@@ -347,7 +354,8 @@ fun DropMenuProfileMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_share.asString()
+                            text = R.string.profile_screen_share.asString(),
+                            color = ThemeHeronic.colors.textPrimary
                         )
                     }
                 },
@@ -393,7 +401,8 @@ fun DropMenuDeleteActivity(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.common_delete.asString()
+                            text = R.string.common_delete.asString(),
+                            color = ThemeHeronic.colors.textPrimary
                         )
                     }
                 },

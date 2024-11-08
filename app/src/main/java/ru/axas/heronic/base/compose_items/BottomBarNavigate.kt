@@ -105,8 +105,8 @@ fun NavBottomBar(
     modifier: Modifier = Modifier,
     containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
     contentColors: ContentNavColors = ContentNavColors(
-        contentSelectColor = ThemeHeronic.colors.pink100,
-        contentUnselectColor = ThemeHeronic.colors.textSecondary
+        contentSelectColor = ThemeHeronic.colors.bottomIconTintSelected,
+        contentUnselectColor = ThemeHeronic.colors.bottomIconTintUnselected
     ),
     textStyleContent: TextStyle = ThemeHeronic.typography.caption,
     content: @Composable RowScope.() -> Unit
