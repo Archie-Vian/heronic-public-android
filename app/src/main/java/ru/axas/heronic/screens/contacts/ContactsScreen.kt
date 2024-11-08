@@ -94,7 +94,7 @@ fun ContactsScreen(
                     placeholder = "Поиск",
                     textStyle = ThemeHeronic.typography.bodyLarge,
                     textColor = ThemeHeronic.colors.onPrimary,
-                    containerColor = ThemeHeronic.colors.textFieldColor,
+                    containerColor = ThemeHeronic.colors.textField,
                 )
             }
         }
@@ -106,7 +106,7 @@ fun ContactsScreen(
                     top = innerPadding.calculateTopPadding(),
                     bottom = innerPadding.calculateBottomPadding()
                 )
-                .background(ThemeHeronic.colors.textFieldColor),
+                .background(ThemeHeronic.colors.textField),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(16.dp)
         ) {

@@ -113,7 +113,7 @@ fun CodeInterScreen(
                     codeInter = codeInter,
                     inputCodeInter = { codeInter = it },
                     onClickSend = { if (enableButton) sendCodeUnit.invoke() },
-                    backgroundColor = ThemeHeronic.colors.textFieldColor
+                    backgroundColor = ThemeHeronic.colors.textField
                 )
 
                 Row(

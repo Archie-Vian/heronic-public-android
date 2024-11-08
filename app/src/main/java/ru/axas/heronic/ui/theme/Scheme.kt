@@ -19,7 +19,7 @@ data class ColorsScheme(
     val lightGrey: Color,
     val greyNotification: Color,
     val captionRed: Color,
-    val textFieldColor: Color,
+    val textField: Color,
     val notificationsBackground: Color,
     val calendarGrey: Color,
     val profileTabsBackground: Color,

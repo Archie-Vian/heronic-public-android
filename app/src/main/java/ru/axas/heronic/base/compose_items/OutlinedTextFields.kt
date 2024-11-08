@@ -202,7 +202,7 @@ fun OutlinedTextFieldApp(
     placeholderContainerColor: Color = ThemeHeronic.colors.primary,
     attentionColor: Color = ThemeHeronic.colors.attentionContent,
     shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
-    containerColor: Color = ThemeHeronic.colors.textFieldColor,
+    containerColor: Color = ThemeHeronic.colors.textField,
     containerColorCommon: Color = containerColor.copy(0F),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     paddingForePlaceholderTextInput: Dp = 20.dp,
