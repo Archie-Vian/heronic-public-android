@@ -6,6 +6,7 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.data.api.user.ProfileApi
+import ru.axas.heronic.models.api.ContactUser
 import ru.axas.heronic.models.api.NewAvatar
 import ru.axas.heronic.models.api.NewNickname
 import ru.axas.heronic.models.api.NewPassword
@@ -273,6 +274,141 @@ class ProfileUseCase @Inject constructor(
             )
         } else {
             successFlow()
+        }
+    }
+
+    // Добавить/удалить контакт TODO
+    suspend fun addOrRemoveContact(
+        username: String,
+        password: String,
+        passwordConfirmation: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: () -> Unit,
+    ) {
+        startFlow.invoke()
+        val response = try {
+            profileApi.newPassword(
+                body = NewPassword(
+                    username = username,
+                    password = password,
+                    passwordConfirmation = passwordConfirmation
+                )
+            )
+        } catch (e: Exception) {
+            logE("newPassword 1 ${e.message.toString()}")
+            e.printStackTrace()
+            errorFlow.invoke()
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
+            return
+        }
+
+        if (!response.isSuccessful) {
+            val errorMessage = response.errorBodyToMap()
+            logE("newPassword 2", errorMessage.toString())
+            val errorFlowMessage = errorMessage.description ?: response.code().toString()
+            errorFlow.invoke()
+            messageFlow.invoke(errorFlowMessage)
+            return
+        }
+
+        if (response.body()?.status != "SUCCESS") {
+            logE("newPassword 3", response.body()?.description)
+            errorFlow.invoke()
+            messageFlow.invoke(
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
+            )
+        } else {
+            successFlow()
+        }
+    }
+
+    // Отслеживать контакт TODO
+    suspend fun watchOrNoContact(
+        username: String,
+        password: String,
+        passwordConfirmation: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: () -> Unit,
+    ) {
+        startFlow.invoke()
+        val response = try {
+            profileApi.newPassword(
+                body = NewPassword(
+                    username = username,
+                    password = password,
+                    passwordConfirmation = passwordConfirmation
+                )
+            )
+        } catch (e: Exception) {
+            logE("newPassword 1 ${e.message.toString()}")
+            e.printStackTrace()
+            errorFlow.invoke()
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
+            return
+        }
+
+        if (!response.isSuccessful) {
+            val errorMessage = response.errorBodyToMap()
+            logE("newPassword 2", errorMessage.toString())
+            val errorFlowMessage = errorMessage.description ?: response.code().toString()
+            errorFlow.invoke()
+            messageFlow.invoke(errorFlowMessage)
+            return
+        }
+
+        if (response.body()?.status != "SUCCESS") {
+            logE("newPassword 3", response.body()?.description)
+            errorFlow.invoke()
+            messageFlow.invoke(
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
+            )
+        } else {
+            successFlow()
+        }
+    }
+
+    // Все контакты
+    suspend fun getContacts(
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<ContactUser>) -> Unit,
+    ) {
+        val functionName = ::getContacts.name
+        startFlow.invoke()
+        val response = try {
+            profileApi.getContacts()
+        } catch (e: Exception) {
+            logE("$functionName 1 ${e.message.toString()}")
+            e.printStackTrace()
+            errorFlow.invoke()
+            messageFlow.invoke(context.getString(R.string.text_something_wrong))
+            return
+        }
+
+        if (!response.isSuccessful) {
+            val errorMessage = response.errorBodyToMap()
+            logE("$functionName 2", errorMessage.toString())
+            val errorFlowMessage = errorMessage.description ?: response.code().toString()
+            errorFlow.invoke()
+            messageFlow.invoke(errorFlowMessage)
+            return
+        }
+
+        if (response.body()?.status != "SUCCESS") {
+            logE("$functionName 3", response.body()?.description)
+            errorFlow.invoke()
+            messageFlow.invoke(
+                response.body()?.description ?: context.getString(R.string.text_something_wrong)
+            )
+        } else {
+            response.body()?.data?.let {
+                successFlow(it)
+            }
         }
     }
 }

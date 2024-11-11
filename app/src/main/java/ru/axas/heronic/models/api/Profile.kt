@@ -48,3 +48,15 @@ data class NewPassword(
 data class NewAvatar(
     val avatarId: String
 )
+
+@Serializable
+data class ContactUser(
+    val id: String,
+    @SerializedName("name")
+    val fullName: String,
+    @SerializedName("title")
+    val status: String,
+    val nickname: String,
+    @SerializedName("avatarImageId")
+    val avatarId: String,
+)

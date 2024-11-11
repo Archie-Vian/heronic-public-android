@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+//import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -38,7 +39,7 @@ import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.screens.contacts.model.User
+import ru.axas.heronic.screens.meeting.invite_user.model.User
 import ru.axas.heronic.ui.theme.HeronicTheme
 import ru.axas.heronic.ui.theme.ThemeHeronic
 

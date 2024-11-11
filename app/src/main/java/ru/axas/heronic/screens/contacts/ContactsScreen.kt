@@ -1,6 +1,5 @@
 package ru.axas.heronic.screens.contacts
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +18,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,50 +29,74 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.InputTextField
+import ru.axas.heronic.base.extensions.getQualifiedName
+import ru.axas.heronic.base.extensions.hiltViewModelApp
+import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.screens.contacts.model.User
 import ru.axas.heronic.ui.theme.HeronicTheme
 import ru.axas.heronic.ui.theme.ThemeHeronic
+
+class ContactsScreen(
+    private val navBuilder: NavGraphBuilder,
+    private val navController: NavHostController
+) {
+    companion object {
+        private val keyName = object {}::class.getQualifiedName + "/"
+        val route = keyName.setNameNavArguments()
+        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
+    }
+
+    fun addRoute() = navBuilder.composable(route = route) { entry ->
+        val viewModel = hiltViewModelApp<ContactsViewModel>(navController, entry)
+        val viewState by viewModel.viewState.collectAsState()
+
+        ContactsScreenContent(
+            users = viewState.users,
+            search = TextFieldValue(),
+            onSearchChange = {}
+        )
+    }
+}
 
 @Preview
 @Composable
 private fun PrevContactsScreen() {
     HeronicTheme {
-        ContactsScreen(
+        ContactsScreenContent(
             users = listOf(
                 User(
                     id = "0",
-                    firstName = "Родион",
-                    lastName = "Аккордион",
-                    about = "Павел дуров ловит кур, вот такой он самодур!",
-                    nickname = "OldFagggot"
+                    fullName = "Аккордион Аккордион",
+                    status = "Павел дуров ловит кур, вот такой он самодур!",
+                    nickname = "OldFagggot",
+                    avatarId = ""
                 ),
                 User(
                     id = "1",
-                    firstName = "Диана",
-                    lastName = "Российская",
-                    about = "Люблю Русь",
-                    nickname = "Russia"
+                    fullName = "Российская Диана",
+                    status = "Люблю Русь",
+                    nickname = "Russia",
+                    avatarId = ""
                 )
             ),
-            onBackClick = {},
-            searchSenseTag = TextFieldValue(),
-            onSearchSenseTagChange = {}
+            search = TextFieldValue(),
+            onSearchChange = {}
         )
     }
 }
 
 @Composable
-fun ContactsScreen(
+fun ContactsScreenContent(
     users: List<User>,
-    onBackClick: () -> Unit,
-    searchSenseTag: TextFieldValue,
-    onSearchSenseTagChange: (TextFieldValue) -> Unit
+    search: TextFieldValue,
+    onSearchChange: (TextFieldValue) -> Unit
 ) {
-    BackHandler(onBack = onBackClick)
-
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = ThemeHeronic.colors.backgroundPrimary,
@@ -91,8 +116,8 @@ fun ContactsScreen(
                 )
                 InputTextField(
                     modifier = Modifier.padding(16.dp),
-                    value = searchSenseTag,
-                    onValueChange = onSearchSenseTagChange,
+                    value = search,
+                    onValueChange = onSearchChange,
                     placeholder = "Поиск", // TODO - string
                     textStyle = ThemeHeronic.typography.bodyLarge,
                     containerColor = ThemeHeronic.colors.backgroundSecondary
@@ -113,8 +138,8 @@ fun ContactsScreen(
             if (users.isNotEmpty()) {
                 items(users) { user ->
                     UserCard(
-                        fullName = user.run { "$lastName $firstName" },
-                        about = user.about,
+                        fullName = user.fullName,
+                        status = user.status,
                         nickname = user.nickname
                     )
                 }
@@ -137,7 +162,7 @@ fun ContactsScreen(
 
 @Composable
 private fun UserCard(
-    about: String,
+    status: String,
     fullName: String,
     nickname: String,
     modifier: Modifier = Modifier,
@@ -167,9 +192,9 @@ private fun UserCard(
                 color = ThemeHeronic.colors.textPrimary,
                 maxLines = 1
             )
-            if (about.isNotBlank()) {
+            if (status.isNotBlank()) {
                 Text(
-                    text = about,
+                    text = status,
                     style = ThemeHeronic.typography.caption,
                     color = ThemeHeronic.colors.textSecondary,
                     maxLines = 3

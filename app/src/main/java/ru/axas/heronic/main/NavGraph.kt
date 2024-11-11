@@ -1,7 +1,5 @@
 package ru.axas.heronic.main
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -40,11 +38,12 @@ import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.calendar.CalendarScreen
-import ru.axas.heronic.screens.profile.edit.EditProfileScreen
+import ru.axas.heronic.screens.contacts.ContactsScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.main_home.notification.NotificationScreen
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreen
 import ru.axas.heronic.screens.profile.detail.ProfileScreen
+import ru.axas.heronic.screens.profile.edit.EditProfileScreen
 import ru.axas.heronic.screens.profile.settings.SettingsScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
 import ru.axas.heronic.screens.splash.Splash
@@ -150,6 +149,8 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 CalendarScreen(this, navController).addRoute()
                 VerificationScreen(this, navController).addRoute()
                 NewMeetingScreen(this, navController).addRoute()
+                ContactsScreen(this, navController).addRoute()
+
                 //                MainProfile(this, navController).addRoute()
                 //                MainEventsScreen(this, navController).addRoute()
                 //
@@ -217,9 +218,9 @@ val LIST_BAR = listOf(
         iconIdOn = R.drawable.ic_calendar,
         iconText = "calendar"
     ),
-    // Поиск
+    // Поиск (контакты)
     LevelDestinationBar(
-        route = null,
+        route = ContactsScreen.route,
         iconIdOn = R.drawable.ic_search,
         iconText = "search"
     ),

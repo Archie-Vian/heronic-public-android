@@ -6,6 +6,7 @@ import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.PUT
 import retrofit2.http.Path
+import ru.axas.heronic.models.api.ContactUser
 import ru.axas.heronic.models.api.NewAvatar
 import ru.axas.heronic.models.api.NewPersonal
 import ru.axas.heronic.models.api.NewNickname
@@ -52,20 +53,18 @@ interface ProfileApi {
     ): Response<RudApi<NewPassword>>
 
     // Добавить/удалить контакт
-    @GET("user/{userId}/memorize")
+    @PATCH("user/{userId}/memorize")
     suspend fun addOrRemoveContact(
         @Path("userId") userId: String
-    ): Response<RudApi<Unit>> // наверное не Unit
+    ): Response<RudApi<Unit>> // TODO - наверное не Unit
 
     // Отслеживать/не отслеживать контакт
-    @GET("user/{userId}/watch")
+    @PATCH("user/{userId}/watch")
     suspend fun watchOrNoContact(
         @Path("userId") userId: String
     ): Response<RudApi<Unit>>
 
     // Контакты (пагинация)
     @GET("user/contacts")
-    suspend fun getContacts(
-        @Path("userId") userId: String
-    ): Response<RudApi<Unit>>
+    suspend fun getContacts(): Response<RudApi<List<ContactUser>>>
 }
