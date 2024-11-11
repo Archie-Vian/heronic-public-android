@@ -3,7 +3,6 @@ package ru.axas.heronic.screens.authorization
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,13 +21,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.text.isDigitsOnly
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.AnnotatedClickableTextAgree
 import ru.axas.heronic.base.compose_items.ButtonApp
@@ -131,8 +130,9 @@ fun InterPhoneScreen(
                         modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
                         phoneNumber = phoneValue,
                         phoneNumberChange = {
-                            if (it.text.onlyDigit().length < 12) {
-                                phoneValue = it.getFormattedNumberRu()
+                            if (it.text.isDigitsOnly() && it.text.length <= 10) {
+                                phoneValue = it
+//                                phoneValue = it.getFormattedNumberRu()
                             }
                         },
                         onNextClick = onClickButtonEnter

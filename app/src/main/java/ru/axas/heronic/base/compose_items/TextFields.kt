@@ -21,14 +21,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
@@ -42,6 +48,8 @@ fun PhoneTextField(
     onNextClick: () -> Unit
 ) {
     val imeHelp = LocalFocusManager.current
+    val colorPrimary = ThemeHeronic.colors.textPrimary
+    val colorSecondary = ThemeHeronic.colors.textSecondary
 
     TextField(
         modifier = modifier
@@ -50,10 +58,10 @@ fun PhoneTextField(
         value = phoneNumber,
         onValueChange = phoneNumberChange,
         placeholder = {
-            Text(
-                color = ThemeHeronic.colors.textSecondary,
-                text = "+7"
-            )
+//            Text(
+//                color = ThemeHeronic.colors.textSecondary,
+//                text = "+7"
+//            )
         },
         keyboardOptions = KeyboardOptions(
             imeAction = ImeAction.Next,
@@ -77,8 +85,101 @@ fun PhoneTextField(
             focusedIndicatorColor = Color.Transparent,
             unfocusedIndicatorColor = Color.Transparent,
             disabledIndicatorColor = Color.Transparent
+        ),
+        visualTransformation = BaseVisualTransformation(
+            colorPrimary = colorPrimary,
+            colorSecondary = colorSecondary
         )
     )
+}
+
+// TODO - класс убрать в отдельный файл, а этот файл разбить на design/input/PhoneTextField.kt etc...
+/**
+ * Example for mask:
+ *
+ * `####` - pin code
+ *
+ * `(###) ###-##-##` - phone number
+ */
+class BaseVisualTransformation(
+    private val mask: String = "+7 (###) ###-##-##",
+    private val replaceChar: Char = '#',
+    private val colorPrimary: Color = Color.Red,
+    private val colorSecondary: Color = Color.Blue
+) : VisualTransformation {
+
+    private fun getMaskSpecialCharPositions(): List<Int> {
+        var preCount = 0
+        val positions = mutableListOf<Int>().apply {
+            mask.forEachIndexed { index, char ->
+                if (char != replaceChar) {
+                    add(index - preCount)
+                    preCount++
+                }
+            }
+            add(mask.length - preCount)
+        }
+        return positions
+    }
+
+    override fun filter(text: AnnotatedString): TransformedText {
+        val input = text.text
+
+        val output = buildAnnotatedString {
+            var inputIndex = 0
+
+            mask.forEach { char ->
+                if (inputIndex < input.length) {
+                    if (char == replaceChar) {
+                        withStyle(SpanStyle(color = colorPrimary)) {
+                            append(input[inputIndex])
+                        }
+                        inputIndex++
+                    } else {
+                        withStyle(SpanStyle(color = colorPrimary)) {
+                            append(char)
+                        }
+                    }
+                } else {
+                    withStyle(SpanStyle(color = colorSecondary)) {
+                        append(char)
+                    }
+                }
+            }
+        }
+
+        val offsetMapping = object : OffsetMapping {
+
+            val positions = getMaskSpecialCharPositions()
+
+            override fun originalToTransformed(offset: Int): Int {
+                var postCount = 0
+                positions.forEach { position ->
+                    if (offset <= position) {
+                        return offset + postCount
+                    }
+                    postCount++
+                }
+                return output.length
+            }
+
+            override fun transformedToOriginal(offset: Int): Int {
+                var preCount = 0
+                positions.forEach { position ->
+                    if (offset < input.length && offset <= position + preCount) {
+                        return offset - preCount
+                    }
+                    preCount++
+                }
+                return input.length
+            }
+        }
+
+        return TransformedText(
+            output,
+            offsetMapping
+        )
+    }
 }
 
 @Composable
