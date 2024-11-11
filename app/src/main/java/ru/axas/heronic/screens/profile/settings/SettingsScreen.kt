@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ripple
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -112,7 +114,7 @@ private fun SettingsContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundSecondary,
+        containerColor = ThemeHeronic.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 text = R.string.settings_screen_title.asString(),
@@ -175,10 +177,14 @@ private fun SettingsContent(
                 style = ThemeHeronic.typography.bodyMedium
             )
 
+            HorizontalDivider(color = ThemeHeronic.colors.backgroundSecondary)
+
             DestructAccountSetting(
                 textResId = R.string.settings_screen_logout,
                 onClick = onLeaveClick
             )
+
+            HorizontalDivider(color = ThemeHeronic.colors.backgroundSecondary)
 
             DestructAccountSetting(
                 textResId = R.string.settings_screen_delete_account,
@@ -198,33 +204,37 @@ private fun RowButtonSetting(
     shape: Shape = RectangleShape,
     styleContent: TextStyle = ThemeHeronic.typography.bodyMedium,
 ) {
-    Row(
-        modifier = modifier
-            .clip(shape)
-            .background(containerColor)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(),
-                role = Role.Button,
-                onClick = onClick
+    Column {
+        Row(
+            modifier = modifier
+                .clip(shape)
+                .background(containerColor)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = ripple(),
+                    role = Role.Button,
+                    onClick = onClick
+                )
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                style = styleContent,
+                color = contentColor,
+                text = text
             )
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            style = styleContent,
-            color = contentColor,
-            text = text
-        )
 
-        Icon(
-            modifier = Modifier.padding(start = dimensionResource(R.dimen.small_def_padding)),
-            painter = painterResource(id = R.drawable.ic_arrow),
-            contentDescription = ""
-        )
+            Icon(
+                modifier = Modifier.padding(start = dimensionResource(R.dimen.small_def_padding)),
+                painter = painterResource(id = R.drawable.ic_arrow),
+                contentDescription = "",
+                tint = contentColor
+            )
+        }
+        HorizontalDivider(color = ThemeHeronic.colors.backgroundSecondary)
     }
 }
 

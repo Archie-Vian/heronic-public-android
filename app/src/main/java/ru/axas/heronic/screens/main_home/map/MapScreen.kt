@@ -261,7 +261,7 @@ fun MeetingShortInfo(
                         Text(
                             modifier = Modifier
                                 .background(
-                                    color = ThemeHeronic.colors.backgroundTertiary,
+                                    color = ThemeHeronic.colors.backgroundSecondary,
                                     shape = CircleShape
                                 )
                                 .padding(

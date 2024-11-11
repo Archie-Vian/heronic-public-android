@@ -152,12 +152,12 @@ private fun VideoPager(
                     Box(
                         modifier = Modifier
                             .clip(ThemeHeronic.shape.smallAll)
-                            .background(ThemeHeronic.colors.backgroundTertiary.copy(0.4f))
+                            .background(ThemeHeronic.colors.backgroundSecondary.copy(0.4f))
                     ) {
                         Text(
                             modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding)),
                             text = "Комментарий к видео №$index",
-                            color = ThemeHeronic.colors.textPrimary,
+                            color = Color.White, // TODO какой цвет?
                             textAlign = TextAlign.Start
                         )
                     }
@@ -172,7 +172,7 @@ private fun VideoPager(
                         Row(
                             modifier = Modifier
                                 .clip(ThemeHeronic.shape.largeAll)
-                                .background(ThemeHeronic.colors.backgroundTertiary.copy(0.4f))
+                                .background(ThemeHeronic.colors.backgroundSecondary.copy(0.4f))
                                 .padding(4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)

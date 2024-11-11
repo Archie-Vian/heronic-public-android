@@ -37,7 +37,8 @@ val purpleLight = Color(0xFFA57DE7)
 val purpleDark = Color(0xFFA57DE7)
 
 val textPrimaryLight = Color(0xFF000000)
-val textPrimaryDark = Color(0xFFD4EAFF)
+val textPrimaryDark = Color(0xFFFFFFFF)
+//val textPrimaryDark = Color(0xFFD4EAFF)
 
 val textSecondaryLight = Color(0xFF707070)
 val textSecondaryDark = Color(0xFF9BAEB4)
@@ -51,7 +52,7 @@ val backgroundPrimaryDark = Color(0xFF1F1F1F)
 val backgroundSecondaryLight = Color(0xFFF7F7F7)
 val backgroundSecondaryDark = Color(0xFF282828)
 
-val backgroundTertiaryLight = Color(0xFFFFFFFF) // TODO
+val backgroundTertiaryLight = Color(0xFF404040)
 val backgroundTertiaryDark = Color(0xFF404040)
 
 val transparentBackgroundPrimaryLight = Color(0xFFFFFFFF).copy(0f)
@@ -69,11 +70,13 @@ val onPinkDark20 = Color(0xFF707070)
 val meetingCardIconBackgroundLight = Color(0xFF000000).copy(0.4f)
 val meetingCardIconBackgroundDark = Color(0xFF000000).copy(0.4f)
 
-val topIconBackgroundLight = Color(0xFF000000).copy(0.05f)
+val topIconBackgroundLight = Color(0xFFF0F0F0)
+//val topIconBackgroundLight = Color(0xFF000000).copy(0.05f)
 val topIconBackgroundDark = Color(0xFF343C41)
 
 val topIconTintLight = Color(0xFF000000)
-val topIconTintDark = Color(0xFFD4EAFF)
+val topIconTintDark = Color(0xFFFFFFFF)
+//val topIconTintDark = Color(0xFFD4EAFF)
 
 val transparentTopIconBackgroundLight = Color(0xFFFFFFFF).copy(0.59f)
 val transparentTopIconBackgroundDark = Color(0xFFFFFFFF).copy(0.59f)
@@ -84,8 +87,9 @@ val transparentTopIconTintDark = Color(0xFF000000)
 val deleteIconBackgroundLight = Color(0xFFF0F0F0)
 val deleteIconBackgroundDark = Color(0xFF373F45)
 
-val deleteIconTintLight = Color(0xFFFFFFFF)
-val deleteIconTintDark = Color(0xFFD4EAFF)
+val deleteIconTintLight = Color(0xFF707070)
+val deleteIconTintDark = Color(0xFFFFFFFF)
+//val deleteIconTintDark = Color(0xFFD4EAFF)
 
 val bottomIconTintSelectedLight = pinkLight100
 val bottomIconTintSelectedDark = pinkDark100

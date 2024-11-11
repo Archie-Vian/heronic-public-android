@@ -90,8 +90,9 @@ fun NewMeetingDetailsScreen(
                     .fillMaxWidth()
                     .padding(16.dp),
                 text = R.string.new_meeting_screen_save.asString(),
+                onClick = onNextClick,
                 backgroundColor = ThemeHeronic.colors.pink100,
-                onClick = onNextClick
+                contentColor = ThemeHeronic.colors.onPink100
             )
         }
     ) { innerPadding ->
@@ -102,7 +103,6 @@ fun NewMeetingDetailsScreen(
                     top = innerPadding.calculateTopPadding(),
                     bottom = innerPadding.calculateBottomPadding()
                 )
-                .background(ThemeHeronic.colors.backgroundSecondary)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
         ) {
@@ -200,9 +200,8 @@ fun NewMeetingDetailsScreen(
                 onValueChange = { viewModel.updateFee(it) },
                 placeholder = R.string.new_meeting_screen_fee_amount.asString(),
                 textStyle = ThemeHeronic.typography.bodyLarge,
-                textColor = ThemeHeronic.colors.textPrimary,
                 keyboardType = KeyboardType.Number,
-                containerColor = ThemeHeronic.colors.backgroundPrimary,
+                containerColor = ThemeHeronic.colors.backgroundSecondary,
             )
 
             // Ценности
@@ -250,7 +249,7 @@ private fun StartSection(
             bottom = 8.dp
         ),
         text = R.string.new_meeting_screen_start.asString(),
-        color = ThemeHeronic.colors.textSecondary,
+        color = ThemeHeronic.colors.textPrimary,
         style = ThemeHeronic.typography.bodyMedium
     )
 
@@ -261,18 +260,18 @@ private fun StartSection(
         ItemForeInterData(
             modifier = Modifier.weight(1f),
             textPlaceholder = R.string.new_meeting_screen_start_date.asString(),
-            placeholderColor = ThemeHeronic.colors.textSecondary,
             dataB = startDateMillis,
             interDataB = onUpdateStartDateMillis,
-            trailingIcon = painterResource(R.drawable.ic_arrow)
+            trailingIcon = painterResource(R.drawable.ic_arrow),
+            backgroundColor = ThemeHeronic.colors.backgroundSecondary
         )
         ItemForeInterTime(
             modifier = Modifier.weight(1f),
             textPlaceholder = R.string.new_meeting_screen_start_time.asString(),
-            placeholderColor = ThemeHeronic.colors.textSecondary,
             timeB = startTimeMillis,
             interTimeB = onUpdateStartTimeMillis,
-            trailingIcon = painterResource(R.drawable.ic_arrow)
+            trailingIcon = painterResource(R.drawable.ic_arrow),
+            backgroundColor = ThemeHeronic.colors.backgroundSecondary
         )
     }
 }
@@ -290,7 +289,7 @@ private fun EndSection(
             bottom = 8.dp
         ),
         text = R.string.new_meeting_screen_end.asString(),
-        color = ThemeHeronic.colors.textSecondary,
+        color = ThemeHeronic.colors.textPrimary,
         style = ThemeHeronic.typography.bodyMedium
     )
 
@@ -301,18 +300,18 @@ private fun EndSection(
         ItemForeInterData(
             modifier = Modifier.weight(1f),
             textPlaceholder = R.string.new_meeting_screen_end_date.asString(),
-            placeholderColor = ThemeHeronic.colors.textSecondary,
             dataB = endDateMillis,
             interDataB = onUpdateEndDateMillis,
-            trailingIcon = painterResource(R.drawable.ic_arrow)
+            trailingIcon = painterResource(R.drawable.ic_arrow),
+            backgroundColor = ThemeHeronic.colors.backgroundSecondary
         )
         ItemForeInterTime(
             modifier = Modifier.weight(1f),
             textPlaceholder = R.string.new_meeting_screen_end_time.asString(),
-            placeholderColor = ThemeHeronic.colors.textSecondary,
             timeB = endTimeMillis,
             interTimeB = onUpdateEndTimeMillis,
-            trailingIcon = painterResource(R.drawable.ic_arrow)
+            trailingIcon = painterResource(R.drawable.ic_arrow),
+            backgroundColor = ThemeHeronic.colors.backgroundSecondary
         )
     }
 }
@@ -330,7 +329,7 @@ private fun LocationSection(
             bottom = 8.dp
         ),
         text = R.string.new_meeting_screen_location.asString(),
-        color = ThemeHeronic.colors.textSecondary,
+        color = ThemeHeronic.colors.textPrimary,
         style = ThemeHeronic.typography.bodyMedium
     )
 
@@ -338,8 +337,8 @@ private fun LocationSection(
         value = markerPlace,
         onClick = onMarkerPlaceClick,
         textPlaceholder = R.string.new_meeting_screen_address.asString(),
-        placeholderColor = ThemeHeronic.colors.textSecondary,
-        style = ThemeHeronic.typography.bodyLarge
+        style = ThemeHeronic.typography.bodyLarge,
+        backgroundColor = ThemeHeronic.colors.backgroundSecondary
     )
 
     Spacer(Modifier.height(16.dp))
@@ -349,8 +348,7 @@ private fun LocationSection(
         onValueChange = onUpdateCustomPlace,
         placeholder = R.string.new_meeting_screen_place.asString(),
         textStyle = ThemeHeronic.typography.bodyLarge,
-        textColor = ThemeHeronic.colors.textPrimary,
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = ThemeHeronic.colors.backgroundSecondary,
     )
 }
 
@@ -381,7 +379,7 @@ private fun SensesSection(
                 ) {
                     OutlinedTextFieldApp(
                         modifier = Modifier.fillMaxWidth(),
-                        containerColor = ThemeHeronic.colors.backgroundPrimary,
+                        containerColor = ThemeHeronic.colors.backgroundSecondary,
                         value = TextFieldValue(sense.name),
                         readOnly = true,
                         onValueChange = {},
@@ -401,7 +399,7 @@ private fun SensesSection(
                                     .size(16.dp),
                                 painter = painterResource(R.drawable.ic_cross),
                                 contentDescription = "",
-                                tint = ThemeHeronic.colors.textSecondary
+                                tint = ThemeHeronic.colors.topIconTint
                             )
                         },
                     )

@@ -42,7 +42,6 @@ fun AnnotatedClickableTextAgree(
         modifier = modifier,
         text = annotatedText,
         style = TextStyle(
-            color = ThemeHeronic.colors.textSecondary,
             fontFamily = FontFamily(Font(R.font.roboto_regular)),
             fontSize = 12.sp,
             fontWeight = FontWeight.W400

@@ -144,7 +144,7 @@ private fun MainScreenControls(
             modifier = Modifier
                 .size(dimensionResource(R.dimen.scroller_icon_size))
                 .clip(CircleShape)
-                .background(ThemeHeronic.colors.topIconBackground)
+                .background(ThemeHeronic.colors.topIconBackground.copy(0.7f))
                 .clickableRipple(onNotificationClick)
         ) {
             Icon(
@@ -163,7 +163,7 @@ private fun MainScreenControls(
                     .padding(horizontal = dimensionResource(R.dimen.default_padding))
                     .size(dimensionResource(R.dimen.scroller_icon_size))
                     .clip(CircleShape)
-                    .background(ThemeHeronic.colors.topIconBackground)
+                    .background(ThemeHeronic.colors.topIconBackground.copy(0.7f))
                     .clickableRipple(onFiltersClick)
             ) {
                 Icon(
@@ -180,7 +180,7 @@ private fun MainScreenControls(
                 modifier = Modifier
                     .size(dimensionResource(R.dimen.scroller_icon_size))
                     .clip(CircleShape)
-                    .background(ThemeHeronic.colors.topIconBackground)
+                    .background(ThemeHeronic.colors.topIconBackground.copy(0.7f))
                     .clickableRipple(onMapClick)
             ) {
                 Icon(

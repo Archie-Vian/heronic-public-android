@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -28,11 +30,13 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -201,7 +205,7 @@ private fun ProfileContent(
                                 .padding(8.dp),
                             painter = painterResource(iconId),
                             contentDescription = "Left icon click",
-                            tint = ThemeHeronic.colors.textPrimary
+                            tint = ThemeHeronic.colors.onPink100
                         )
                     },
                     rightContent = {
@@ -314,7 +318,7 @@ private fun LazyListScope.infoSection(
             Text(
                 modifier = Modifier.padding(bottom = dimensionResource(R.dimen.default_padding)),
                 text = fullName,
-                color = ThemeHeronic.colors.textPrimary.copy(alpha = .5f),
+                color = ThemeHeronic.colors.textSecondary,
                 style = ThemeHeronic.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
@@ -322,7 +326,7 @@ private fun LazyListScope.infoSection(
             Text(
                 modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                 text = status,
-                color = ThemeHeronic.colors.textPrimary.copy(alpha = .5f),
+                color = ThemeHeronic.colors.textSecondary,
                 style = ThemeHeronic.typography.titleSmall,
                 textAlign = TextAlign.Center
             )
@@ -427,9 +431,12 @@ private fun LazyListScope.sensesSection(
 ) {
     item {
         Text(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .padding(bottom = dimensionResource(R.dimen.default_padding))
+                .fillMaxWidth(),
             text = R.string.profile_screen_senses.asString(),
-            style = ThemeHeronic.typography.titleMedium
+            style = ThemeHeronic.typography.titleMedium,
+            color = ThemeHeronic.colors.textPrimary
         )
     }
 
@@ -443,7 +450,7 @@ private fun LazyListScope.sensesSection(
                             .background(ThemeHeronic.colors.pink100)
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         text = sense.name,
-                        color = ThemeHeronic.colors.backgroundPrimary
+                        color = ThemeHeronic.colors.onPink100
                     )
                 }
             }
@@ -453,11 +460,11 @@ private fun LazyListScope.sensesSection(
             item {
                 Text(
                     modifier = Modifier
-                        .padding(bottom = dimensionResource(R.dimen.default_padding))
+                        .padding(top = dimensionResource(R.dimen.small_def_padding))
                         .fillMaxWidth()
                         .clickableNoRipple(onClick = onButtonClick),
                     text = R.string.profile_screen_see_all_senses.asString(),
-                    color = ThemeHeronic.colors.pink100.copy(alpha = .5f),
+                    color = ThemeHeronic.colors.pink50,
                     style = ThemeHeronic.typography.button
                 )
             }
@@ -465,11 +472,11 @@ private fun LazyListScope.sensesSection(
             item {
                 Text(
                     modifier = Modifier
-                        .padding(bottom = dimensionResource(R.dimen.default_padding))
+                        .padding(top = dimensionResource(R.dimen.small_def_padding))
                         .fillMaxWidth()
                         .clickableNoRipple(onClick = onButtonClick),
                     text = R.string.profile_screen_hide_senses.asString(),
-                    color = ThemeHeronic.colors.pink100.copy(alpha = .5f),
+                    color = ThemeHeronic.colors.pink50,
                     style = ThemeHeronic.typography.button
                 )
             }
@@ -477,7 +484,7 @@ private fun LazyListScope.sensesSection(
     } else {
         item {
             Text(
-                modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
                 text = R.string.profile_screen_empty_senses.asString(),
                 textAlign = TextAlign.Center,
                 color = ThemeHeronic.colors.textSecondary,
@@ -509,7 +516,7 @@ private fun LazyListScope.activitySection(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    color = ThemeHeronic.colors.backgroundPrimary,
+                    color = ThemeHeronic.colors.backgroundSecondary,
                     shape = RoundedCornerShape(8.dp)
                 ),
             horizontalArrangement = Arrangement.SpaceEvenly
@@ -591,7 +598,7 @@ private fun RowScope.ActivitySectionRowTab(
     @Composable
     fun getBackgroundColor(expected: ActivitiesType, actual: ActivitiesType): Color {
         return if (expected == actual) ThemeHeronic.colors.backgroundPrimary
-        else ThemeHeronic.colors.backgroundPrimary.copy(0.5f)
+        else ThemeHeronic.colors.backgroundSecondary
     }
 
     @Composable
@@ -658,7 +665,8 @@ private fun BottomSheet(
                 Text(
                     text = R.string.profile_screen_edit_status.asString(),
                     style = ThemeHeronic.typography.titleLarge,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    color = ThemeHeronic.colors.textPrimary
                 )
 
                 Icon(
@@ -672,6 +680,11 @@ private fun BottomSheet(
                 )
             }
 
+            HorizontalDivider(
+                modifier = Modifier.padding(top = 8.dp),
+                color = ThemeHeronic.colors.backgroundSecondary
+            )
+
             OutlinedTextFieldApp(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -683,6 +696,7 @@ private fun BottomSheet(
                 alignmentTrailingIcon = Alignment.TopEnd,
                 containerColor = ThemeHeronic.colors.backgroundPrimary,
                 isPlaceholderCollapse = false,
+                paddingHorizontalForeText = 0.dp,
                 placeholder = {
                     Text(
                         text = R.string.profile_screen_input_new_status.asString(),
@@ -690,25 +704,23 @@ private fun BottomSheet(
                     )
                 },
                 trailingIcon = {
-                    if (newStatus.text.isNotBlank()) {
-                        Box(modifier = Modifier
-                            .clip(CircleShape)
-                            .size(dimensionResource(R.dimen.icon_standard_size))
-                            .paint(
-                                painter = rememberVectorPainter(Icons.Filled.Clear),
-                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.textSecondary)
-                            )
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = ripple(),
-                                onClick = { newStatus = TextFieldValue() }
-                            )
-                        )
-                    }
+//                    if (newStatus.text.isNotBlank()) {
+//                        Box(modifier = Modifier
+//                            .clip(CircleShape)
+//                            .size(dimensionResource(R.dimen.icon_standard_size))
+//                            .paint(
+//                                painter = rememberVectorPainter(Icons.Filled.Clear),
+//                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.textSecondary)
+//                            )
+//                            .clickable(
+//                                interactionSource = remember { MutableInteractionSource() },
+//                                indication = ripple(),
+//                                onClick = { newStatus = TextFieldValue() }
+//                            )
+//                        )
+//                    }
                 },
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Text
-                ),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 keyboardActions = KeyboardActions.Default
             )
 
@@ -718,7 +730,7 @@ private fun BottomSheet(
                     saveNewStatus(newStatus.text)
                     onDismiss()
                 },
-                contentColor = ThemeHeronic.colors.backgroundPrimary,
+                contentColor = ThemeHeronic.colors.onPink100,
                 backgroundColor = ThemeHeronic.colors.pink100,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)

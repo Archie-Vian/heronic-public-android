@@ -61,8 +61,9 @@ fun NewMeetingSensesScreen(
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
                 text = R.string.new_meeting_screen_save.asString(),
+                onClick = onSaveClick,
                 backgroundColor = ThemeHeronic.colors.pink100,
-                onClick = onSaveClick
+                contentColor = ThemeHeronic.colors.onPink100
             )
         }
     ) { innerPadding ->
@@ -73,7 +74,6 @@ fun NewMeetingSensesScreen(
                     top = innerPadding.calculateTopPadding(),
                     bottom = innerPadding.calculateBottomPadding()
                 )
-                .background(ThemeHeronic.colors.backgroundSecondary)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
         ) {
@@ -83,8 +83,7 @@ fun NewMeetingSensesScreen(
                 onValueChange = onSearchSenseTagChange,
                 placeholder = R.string.new_meeting_screen_search_senses.asString(),
                 textStyle = ThemeHeronic.typography.bodyLarge,
-                textColor = ThemeHeronic.colors.textPrimary,
-                containerColor = ThemeHeronic.colors.backgroundPrimary,
+                containerColor = ThemeHeronic.colors.backgroundSecondary,
             )
             if (senseTags.isNotEmpty()) {
                 FlowRow(
@@ -99,11 +98,15 @@ fun NewMeetingSensesScreen(
                         Text(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (value.selected) ThemeHeronic.colors.pink100 else ThemeHeronic.colors.pink20)
+                                .background(
+                                    if (value.selected) ThemeHeronic.colors.pink100
+                                    else ThemeHeronic.colors.pink20
+                                )
                                 .padding(horizontal = 14.dp, vertical = 8.dp)
                                 .clickableNoRipple { onDeleteSenseTag(value.code) },
                             text = value.name,
-                            color = if (value.selected) ThemeHeronic.colors.backgroundPrimary else ThemeHeronic.colors.textSecondary
+                            color = if (value.selected) ThemeHeronic.colors.onPink100
+                            else ThemeHeronic.colors.onPink20
                         )
                     }
                 }

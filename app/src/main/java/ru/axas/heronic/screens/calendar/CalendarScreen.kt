@@ -248,7 +248,7 @@ private fun Week(
                             .background(ThemeHeronic.colors.pink100),
                         text = "Н", // TODO - убрать в локализацию
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.backgroundPrimary
+                        color = ThemeHeronic.colors.onPink100
                     )
 
                     Text(

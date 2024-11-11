@@ -160,14 +160,14 @@ private fun RegistrationContent(
             Text(
                 modifier = Modifier.padding(vertical = dimensionResource(R.dimen.default_padding)),
                 text = R.string.registration_screen_provide_your_data.asString(),
-                style = ThemeHeronic.typography.titleMedium
+                style = ThemeHeronic.typography.titleMedium,
+                color = ThemeHeronic.colors.textPrimary
             )
 
             Box(
                 modifier = Modifier
                     .padding(vertical = dimensionResource(R.dimen.default_padding))
                     .size(dimensionResource(R.dimen.avatar_background_size))
-                    .background(ThemeHeronic.colors.backgroundPrimary)
             ) {
                 Box(
                     modifier = Modifier
@@ -221,6 +221,8 @@ private fun RegistrationContent(
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
                     borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
@@ -234,6 +236,8 @@ private fun RegistrationContent(
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
                     borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
@@ -247,6 +251,8 @@ private fun RegistrationContent(
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
                     borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
@@ -260,6 +266,8 @@ private fun RegistrationContent(
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
                     borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
@@ -273,6 +281,8 @@ private fun RegistrationContent(
                     },
                     minLinesForeHeight = 6,
                     noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
                     borderColor = ThemeHeronic.colors.pink100
                 )
 
@@ -285,6 +295,8 @@ private fun RegistrationContent(
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
                     borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
@@ -298,6 +310,8 @@ private fun RegistrationContent(
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
                     borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
@@ -311,6 +325,8 @@ private fun RegistrationContent(
                     },
                     minLinesForeHeight = 2,
                     noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
+                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
                     borderColor = ThemeHeronic.colors.pink100,
                     maxLines = 1
                 )
@@ -337,7 +353,7 @@ private fun RegistrationContent(
                     )
                 },
                 backgroundColor = ThemeHeronic.colors.pink100,
-                contentColor = ThemeHeronic.colors.backgroundPrimary,
+                contentColor = ThemeHeronic.colors.onPink100,
             )
         }
     }

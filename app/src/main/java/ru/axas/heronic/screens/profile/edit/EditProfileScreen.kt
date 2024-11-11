@@ -32,7 +32,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -136,7 +135,7 @@ private fun EditProfileContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundSecondary,
+        containerColor = ThemeHeronic.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 text = R.string.edit_profile_screen_title.asString(),
@@ -281,7 +280,7 @@ private fun NicknameSection(
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            containerColor = ThemeHeronic.colors.backgroundSecondary,
             value = nickname,
             onValueChange = onNicknameChange,
             placeholder = { Text(text = R.string.edit_profile_screen_nickname_short.asString()) },
@@ -296,7 +295,8 @@ private fun NicknameSection(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.edit_profile_screen_save.asString(),
             onClick = onSaveClick,
-            backgroundColor = ThemeHeronic.colors.pink100
+            backgroundColor = ThemeHeronic.colors.pink100,
+            contentColor = ThemeHeronic.colors.onPink100
         )
     }
 }
@@ -320,7 +320,7 @@ private fun FioSection(
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            containerColor = ThemeHeronic.colors.backgroundSecondary,
             value = firstName,
             onValueChange = onFirstNameChange,
             placeholder = { Text(text = R.string.edit_profile_screen_first_name.asString()) },
@@ -332,7 +332,7 @@ private fun FioSection(
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            containerColor = ThemeHeronic.colors.backgroundSecondary,
             value = lastName,
             onValueChange = onLastNameChange,
             placeholder = { Text(text = R.string.edit_profile_screen_last_name.asString()) },
@@ -344,7 +344,7 @@ private fun FioSection(
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            containerColor = ThemeHeronic.colors.backgroundSecondary,
             value = middleName,
             onValueChange = onMiddleNameChange,
             placeholder = { Text(text = R.string.edit_profile_screen_middle_name.asString()) },
@@ -359,7 +359,8 @@ private fun FioSection(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.edit_profile_screen_save.asString(),
             onClick = onSaveClick,
-            backgroundColor = ThemeHeronic.colors.pink100
+            backgroundColor = ThemeHeronic.colors.pink100,
+            contentColor = ThemeHeronic.colors.onPink100
         )
     }
 }
@@ -383,7 +384,7 @@ private fun PasswordSection(
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            containerColor = ThemeHeronic.colors.backgroundSecondary,
             value = login,
             onValueChange = onLoginChange,
             placeholder = { Text(text = R.string.edit_profile_screen_login.asString()) },
@@ -395,7 +396,7 @@ private fun PasswordSection(
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            containerColor = ThemeHeronic.colors.backgroundSecondary,
             value = password,
             onValueChange = onPasswordChange,
             placeholder = { Text(text = R.string.edit_profile_screen_password.asString()) },
@@ -407,7 +408,7 @@ private fun PasswordSection(
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            containerColor = ThemeHeronic.colors.backgroundSecondary,
             value = confirmPassword,
             onValueChange = onConfirmPasswordChange,
             placeholder = { Text(text = R.string.edit_profile_screen_confirm_password.asString()) },
@@ -422,7 +423,8 @@ private fun PasswordSection(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.edit_profile_screen_change.asString(),
             onClick = onSaveClick,
-            backgroundColor = ThemeHeronic.colors.pink100
+            backgroundColor = ThemeHeronic.colors.pink100,
+            contentColor = ThemeHeronic.colors.onPink100
         )
     }
 }

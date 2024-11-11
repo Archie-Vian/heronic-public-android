@@ -98,14 +98,16 @@ fun CodeInterScreen(
                 Text(
                     text = R.string.code_inter_screen_from_sms.asString(),
                     style = ThemeHeronic.typography.titleMedium,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    color = ThemeHeronic.colors.textPrimary
                 )
 
                 Text(
                     modifier = Modifier.padding(dimensionResource(R.dimen.default_padding)),
                     text = R.string.code_inter_screen_send_code_to.asString(phoneNumber),
                     style = ThemeHeronic.typography.bodyMedium,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    color = ThemeHeronic.colors.textPrimary
                 )
 
                 FieldsForCode(
@@ -113,7 +115,7 @@ fun CodeInterScreen(
                     codeInter = codeInter,
                     inputCodeInter = { codeInter = it },
                     onClickSend = { if (enableButton) sendCodeUnit.invoke() },
-                    backgroundColor = ThemeHeronic.colors.textField
+                    backgroundColor = ThemeHeronic.colors.backgroundSecondary
                 )
 
                 Row(
@@ -124,13 +126,11 @@ fun CodeInterScreen(
                         textPrimary = R.string.code_inter_screen_send_code_again.asString(),
                         textSecondary = if (counterValue == "00") ""
                         else R.string.code_inter_screen_send_code_again_after.asString(counterValue),
-                        backgroundColor = ThemeHeronic.colors.backgroundPrimary,
                         contentPrimaryColor = ThemeHeronic.colors.pink100,
                         enabled = enableCounter,
                         onClick = { onButtonClick(codeInter, statusCode) }
                     )
                 }
-
             }
 
             Spacer(
@@ -146,13 +146,12 @@ fun CodeInterScreen(
                 text = R.string.code_inter_screen_continue.asString(),
                 enabled = true,
                 backgroundColor = ThemeHeronic.colors.pink100,
-                contentColor = ThemeHeronic.colors.backgroundPrimary,
+                contentColor = ThemeHeronic.colors.onPink100,
                 onClick = sendCodeUnit
             )
         }
 
         TopPanelBack(
-            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
             text = R.string.code_inter_screen_title.asString(),
             onBackClick = onBackClick
         )

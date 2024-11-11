@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -114,8 +115,7 @@ fun InterPhoneScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.default_padding))
-                    .align(Alignment.TopCenter),
+                    .padding(dimensionResource(R.dimen.default_padding)),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
@@ -143,10 +143,8 @@ fun InterPhoneScreen(
                             .padding(top = dimensionResource(R.dimen.default_padding))
                             .fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Start
                     ) {
                         CheckerApp(
-                            modifier = Modifier,
                             checked = isChooseTerms,
                             onCheckedChange = {
                                 checkTerms()
@@ -169,14 +167,16 @@ fun InterPhoneScreen(
                             value = loginValue,
                             onValueChange = { loginValue = it },
                             placeholder = R.string.phone_inter_screen_login_field.asString(),
-                            keyboardType = KeyboardType.Text
+                            keyboardType = KeyboardType.Text,
+                            containerColor = ThemeHeronic.colors.backgroundSecondary
                         )
                         PasswordInputTextField(
                             modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
                             value = passwordValue,
                             onValueChange = { passwordValue = it },
                             placeholder = R.string.phone_inter_screen_password.asString(),
-                            keyboardType = KeyboardType.Password
+                            keyboardType = KeyboardType.Password,
+                            containerColor = ThemeHeronic.colors.backgroundSecondary
                         )
                     }
                 }
@@ -221,7 +221,7 @@ fun InterPhoneScreen(
                     else R.string.phone_inter_screen_login_button.asString(),
                     enabled = true,
                     backgroundColor = ThemeHeronic.colors.pink100,
-                    contentColor = ThemeHeronic.colors.backgroundPrimary,
+                    contentColor = ThemeHeronic.colors.onPink100,
                     onClick = onClickButtonEnter
                 )
             }
