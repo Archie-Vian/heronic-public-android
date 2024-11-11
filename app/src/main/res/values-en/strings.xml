@@ -204,6 +204,12 @@
     <string name="verification_screen_verify_later">Verify later</string>
     <string name="verification_screen_verify_next">Hello!</string>
 
+    <!-- CalendarScreen -->
+    <string name="calendar_screen_tab_1">1D</string>
+    <string name="calendar_screen_tab_2">3D</string>
+    <string name="calendar_screen_tab_3">7D</string>
+
+
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
     <!-- TODO - arrange alphabetically (a-z) -->

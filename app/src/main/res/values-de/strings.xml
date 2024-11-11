@@ -204,6 +204,12 @@
     <string name="verification_screen_verify_later">Später bestätigen</string>
     <string name="verification_screen_verify_next">Hallo!</string>
 
+    <!-- CalendarScreen -->
+    <string name="calendar_screen_tab_1">1T</string>
+    <string name="calendar_screen_tab_2">3T</string>
+    <string name="calendar_screen_tab_3">7T</string>
+
+
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <string name="common_collapse">Zusammenklappen</string>
     <string name="common_expand">Erweitern</string>

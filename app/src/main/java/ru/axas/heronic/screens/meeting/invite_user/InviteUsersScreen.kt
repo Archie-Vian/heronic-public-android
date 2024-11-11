@@ -39,34 +39,37 @@ import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.screens.contacts.model.User
+import ru.axas.heronic.ui.theme.HeronicTheme
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Preview
 @Composable
 private fun PrevInviteUsersScreen() {
-    InviteUsersScreen(
-        users = listOf(
-            User(
-                id = "0",
-                firstName = "Родион",
-                lastName = "Аккордион",
-                about = "Павел дуров ловит кур, вот такой он самодур!",
-                nickname = "OldFagggot"
+    HeronicTheme {
+        InviteUsersScreen(
+            users = listOf(
+                User(
+                    id = "0",
+                    firstName = "Родион",
+                    lastName = "Аккордион",
+                    about = "Павел дуров ловит кур, вот такой он самодур!",
+                    nickname = "OldFagggot"
+                ),
+                User(
+                    id = "1",
+                    firstName = "Диана",
+                    lastName = "Российская",
+                    about = "Люблю Русь",
+                    nickname = "Russia"
+                )
             ),
-            User(
-                id = "1",
-                firstName = "Диана",
-                lastName = "Российская",
-                about = "Люблю Русь",
-                nickname = "Russia"
-            )
-        ),
-        onBackClick = {},
-        onAddUserClick = {},
-        onDeleteUserClick = {},
-        searchSenseTag = TextFieldValue(),
-        onSearchSenseTagChange = {}
-    )
+            onBackClick = {},
+            onAddUserClick = {},
+            onDeleteUserClick = {},
+            searchSenseTag = TextFieldValue(),
+            onSearchSenseTagChange = {}
+        )
+    }
 }
 
 @Composable
@@ -97,8 +100,7 @@ fun InviteUsersScreen(
                     onValueChange = onSearchSenseTagChange,
                     placeholder = R.string.invite_users_screen_search.asString(),
                     textStyle = ThemeHeronic.typography.bodyLarge,
-                    textColor = ThemeHeronic.colors.textPrimary,
-                    containerColor = ThemeHeronic.colors.textField,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
                 )
             }
         }
@@ -110,7 +112,7 @@ fun InviteUsersScreen(
                     top = innerPadding.calculateTopPadding(),
                     bottom = innerPadding.calculateBottomPadding()
                 )
-                .background(ThemeHeronic.colors.textField),
+                .background(ThemeHeronic.colors.backgroundPrimary),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(16.dp)
         ) {
@@ -150,7 +152,7 @@ private fun UserCard(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(ThemeHeronic.colors.backgroundPrimary)
+            .background(ThemeHeronic.colors.backgroundSecondary)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -160,8 +162,12 @@ private fun UserCard(
                 .size(24.dp)
                 .clip(CircleShape)
                 .clickableNoRipple { added = !added },
-            painter = painterResource(if (added) R.drawable.ic_add_in_invite_users else R.drawable.ic_delete_in_invite_users),
-            tint = if (added) ThemeHeronic.colors.pink100 else ThemeHeronic.colors.backgroundSecondary,
+            painter = painterResource(
+                if (added) R.drawable.ic_add_in_invite_users
+                else R.drawable.ic_delete_in_invite_users
+            ),
+            tint = if (added) ThemeHeronic.colors.pink100
+            else ThemeHeronic.colors.textPrimary,
             contentDescription = null
         )
         Image(

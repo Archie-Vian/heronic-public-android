@@ -36,8 +36,8 @@ fun ButtonApp(
     enabled: Boolean = true,
     shape: Shape = ThemeHeronic.shape.smallAll,
     backgroundColor: Color = ThemeHeronic.colors.textPrimary,
-    backgroundDisableColor: Color = ThemeHeronic.colors.backgroundPrimary,
     contentColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    backgroundDisableColor: Color = ThemeHeronic.colors.backgroundPrimary,
     contentDisableColor: Color = ThemeHeronic.colors.textPrimary,
     textStyle: TextStyle = ThemeHeronic.typography.button,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding

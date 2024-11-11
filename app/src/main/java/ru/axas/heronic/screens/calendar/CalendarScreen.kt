@@ -59,6 +59,7 @@ import com.kizitonwose.calendar.core.atStartOfMonth
 import com.kizitonwose.calendar.core.firstDayOfWeekFromLocale
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
@@ -119,6 +120,12 @@ private fun Week(
 ) {
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
+//    val startOfWeek = remember {
+//        currentDate.minusDays((currentDate.dayOfWeek.value - DayOfWeek.MONDAY.value).toLong())
+//    }
+//    val endOfOneDay = remember { startOfWeek }
+//    val endOfThreeDays = remember { startOfWeek.plusDays(2) }
+//    val endOfWeek = remember { startOfWeek.plusDays(6) }
     val startDate = remember { currentMonth.minusMonths(100).atStartOfMonth() } // Adjust as needed
     val endDate = remember { currentMonth.plusMonths(100).atEndOfMonth() } // Adjust as needed
     val firstDayOfWeek = remember { firstDayOfWeekFromLocale() } // Available from the library
@@ -237,7 +244,7 @@ private fun Week(
                         modifier = Modifier
                             .weight(1f)
                             .background(ThemeHeronic.colors.backgroundSecondary),
-                        text = "Д", // TODO - убрать в локализацию
+                        text = R.string.calendar_screen_tab_1.asString(),
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.textPrimary
                     )
@@ -246,7 +253,7 @@ private fun Week(
                         modifier = Modifier
                             .weight(1f)
                             .background(ThemeHeronic.colors.pink100),
-                        text = "Н", // TODO - убрать в локализацию
+                        text = R.string.calendar_screen_tab_2.asString(),
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.onPink100
                     )
@@ -255,7 +262,7 @@ private fun Week(
                         modifier = Modifier
                             .weight(1f)
                             .background(ThemeHeronic.colors.backgroundSecondary),
-                        text = "M", // TODO - убрать в локализацию
+                        text = R.string.calendar_screen_tab_3.asString(),
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.textPrimary
                     )

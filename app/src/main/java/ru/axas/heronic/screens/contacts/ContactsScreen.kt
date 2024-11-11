@@ -32,32 +32,35 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.screens.contacts.model.User
+import ru.axas.heronic.ui.theme.HeronicTheme
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 @Preview
 @Composable
 private fun PrevContactsScreen() {
-    ContactsScreen(
-        users = listOf(
-            User(
-                id = "0",
-                firstName = "Родион",
-                lastName = "Аккордион",
-                about = "Павел дуров ловит кур, вот такой он самодур!",
-                nickname = "OldFagggot"
+    HeronicTheme {
+        ContactsScreen(
+            users = listOf(
+                User(
+                    id = "0",
+                    firstName = "Родион",
+                    lastName = "Аккордион",
+                    about = "Павел дуров ловит кур, вот такой он самодур!",
+                    nickname = "OldFagggot"
+                ),
+                User(
+                    id = "1",
+                    firstName = "Диана",
+                    lastName = "Российская",
+                    about = "Люблю Русь",
+                    nickname = "Russia"
+                )
             ),
-            User(
-                id = "1",
-                firstName = "Диана",
-                lastName = "Российская",
-                about = "Люблю Русь",
-                nickname = "Russia"
-            )
-        ),
-        onBackClick = {},
-        searchSenseTag = TextFieldValue(),
-        onSearchSenseTagChange = {}
-    )
+            onBackClick = {},
+            searchSenseTag = TextFieldValue(),
+            onSearchSenseTagChange = {}
+        )
+    }
 }
 
 @Composable
@@ -75,11 +78,11 @@ fun ContactsScreen(
         topBar = {
             Column {
                 CommonTopBar(
-                    textTitle = "Контакты",
+                    textTitle = "Контакты", // TODO - string
                     textStyle = ThemeHeronic.typography.titleSmall,
                     rightContent = {
                         Icon(
-                            modifier=Modifier.size(24.dp),
+                            modifier = Modifier.size(24.dp),
                             painter = painterResource(R.drawable.ic_add_in_contacts),
                             contentDescription = null,
                             tint = ThemeHeronic.colors.purple
@@ -90,10 +93,9 @@ fun ContactsScreen(
                     modifier = Modifier.padding(16.dp),
                     value = searchSenseTag,
                     onValueChange = onSearchSenseTagChange,
-                    placeholder = "Поиск",
+                    placeholder = "Поиск", // TODO - string
                     textStyle = ThemeHeronic.typography.bodyLarge,
-                    textColor = ThemeHeronic.colors.textPrimary,
-                    containerColor = ThemeHeronic.colors.textField,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary
                 )
             }
         }
@@ -104,8 +106,7 @@ fun ContactsScreen(
                 .padding(
                     top = innerPadding.calculateTopPadding(),
                     bottom = innerPadding.calculateBottomPadding()
-                )
-                .background(ThemeHeronic.colors.textField),
+                ),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(16.dp)
         ) {
@@ -123,7 +124,7 @@ fun ContactsScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(dimensionResource(R.dimen.default_padding)),
-                        text = "Пользователи не найдены",
+                        text = "Пользователи не найдены", // TODO - string
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.bodyLarge
@@ -144,7 +145,7 @@ private fun UserCard(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(ThemeHeronic.colors.backgroundPrimary)
+            .background(ThemeHeronic.colors.backgroundSecondary)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)

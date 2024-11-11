@@ -36,7 +36,6 @@ import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.PasswordInputTextField
 import ru.axas.heronic.base.compose_items.PhoneTextField
 import ru.axas.heronic.base.extensions.asString
-import ru.axas.heronic.base.extensions.getFormattedNumberRu
 import ru.axas.heronic.base.extensions.onlyDigit
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
@@ -132,8 +131,10 @@ fun InterPhoneScreen(
                         phoneNumberChange = {
                             if (it.text.isDigitsOnly() && it.text.length <= 10) {
                                 phoneValue = it
-//                                phoneValue = it.getFormattedNumberRu()
                             }
+//                            if (it.text.onlyDigit().length <= 11) {
+//                                phoneValue = it.getFormattedNumberRu()
+//                            }
                         },
                         onNextClick = onClickButtonEnter
                     )

@@ -185,6 +185,8 @@ fun CommonTopBar(
     onRightClick: () -> Unit = {},
     leftIconBackground: Color = ThemeHeronic.colors.topIconBackground,
     rightIconBackground: Color = ThemeHeronic.colors.topIconBackground,
+    leftIconTint: Color = ThemeHeronic.colors.topIconTint,
+    rightIconTint: Color = ThemeHeronic.colors.topIconTint,
     contentColor: Color = ThemeHeronic.colors.textPrimary,
     containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
 ) {
@@ -206,7 +208,7 @@ fun CommonTopBar(
                     .padding(8.dp),
                 painter = painterResource(it),
                 contentDescription = "Left icon click",
-                tint = ThemeHeronic.colors.topIconTint
+                tint = leftIconTint
             )
         }
 
@@ -227,7 +229,7 @@ fun CommonTopBar(
                     .padding(8.dp),
                 painter = painterResource(it),
                 contentDescription = "Right icon click",
-                tint = ThemeHeronic.colors.topIconTint
+                tint = rightIconTint
             )
         }
     }

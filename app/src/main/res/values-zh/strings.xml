@@ -204,6 +204,12 @@
     <string name="verification_screen_verify_later">稍后验证</string>
     <string name="verification_screen_verify_next">你好!</string>
 
+    <!-- CalendarScreen -->
+    <string name="calendar_screen_tab_1">1天</string>
+    <string name="calendar_screen_tab_2">3天</string>
+    <string name="calendar_screen_tab_3">7天</string>
+
+
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
     <!-- TODO - 排列成字母顺序 (a-z) -->

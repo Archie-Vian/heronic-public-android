@@ -204,6 +204,11 @@
     <string name="verification_screen_verify_later">Подтвердить позже</string>
     <string name="verification_screen_verify_next">Привет!</string>
 
+    <!-- CalendarScreen -->
+    <string name="calendar_screen_tab_1">1Д</string>
+    <string name="calendar_screen_tab_2">3Д</string>
+    <string name="calendar_screen_tab_3">7Д</string>
+
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
