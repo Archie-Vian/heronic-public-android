@@ -209,6 +209,11 @@
     <string name="calendar_screen_tab_2">3T</string>
     <string name="calendar_screen_tab_3">7T</string>
 
+    <!-- ContactsScreen -->
+    <string name="contacts_screen_title">Kontakte</string>
+    <string name="contacts_screen_search">Suche</string>
+    <string name="contacts_screen_not_found">Keine Benutzer gefunden</string>
+
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <string name="common_collapse">Zusammenklappen</string>

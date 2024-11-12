@@ -19,6 +19,8 @@ class ProfileUseCase @Inject constructor(
     private val profileApi: ProfileApi,
     @ApplicationContext private val context: Context
 ) {
+    private val getFunctionName get() = Throwable().stackTrace[0].methodName
+
     // Реноме
     suspend fun getUserData(
         userId: String,
@@ -287,6 +289,7 @@ class ProfileUseCase @Inject constructor(
         errorFlow: () -> Unit,
         successFlow: () -> Unit,
     ) {
+        val functionName = ::addOrRemoveContact.name
         startFlow.invoke()
         val response = try {
             profileApi.newPassword(
@@ -297,7 +300,7 @@ class ProfileUseCase @Inject constructor(
                 )
             )
         } catch (e: Exception) {
-            logE("newPassword 1 ${e.message.toString()}")
+            logE("$functionName 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
             messageFlow.invoke(context.getString(R.string.text_something_wrong))
@@ -306,7 +309,7 @@ class ProfileUseCase @Inject constructor(
 
         if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
-            logE("newPassword 2", errorMessage.toString())
+            logE("$functionName 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
             errorFlow.invoke()
             messageFlow.invoke(errorFlowMessage)
@@ -314,7 +317,7 @@ class ProfileUseCase @Inject constructor(
         }
 
         if (response.body()?.status != "SUCCESS") {
-            logE("newPassword 3", response.body()?.description)
+            logE("$functionName 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
                 response.body()?.description ?: context.getString(R.string.text_something_wrong)
@@ -334,6 +337,7 @@ class ProfileUseCase @Inject constructor(
         errorFlow: () -> Unit,
         successFlow: () -> Unit,
     ) {
+        val functionName = ::watchOrNoContact.name
         startFlow.invoke()
         val response = try {
             profileApi.newPassword(
@@ -344,7 +348,7 @@ class ProfileUseCase @Inject constructor(
                 )
             )
         } catch (e: Exception) {
-            logE("newPassword 1 ${e.message.toString()}")
+            logE("$functionName 1 ${e.message.toString()}")
             e.printStackTrace()
             errorFlow.invoke()
             messageFlow.invoke(context.getString(R.string.text_something_wrong))
@@ -353,7 +357,7 @@ class ProfileUseCase @Inject constructor(
 
         if (!response.isSuccessful) {
             val errorMessage = response.errorBodyToMap()
-            logE("newPassword 2", errorMessage.toString())
+            logE("$functionName 2", errorMessage.toString())
             val errorFlowMessage = errorMessage.description ?: response.code().toString()
             errorFlow.invoke()
             messageFlow.invoke(errorFlowMessage)
@@ -361,7 +365,7 @@ class ProfileUseCase @Inject constructor(
         }
 
         if (response.body()?.status != "SUCCESS") {
-            logE("newPassword 3", response.body()?.description)
+            logE("$functionName 3", response.body()?.description)
             errorFlow.invoke()
             messageFlow.invoke(
                 response.body()?.description ?: context.getString(R.string.text_something_wrong)
@@ -378,7 +382,7 @@ class ProfileUseCase @Inject constructor(
         errorFlow: () -> Unit,
         successFlow: (List<ContactUser>) -> Unit,
     ) {
-        val functionName = ::getContacts.name
+        val functionName = getFunctionName
         startFlow.invoke()
         val response = try {
             profileApi.getContacts()
@@ -406,6 +410,7 @@ class ProfileUseCase @Inject constructor(
                 response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
+            logE("$functionName Всё с кайфом 444444", response.body()?.description)
             response.body()?.data?.let {
                 successFlow(it)
             }

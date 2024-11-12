@@ -209,6 +209,11 @@
     <string name="calendar_screen_tab_2">3天</string>
     <string name="calendar_screen_tab_3">7天</string>
 
+    <!-- ContactsScreen -->
+    <string name="contacts_screen_title">联系人</string>
+    <string name="contacts_screen_search">搜索</string>
+    <string name="contacts_screen_not_found">未找到用户</string>
+
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->

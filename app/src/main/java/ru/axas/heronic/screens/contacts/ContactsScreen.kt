@@ -35,6 +35,7 @@ import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.InputTextField
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
@@ -103,7 +104,7 @@ fun ContactsScreenContent(
         topBar = {
             Column {
                 CommonTopBar(
-                    textTitle = "Контакты", // TODO - string
+                    textTitle = R.string.contacts_screen_title.asString(),
                     textStyle = ThemeHeronic.typography.titleSmall,
                     rightContent = {
                         Icon(
@@ -118,7 +119,7 @@ fun ContactsScreenContent(
                     modifier = Modifier.padding(16.dp),
                     value = search,
                     onValueChange = onSearchChange,
-                    placeholder = "Поиск", // TODO - string
+                    placeholder = R.string.contacts_screen_search.asString(),
                     textStyle = ThemeHeronic.typography.bodyLarge,
                     containerColor = ThemeHeronic.colors.backgroundSecondary
                 )
@@ -149,7 +150,7 @@ fun ContactsScreenContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(dimensionResource(R.dimen.default_padding)),
-                        text = "Пользователи не найдены", // TODO - string
+                        text = R.string.contacts_screen_not_found.asString(),
                         textAlign = TextAlign.Center,
                         color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.bodyLarge

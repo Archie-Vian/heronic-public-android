@@ -209,6 +209,11 @@
     <string name="calendar_screen_tab_2">3D</string>
     <string name="calendar_screen_tab_3">7D</string>
 
+    <!-- ContactsScreen -->
+    <string name="contacts_screen_title">Contacts</string>
+    <string name="contacts_screen_search">Search</string>
+    <string name="contacts_screen_not_found">Users not found</string>
+
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
