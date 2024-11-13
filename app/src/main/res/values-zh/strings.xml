@@ -32,6 +32,7 @@
     <string name="meeting_short_info_time">在 %1$s 天后</string>
     <string name="meeting_short_info_members">%1$s 人，共 %2$s 人</string>
     <string name="meeting_short_info_go">我会去</string>
+    <string name="meeting_short_info_not_go">我不来</string>
 
     <!-- EditProfileScreen -->
     <string name="edit_profile_screen_title">编辑个人资料</string>

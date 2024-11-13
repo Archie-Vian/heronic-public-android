@@ -32,6 +32,7 @@
     <string name="meeting_short_info_time">Через %1$s дней</string>
     <string name="meeting_short_info_members">%1$s человек из %2$s</string>
     <string name="meeting_short_info_go">Я пойду</string>
+    <string name="meeting_short_info_not_go">Я не пойду</string>
 
     <!-- EditProfileScreen -->
     <string name="edit_profile_screen_title">Редактирование профиля</string>
@@ -116,8 +117,8 @@
     <string name="meeting_screen_expect_members">Ожидают подтверждения (%1$s)</string>
     <string name="meeting_screen_confirm">Подтвердить</string>
     <string name="meeting_screen_decline">Отклонить</string>
-    <string name="meeting_screen_go">Я приду</string>
-    <string name="meeting_screen_not_go">Я не приду</string>
+    <string name="meeting_screen_go">Я пойду</string>
+    <string name="meeting_screen_not_go">Я не пойду</string>
     <string name="meeting_screen_here">Я на месте</string>
 
     <!-- InviteUsersScreen -->

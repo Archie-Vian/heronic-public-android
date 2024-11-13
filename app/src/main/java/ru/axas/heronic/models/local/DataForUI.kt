@@ -29,7 +29,7 @@ data class LevelDestinationBar(
 )
 
 enum class ActivitiesType{
-    CHOSEN,
+    FAVORITE,
     RECENT,
     MY
 }

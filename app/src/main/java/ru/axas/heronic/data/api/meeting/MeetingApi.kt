@@ -24,15 +24,19 @@ interface MeetingApi {
     @POST("meeting")
     suspend fun filterMeetings(@Body body: FilterMeetingBody): Response<RudApi<List<Meeting>>>
 
-    // Недавние встречи
-    @GET("meeting/recent/{userId}")
-    suspend fun getRecentMeetings(@Path("userId") userId: String): Response<RudApi<List<CalendarMeeting>>>
-
-    // Избранные встречи
-    @GET("meeting/highlighted/{userId}")
-    suspend fun getHighlightedMeetings(@Path("userId") userId: String): Response<RudApi<List<CalendarMeeting>>>
-
     // Создать встречу
     @POST("meeting/create")
     suspend fun createMeeting(@Body body: CreateMeetingBody): Response<RudApi<Unit>>
+
+    // Недавние встречи (пагинация)
+    @GET("meeting/recent/{userId}")
+    suspend fun getRecentMeetings(@Path("userId") userId: String): Response<RudApi<List<Meeting>>>
+
+    // Избранные встречи (пагинация)
+    @GET("meeting/highlighted/{userId}")
+    suspend fun getFavoriteMeetings(@Path("userId") userId: String): Response<RudApi<List<Meeting>>>
+
+    // Мои встречи (пагинация)
+    @GET("meeting/self")
+    suspend fun getMyMeetings(): Response<RudApi<List<Meeting>>>
 }

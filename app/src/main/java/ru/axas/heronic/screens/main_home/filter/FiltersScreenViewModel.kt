@@ -103,7 +103,6 @@ class FiltersScreenViewModel @Inject constructor(
                         SenseTag(
                             it.code,
                             it.name,
-                            it.highlighted
                         )
                     })
                 }

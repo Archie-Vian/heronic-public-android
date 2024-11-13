@@ -56,6 +56,7 @@ fun MapAddress(
     onLatLng: (LatLng) -> Unit,
     onNext: () -> Unit,
     onBackClick: () -> Unit = {},
+//    coordinates: LatLng = LatLng(45.03, 38.98)
 ) {
     var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
     val cameraPositionState = rememberCameraPositionState()
@@ -88,9 +89,7 @@ fun MapAddress(
 
     val properties by remember {
         mutableStateOf(
-            MapProperties(
-                isMyLocationEnabled = true
-            )
+            MapProperties(isMyLocationEnabled = true)
         )
     }
 
@@ -107,68 +106,64 @@ fun MapAddress(
                 )
             )
         }
-        Box(
-            modifier = modifier
+        Row(
+            modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
-                .background(Color.Transparent),
+                .background(Color.Transparent)
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Row(
+            // Кнопка назад
+            Box(
                 modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .fillMaxWidth()
-                    .background(Color.Transparent),
+                    .size(56.dp)
+                    .clip(ThemeHeronic.shape.mediumAll)
+                    .background(ThemeHeronic.colors.topIconBackground)
+                    .clickable(onClick = onBackClick)
             ) {
-                // Кнопка назад
-                Box(
+                Icon(
                     modifier = Modifier
-                        .padding(
-                            start = dimensionResource(R.dimen.default_padding),
-                            top = dimensionResource(R.dimen.default_padding),
-                        )
-                        .size(56.dp)
-                        .clip(ThemeHeronic.shape.mediumAll)
-                        .background(ThemeHeronic.colors.backgroundPrimary)
-                        .clickable(onClick = onBackClick)
-                ) {
-                    Icon(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(dimensionResource(R.dimen.default_padding))
-                            .rotate(180f),
-                        painter = painterResource(R.drawable.ic_arrow),
-                        contentDescription = ""
-                    )
-                }
-
-                // Адрес
-                Box(
-                    modifier = Modifier
+                        .align(Alignment.Center)
                         .padding(dimensionResource(R.dimen.default_padding))
-                        .height(56.dp)
-                        .clip(ThemeHeronic.shape.mediumAll)
-                        .background(ThemeHeronic.colors.backgroundPrimary)
-                ) {
-                    Text(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(horizontal = dimensionResource(R.dimen.default_padding)),
-                        text = markerAddressDetail,
-                        style = ThemeHeronic.typography.bodyLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                        .rotate(180f),
+                    painter = painterResource(R.drawable.ic_arrow),
+                    contentDescription = "",
+                    tint = ThemeHeronic.colors.topIconTint
+                )
+            }
+
+            // Адрес
+            Box(
+                modifier = Modifier
+                    .height(56.dp)
+                    .clip(ThemeHeronic.shape.mediumAll)
+                    .background(ThemeHeronic.colors.topIconBackground)
+            ) {
+                Text(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                    text = markerAddressDetail,
+                    style = ThemeHeronic.typography.bodyLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = ThemeHeronic.colors.topIconTint
+                )
             }
         }
 
-        Column(modifier = Modifier.align(Alignment.CenterEnd)) {
+        Column(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
             Box(
                 modifier = Modifier
-                    .padding(dimensionResource(R.dimen.small_def_padding))
                     .size(dimensionResource(R.dimen.map_contorls_size))
                     .clip(ThemeHeronic.shape.mapControlsAll)
-                    .background(ThemeHeronic.colors.backgroundPrimary)
+                    .background(ThemeHeronic.colors.topIconBackground)
                     .clickable(onClick = {
                         scope.launch {
                             cameraPositionState.animate(
@@ -185,16 +180,15 @@ fun MapAddress(
                         .size(16.dp),
                     painter = painterResource(R.drawable.ic_cross),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.textPrimary
+                    tint = ThemeHeronic.colors.topIconTint
                 )
             }
 
             Box(
                 modifier = Modifier
-                    .padding(dimensionResource(R.dimen.small_def_padding))
                     .size(dimensionResource(R.dimen.map_contorls_size))
                     .clip(ThemeHeronic.shape.mapControlsAll)
-                    .background(ThemeHeronic.colors.backgroundPrimary)
+                    .background(ThemeHeronic.colors.topIconBackground)
                     .clickable(onClick = {
                         scope.launch {
                             cameraPositionState.animate(
@@ -210,7 +204,7 @@ fun MapAddress(
                         .size(20.dp),
                     painter = painterResource(R.drawable.ic_minus),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.textPrimary
+                    tint = ThemeHeronic.colors.topIconTint
                 )
             }
         }
@@ -219,12 +213,12 @@ fun MapAddress(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(
-                    end = dimensionResource(R.dimen.small_def_padding),
+                    end = 16.dp,
                     bottom = dimensionResource(R.dimen.default_padding) * 6
                 )
                 .size(dimensionResource(R.dimen.map_contorls_size))
                 .clip(ThemeHeronic.shape.mapControlsAll)
-                .background(ThemeHeronic.colors.backgroundPrimary)
+                .background(ThemeHeronic.colors.topIconBackground)
                 .clickable(onClick = {
 //                    coordinates = LatLng(LocationServices.getFusedLocationProviderClient(context).lastLocation.result.latitude, LocationServices.getFusedLocationProviderClient(context).lastLocation.result.latitude)
 //                    scope.launch {
@@ -246,19 +240,19 @@ fun MapAddress(
                     .size(20.dp),
                 painter = painterResource(R.drawable.ic_location),
                 contentDescription = "",
-                tint = ThemeHeronic.colors.textPrimary
+                tint = ThemeHeronic.colors.topIconTint
             )
         }
 
         ButtonApp(
             text = stringResource(R.string.common_done),
             onClick = onNext,
-            contentColor = ThemeHeronic.colors.backgroundPrimary,
+            contentColor = ThemeHeronic.colors.onPink100,
             backgroundColor = ThemeHeronic.colors.pink100,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.default_padding))
+                .padding(16.dp)
         )
     }
 }

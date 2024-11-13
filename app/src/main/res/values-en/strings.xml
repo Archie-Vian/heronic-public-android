@@ -31,7 +31,8 @@
     <!-- MeetingShortInfo -->
     <string name="meeting_short_info_time">In %1$s days</string>
     <string name="meeting_short_info_members">%1$s people out of %2$s</string>
-    <string name="meeting_short_info_go">I\'m going!</string>
+    <string name="meeting_short_info_go">I will go</string>
+    <string name="meeting_short_info_not_go">I won\'t go</string>
 
     <!-- EditProfileScreen -->
     <string name="edit_profile_screen_title">Profile editing</string>
@@ -117,7 +118,7 @@
     <string name="meeting_screen_confirm">Confirm</string>
     <string name="meeting_screen_decline">Decline</string>
     <string name="meeting_screen_go">I will go</string>
-    <string name="meeting_screen_not_go">I won’t go</string>
+    <string name="meeting_screen_not_go">I won\'t go</string>
     <string name="meeting_screen_here">I’m here</string>
 
     <!-- InviteUsersScreen -->

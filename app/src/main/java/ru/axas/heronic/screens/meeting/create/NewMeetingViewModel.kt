@@ -225,7 +225,6 @@ class NewMeetingViewModel @Inject constructor(
                         SenseTag(
                             it.code,
                             it.name,
-                            it.highlighted
                         )
                     })
                 }

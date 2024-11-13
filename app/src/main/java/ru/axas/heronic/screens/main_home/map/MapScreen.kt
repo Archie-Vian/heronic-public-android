@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
@@ -175,11 +177,14 @@ fun MapScreen(
 @Composable
 fun MeetingShortInfo(
     modifier: Modifier = Modifier,
-    meeting: Meeting = tempMeetings.first()
+    meeting: Meeting = tempMeetings.first(),
+    isMy: Boolean = false,
+    isGo: Boolean = false,
+    onGoClick: () -> Unit = {}
 ) {
     val avatarPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
-            .data(meeting.author?.avatarUrl ?: R.drawable.ic_avatar)
+            .data(meeting.author.avatarId)
             .crossfade(true)
             .build()
     )
@@ -191,7 +196,7 @@ fun MeetingShortInfo(
             .height(dimensionResource(R.dimen.meeting_short_info_height))
             .fillMaxWidth()
             .clip(ThemeHeronic.shape.mediumAll)
-            .background(ThemeHeronic.colors.backgroundPrimary)
+            .background(ThemeHeronic.colors.backgroundSecondary)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Box(
@@ -247,21 +252,20 @@ fun MeetingShortInfo(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                    text = meeting.name ?: "",
+                    text = meeting.name,
                     color = ThemeHeronic.colors.textPrimary,
                     style = ThemeHeronic.typography.titleMedium
                 )
 
-                // TODO - Добавить линку на тэг когда будет понятно куда направлять
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    meeting.senseTags?.forEach { tag ->
+                    meeting.senseTags.forEach { tag ->
                         Text(
                             modifier = Modifier
                                 .background(
-                                    color = ThemeHeronic.colors.backgroundSecondary,
+                                    color = ThemeHeronic.colors.backgroundTertiary,
                                     shape = CircleShape
                                 )
                                 .padding(
@@ -277,31 +281,41 @@ fun MeetingShortInfo(
                     }
                 }
 
-                // TODO - Добавить аватарки участников, когда их можно будет получать
+                HorizontalDivider(
+                    modifier = Modifier.padding(top = 16.dp),
+                    color = ThemeHeronic.colors.backgroundTertiary
+                )
+
+                // TODO - Добавить аватарки участников
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                 ) {
+                    // TODO - друзей и человек
                     Text(
                         text = R.string.meeting_short_info_members.asString(
-                            meeting.currentParticipants ?: "",
-                            meeting.maxParticipants ?: ""
+                            meeting.currentParticipants,
+                            meeting.maxParticipants
                         ),
                         color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.caption
                     )
                 }
 
-                ButtonApp(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(dimensionResource(R.dimen.meet_short_info_button_height)),
-                    text = R.string.meeting_short_info_go.asString(),
-                    contentColor = ThemeHeronic.colors.onPink100,
-                    backgroundColor = ThemeHeronic.colors.pink100,
-                    onClick = { /*TODO*/ }
-                )
+                if (!isMy) {
+                    ButtonApp(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = if (isGo) R.string.meeting_short_info_not_go.asString()
+                        else R.string.meeting_short_info_go.asString(),
+                        contentColor = if (isGo) ThemeHeronic.colors.onPink20
+                        else ThemeHeronic.colors.onPink100,
+                        backgroundColor = if (isGo) ThemeHeronic.colors.pink20
+                        else ThemeHeronic.colors.pink100,
+                        contentPadding = PaddingValues(vertical = 12.dp),
+                        onClick = onGoClick
+                    )
+                }
             }
         }
 
@@ -316,16 +330,16 @@ fun MeetingShortInfo(
             Row(
                 modifier = Modifier
                     .clip(ThemeHeronic.shape.largeAll)
-                    .background(ThemeHeronic.colors.topIconBackground),
+                    .background(ThemeHeronic.colors.topIconBackground)
+                    .padding(vertical = 4.dp, horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Box(
                     modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.small_def_padding) / 2)
-                        .padding(start = dimensionResource(R.dimen.small_def_padding))
                         .clip(CircleShape)
                         .clickableRipple { }
-                        .background(color = ThemeHeronic.colors.pink100.copy(alpha = .4f))
+                        .background(color = ThemeHeronic.colors.pink20)
                 ) {
                     Box(
                         modifier = Modifier
@@ -338,35 +352,36 @@ fun MeetingShortInfo(
                     )
                 }
                 Text(
-                    modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                    text = meeting.author?.nickname ?: "",
-                    color = ThemeHeronic.colors.textPrimary,
+                    text = meeting.author.nickname,
+                    color = ThemeHeronic.colors.pink100,
                     style = ThemeHeronic.typography.caption
                 )
             }
 
-            DropMenuDeleteActivity(
-                modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
-                expanded = isExpandDropMenu,
-                onDismiss = { isExpandDropMenu = false },
-                onDelete = { /* TODO */ },
-                content = {
-                    FilledTonalIconButton(
-                        modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
-                        colors = IconButtonDefaults.iconButtonColors(
-                            containerColor = ThemeHeronic.colors.topIconBackground,
-                            contentColor = ThemeHeronic.colors.topIconTint
-                        ),
-                        onClick = { isExpandDropMenu = !isExpandDropMenu }
-                    ) {
-                        Icon(
-                            modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
-                            painter = painterResource(R.drawable.ic_horiz),
-                            contentDescription = ""
-                        )
+            if (isMy) {
+                DropMenuDeleteActivity(
+                    modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+                    expanded = isExpandDropMenu,
+                    onDismiss = { isExpandDropMenu = false },
+                    onDelete = { }, // TODO
+                    content = {
+                        FilledTonalIconButton(
+                            modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
+                            colors = IconButtonDefaults.iconButtonColors(
+                                containerColor = ThemeHeronic.colors.topIconBackground,
+                                contentColor = ThemeHeronic.colors.topIconTint
+                            ),
+                            onClick = { isExpandDropMenu = !isExpandDropMenu }
+                        ) {
+                            Icon(
+                                modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
+                                painter = painterResource(R.drawable.ic_horiz),
+                                contentDescription = ""
+                            )
+                        }
                     }
-                }
-            )
+                )
+            }
         }
     }
 }
@@ -376,58 +391,68 @@ val tempMeetings: List<Meeting> = listOf(
         id = "1",
         name = "Всем приветик",
         description = "Описание",
-        author = Author("1", "Alex", "Gooool", "Alex228"),
+        author = Author(
+            id = "1",
+            fullName = "Alex",
+            status = "Gooool",
+            nickname = "Alex228",
+            avatarId = ""
+        ),
         latitude = 60.064258,
         longitude = 30.467577,
         currentParticipants = 3,
         maxParticipants = 25,
+        contactParticipants = 0,
         senseTags = listOf(
             Sense(
                 code = "qwe",
                 name = "всем",
-                highlighted = false
             ),
             Sense(
                 code = "wer",
                 name = "привет",
-                highlighted = false
             ),
             Sense(
                 code = "ert",
                 name = "ранетки",
-                highlighted = false
             )
         ),
         startDate = "23.09.2024",
-        opennessType = "OPEN"
+        coverId = "",
+        promoUrl = ""
     ),
     Meeting(
         id = "2",
         name = "Катаем в дотку",
         description = "Описание",
-        author = Author("1", "Alex", "Gooool", "SteLeNa"),
+        author = Author(
+            id = "1",
+            fullName = "Alex",
+            status = "Gooool",
+            nickname = "SteLeNa",
+            avatarId = ""
+        ),
         latitude = 60.064258,
         longitude = 30.465577,
         currentParticipants = 3,
         maxParticipants = 25,
+        contactParticipants = 0,
         senseTags = listOf(
             Sense(
                 code = "qwe",
                 name = "dota",
-                highlighted = false
             ),
             Sense(
                 code = "wer",
                 name = "game",
-                highlighted = false
             ),
             Sense(
                 code = "ert",
                 name = "FreeDurov",
-                highlighted = false
             )
         ),
         startDate = "26.09.2024",
-        opennessType = "OPEN"
+        coverId = "",
+        promoUrl = ""
     )
 )

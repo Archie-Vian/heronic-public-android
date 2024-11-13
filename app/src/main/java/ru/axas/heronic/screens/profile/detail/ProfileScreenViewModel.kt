@@ -12,7 +12,9 @@ import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.MediaUseCase
+import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.domain.use_case.ProfileUseCase
+import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
@@ -25,7 +27,10 @@ sealed class ProfileScreenState {
     data object Init : ProfileScreenState()
     data class Success(
         val userData: UserData,
-        val bitmap: ImageBitmap? = null
+        val bitmap: ImageBitmap? = null,
+        val favoriteMeetings: List<Meeting> = emptyList(),
+        val recentMeetings: List<Meeting> = emptyList(),
+        val myMeetings: List<Meeting> = emptyList()
     ) : ProfileScreenState()
 }
 
@@ -33,7 +38,8 @@ sealed class ProfileScreenState {
 class ProfileScreenViewModel @Inject constructor(
     private val prefs: DataStorePrefs,
     private val profileUseCase: ProfileUseCase,
-    private val mediaUseCase: MediaUseCase
+    private val mediaUseCase: MediaUseCase,
+    private val meetingUseCase: MeetingUseCase
 ) : BaseViewModel() {
 
     private var _viewState = MutableStateFlow<ProfileScreenState>(ProfileScreenState.Init)
@@ -47,55 +53,57 @@ class ProfileScreenViewModel @Inject constructor(
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
                 successFlow = {
-                    launch { getUserData(prefs.UserData().get().id ?: "") }
+                    launch {
+                        getUserData(prefs.UserData().get().id ?: "")
+                    } // TODO - state.userData.id
                 }
             )
         }
     }
 
     suspend fun getUserData(userId: String) {
-        if (userId.isNotBlank()) {
-            profileUseCase.getUserData(
-                userId = userId,
-                startFlow = ::gDLoaderStart,
-                messageFlow = ::message,
-                errorFlow = ::gDLoaderStop,
-                successFlow = { value ->
-                    _viewState.update { state ->
-                        when (state) {
-                            ProfileScreenState.Init -> ProfileScreenState.Success(value)
-                            is ProfileScreenState.Success -> state.copy(value)
-                        }
+//        if (userId.isNotBlank()) {
+//            profileUseCase.getUserData(
+//                userId = userId,
+//                startFlow = ::gDLoaderStart,
+//                messageFlow = ::message,
+//                errorFlow = ::gDLoaderStop,
+//                successFlow = { value ->
+//                    _viewState.update { state ->
+//                        when (state) {
+//                            ProfileScreenState.Init -> ProfileScreenState.Success(value)
+//                            is ProfileScreenState.Success -> state.copy(value)
+//                        }
+//                    }
+//                }
+//            )
+//        } else {
+//            val myId = prefs.UserData().get().id
+//            logE("User ID = $myId")
+//            myId?.let {
+//            }
+//        }
+        profileUseCase.getUserData(
+            userId = getTrueUserId(userId),
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { value ->
+                _viewState.update { state ->
+                    when (state) {
+                        ProfileScreenState.Init -> ProfileScreenState.Success(value)
+                        is ProfileScreenState.Success -> state.copy(value)
                     }
                 }
-            )
-        } else {
-            val myId = prefs.UserData().get().id
-            logE(myId)
-            myId?.let {
-                profileUseCase.getUserData(
-                    userId = it,
-                    startFlow = ::gDLoaderStart,
-                    messageFlow = ::message,
-                    errorFlow = ::gDLoaderStop,
-                    successFlow = { value ->
-                        _viewState.update { state ->
-                            when (state) {
-                                ProfileScreenState.Init -> ProfileScreenState.Success(value)
-                                is ProfileScreenState.Success -> state.copy(value)
-                            }
-                        }
-                    }
-                )
             }
-        }
+        )
     }
 
     suspend fun getAvatar() {
         when (val state = viewState.value) {
             ProfileScreenState.Init -> return
             is ProfileScreenState.Success -> {
-                logE("Avatar = ${state.userData.avatarId}")
+//                logE("Avatar = ${state.userData.avatarId}")
                 mediaUseCase.getAvatar(
                     avatarId = state.userData.avatarId,
                     startFlow = ::gDLoaderStart,
@@ -111,6 +119,70 @@ class ProfileScreenViewModel @Inject constructor(
         }
     }
 
+    suspend fun getFavoriteMeetings() {
+        when (val state = viewState.value) {
+            ProfileScreenState.Init -> return
+            is ProfileScreenState.Success -> {
+                meetingUseCase.getFavoriteMeetings(
+                    userId = state.userData.id,
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = { newValue ->
+                        _viewState.update {
+                            state.copy(favoriteMeetings = newValue)
+                        }
+                    }
+                )
+            }
+        }
+    }
+
+    suspend fun getRecentMeetings() {
+        when (val state = viewState.value) {
+            ProfileScreenState.Init -> return
+            is ProfileScreenState.Success -> {
+                meetingUseCase.getRecentMeetings(
+                    userId = state.userData.id,
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = { newValue ->
+                        _viewState.update {
+                            state.copy(recentMeetings = newValue)
+                        }
+                    }
+                )
+            }
+        }
+    }
+
+    suspend fun getMyMeetings() {
+        when (val state = viewState.value) {
+            ProfileScreenState.Init -> return
+            is ProfileScreenState.Success -> {
+                meetingUseCase.getMyMeetings(
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = { newValue ->
+                        _viewState.update {
+                            state.copy(myMeetings = newValue)
+                        }
+                    }
+                )
+            }
+        }
+    }
+
+    suspend fun getScreenData(userId: String) {
+        getUserData(userId)
+        getAvatar()
+        getFavoriteMeetings()
+        getRecentMeetings()
+        getMyMeetings()
+    }
+
     fun goToEditProfile() {
         EditProfileScreen.route(navController)
     }
@@ -121,5 +193,11 @@ class ProfileScreenViewModel @Inject constructor(
 
     fun goToNotification() {
         NotificationScreen.route(navController)
+    }
+
+    private fun getTrueUserId(userId: String) = userId.ifBlank {
+        prefs.UserData().get().id.apply {
+            logE("User ID = $this")
+        } ?: ""
     }
 }

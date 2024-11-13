@@ -32,6 +32,7 @@
     <string name="meeting_short_info_time">In %1$s Tagen</string>
     <string name="meeting_short_info_members">%1$s Personen von %2$s</string>
     <string name="meeting_short_info_go">Ich komme</string>
+    <string name="meeting_short_info_not_go">Ich komme nicht</string>
 
     <!-- EditProfileScreen -->
     <string name="edit_profile_screen_title">Profil bearbeiten</string>

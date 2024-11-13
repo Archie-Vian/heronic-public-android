@@ -50,6 +50,7 @@ class MeetingUseCase @Inject constructor(
         )
     }
 
+    // TODO - ещё нужен?
     suspend fun filterMeetings(
         filterBody: FilterMeetingBody,
         startFlow: () -> Unit,
@@ -79,6 +80,59 @@ class MeetingUseCase @Inject constructor(
             tag = TAG,
             context = context,
             result = { api.createMeeting(body) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun getFavoriteMeetings(
+        userId: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<Meeting>) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = { api.getFavoriteMeetings(userId) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun getRecentMeetings(
+        userId: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<Meeting>) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = { api.getRecentMeetings(userId) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun getMyMeetings(
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<Meeting>) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = api::getMyMeetings,
             startFlow = startFlow,
             messageFlow = messageFlow,
             errorFlow = errorFlow,

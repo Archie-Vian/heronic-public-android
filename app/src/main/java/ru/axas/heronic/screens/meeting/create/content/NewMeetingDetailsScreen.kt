@@ -63,158 +63,11 @@ fun NewMeetingDetailsScreen(
     onNextClick: () -> Unit = {},
     makeMessage: (String) -> Unit = {}
 ) {
-    LaunchedEffect(viewState) {
-        logE("MeetingDetailsScreen [dateMillis] = ${viewState.startDateMillis}")
-        logE("MeetingDetailsScreen [timeMillis] = ${viewState.startTimeMillis}")
-    }
-
     var isOpenMap by rememberState { false }
     val context = LocalContext.current
 
-    BackHandler(onBack = onBackClick)
-
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
-        topBar = {
-            TopPanelBack(
-                modifier = Modifier,
-                text = R.string.new_meeting_screen_title.asString(),
-                textStyle = ThemeHeronic.typography.titleSmall,
-                onBackClick = onBackClick
-            )
-        },
-        bottomBar = {
-            ButtonApp(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                text = R.string.new_meeting_screen_save.asString(),
-                onClick = onNextClick,
-                backgroundColor = ThemeHeronic.colors.pink100,
-                contentColor = ThemeHeronic.colors.onPink100
-            )
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(
-                    top = innerPadding.calculateTopPadding(),
-                    bottom = innerPadding.calculateBottomPadding()
-                )
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = dimensionResource(R.dimen.default_padding))
-        ) {
-            // Начало
-            StartSection(
-                startDateMillis = viewState.startDateMillis,
-                startTimeMillis = viewState.startTimeMillis,
-                onUpdateStartDateMillis = viewModel::updateStartDateMillis,
-                onUpdateStartTimeMillis = viewModel::updateStartTimeMillis
-            )
-
-            // Окончание
-            EndSection(
-                endDateMillis = viewState.endDateMillis,
-                endTimeMillis = viewState.endTimeMillis,
-                onUpdateEndDateMillis = viewModel::updateEndDateMillis,
-                onUpdateEndTimeMillis = viewModel::updateEndTimeMillis
-            )
-
-            // Локация
-            LocationSection(
-                markerPlace = TextFieldValue(viewState.markerPlace),
-                customPlace = viewState.customPlace,
-                onMarkerPlaceClick = { isOpenMap = true },
-                onUpdateCustomPlace = viewModel::updateCustomPlace
-            )
-
-            Spacer(Modifier.height(16.dp))
-
-            // Мероприятие с проверкой
-            SwitchRow(
-                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                isCheck = viewState.isValidated,
-                onSwitch = viewModel::updateIsValidated,
-                text = R.string.new_meeting_screen_meeting_with_check.asString(),
-                style = ThemeHeronic.typography.bodyLarge
-            )
-
-            InputTextField(
-                value = viewState.maxParticipants,
-                onValueChange = { viewModel.updateMaxParticipants(it) },
-                placeholder = R.string.new_meeting_screen_max_members.asString(),
-                textStyle = ThemeHeronic.typography.bodyLarge,
-                textColor = ThemeHeronic.colors.textPrimary,
-                keyboardType = KeyboardType.Number,
-                containerColor = ThemeHeronic.colors.backgroundPrimary,
-            )
-
-            // Мероприятие со взносом
-            SwitchRow(
-                modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
-                isCheck = viewState.hasFee,
-                onSwitch = viewModel::updateHasFee,
-                text = R.string.new_meeting_screen_meeting_with_fee.asString(),
-                style = ThemeHeronic.typography.bodyLarge
-            )
-
-            // Закрытое мероприятие
-            SwitchRow(
-                isCheck = viewState.isClosed,
-                onSwitch = viewModel::updateIsClosed,
-                text = R.string.new_meeting_screen_private_meeting.asString(),
-                style = ThemeHeronic.typography.bodyLarge
-            )
-
-            Row(
-                modifier = Modifier.padding(top = 16.dp, bottom = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = R.string.new_meeting_screen_fee_for_party.asString(),
-                    color = ThemeHeronic.colors.textSecondary,
-                    style = ThemeHeronic.typography.bodyMedium
-                )
-                Box(
-                    modifier = Modifier
-                        .size(20.dp)
-                        .background(
-                            color = ThemeHeronic.colors.topIconBackground,
-                            shape = CircleShape
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "i",
-                        color = ThemeHeronic.colors.textPrimary,
-                        style = ThemeHeronic.typography.bodyMedium,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-
-            InputTextField(
-                value = viewState.fee,
-                onValueChange = { viewModel.updateFee(it) },
-                placeholder = R.string.new_meeting_screen_fee_amount.asString(),
-                textStyle = ThemeHeronic.typography.bodyLarge,
-                keyboardType = KeyboardType.Number,
-                containerColor = ThemeHeronic.colors.backgroundSecondary,
-            )
-
-            // Ценности
-            SensesSection(
-                senseTags = viewState.senseTags.filter { it.selected },
-                onSelectSenseTag = viewModel::selectSenseTag,
-                onOpenSenses = viewModel::nextState
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-        }
-    }
-
+    // if-else, чтобы не было наложения
+    // по-другому можно сплюснуть и перехватывать карту через clickable(null, null, {})
     if (isOpenMap) {
         Box(modifier = Modifier.fillMaxSize()) {
             val courseLoc = PermissionsModule(context = context).checkPermission(
@@ -229,8 +82,157 @@ fun NewMeetingDetailsScreen(
                     onNext = { isOpenMap = false },
                 )
             } else {
-                makeMessage("Нет прав для этого")
+                makeMessage("Ошибка: предоставьте доступ к местоположению в настройках приложения")
                 isOpenMap = false
+            }
+        }
+    } else {
+        LaunchedEffect(viewState) {
+            logE("MeetingDetailsScreen [dateMillis] = ${viewState.startDateMillis}")
+            logE("MeetingDetailsScreen [timeMillis] = ${viewState.startTimeMillis}")
+        }
+
+        BackHandler(onBack = onBackClick)
+
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            topBar = {
+                TopPanelBack(
+                    modifier = Modifier,
+                    text = R.string.new_meeting_screen_title.asString(),
+                    textStyle = ThemeHeronic.typography.titleSmall,
+                    onBackClick = onBackClick
+                )
+            },
+            bottomBar = {
+                ButtonApp(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    text = R.string.new_meeting_screen_save.asString(),
+                    onClick = onNextClick,
+                    backgroundColor = ThemeHeronic.colors.pink100,
+                    contentColor = ThemeHeronic.colors.onPink100
+                )
+            }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(
+                        top = innerPadding.calculateTopPadding(),
+                        bottom = innerPadding.calculateBottomPadding()
+                    )
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = dimensionResource(R.dimen.default_padding))
+            ) {
+                // Начало
+                StartSection(
+                    startDateMillis = viewState.startDateMillis,
+                    startTimeMillis = viewState.startTimeMillis,
+                    onUpdateStartDateMillis = viewModel::updateStartDateMillis,
+                    onUpdateStartTimeMillis = viewModel::updateStartTimeMillis
+                )
+
+                // Окончание
+                EndSection(
+                    endDateMillis = viewState.endDateMillis,
+                    endTimeMillis = viewState.endTimeMillis,
+                    onUpdateEndDateMillis = viewModel::updateEndDateMillis,
+                    onUpdateEndTimeMillis = viewModel::updateEndTimeMillis
+                )
+
+                // Локация
+                LocationSection(
+                    markerPlace = TextFieldValue(viewState.markerPlace),
+                    customPlace = viewState.customPlace,
+                    onMarkerPlaceClick = { isOpenMap = true },
+                    onUpdateCustomPlace = viewModel::updateCustomPlace
+                )
+
+                Spacer(Modifier.height(16.dp))
+
+                // Мероприятие с проверкой
+                SwitchRow(
+                    modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
+                    isCheck = viewState.isValidated,
+                    onSwitch = viewModel::updateIsValidated,
+                    text = R.string.new_meeting_screen_meeting_with_check.asString(),
+                    style = ThemeHeronic.typography.bodyLarge
+                )
+
+                InputTextField(
+                    value = viewState.maxParticipants,
+                    onValueChange = { viewModel.updateMaxParticipants(it) },
+                    placeholder = R.string.new_meeting_screen_max_members.asString(),
+                    textStyle = ThemeHeronic.typography.bodyLarge,
+                    textColor = ThemeHeronic.colors.textPrimary,
+                    keyboardType = KeyboardType.Number,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
+                )
+
+                // Мероприятие со взносом
+                SwitchRow(
+                    modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
+                    isCheck = viewState.hasFee,
+                    onSwitch = viewModel::updateHasFee,
+                    text = R.string.new_meeting_screen_meeting_with_fee.asString(),
+                    style = ThemeHeronic.typography.bodyLarge
+                )
+
+                // Закрытое мероприятие
+                SwitchRow(
+                    isCheck = viewState.isClosed,
+                    onSwitch = viewModel::updateIsClosed,
+                    text = R.string.new_meeting_screen_private_meeting.asString(),
+                    style = ThemeHeronic.typography.bodyLarge
+                )
+
+                Row(
+                    modifier = Modifier.padding(top = 16.dp, bottom = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = R.string.new_meeting_screen_fee_for_party.asString(),
+                        color = ThemeHeronic.colors.textSecondary,
+                        style = ThemeHeronic.typography.bodyMedium
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(20.dp)
+                            .background(
+                                color = ThemeHeronic.colors.topIconBackground,
+                                shape = CircleShape
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "i",
+                            color = ThemeHeronic.colors.textPrimary,
+                            style = ThemeHeronic.typography.bodyMedium,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+
+                InputTextField(
+                    value = viewState.fee,
+                    onValueChange = { viewModel.updateFee(it) },
+                    placeholder = R.string.new_meeting_screen_fee_amount.asString(),
+                    textStyle = ThemeHeronic.typography.bodyLarge,
+                    keyboardType = KeyboardType.Number,
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
+                )
+
+                // Ценности
+                SensesSection(
+                    senseTags = viewState.senseTags.filter { it.selected },
+                    onSelectSenseTag = viewModel::selectSenseTag,
+                    onOpenSenses = viewModel::nextState
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
             }
         }
     }

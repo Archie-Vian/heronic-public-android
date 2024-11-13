@@ -55,7 +55,7 @@ val backgroundPrimaryDark = Color(0xFF1F1F1F)
 val backgroundSecondaryLight = Color(0xFFF7F7F7)
 val backgroundSecondaryDark = Color(0xFF282828)
 
-val backgroundTertiaryLight = Color(0xFF404040)
+val backgroundTertiaryLight = Color(0xFFEBEBEB) // TODO потом попробовать заменить этим цветом topBackgroundIcon
 val backgroundTertiaryDark = Color(0xFF404040)
 
 val transparentBackgroundPrimaryLight = Color(0xFFFFFFFF).copy(0f)

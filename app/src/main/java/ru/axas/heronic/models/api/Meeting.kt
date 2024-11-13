@@ -14,18 +14,19 @@ data class CalendarMeeting(
 
 @Serializable
 data class Meeting(
-    val id: String? = null,
-    val name: String? = null,
-    val description: String? = null,
-    val senseTags: List<Sense>? = null,
-    val author: Author? = null,
-    val startDate: String? = null,
-    val opennessType: String? = null,
-    val maxParticipants: Int? = null,
-    val currentParticipants: Int? = null,
-    val latitude: Double? = null,
-    val longitude: Double? = null,
-    val promoUrl: String? = null
+    val id: String,
+    val name: String,
+    val description: String,
+    val senseTags: List<Sense>,
+    val author: Author,
+    val startDate: String,
+    val maxParticipants: Int,
+    val currentParticipants: Int,
+    val contactParticipants: Int,
+    val latitude: Double,
+    val longitude: Double,
+    val coverId: String,
+    val promoUrl: String
 )
 
 @Serializable
@@ -36,12 +37,12 @@ data class Author(
     @SerializedName("title")
     val status: String,
     val nickname: String,
-    val avatarUrl: String? = null
+    @SerializedName("avatarImageId")
+    val avatarId: String
 )
 
 @Serializable
 data class Sense(
     val code: String,
-    val name: String,
-    val highlighted: Boolean
+    val name: String
 )

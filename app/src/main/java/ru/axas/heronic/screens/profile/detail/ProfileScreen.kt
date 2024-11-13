@@ -5,17 +5,14 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,8 +22,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
@@ -36,9 +31,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -52,9 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
@@ -125,14 +116,16 @@ class ProfileScreen(
                     onNotification = viewModel::goToNotification,
                     saveNewStatus = viewModel::updateStatus,
                     user = state.userData,
-                    bitmap = state.bitmap
+                    bitmap = state.bitmap,
+                    favoriteMeetings = state.favoriteMeetings,
+                    recentMeetings = state.recentMeetings,
+                    myMeetings = state.myMeetings,
                 )
             }
         }
 
         LaunchedEffect(key1 = Unit) {
-            viewModel.getUserData(entry.arguments?.getString(userIdName) ?: "")
-            viewModel.getAvatar()
+            viewModel.getScreenData(entry.arguments?.getString(userIdName) ?: "")
         }
     }
 }
@@ -146,9 +139,12 @@ private fun ProfileContent(
     onNotification: () -> Unit,
     saveNewStatus: (String) -> Unit,
     user: UserData,
-    bitmap: ImageBitmap?
+    bitmap: ImageBitmap?,
+    favoriteMeetings: List<Meeting>,
+    recentMeetings: List<Meeting>,
+    myMeetings: List<Meeting>,
 ) {
-    var selectedActivityType by rememberState { ActivitiesType.CHOSEN }
+    var selectedActivityType by rememberState { ActivitiesType.FAVORITE }
 
     var isExpandDropMenu by remember { mutableStateOf(false) }
 
@@ -256,7 +252,9 @@ private fun ProfileContent(
                 selectedActivityType = selectedActivityType,
                 isMy = isMy,
                 onTabSelect = { selectedActivityType = it },
-                meetings = user.meetings ?: emptyList()
+                favoriteMeetings = favoriteMeetings,
+                recentMeetings = recentMeetings,
+                myMeetings = myMeetings
             )
         }
     }
@@ -268,7 +266,7 @@ private fun LazyListScope.avatarSection(bitmap: ImageBitmap?) {
             modifier = Modifier
                 .size(dimensionResource(R.dimen.profile_avatar_size))
                 .clip(CircleShape)
-                .background(color = ThemeHeronic.colors.pink100.copy(alpha = .15f))
+                .background(color = ThemeHeronic.colors.pink20)
         ) {
             if (bitmap != null) {
                 Image(
@@ -498,7 +496,9 @@ private fun LazyListScope.activitySection(
     selectedActivityType: ActivitiesType,
     isMy: Boolean,
     onTabSelect: (ActivitiesType) -> Unit,
-    meetings: List<Meeting>
+    favoriteMeetings: List<Meeting>,
+    recentMeetings: List<Meeting>,
+    myMeetings: List<Meeting>,
 ) {
     item {
         Text(
@@ -523,7 +523,7 @@ private fun LazyListScope.activitySection(
         ) {
             ActivitySectionRowTab(
                 textResId = R.string.profile_screen_favorite_meetings,
-                activityType = ActivitiesType.CHOSEN,
+                activityType = ActivitiesType.FAVORITE,
                 selectedActivityType = selectedActivityType,
                 onTabSelect = onTabSelect
 
@@ -548,42 +548,16 @@ private fun LazyListScope.activitySection(
     }
 
     when (selectedActivityType) {
-        ActivitiesType.CHOSEN, ActivitiesType.RECENT -> {
-            item {
-                Text(
-                    modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                    text = R.string.profile_screen_empty_meetings.asString(),
-                    textAlign = TextAlign.Center,
-                    color = ThemeHeronic.colors.textSecondary,
-                    style = ThemeHeronic.typography.bodyLarge
-                )
-            }
+        ActivitiesType.FAVORITE -> {
+            activitySectionMeetings(favoriteMeetings, isMy)
+        }
+
+        ActivitiesType.RECENT -> {
+            activitySectionMeetings(recentMeetings, isMy)
         }
 
         ActivitiesType.MY -> {
-            if (meetings.isNotEmpty()) {
-                items(meetings, key = { item -> item.id!! }) { meeting ->
-                    MeetingShortInfo(
-                        modifier = Modifier
-                            .padding(vertical = dimensionResource(R.dimen.small_def_padding))
-                            .shadow(
-                                elevation = 3.dp,
-                                shape = ThemeHeronic.shape.mediumAll
-                            ),
-                        meeting = meeting
-                    )
-                }
-            } else {
-                item {
-                    Text(
-                        modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
-                        text = R.string.profile_screen_empty_meetings.asString(),
-                        textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.textSecondary,
-                        style = ThemeHeronic.typography.bodyLarge
-                    )
-                }
-            }
+            activitySectionMeetings(myMeetings, isMy)
         }
     }
 }
@@ -624,6 +598,33 @@ private fun RowScope.ActivitySectionRowTab(
             style = ThemeHeronic.typography.bodyLarge,
             color = getContentColor(selectedActivityType, activityType)
         )
+    }
+}
+
+private fun LazyListScope.activitySectionMeetings(meetings: List<Meeting>, isMy: Boolean) {
+    if (meetings.isNotEmpty()) {
+        items(meetings, key = { item -> item.id }) { meeting ->
+            MeetingShortInfo(
+                modifier = Modifier
+                    .padding(vertical = dimensionResource(R.dimen.small_def_padding))
+                    .shadow(
+                        elevation = 3.dp,
+                        shape = ThemeHeronic.shape.mediumAll
+                    ),
+                meeting = meeting,
+                isMy = isMy
+            )
+        }
+    } else {
+        item {
+            Text(
+                modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                text = R.string.profile_screen_empty_meetings.asString(),
+                textAlign = TextAlign.Center,
+                color = ThemeHeronic.colors.textSecondary,
+                style = ThemeHeronic.typography.bodyLarge
+            )
+        }
     }
 }
 

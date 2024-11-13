@@ -58,7 +58,7 @@ sealed class MeetingScreenState {
                 "Пушки",
                 "Лопотушки"
             ).mapIndexed { index, name ->
-                SenseTag(code = index.toString(), name = name, highlighted = false)
+                SenseTag(code = index.toString(), name = name)
             },
             date = "25 октября 2023",
             startTime = "10:00",

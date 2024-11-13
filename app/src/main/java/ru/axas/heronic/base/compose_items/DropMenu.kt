@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -79,7 +80,8 @@ fun <T> TextDropMenu(
     itemTarget: T? = null,
     take: Int = Int.MAX_VALUE,
     ratioHeightDrop: Float = .4f,
-    checkItem: (T) -> Unit = { _ -> }
+    checkItem: (T) -> Unit = { _ -> },
+    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary,
 ) {
     val maxHeight = LocalConfiguration.current.screenHeightDp * ratioHeightDrop
     val focus = LocalFocusManager.current
@@ -100,7 +102,7 @@ fun <T> TextDropMenu(
         }
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.backgroundPrimary)
+                .background(backgroundColor)
                 .heightIn(max = maxHeight.dp)
                 .width(with(LocalDensity.current) { dropDownWidth.toDp() }),
             properties = PopupProperties(focusable = false),

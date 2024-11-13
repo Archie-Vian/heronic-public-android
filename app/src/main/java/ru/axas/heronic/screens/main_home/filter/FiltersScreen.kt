@@ -190,7 +190,8 @@ private fun FiltersScreenLocal(
                             color = ThemeHeronic.colors.textPrimary,
                             text = it
                         )
-                    }
+                    },
+                    backgroundColor = ThemeHeronic.colors.backgroundTertiary
                 )
 
                 // Даты начала и конца
