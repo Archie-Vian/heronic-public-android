@@ -26,11 +26,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -62,6 +64,7 @@ class NotificationScreen(
         val viewState by viewModel.viewState.collectAsState()
 
         NotificationContent(
+            viewModel = viewModel,
             onBackClick = viewModel::goBackStack,
             notifications = buildList {
                 addAll(viewState.notifications)
@@ -77,8 +80,9 @@ class NotificationScreen(
 
 @Composable
 private fun NotificationContent(
+    viewModel: NotificationViewModel,
     notifications: List<Notification>,
-    onBackClick : () -> Unit
+    onBackClick: () -> Unit
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -102,7 +106,7 @@ private fun NotificationContent(
                 contentPadding = PaddingValues(vertical = 12.dp)
             ) {
                 items(notifications, key = { item -> item.id }) { item ->
-                    NotificationItem(item)
+                    NotificationItem(viewModel = viewModel, notification = item)
                 }
             }
         } else {
@@ -114,7 +118,7 @@ private fun NotificationContent(
                         bottom = innerPadding.calculateBottomPadding()
                     )
                     .padding(top = 12.dp),
-                text = "Уведомлений нет",
+                text = R.string.notification_screen_empty.asString(),
                 textAlign = TextAlign.Center,
                 color = ThemeHeronic.colors.textSecondary,
                 style = ThemeHeronic.typography.bodyLarge
@@ -124,7 +128,10 @@ private fun NotificationContent(
 }
 
 @Composable
-private fun NotificationItem(notification: Notification) {
+private fun NotificationItem(
+    viewModel: NotificationViewModel,
+    notification: Notification
+) {
     val avatarPainter = rememberAsyncImagePainter(
         model = ImageRequest.Builder(LocalContext.current)
             .data(R.drawable.ic_avatar)
@@ -202,20 +209,32 @@ private fun NotificationItem(notification: Notification) {
                         color = ThemeHeronic.colors.textSecondary,
                         style = ThemeHeronic.typography.span
                     )
-                    // Кнопка "пойду"
-                    ButtonApp(
-                        modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
-                        text = if (!isGo) R.string.notification_screen_go.asString()
-                        else R.string.notification_screen_not_go.asString(),
-                        shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
-                        contentColor = ThemeHeronic.colors.onPink100,
-                        backgroundColor = ThemeHeronic.colors.pink100,
-                        contentPadding = PaddingValues(
-                            horizontal = dimensionResource(R.dimen.default_padding),
-                            vertical = dimensionResource(R.dimen.small_def_padding) / 2
-                        ),
-                        onClick = { isGo = !isGo }
-                    )
+
+                    // Пойду/не пойду
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ButtonApp(
+                            text = R.string.notification_screen_not_go.asString(),
+                            contentPadding = PaddingValues(
+                                horizontal = dimensionResource(R.dimen.default_padding),
+                                vertical = dimensionResource(R.dimen.small_def_padding) / 2
+                            ),
+                            shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
+                            backgroundColor = ThemeHeronic.colors.textSecondary,
+                            contentColor = Color.White,
+                            onClick = { viewModel.dismissInvite(notification.id) }
+                        )
+                        ButtonApp(
+                            text = R.string.notification_screen_go.asString(),
+                            contentPadding = PaddingValues(
+                                horizontal = dimensionResource(R.dimen.default_padding),
+                                vertical = dimensionResource(R.dimen.small_def_padding) / 2
+                            ),
+                            shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
+                            backgroundColor = ThemeHeronic.colors.pink100,
+                            contentColor = ThemeHeronic.colors.onPink100,
+                            onClick = { viewModel.acceptInvite(notification.id) },
+                        )
+                    }
                 }
 
 //                NotificationType.MODERATION -> {

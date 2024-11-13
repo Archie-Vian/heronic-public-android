@@ -135,6 +135,7 @@
     <string name="notification_screen_accept">Принять</string>
     <string name="notification_screen_refuse">Отказаться</string>
     <string name="notification_screen_time">Через %1$s дней</string>
+    <string name="notification_screen_empty">Пока нет уведомлений</string>
 
     <!-- FiltersScreen -->
     <string name="filters_screen_title">Фильтры</string>

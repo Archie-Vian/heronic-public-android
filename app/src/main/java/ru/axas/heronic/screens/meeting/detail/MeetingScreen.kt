@@ -157,6 +157,7 @@ private fun MeetingContent(
                             modifier = Modifier.weight(1f),
                             text = R.string.meeting_screen_not_go.asString(),
                             backgroundColor = ThemeHeronic.colors.textSecondary,
+                            contentColor = Color.White,
                             onClick = { willCome = !willCome } // TODO
                         )
                         ButtonApp(
@@ -174,6 +175,7 @@ private fun MeetingContent(
                             .padding(16.dp),
                         text = R.string.meeting_screen_go.asString(),
                         backgroundColor = ThemeHeronic.colors.pink100,
+                        contentColor = ThemeHeronic.colors.onPink100,
                         onClick = { willCome = !willCome }
                     )
                 }

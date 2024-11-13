@@ -48,36 +48,4 @@ class ContactsViewModel @Inject constructor(
             )
         }
     }
-
-//    fun leaveMeeting(meetingId: String) {
-//        viewModelScope.launch {
-//            contactsUseCase.leaveMeeting(
-//                meetingId = meetingId,
-//                startFlow = ::gDLoaderStart,
-//                messageFlow = ::message,
-//                errorFlow = ::gDLoaderStop,
-//                successFlow = {
-//                    message("Встреча удалена из календаря")
-//                }
-//            )
-//
-//            contactsUseCase.getMeetings(
-//                startFlow = ::gDLoaderStart,
-//                messageFlow = ::message,
-//                errorFlow = ::gDLoaderStop,
-//                successFlow = { newValue ->
-//                    _viewState.update { state ->
-//                        ContactsScreenState(meetings = newValue)
-//                    }
-//                }
-//            )
-//        }
-//
-//        // можно тут делать запрос на получение обновленных данных (getMeetings)
-//        // либо удалять локально + Launched effect на список
-//    }
-
-//    fun goToNewMeeting() {
-//        NewMeetingScreen.route(navController)
-//    }
 }

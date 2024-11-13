@@ -437,7 +437,6 @@ class NewMeetingViewModel @Inject constructor(
                         goBackStack()
                     }
                 )
-
             }
         } else {
             showMessage()

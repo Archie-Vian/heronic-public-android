@@ -135,6 +135,7 @@
     <string name="notification_screen_accept">接受</string>
     <string name="notification_screen_refuse">拒绝</string>
     <string name="notification_screen_time">在 %1$s 天后</string>
+    <string name="notification_screen_empty">暂时没有通知</string>
 
     <!-- FiltersScreen -->
     <string name="filters_screen_title">过滤器</string>

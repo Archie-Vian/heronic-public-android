@@ -135,6 +135,7 @@
     <string name="notification_screen_accept">Annehmen</string>
     <string name="notification_screen_refuse">Ablehnen</string>
     <string name="notification_screen_time">In %1$s Tagen</string>
+    <string name="notification_screen_empty">Noch keine Benachrichtigungen</string>
 
     <!-- FiltersScreen -->
     <string name="filters_screen_title">Filter</string>

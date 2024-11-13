@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.domain.use_case.NotificationUseCase
-import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.Notification.Info
 import ru.axas.heronic.models.api.Notification.Invite
 import ru.axas.heronic.models.local.gDLoaderStart
@@ -27,42 +26,81 @@ class NotificationViewModel @Inject constructor(
     private var _viewState = MutableStateFlow(NotificationScreenState())
     val viewState = _viewState.asStateFlow()
 
-    fun getNotifications() {
-        viewModelScope.launch {
-//            notificationUseCase.getNotifications(
-//                startFlow = ::gDLoaderStart,
-//                messageFlow = ::message,
-//                errorFlow = ::gDLoaderStop,
-//                successFlow = { value ->
-//                    _viewState.update { it.copy(notifications = value) }
-//                }
-//            )
-//            notificationUseCase.getInvites(
-//                startFlow = ::gDLoaderStart,
-//                messageFlow = ::message,
-//                errorFlow = ::gDLoaderStop,
-//                successFlow = { value ->
-//                    _viewState.update { it.copy(invites = value) }
-//                }
-//            )
-            _viewState.update {
-                it.copy(
-                    notifications = List(10) {
-                        Info(id = it.toString(), eventName = "Событие №$it")
-                    },
-                    invites = List(10) {
-                        Invite(
-                            id = (it + 20).toString(), eventName = "Приглашение №$it", author = Author(
-                                id = it.toString(),
-                                fullName = "Иван",
-                                status = "Временный",
-                                nickname = "Sequence"
-                            ),
-                            date = "12.12.21"
-                        )
-                    }
-                )
+    suspend fun getNotifications() {
+        notificationUseCase.getNotifications(
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { value ->
+                _viewState.update { it.copy(notifications = value) }
             }
+        )
+        notificationUseCase.getInvites(
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { value ->
+                _viewState.update { it.copy(invites = value) }
+            }
+        )
+//            _viewState.update {
+//                it.copy(
+//                    notifications = buildList {
+//                        addAll(it.notifications)
+//                        addAll(List(2) {
+//                            Info(
+//                                id = it.toString(),
+//                                eventName = "Событие №$it"
+//                            )
+//                        })
+//                    },
+//                    invites = buildList {
+//                        addAll(it.invites)
+//                        addAll(List(2) {
+//                            Invite(
+//                                id = (it + 20).toString(),
+//                                eventName = "Приглашение №$it",
+//                                author = Author(
+//                                    id = it.toString(),
+//                                    fullName = "Иван",
+//                                    status = "Временный",
+//                                    nickname = "Sequence"
+//                                ),
+//                                date = "12.12.21"
+//                            )
+//                        })
+//                    }
+//                )
+//            }
+    }
+
+    fun dismissInvite(inviteId: String) {
+        viewModelScope.launch {
+            notificationUseCase.dismissInvite(
+                inviteId = inviteId,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    message("Вы отклонили приглашение")
+                }
+            )
+            getNotifications()
+        }
+    }
+
+    fun acceptInvite(inviteId: String) {
+        viewModelScope.launch {
+            notificationUseCase.acceptInvite(
+                inviteId = inviteId,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    message("Вы приняли приглашение")
+                }
+            )
+            getNotifications()
         }
     }
 }
