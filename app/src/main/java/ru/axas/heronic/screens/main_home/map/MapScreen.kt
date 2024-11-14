@@ -4,7 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,16 +11,12 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
@@ -45,7 +40,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -72,7 +66,6 @@ import ru.axas.heronic.base.extensions.dateToMillis
 import ru.axas.heronic.base.extensions.dateToMillisForMeetingCard
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.subtractMillis
-import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.Sense
@@ -80,11 +73,7 @@ import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo
 import ru.axas.heronic.ui.theme.ThemeHeronic
-import java.time.Duration
 import java.time.LocalDate
-import java.time.temporal.Temporal
-import java.time.temporal.TemporalAmount
-import java.time.temporal.TemporalUnit
 
 @Composable
 fun MapScreen(
@@ -135,48 +124,46 @@ fun MapScreen(
             uiSettings = uiSettings
         ) {
             meetingsList.forEach { meeting ->
-                if (meeting.latitude != null && meeting.longitude != null) {
-                    val markerState = rememberMarkerState(
-                        key = null,
-                        position = LatLng(meeting.latitude, meeting.longitude)
-                    )
-                    MarkerInfoWindow(
-                        state = markerState,
-                        icon = if (currentMeeting == meeting)
-                            bitmapDescriptorFromVector(context, R.drawable.ic_marker, 1.5)
-                        else
-                            bitmapDescriptorFromVector(context, R.drawable.ic_marker),
-                        infoWindowAnchor = Offset(0.5f, 1.5f),
-                        content = {
-                            Column(
-                                modifier = Modifier.background(Color.Transparent),
-                                verticalArrangement = Arrangement.Center,
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text(
-                                    text = ("@" + meeting.author?.nickname) ?: "",
-                                    color = ThemeHeronic.colors.backgroundPrimary,
-                                    style = ThemeHeronic.typography.caption2
-                                )
-                                Text(
-                                    text = meeting.description ?: "",
-                                    color = ThemeHeronic.colors.backgroundPrimary,
-                                    style = ThemeHeronic.typography.caption2
-                                )
-                            }
-                        },
-                        onClick = {
-                            if (isChoosed) {
-                                isChoosed = false
-                                releaseInfo()
-                            } else {
-                                isChoosed = true
-                                setNewInfo(meeting)
-                            }
-                            false
+                val markerState = rememberMarkerState(
+                    key = null,
+                    position = LatLng(meeting.latitude, meeting.longitude)
+                )
+                MarkerInfoWindow(
+                    state = markerState,
+                    icon = if (currentMeeting == meeting)
+                        bitmapDescriptorFromVector(context, R.drawable.ic_marker, 1.5)
+                    else
+                        bitmapDescriptorFromVector(context, R.drawable.ic_marker),
+                    infoWindowAnchor = Offset(0.5f, 1.5f),
+                    content = {
+                        Column(
+                            modifier = Modifier.background(Color.Transparent),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = ("@" + meeting.author?.nickname) ?: "",
+                                color = ThemeHeronic.colors.backgroundPrimary,
+                                style = ThemeHeronic.typography.caption2
+                            )
+                            Text(
+                                text = meeting.description ?: "",
+                                color = ThemeHeronic.colors.backgroundPrimary,
+                                style = ThemeHeronic.typography.caption2
+                            )
                         }
-                    )
-                }
+                    },
+                    onClick = {
+                        if (isChoosed) {
+                            isChoosed = false
+                            releaseInfo()
+                        } else {
+                            isChoosed = true
+                            setNewInfo(meeting)
+                        }
+                        false
+                    }
+                )
             }
         }
 
@@ -224,7 +211,7 @@ fun MeetingShortInfo(
             .clip(ThemeHeronic.shape.mediumAll)
             .background(ThemeHeronic.colors.backgroundSecondary)
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -236,9 +223,7 @@ fun MeetingShortInfo(
             )
 
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
+                modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 Row(
