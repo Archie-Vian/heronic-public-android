@@ -27,7 +27,6 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -36,11 +35,11 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.screens.contacts.model.User
-import ru.axas.heronic.ui.theme.HeronicTheme
 import ru.axas.heronic.ui.theme.ThemeHeronic
 
 class ContactsScreen(
@@ -58,34 +57,8 @@ class ContactsScreen(
         val viewState by viewModel.viewState.collectAsState()
 
         ContactsScreenContent(
+            viewModel = viewModel,
             users = viewState.users,
-            search = TextFieldValue(),
-            onSearchChange = {}
-        )
-    }
-}
-
-@Preview
-@Composable
-private fun PrevContactsScreen() {
-    HeronicTheme {
-        ContactsScreenContent(
-            users = listOf(
-                User(
-                    id = "0",
-                    fullName = "Аккордион Аккордион",
-                    status = "Павел дуров ловит кур, вот такой он самодур!",
-                    nickname = "OldFagggot",
-                    avatarId = ""
-                ),
-                User(
-                    id = "1",
-                    fullName = "Российская Диана",
-                    status = "Люблю Русь",
-                    nickname = "Russia",
-                    avatarId = ""
-                )
-            ),
             search = TextFieldValue(),
             onSearchChange = {}
         )
@@ -94,6 +67,7 @@ private fun PrevContactsScreen() {
 
 @Composable
 fun ContactsScreenContent(
+    viewModel: ContactsViewModel,
     users: List<User>,
     search: TextFieldValue,
     onSearchChange: (TextFieldValue) -> Unit
@@ -141,7 +115,8 @@ fun ContactsScreenContent(
                     UserCard(
                         fullName = user.fullName,
                         status = user.status,
-                        nickname = user.nickname
+                        nickname = user.nickname,
+                        onCardClick = { viewModel.goToProfile(user.id) }
                     )
                 }
             } else {
@@ -166,12 +141,14 @@ private fun UserCard(
     status: String,
     fullName: String,
     nickname: String,
+    onCardClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
             .background(ThemeHeronic.colors.backgroundSecondary)
+            .clickableRipple(onCardClick)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)

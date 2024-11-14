@@ -8,6 +8,7 @@ data class CalendarMeeting(
     val id: String,
     val name: String,
     val description: String,
+    val currentParticipants: Int,
     val startDate: String,
     val endDate: String
 )

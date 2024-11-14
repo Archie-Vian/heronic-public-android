@@ -458,7 +458,7 @@ private fun BoxScope.CustomWeekDay(
                                 .padding(horizontal = dimensionResource(R.dimen.line_height) * 2)
                                 .padding(bottom = dimensionResource(R.dimen.small_def_padding) / 2)
                                 .fillMaxWidth(),
-                            text = Random.nextInt(5, 60).toString(),
+                            text = meeting.currentParticipants.toString(),
                             color = ThemeHeronic.colors.purple,
                             style = ThemeHeronic.typography.caption,
                             textAlign = TextAlign.End

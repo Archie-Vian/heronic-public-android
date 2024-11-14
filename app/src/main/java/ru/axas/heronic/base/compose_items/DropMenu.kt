@@ -134,6 +134,7 @@ fun DropMenuProfileNotMy(
     onDismiss: () -> Unit,
     onTrack: () -> Unit,
     onAdd: () -> Unit,
+    inContacts: Boolean,
     content: @Composable() (BoxScope.() -> Unit),
 ) {
     Box(modifier = Modifier.then(modifier)) {
@@ -184,7 +185,8 @@ fun DropMenuProfileNotMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_add_to_contacts.asString(),
+                            text = if (!inContacts) R.string.profile_screen_add_to_contacts.asString()
+                            else R.string.profile_screen_remove_from_contacts.asString(),
                             color = ThemeHeronic.colors.textPrimary
                         )
                     }

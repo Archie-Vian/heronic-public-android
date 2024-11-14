@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -57,7 +58,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CommonTopBar
@@ -66,10 +69,10 @@ import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
-import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.sendArgs
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
@@ -87,14 +90,20 @@ class ProfileScreen(
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
         private const val userIdName = "userId"
-        val route = keyName.setNameNavArguments()
-        fun route(host: NavHostController?, userId: String) {
-            val routeArg = "$keyName?${sendArgs(userIdName, userId)}"
+        private const val inContactsName = "inContacts"
+        val route = keyName.setNameNavArguments(userIdName, inContactsName)
+        fun route(host: NavHostController?, userId: String, inContacts: Boolean) {
+            val routeArg = "$keyName?${sendArgs(userIdName, userId)}," +
+                    sendArgs(inContactsName, inContacts)
             host?.navigate(routeArg)
         }
     }
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->
+        val userId = entry.arguments?.getString(userIdName)
+        val inContacts = entry.arguments?.getString(inContactsName).toBoolean()
+        val isMy = userId == null
+
         val viewModel = hiltViewModelApp<ProfileScreenViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 
@@ -110,6 +119,8 @@ class ProfileScreen(
 
             is ProfileScreenState.Success -> {
                 ProfileContent(
+                    isMy = isMy,
+                    inContacts = inContacts,
                     onBackClick = viewModel::goBackStack,
                     onProfileEdit = viewModel::goToEditProfile,
                     onSettings = viewModel::goToSettings,
@@ -125,14 +136,15 @@ class ProfileScreen(
         }
 
         LaunchedEffect(key1 = Unit) {
-            viewModel.getScreenData(entry.arguments?.getString(userIdName) ?: "")
+            viewModel.getScreenData(userId ?: "")
         }
     }
 }
 
 @Composable
 private fun ProfileContent(
-    isMy: Boolean = true,
+    isMy: Boolean,
+    inContacts: Boolean,
     onBackClick: () -> Unit,
     onProfileEdit: () -> Unit,
     onSettings: () -> Unit,
@@ -154,11 +166,11 @@ private fun ProfileContent(
         modifier = Modifier.fillMaxSize(),
         containerColor = ThemeHeronic.colors.backgroundPrimary,
         topBar = {
-            val iconId = if (isMy) R.drawable.ic_horiz else R.drawable.ic_plus
+            val rightIconId = if (isMy) R.drawable.ic_horiz else R.drawable.ic_plus
 
-            val drawIconButton = @Composable {
+            val drawRightIconButton = @Composable {
                 FilledTonalIconButton(
-                    modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
+                    modifier = Modifier.size(32.dp),
                     colors = IconButtonDefaults.iconButtonColors(
                         containerColor = ThemeHeronic.colors.pink100,
                         contentColor = ThemeHeronic.colors.onPink100
@@ -166,8 +178,27 @@ private fun ProfileContent(
                     onClick = { isExpandDropMenu = !isExpandDropMenu }
                 ) {
                     Icon(
-                        modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
-                        painter = painterResource(iconId),
+                        modifier = Modifier.size(24.dp),
+                        painter = painterResource(rightIconId),
+                        contentDescription = ""
+                    )
+                }
+            }
+
+            val drawLeftIconButton = @Composable {
+                FilledTonalIconButton(
+                    modifier = Modifier.size(32.dp),
+                    colors = IconButtonDefaults.iconButtonColors(
+                        containerColor = ThemeHeronic.colors.topIconBackground,
+                        contentColor = ThemeHeronic.colors.topIconTint
+                    ),
+                    onClick = onBackClick
+                ) {
+                    Icon(
+                        modifier = Modifier
+                            .size(24.dp)
+                            .rotate(180f),
+                        painter = painterResource(R.drawable.ic_arrow),
                         contentDescription = ""
                     )
                 }
@@ -182,36 +213,28 @@ private fun ProfileContent(
                             onDismiss = { isExpandDropMenu = false },
                             onNotification = onNotification,
                             onProfileEdit = onProfileEdit,
-                            onTracked = { /*TODO*/ },
+                            onTracked = { }, // TODO
                             onStatusEdit = { showBottomSheet = true },
                             onSettings = onSettings,
-                            onShare = { /*TODO*/ },
-                            content = { drawIconButton() }
+                            onShare = { }, // TODO
+                            content = { drawRightIconButton() }
                         )
                     }
                 )
             } else {
                 CommonTopBar(
                     leftContent = {
-                        Icon(
-                            modifier = Modifier
-                                .clip(shape = CircleShape)
-                                .background(color = ThemeHeronic.colors.pink100)
-                                .clickableRipple(onClick = onBackClick)
-                                .padding(8.dp),
-                            painter = painterResource(iconId),
-                            contentDescription = "Left icon click",
-                            tint = ThemeHeronic.colors.onPink100
-                        )
+                        drawLeftIconButton()
                     },
                     rightContent = {
                         DropMenuProfileNotMy(
                             modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
                             expanded = isExpandDropMenu,
                             onDismiss = { isExpandDropMenu = false },
-                            onTrack = { /*TODO*/ },
-                            onAdd = { /*TODO*/ },
-                            content = { drawIconButton() }
+                            onTrack = { }, // TODO
+                            onAdd = { }, // TODO
+                            inContacts = inContacts,
+                            content = { drawRightIconButton() }
                         )
                     }
                 )

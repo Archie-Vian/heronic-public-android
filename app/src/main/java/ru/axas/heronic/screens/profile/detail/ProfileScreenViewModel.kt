@@ -183,6 +183,10 @@ class ProfileScreenViewModel @Inject constructor(
         getMyMeetings()
     }
 
+    suspend fun addToContacts() {
+
+    }
+
     fun goToEditProfile() {
         EditProfileScreen.route(navController)
     }
@@ -196,6 +200,7 @@ class ProfileScreenViewModel @Inject constructor(
     }
 
     private fun getTrueUserId(userId: String) = userId.ifBlank {
+        logE("RECEIVE User ID = $userId")
         prefs.UserData().get().id.apply {
             logE("User ID = $this")
         } ?: ""

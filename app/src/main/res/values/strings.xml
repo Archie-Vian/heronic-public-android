@@ -9,6 +9,7 @@
     <!-- ProfileScreen -->
     <string name="profile_screen_track_events">Отслеживать события</string>
     <string name="profile_screen_add_to_contacts">Добавить в контакты</string>
+    <string name="profile_screen_remove_from_contacts">Удалить из контактов</string>
     <string name="profile_screen_notifications">Уведомления</string>
     <string name="profile_screen_edit_profile">Редактировать профиль</string>
     <string name="profile_screen_tracking">Отслеживаемое</string>

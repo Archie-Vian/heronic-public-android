@@ -191,6 +191,7 @@ fun MapScreen(
     }
 }
 
+// TODO убрать как отдельный компонент
 @OptIn(ExperimentalLayoutApi::class)
 @Preview
 @Composable
@@ -219,7 +220,6 @@ fun MeetingShortInfo(
 
     Box(
         modifier = modifier
-            .height(dimensionResource(R.dimen.meeting_short_info_height))
             .fillMaxWidth()
             .clip(ThemeHeronic.shape.mediumAll)
             .background(ThemeHeronic.colors.backgroundSecondary)
@@ -228,10 +228,10 @@ fun MeetingShortInfo(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .fillMaxHeight(.35f)
+                    .height(128.dp)
                     .paint(
                         painter = painterResource(R.drawable.dota_temp),
-                        contentScale = ContentScale.FillBounds
+                        contentScale = ContentScale.Crop
                     )
             )
 

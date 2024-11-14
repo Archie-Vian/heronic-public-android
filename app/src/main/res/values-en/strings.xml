@@ -9,6 +9,7 @@
     <!-- ProfileScreen -->
     <string name="profile_screen_track_events">Track events</string>
     <string name="profile_screen_add_to_contacts">Add to contacts</string>
+    <string name="profile_screen_remove_from_contacts">Remove from contacts</string>
     <string name="profile_screen_notifications">Notifications</string>
     <string name="profile_screen_edit_profile">Edit profile</string>
     <string name="profile_screen_tracking">Tracking</string>
