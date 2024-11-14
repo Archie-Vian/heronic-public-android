@@ -29,7 +29,14 @@
     <string name="profile_screen_done_status">Готово</string>
 
     <!-- MeetingShortInfo -->
-    <string name="meeting_short_info_time">Через %1$s дней</string>
+    <plurals name="meeting_short_info_days_count">
+        <item quantity="one">Через %d день</item>      <!-- Для 1 день -->
+        <item quantity="few">Через %d дня</item>       <!-- Для 2-4 дней -->
+        <item quantity="many">Через %d дней</item>     <!-- Для 5 и более дней -->
+        <item quantity="other">Через %d дней</item>    <!-- Резервное значение -->
+    </plurals>
+    <string name="meeting_short_info_past">Мероприятие уже прошло</string>
+    <string name="meeting_short_info_today">Мероприятие сегодня</string>
     <string name="meeting_short_info_members">%1$s человек из %2$s</string>
     <string name="meeting_short_info_go">Я пойду</string>
     <string name="meeting_short_info_not_go">Я не пойду</string>

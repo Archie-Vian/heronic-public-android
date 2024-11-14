@@ -26,7 +26,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import ru.axas.heronic.R
-import ru.axas.heronic.base.extensions.dateForMillis
+import ru.axas.heronic.base.extensions.dateToMillis
 import ru.axas.heronic.base.extensions.getDay
 import ru.axas.heronic.base.extensions.getMonth
 import ru.axas.heronic.base.extensions.getYear
@@ -48,7 +48,7 @@ fun AlertDatePicker(
 
     val datePicker = DatePickerDialog(
         LocalContext.current, { _: DatePicker, mYear: Int, mMonth: Int, mDayOfMonth: Int ->
-            onSelect(LocalDate.of(mYear, mMonth + 1, mDayOfMonth).dateForMillis())
+            onSelect(LocalDate.of(mYear, mMonth + 1, mDayOfMonth).dateToMillis())
         }, year, month, day
     )
 

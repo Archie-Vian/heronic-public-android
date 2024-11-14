@@ -29,7 +29,12 @@
     <string name="profile_screen_done_status">Done</string>
 
     <!-- MeetingShortInfo -->
-    <string name="meeting_short_info_time">In %1$s days</string>
+    <plurals name="meeting_short_info_days_count">
+        <item quantity="one">In %d day</item>
+        <item quantity="other">In %d days</item>
+    </plurals>
+    <string name="meeting_short_info_past">The event has already passed</string>
+    <string name="meeting_short_info_today">The event is today</string>
     <string name="meeting_short_info_members">%1$s people out of %2$s</string>
     <string name="meeting_short_info_go">I will go</string>
     <string name="meeting_short_info_not_go">I won\'t go</string>

@@ -6,6 +6,7 @@ import android.content.ContextWrapper
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.annotation.DrawableRes
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisallowComposableCalls
@@ -13,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
@@ -114,6 +116,9 @@ fun @receiver:StringRes Int.asString() = stringResource(this)
 
 @Composable
 fun @receiver:StringRes Int.asString(vararg formatArgs: Any) = stringResource(this, *formatArgs)
+
+@Composable
+fun @receiver:PluralsRes Int.asPlural(count: Int) = pluralStringResource(this, count, count)
 
 @Composable
 fun @receiver:DrawableRes Int.asPainter() = painterResource(this)

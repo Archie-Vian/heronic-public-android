@@ -2,12 +2,14 @@ package ru.axas.heronic.base.extensions
 
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import ru.axas.heronic.base.utils.logE
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
+import kotlin.math.abs
 
 fun TextFieldValue.getFormattedNumberRu(): TextFieldValue {
     var answer = text.onlyDigit()
@@ -66,14 +68,15 @@ fun Long.toTimeStringForeFile(): String =
 fun Long.getYear(): Int = SimpleDateFormat("yyyy", LocaleRu).format(this).toIntOrNull() ?: 0
 fun Long.getMonth(): Int = SimpleDateFormat("MM", LocaleRu).format(this).toIntOrNull() ?: 0
 fun Long.getDay(): Int = SimpleDateFormat("dd", LocaleRu).format(this).toIntOrNull() ?: 0
-fun LocalDate.dateForMillis(): Long =
+fun LocalDate.dateToMillis(): Long =
     this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
 fun Long.toDateString(): String = SimpleDateFormat("dd.MM.yyyy", LocaleRu).format(this)
 fun Long.unixToDateTimeString(): String =
     SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleRu).format(this)
+
 fun Long.toDateWithGmtString(): String {
-    val dateFormat = SimpleDateFormat("dd.MM.yyyy HH:mm:ss XXX", Locale.getDefault())
+    val dateFormat = SimpleDateFormat("dd.MM.yyyy HH:mm:ss XXX", LocaleRu)
     val date = Date(this)
     return dateFormat.format(date)
 }
@@ -94,3 +97,27 @@ fun Int.unixToDateDDMMMMString(): String =
     SimpleDateFormat("dd MMMM", LocaleRu).format(this * 1000L)
 
 fun LocalDate.transformToRu(): String = this.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+
+/**
+ * 0L - это значит, что не удалось преобразовать дату
+ */
+fun String.dateToMillisForMeetingCard(): Long {
+    val dateFormat = SimpleDateFormat("dd.MM.yyyy", LocaleRu)
+    val date = dateFormat.parse(this)
+    return date?.time ?: 0L
+}
+
+/**
+ * Для получения разницы 2-х дат в днях
+ *
+ * Даты передаются в миллисекундах
+ *
+ * -1L - это значит, что время истекло
+ */
+fun Long.subtractMillis(other: Long): Long {
+    // TODO - убрать abs, он нужен пока временно
+    val differenceInMillis = abs(this - other)
+    if (differenceInMillis < 0L) return -1L
+    val differenceInDays = differenceInMillis / (1000 * 60 * 60 * 24)
+    return differenceInDays
+}

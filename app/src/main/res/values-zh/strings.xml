@@ -29,7 +29,12 @@
     <string name="profile_screen_done_status">完成</string>
 
     <!-- MeetingShortInfo -->
-    <string name="meeting_short_info_time">在 %1$s 天后</string>
+    <plurals name="meeting_short_info_days_count">
+        <item quantity="one">在 %d 天内</item>
+        <item quantity="other">在 %d 天内</item>
+    </plurals>
+    <string name="meeting_short_info_past">活动已结束</string>
+    <string name="meeting_short_info_today">活动在今天</string>
     <string name="meeting_short_info_members">%1$s 人，共 %2$s 人</string>
     <string name="meeting_short_info_go">我会去</string>
     <string name="meeting_short_info_not_go">我不来</string>

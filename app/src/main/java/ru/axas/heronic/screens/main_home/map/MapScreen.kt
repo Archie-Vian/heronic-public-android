@@ -45,6 +45,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -64,9 +65,14 @@ import ru.axas.heronic.base.compose_items.DropMenuDeleteActivity
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.compose_items.utils.bitmapDescriptorFromVector
 import ru.axas.heronic.base.compose_items.utils.getLocationDevice
+import ru.axas.heronic.base.extensions.asPlural
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
+import ru.axas.heronic.base.extensions.dateToMillis
+import ru.axas.heronic.base.extensions.dateToMillisForMeetingCard
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.extensions.subtractMillis
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.Sense
@@ -74,6 +80,11 @@ import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo
 import ru.axas.heronic.ui.theme.ThemeHeronic
+import java.time.Duration
+import java.time.LocalDate
+import java.time.temporal.Temporal
+import java.time.temporal.TemporalAmount
+import java.time.temporal.TemporalUnit
 
 @Composable
 fun MapScreen(
@@ -198,6 +209,13 @@ fun MeetingShortInfo(
     )
 
     var isExpandDropMenu by remember { mutableStateOf(false) }
+    val meetingDays = remember {
+        val currentDateMillis = LocalDate.now().dateToMillis()
+        val meetingDateMillis = meeting.startDate.dateToMillisForMeetingCard()
+        val days = meetingDateMillis.subtractMillis(currentDateMillis)
+//        logE("Card days $days check recompose")
+        return@remember days
+    }
 
     Box(
         modifier = modifier
@@ -230,9 +248,12 @@ fun MeetingShortInfo(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // TODO - Заменить потом на нормальный подсчёт времени
                     Text(
-                        text = R.string.meeting_short_info_time.asString("12"),
+                        text = if (meetingDays > 1L) R.plurals.meeting_short_info_days_count.asPlural(
+                            meetingDays.toInt()
+                        )
+                        else if (meetingDays > 0L) R.string.meeting_short_info_today.asString()
+                        else R.string.meeting_short_info_past.asString(),
                         color = ThemeHeronic.colors.pink100,
                         style = ThemeHeronic.typography.caption
                     )
