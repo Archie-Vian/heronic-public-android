@@ -11,7 +11,6 @@ import ru.axas.heronic.domain.use_case.ProfileUseCase
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.contacts.model.User
-import ru.axas.heronic.screens.meeting.create.NewMeetingScreen
 import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import javax.inject.Inject
 
@@ -52,9 +51,6 @@ class ContactsViewModel @Inject constructor(
     }
 
     fun goToProfile(userId: String) {
-        // TODO
-        // Желательно, чтобы на экране профиля можно было узнать inContacts
-        // Чтобы получать актуальную информацию (иначе как её получать при удалении из контактов?)
-        ProfileScreen.route(navController, userId, true)
+        ProfileScreen.route(navController, userId)
     }
 }

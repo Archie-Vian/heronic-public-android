@@ -12,6 +12,8 @@ data class UserData(
     val firstname: String,
     val lastname: String,
     val middlename: String? = null,
+    val inWatchList: Boolean,
+    val inContacts: Boolean,
     val senseTags: List<UserSenseTag>,
     @SerializedName("avatarImageId")
     val avatarId: String,
@@ -58,4 +60,12 @@ data class ContactUser(
     val nickname: String,
     @SerializedName("avatarImageId")
     val avatarId: String,
+)
+
+data class AddOrRemoveContactResult(
+    val inContact: Boolean
+)
+
+data class WatchOrNoContactResult(
+    val watched: Boolean
 )

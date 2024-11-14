@@ -14,6 +14,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -95,7 +97,15 @@ fun ContactsScreenContent(
                     onValueChange = onSearchChange,
                     placeholder = R.string.contacts_screen_search.asString(),
                     textStyle = ThemeHeronic.typography.bodyLarge,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary
+                    containerColor = ThemeHeronic.colors.backgroundSecondary,
+                    leadingIcon = {
+                        Icon(
+                            modifier = Modifier.size(24.dp),
+                            imageVector = Icons.Default.Search,
+                            contentDescription = null,
+                            tint = ThemeHeronic.colors.textSecondary
+                        )
+                    }
                 )
             }
         }

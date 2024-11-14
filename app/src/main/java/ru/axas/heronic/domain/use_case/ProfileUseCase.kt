@@ -279,26 +279,18 @@ class ProfileUseCase @Inject constructor(
         }
     }
 
-    // Добавить/удалить контакт TODO
+    // Добавить/удалить контакт
     suspend fun addOrRemoveContact(
-        username: String,
-        password: String,
-        passwordConfirmation: String,
+        userId: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
-        successFlow: () -> Unit,
+        successFlow: (Boolean) -> Unit,
     ) {
         val functionName = ::addOrRemoveContact.name
         startFlow.invoke()
         val response = try {
-            profileApi.newPassword(
-                body = NewPassword(
-                    username = username,
-                    password = password,
-                    passwordConfirmation = passwordConfirmation
-                )
-            )
+            profileApi.addOrRemoveContact(userId)
         } catch (e: Exception) {
             logE("$functionName 1 ${e.message.toString()}")
             e.printStackTrace()
@@ -323,30 +315,24 @@ class ProfileUseCase @Inject constructor(
                 response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
-            successFlow()
+            response.body()?.data?.let {
+                successFlow(it.inContact)
+            }
         }
     }
 
-    // Отслеживать контакт TODO
+    // Отслеживать контакт
     suspend fun watchOrNoContact(
-        username: String,
-        password: String,
-        passwordConfirmation: String,
+        userId: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
-        successFlow: () -> Unit,
+        successFlow: (Boolean) -> Unit,
     ) {
         val functionName = ::watchOrNoContact.name
         startFlow.invoke()
         val response = try {
-            profileApi.newPassword(
-                body = NewPassword(
-                    username = username,
-                    password = password,
-                    passwordConfirmation = passwordConfirmation
-                )
-            )
+            profileApi.watchOrNoContact(userId)
         } catch (e: Exception) {
             logE("$functionName 1 ${e.message.toString()}")
             e.printStackTrace()
@@ -371,7 +357,9 @@ class ProfileUseCase @Inject constructor(
                 response.body()?.description ?: context.getString(R.string.text_something_wrong)
             )
         } else {
-            successFlow()
+            response.body()?.data?.let {
+                successFlow(it.watched)
+            }
         }
     }
 

@@ -135,6 +135,7 @@ fun DropMenuProfileNotMy(
     onTrack: () -> Unit,
     onAdd: () -> Unit,
     inContacts: Boolean,
+    inWatches: Boolean,
     content: @Composable() (BoxScope.() -> Unit),
 ) {
     Box(modifier = Modifier.then(modifier)) {
@@ -161,7 +162,8 @@ fun DropMenuProfileNotMy(
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = R.string.profile_screen_track_events.asString(),
+                            text = if (!inWatches) R.string.profile_screen_track_events.asString()
+                            else R.string.profile_screen_not_track_events.asString(),
                             color = ThemeHeronic.colors.textPrimary
                         )
                     }

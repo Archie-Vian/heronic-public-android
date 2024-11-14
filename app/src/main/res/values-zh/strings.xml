@@ -8,6 +8,7 @@
 
     <!-- ProfileScreen -->
     <string name="profile_screen_track_events">跟踪事件</string>
+    <string name="profile_screen_not_track_events">不跟踪事件</string>
     <string name="profile_screen_add_to_contacts">添加到联系人</string>
     <string name="profile_screen_remove_from_contacts">从联系人中删除</string>
     <string name="profile_screen_notifications">通知</string>

@@ -18,6 +18,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -456,7 +458,15 @@ private fun SensesScreen(
                 placeholder = R.string.filters_screen_search_senses.asString(),
                 textStyle = ThemeHeronic.typography.bodyLarge,
                 textColor = ThemeHeronic.colors.textPrimary,
-                containerColor = ThemeHeronic.colors.backgroundSecondary
+                containerColor = ThemeHeronic.colors.backgroundSecondary,
+                leadingIcon = {
+                    Icon(
+                        modifier = Modifier.size(24.dp),
+                        imageVector = Icons.Default.Search,
+                        contentDescription = null,
+                        tint = ThemeHeronic.colors.textSecondary
+                    )
+                }
             )
             if (senses.isNotEmpty()) {
                 FlowRow(

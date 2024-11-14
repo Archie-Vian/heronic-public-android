@@ -58,9 +58,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CommonTopBar
@@ -72,7 +70,6 @@ import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.sendArgs
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Meeting
@@ -90,18 +87,18 @@ class ProfileScreen(
     companion object {
         private val keyName = object {}::class.getQualifiedName + "/"
         private const val userIdName = "userId"
-        private const val inContactsName = "inContacts"
-        val route = keyName.setNameNavArguments(userIdName, inContactsName)
-        fun route(host: NavHostController?, userId: String, inContacts: Boolean) {
-            val routeArg = "$keyName?${sendArgs(userIdName, userId)}," +
-                    sendArgs(inContactsName, inContacts)
+        val route = keyName.setNameNavArguments(userIdName)
+        fun route(
+            host: NavHostController?,
+            userId: String
+        ) {
+            val routeArg = "$keyName?${sendArgs(userIdName, userId)}"
             host?.navigate(routeArg)
         }
     }
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->
         val userId = entry.arguments?.getString(userIdName)
-        val inContacts = entry.arguments?.getString(inContactsName).toBoolean()
         val isMy = userId == null
 
         val viewModel = hiltViewModelApp<ProfileScreenViewModel>(navController, entry)
@@ -120,12 +117,13 @@ class ProfileScreen(
             is ProfileScreenState.Success -> {
                 ProfileContent(
                     isMy = isMy,
-                    inContacts = inContacts,
                     onBackClick = viewModel::goBackStack,
                     onProfileEdit = viewModel::goToEditProfile,
                     onSettings = viewModel::goToSettings,
                     onNotification = viewModel::goToNotification,
                     saveNewStatus = viewModel::updateStatus,
+                    addToContacts = viewModel::addOrRemoveContact,
+                    trackEvents = viewModel::watchOrNoContact,
                     user = state.userData,
                     bitmap = state.bitmap,
                     favoriteMeetings = state.favoriteMeetings,
@@ -144,12 +142,13 @@ class ProfileScreen(
 @Composable
 private fun ProfileContent(
     isMy: Boolean,
-    inContacts: Boolean,
     onBackClick: () -> Unit,
     onProfileEdit: () -> Unit,
     onSettings: () -> Unit,
     onNotification: () -> Unit,
     saveNewStatus: (String) -> Unit,
+    addToContacts: () -> Unit,
+    trackEvents: () -> Unit,
     user: UserData,
     bitmap: ImageBitmap?,
     favoriteMeetings: List<Meeting>,
@@ -231,9 +230,10 @@ private fun ProfileContent(
                             modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
                             expanded = isExpandDropMenu,
                             onDismiss = { isExpandDropMenu = false },
-                            onTrack = { }, // TODO
-                            onAdd = { }, // TODO
-                            inContacts = inContacts,
+                            onTrack = trackEvents,
+                            onAdd = addToContacts,
+                            inContacts = user.inContacts,
+                            inWatches = user.inWatchList,
                             content = { drawRightIconButton() }
                         )
                     }

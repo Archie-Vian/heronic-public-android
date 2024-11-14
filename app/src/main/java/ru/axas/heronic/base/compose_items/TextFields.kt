@@ -198,7 +198,8 @@ fun InputTextField(
     supportingColor: Color = ThemeHeronic.colors.textSecondary,
     supportingStyle: TextStyle = ThemeHeronic.typography.caption,
     textStyle: TextStyle = ThemeHeronic.typography.bodyMedium,
-    keyboardType: KeyboardType = KeyboardType.Text
+    keyboardType: KeyboardType = KeyboardType.Text,
+    leadingIcon: @Composable() (() -> Unit)? = null
 ) {
     val imeHelp = LocalFocusManager.current
 
@@ -241,7 +242,8 @@ fun InputTextField(
                 focusedIndicatorColor = indicatorColor,
                 unfocusedIndicatorColor = indicatorColor,
                 disabledIndicatorColor = indicatorColor
-            )
+            ),
+            leadingIcon = leadingIcon
         )
         if (supportingText.isNotBlank()) {
             Text(

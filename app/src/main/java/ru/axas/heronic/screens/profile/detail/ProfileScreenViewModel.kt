@@ -183,8 +183,62 @@ class ProfileScreenViewModel @Inject constructor(
         getMyMeetings()
     }
 
-    suspend fun addToContacts() {
+    fun addOrRemoveContact() {
+        when (val state = viewState.value) {
+            ProfileScreenState.Init -> return
+            is ProfileScreenState.Success -> {
+                viewModelScope.launch {
+                    profileUseCase.addOrRemoveContact(
+                        userId = state.userData.id,
+                        startFlow = ::gDLoaderStart,
+                        messageFlow = ::message,
+                        errorFlow = ::gDLoaderStop,
+                        successFlow = { newValue ->
+                            _viewState.update {
+                                state.copy(
+                                    userData = state.userData.copy(
+                                        inContacts = newValue
+                                    )
+                                )
+                            }
+                            message(
+                                if (newValue) "Пользователь добавлен в контакты"
+                                else "Пользователь удалён из контактов"
+                            )
+                        }
+                    )
+                }
+            }
+        }
+    }
 
+    fun watchOrNoContact() {
+        when (val state = viewState.value) {
+            ProfileScreenState.Init -> return
+            is ProfileScreenState.Success -> {
+                viewModelScope.launch {
+                    profileUseCase.watchOrNoContact(
+                        userId = state.userData.id,
+                        startFlow = ::gDLoaderStart,
+                        messageFlow = ::message,
+                        errorFlow = ::gDLoaderStop,
+                        successFlow = { newValue ->
+                            _viewState.update {
+                                state.copy(
+                                    userData = state.userData.copy(
+                                        inWatchList = newValue
+                                    )
+                                )
+                            }
+                            message(
+                                if (newValue) "Вы подписались на события пользователя"
+                                else "Вы отписались от событий пользователя"
+                            )
+                        }
+                    )
+                }
+            }
+        }
     }
 
     fun goToEditProfile() {
@@ -200,7 +254,7 @@ class ProfileScreenViewModel @Inject constructor(
     }
 
     private fun getTrueUserId(userId: String) = userId.ifBlank {
-        logE("RECEIVE User ID = $userId")
+//        logE("RECEIVE User ID = $userId")
         prefs.UserData().get().id.apply {
             logE("User ID = $this")
         } ?: ""
