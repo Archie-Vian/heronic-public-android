@@ -29,38 +29,41 @@ fun DialogExitOrNo(
     onDismiss: () -> Unit = {},
 ) {
     val activity = (LocalContext.current as? Activity)
-    Dialog(onDismissRequest = { onDismiss() }) {
-
-        Column(modifier = Modifier
-            .clip(ThemeHeronic.shape.mediumAll)
-            .background(ThemeHeronic.colors.backgroundPrimary)
-            .padding(dimensionResource(R.dimen.default_padding))) {
-
-            Text(modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = dimensionResource(R.dimen.default_padding)),
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .clip(ThemeHeronic.shape.mediumAll)
+                .background(ThemeHeronic.colors.backgroundPrimary)
+                .padding(dimensionResource(R.dimen.default_padding))
+        ) {
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = dimensionResource(R.dimen.default_padding)),
                 textAlign = TextAlign.Center,
                 text = title,
                 style = ThemeHeronic.typography.titleLarge,
-                color = ThemeHeronic.colors.textPrimary)
+                color = ThemeHeronic.colors.textPrimary
+            )
 
             Row(modifier = Modifier.fillMaxWidth()) {
-                TextButton(modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f), onClick = onDismiss) {
+                TextButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    onClick = onDismiss
+                ) {
                     Text(text = "Нет")
                 }
 
-                Box(
-                    modifier = Modifier
-                        .size(dimensionResource(R.dimen.default_padding))
-                )
+                Box(modifier = Modifier.size(dimensionResource(R.dimen.default_padding)))
 
-                TextButton(modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f), onClick = {
-                    anotherWay?.invoke() ?: run { activity?.finish() }
-                }) {
+                TextButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    onClick = { anotherWay?.invoke() ?: run { activity?.finish() } }
+                ) {
                     Text(text = "Да")
                 }
             }

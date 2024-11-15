@@ -142,12 +142,12 @@ fun MapScreen(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = ("@" + meeting.author?.nickname) ?: "",
+                                text = ("@" + meeting.author.nickname),
                                 color = ThemeHeronic.colors.backgroundPrimary,
                                 style = ThemeHeronic.typography.caption2
                             )
                             Text(
-                                text = meeting.description ?: "",
+                                text = meeting.description,
                                 color = ThemeHeronic.colors.backgroundPrimary,
                                 style = ThemeHeronic.typography.caption2
                             )

@@ -59,6 +59,7 @@ import com.kizitonwose.calendar.core.atStartOfMonth
 import com.kizitonwose.calendar.core.firstDayOfWeekFromLocale
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.DialogYesOrNo
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
@@ -70,7 +71,6 @@ import ru.axas.heronic.models.local.MyDayOfWeek
 import ru.axas.heronic.ui.theme.ThemeHeronic
 import java.time.LocalDate
 import java.time.YearMonth
-import kotlin.random.Random
 
 class CalendarScreen(
     private val navBuilder: NavGraphBuilder,
@@ -139,11 +139,13 @@ private fun Week(
 
     val scope = rememberCoroutineScope()
     var isDragStart by rememberState { false }
+    var meetingIdForDelete by rememberState<String?> { null }
 
     val callback = remember {
         object : DragAndDropTarget {
             override fun onDrop(event: DragAndDropEvent): Boolean {
-                onDelete(event.toAndroidDragEvent().clipData.getItemAt(0).text.toString())
+                meetingIdForDelete =
+                    event.toAndroidDragEvent().clipData.getItemAt(0).text.toString()
                 isDragStart = false
                 return true
             }
@@ -351,6 +353,17 @@ private fun Week(
                 tint = ThemeHeronic.colors.pink100
             )
         }
+    }
+
+    meetingIdForDelete?.let { meetingId ->
+        DialogYesOrNo(
+            title = R.string.calendar_screen_dialog.asString(),
+            onYesClick = {
+                onDelete(meetingId)
+                meetingIdForDelete = null
+            },
+            onNoClick = { meetingIdForDelete = null }
+        )
     }
 }
 

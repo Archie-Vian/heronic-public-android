@@ -217,6 +217,7 @@
     <string name="calendar_screen_tab_1">1T</string>
     <string name="calendar_screen_tab_2">3T</string>
     <string name="calendar_screen_tab_3">7T</string>
+    <string name="calendar_screen_dialog">Sind Sie sicher, dass Sie das Ereignis aus dem Kalender löschen möchten?</string>
 
     <!-- ContactsScreen -->
     <string name="contacts_screen_title">Kontakte</string>
@@ -236,6 +237,9 @@
     <string name="common_password">Passwort</string>
     <string name="common_continue">Weiter</string>
     <string name="common_reset">Zurücksetzen</string>
+    <string name="common_no">Nein</string>
+    <string name="common_yes">Ja</string>
+
 
     <string name="pas_vis_toggle">Passwort-Sichtbarkeit umschalten</string>
     <string name="text_exit_app">Möchten Sie die App verlassen?</string>

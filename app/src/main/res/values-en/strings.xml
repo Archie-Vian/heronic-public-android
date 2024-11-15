@@ -217,6 +217,7 @@
     <string name="calendar_screen_tab_1">1D</string>
     <string name="calendar_screen_tab_2">3D</string>
     <string name="calendar_screen_tab_3">7D</string>
+    <string name="calendar_screen_dialog">Are you sure you want to delete the event from the calendar?</string>
 
     <!-- ContactsScreen -->
     <string name="contacts_screen_title">Contacts</string>
@@ -238,6 +239,9 @@
     <string name="common_password">Password</string>
     <string name="common_continue">Continue</string>
     <string name="common_reset">Reset</string>
+    <string name="common_no">No</string>
+    <string name="common_yes">Yes</string>
+
 
     <string name="pas_vis_toggle">Password visibility toggle</string>
     <string name="text_exit_app">Do you want to exit the app?</string>

@@ -32,7 +32,6 @@
 
     <!-- MeetingShortInfo -->
     <plurals name="meeting_short_info_days_count">
-        <item quantity="one">在 %d 天内</item>
         <item quantity="other">在 %d 天内</item>
     </plurals>
     <string name="meeting_short_info_past">活动已结束</string>
@@ -217,6 +216,7 @@
     <string name="calendar_screen_tab_1">1天</string>
     <string name="calendar_screen_tab_2">3天</string>
     <string name="calendar_screen_tab_3">7天</string>
+    <string name="calendar_screen_dialog">您确定要从日历中删除该事件吗？</string>
 
     <!-- ContactsScreen -->
     <string name="contacts_screen_title">联系人</string>
@@ -238,6 +238,9 @@
     <string name="common_password">密码</string>
     <string name="common_continue">继续</string>
     <string name="common_reset">重置</string>
+    <string name="common_no">否</string>
+    <string name="common_yes">是</string>
+
 
     <string name="pas_vis_toggle">切换密码可见性</string>
     <string name="text_exit_app">要退出应用吗？</string>

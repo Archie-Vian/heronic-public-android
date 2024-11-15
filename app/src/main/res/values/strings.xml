@@ -219,6 +219,7 @@
     <string name="calendar_screen_tab_1">1Д</string>
     <string name="calendar_screen_tab_2">3Д</string>
     <string name="calendar_screen_tab_3">7Д</string>
+    <string name="calendar_screen_dialog">Вы уверены, что хотите удалить мероприятие из календаря?</string>
 
     <!-- ContactsScreen -->
     <string name="contacts_screen_title">Контакты</string>
@@ -240,6 +241,8 @@
     <string name="common_password">Пароль</string>
     <string name="common_continue">Продолжить</string>
     <string name="common_reset">Сбросить</string>
+    <string name="common_no">Нет</string>
+    <string name="common_yes">Да</string>
 
 
     <string name="pas_vis_toggle">Переключение видимости пароля</string>
