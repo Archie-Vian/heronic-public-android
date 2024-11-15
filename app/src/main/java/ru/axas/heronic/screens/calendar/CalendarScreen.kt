@@ -43,6 +43,7 @@ import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
@@ -254,19 +255,19 @@ private fun Week(
                     Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.pink100),
+                            .background(ThemeHeronic.colors.backgroundSecondary),
                         text = R.string.calendar_screen_tab_2.asString(),
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.onPink100
+                        color = ThemeHeronic.colors.textPrimary
                     )
 
                     Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.backgroundSecondary),
+                            .background(ThemeHeronic.colors.pink100),
                         text = R.string.calendar_screen_tab_3.asString(),
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.textPrimary
+                        color = ThemeHeronic.colors.onPink100
                     )
                 }
             }
@@ -300,6 +301,7 @@ private fun Week(
                 for (i in 2..24 step 2) {
                     Text(
                         modifier = Modifier
+                            .background(Color.Red)
                             .padding(top = dimensionResource(R.dimen.calendar_week_cell_height))
                             .height(dimensionResource(R.dimen.calendar_week_hour_height)),
                         text = if (i < 10) "0$i" else i.toString(),
@@ -320,6 +322,7 @@ private fun Week(
         }
     }
 
+    // Затемняем фон при перетаскивании
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -456,8 +459,8 @@ private fun BoxScope.CustomWeekDay(
                     ) {
                         Text(
                             modifier = Modifier
-                                .padding(horizontal = dimensionResource(R.dimen.line_height) * 2)
-                                .padding(top = dimensionResource(R.dimen.small_def_padding) / 2)
+                                .padding(horizontal = 4.dp)
+                                .padding(top = 4.dp)
                                 .weight(1f)
                                 .fillMaxWidth(),
                             text = meeting.name,
@@ -465,17 +468,27 @@ private fun BoxScope.CustomWeekDay(
                             style = ThemeHeronic.typography.caption,
                             overflow = TextOverflow.Ellipsis
                         )
-
-                        Text(
+                        Row(
                             modifier = Modifier
-                                .padding(horizontal = dimensionResource(R.dimen.line_height) * 2)
-                                .padding(bottom = dimensionResource(R.dimen.small_def_padding) / 2)
+                                .padding(horizontal = 4.dp)
+                                .padding(bottom = 4.dp)
                                 .fillMaxWidth(),
-                            text = meeting.currentParticipants.toString(),
-                            color = ThemeHeronic.colors.purple,
-                            style = ThemeHeronic.typography.caption,
-                            textAlign = TextAlign.End
-                        )
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Spacer(modifier = Modifier.weight(1f))
+                            Icon(
+                                modifier = Modifier.size(12.dp),
+                                painter = painterResource(R.drawable.ic_person),
+                                contentDescription = null,
+                                tint = ThemeHeronic.colors.pink100
+                            )
+                            Text(
+                                text = meeting.currentParticipants.toString(),
+                                color = ThemeHeronic.colors.purple,
+                                style = ThemeHeronic.typography.caption
+                            )
+                        }
                     }
                 }
         }
