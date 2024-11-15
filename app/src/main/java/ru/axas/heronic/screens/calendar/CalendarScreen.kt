@@ -42,7 +42,6 @@ import androidx.compose.ui.draganddrop.mimeTypes
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -61,7 +60,6 @@ import com.kizitonwose.calendar.core.WeekDay
 import com.kizitonwose.calendar.core.atStartOfMonth
 import com.kizitonwose.calendar.core.firstDayOfWeekFromLocale
 import kotlinx.coroutines.launch
-import kotlinx.serialization.Serializable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.DialogYesOrNo
 import ru.axas.heronic.base.extensions.asString
@@ -74,7 +72,6 @@ import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.local.MyDayOfWeek
-import ru.axas.heronic.screens.main_home.map.MeetingShortInfo
 import ru.axas.heronic.ui.theme.ThemeHeronic
 import java.time.LocalDate
 import java.time.YearMonth
@@ -327,48 +324,46 @@ private fun Week(
     }
 
     // Затемняем фон при перетаскивании
-    if (isDragStart) {
-        Box(
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ThemeHeronic.colors.backgroundPrimary.copy(alpha = .5f))
+            .zIndex(if (isDragStart) 0f else -1f),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        Row(
             modifier = Modifier
-                .fillMaxSize()
-                .background(ThemeHeronic.colors.backgroundPrimary.copy(alpha = .5f))
-                .zIndex(if (isDragStart) 0f else -1f),
-            contentAlignment = Alignment.TopCenter
+                .padding(horizontal = dimensionResource(R.dimen.small_def_padding))
+                .padding(top = dimensionResource(R.dimen.default_padding))
+                .height(50.dp)
+                .fillMaxWidth(.9f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(
+            Box(
                 modifier = Modifier
-                    .padding(horizontal = dimensionResource(R.dimen.small_def_padding))
-                    .padding(top = dimensionResource(R.dimen.default_padding))
-                    .height(50.dp)
-                    .fillMaxWidth(.9f),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Box(
-                    modifier = Modifier
-                        .padding(bottom = dimensionResource(R.dimen.default_padding))
-                        .size(25.dp),
-                )
+                    .padding(bottom = dimensionResource(R.dimen.default_padding))
+                    .size(25.dp),
+            )
 
-                Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
 
-                Icon(
-                    modifier = Modifier
-                        .padding(bottom = dimensionResource(R.dimen.default_padding))
-                        .size(24.dp)
-                        .dragAndDropTarget(
-                            shouldStartDragAndDrop = { event ->
-                                event
-                                    .mimeTypes()
-                                    .contains(ClipDescription.MIMETYPE_TEXT_PLAIN)
-                            },
-                            target = callback
-                        ),
-                    painter = painterResource(R.drawable.ic_trashcan),
-                    contentDescription = "",
-                    tint = ThemeHeronic.colors.pink100
-                )
-            }
+            Icon(
+                modifier = Modifier
+                    .padding(bottom = dimensionResource(R.dimen.default_padding))
+                    .size(24.dp)
+                    .dragAndDropTarget(
+                        shouldStartDragAndDrop = { event ->
+                            event
+                                .mimeTypes()
+                                .contains(ClipDescription.MIMETYPE_TEXT_PLAIN)
+                        },
+                        target = callback
+                    ),
+                painter = painterResource(R.drawable.ic_trashcan),
+                contentDescription = "",
+                tint = ThemeHeronic.colors.pink100
+            )
         }
     }
 
@@ -459,6 +454,7 @@ private fun BoxScope.CustomWeekDay(
         ) {
             meetings
                 .filter { (it.startDate.substringBefore(' ') == day.date.transformToRu()) }
+                .sortedBy { meeting -> meeting.startDate.getMinutesFromDateTime() }
                 .forEachIndexed { index, meeting ->
                     // top padding for card - (this / 2).dp
                     val minutesFromStartDate = meeting.startDate.getMinutesFromDateTime()
