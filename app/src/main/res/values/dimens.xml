@@ -32,7 +32,7 @@
     <dimen name="dev_heronic_logo_size">140dp</dimen>
     <dimen name="icon_standard_size">24dp</dimen>
     <dimen name="calendar_week_days_height">30dp</dimen>
-    <dimen name="calendar_week_cell_height">45dp</dimen>
+    <dimen name="calendar_week_cell_height">44dp</dimen> <!-- 45.dp -->
     <dimen name="calendar_week_hour_height">16dp</dimen>
     <dimen name="date_trailing_size">20dp</dimen>
     <dimen name="trailing_cross_size">13dp</dimen>

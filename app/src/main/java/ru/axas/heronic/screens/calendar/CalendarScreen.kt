@@ -59,13 +59,16 @@ import com.kizitonwose.calendar.core.WeekDay
 import com.kizitonwose.calendar.core.atStartOfMonth
 import com.kizitonwose.calendar.core.firstDayOfWeekFromLocale
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.DialogYesOrNo
 import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.base.extensions.getMinutesFromDateTime
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.transformToRu
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.local.MyDayOfWeek
@@ -275,15 +278,7 @@ private fun Week(
             Icon(
                 modifier = Modifier
                     .padding(bottom = dimensionResource(R.dimen.default_padding))
-                    .size(24.dp)
-                    .dragAndDropTarget(
-                        shouldStartDragAndDrop = { event ->
-                            event
-                                .mimeTypes()
-                                .contains(ClipDescription.MIMETYPE_TEXT_PLAIN)
-                        },
-                        target = callback
-                    ),
+                    .size(24.dp),
                 painter = painterResource(R.drawable.ic_trashcan),
                 contentDescription = "",
                 tint = if (isDragStart) ThemeHeronic.colors.pink100 else ThemeHeronic.colors.purple
@@ -301,7 +296,6 @@ private fun Week(
                 for (i in 2..24 step 2) {
                     Text(
                         modifier = Modifier
-                            .background(Color.Red)
                             .padding(top = dimensionResource(R.dimen.calendar_week_cell_height))
                             .height(dimensionResource(R.dimen.calendar_week_hour_height)),
                         text = if (i < 10) "0$i" else i.toString(),
@@ -350,7 +344,15 @@ private fun Week(
             Icon(
                 modifier = Modifier
                     .padding(bottom = dimensionResource(R.dimen.default_padding))
-                    .size(24.dp),
+                    .size(24.dp)
+                    .dragAndDropTarget(
+                        shouldStartDragAndDrop = { event ->
+                            event
+                                .mimeTypes()
+                                .contains(ClipDescription.MIMETYPE_TEXT_PLAIN)
+                        },
+                        target = callback
+                    ),
                 painter = painterResource(R.drawable.ic_trashcan),
                 contentDescription = "",
                 tint = ThemeHeronic.colors.pink100
@@ -406,21 +408,21 @@ private fun BoxScope.CustomWeekDay(
                 )
                 .fillMaxWidth()
                 .drawBehind {
-                    //border bottom
+                    // border bottom
                     drawLine(
                         color = drawLineColor,
                         start = Offset(x = 0f, size.height - borderSize.toPx() / 2),
                         end = Offset(size.width, size.height - borderSize.toPx() / 2),
                         strokeWidth = borderSize.toPx()
                     )
-                    //border top
+                    // border top
                     drawLine(
                         color = drawLineColor,
                         start = Offset(x = 0f, y = 0f + borderSize.toPx() / 2),
                         end = Offset(size.width, 0f + borderSize.toPx() / 2),
                         strokeWidth = borderSize.toPx()
                     )
-                    //border right
+                    // border right
                     drawLine(
                         color = drawLineColor,
                         start = Offset(x = 0f + borderSize.toPx() / 2, 0f),
@@ -432,8 +434,14 @@ private fun BoxScope.CustomWeekDay(
             meetings
                 .filter { (it.startDate.substringBefore(' ') == day.date.transformToRu()) }
                 .forEach { meeting ->
+                    // top padding for card - (this / 2).dp
+                    val minutesFromStartDate = meeting.startDate.getMinutesFromDateTime()
+                    // height for card - (this / 2).dp
+                    val differenceMinutesBetweenEndAndStartDate =
+                        meeting.endDate.getMinutesFromDateTime() - minutesFromStartDate
                     Column(
                         modifier = Modifier
+                            .padding(top = (minutesFromStartDate / 2).dp)
                             .dragAndDropSource {
                                 detectTapGestures(
                                     onLongPress = { offset ->
@@ -449,7 +457,7 @@ private fun BoxScope.CustomWeekDay(
                                 )
                             }
                             // TODO надо устанавливать высоту по диапазону времени
-                            .height(85.dp)
+                            .height((differenceMinutesBetweenEndAndStartDate / 2).dp)
                             .fillMaxWidth()
                             .border(
                                 width = dimensionResource(R.dimen.line_height),

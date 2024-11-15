@@ -2,9 +2,9 @@ package ru.axas.heronic.base.extensions
 
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
-import ru.axas.heronic.base.utils.logE
 import java.text.SimpleDateFormat
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
@@ -120,4 +120,15 @@ fun Long.subtractMillis(other: Long): Long {
     if (differenceInMillis < 0L) return -1L
     val differenceInDays = differenceInMillis / (1000 * 60 * 60 * 24)
     return differenceInDays
+}
+
+/**
+ * Для получения количества минут из формата
+ *
+ * 15.11.2024 14:30:00
+ */
+fun String.getMinutesFromDateTime(): Int {
+    val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss")
+    val localDateTime = LocalDateTime.parse(this, formatter)
+    return localDateTime.hour * 60 + localDateTime.minute
 }
