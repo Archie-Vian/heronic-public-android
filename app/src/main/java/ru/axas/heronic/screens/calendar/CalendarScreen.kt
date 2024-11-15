@@ -2,6 +2,12 @@ package ru.axas.heronic.screens.calendar
 
 import android.content.ClipData
 import android.content.ClipDescription
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -408,8 +414,7 @@ private fun Week(
         )
     }
 
-    currentMeeting?.let {
-        // TODO - костыль, заменить параметр meeting на карточке на конкретные данные
+    // TODO - костыль, заменить параметр meeting на карточке на конкретные данные
 //        Popup(
 //            onDismissRequest = onMeetingClose,
 //            properties = PopupProperties(
@@ -419,34 +424,47 @@ private fun Week(
 //            ),
 //            alignment = Alignment.BottomCenter
 //        ) {
+
+    AnimatedVisibility(
+        visible = currentMeeting != null,
+        enter = fadeIn(animationSpec = tween(300)) + scaleIn(
+            initialScale = 0.8f,
+            animationSpec = tween(300)
+        ),
+        exit = fadeOut(animationSpec = tween(300)) + scaleOut(
+            targetScale = 0.8f,
+            animationSpec = tween(300)
+        )
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(ThemeHeronic.colors.backgroundPrimary.copy(0.5f))
                 .clickableNoRipple(onClick = onMeetingClose)
         ) {
-            MeetingShortInfo(
-                modifier = Modifier
-                    .padding(dimensionResource(R.dimen.default_padding))
-                    .align(Alignment.BottomCenter)
-                    .clickable(null, null) {}
-                ,
-                meeting = Meeting(
-                    id = it.id,
-                    name = it.name,
-                    description = it.description,
-                    senseTags = it.senseTags,
-                    author = Author("", "", "", "", ""),
-                    startDate = it.startDate.transformToRu(),
-                    maxParticipants = 0,
-                    currentParticipants = 0,
-                    contactParticipants = 0,
-                    latitude = it.latitude,
-                    longitude = it.longitude,
-                    coverId = it.coverUrl.split('/').last(),
-                    promoUrl = ""
+            currentMeeting?.let {
+                MeetingShortInfo(
+                    modifier = Modifier
+                        .padding(dimensionResource(R.dimen.default_padding))
+                        .align(Alignment.BottomCenter)
+                        .clickable(null, null) {},
+                    meeting = Meeting(
+                        id = currentMeeting.id,
+                        name = currentMeeting.name,
+                        description = currentMeeting.description,
+                        senseTags = currentMeeting.senseTags,
+                        author = Author("", "", "", "", ""),
+                        startDate = currentMeeting.startDate.transformToRu(),
+                        maxParticipants = 0,
+                        currentParticipants = 0,
+                        contactParticipants = 0,
+                        latitude = currentMeeting.latitude,
+                        longitude = currentMeeting.longitude,
+                        coverId = currentMeeting.coverUrl.split('/').last(),
+                        promoUrl = ""
+                    )
                 )
-            )
+            }
         }
     }
 }
