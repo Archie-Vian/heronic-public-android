@@ -40,7 +40,9 @@ import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import androidx.compose.ui.draganddrop.mimeTypes
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -72,6 +74,7 @@ import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.local.MyDayOfWeek
+import ru.axas.heronic.screens.main_home.map.MeetingShortInfo
 import ru.axas.heronic.ui.theme.ThemeHeronic
 import java.time.LocalDate
 import java.time.YearMonth
@@ -144,6 +147,7 @@ private fun Week(
     val scope = rememberCoroutineScope()
     var isDragStart by rememberState { false }
     var meetingIdForDelete by rememberState<String?> { null }
+    var meetingIdForShowDetails by rememberState<String?> { null }
 
     val callback = remember {
         object : DragAndDropTarget {
@@ -310,53 +314,61 @@ private fun Week(
                     .fillMaxWidth(.9f)
                     .align(Alignment.TopEnd),
                 state = state,
-                dayContent = { day -> CustomWeekDay(day = day, meetings = meetings) },
+                dayContent = { day ->
+                    CustomWeekDay(
+                        day = day,
+                        meetings = meetings,
+                        onMeetingClick = { meetingIdForShowDetails = it }
+                    )
+                },
                 userScrollEnabled = false
             )
         }
     }
 
     // Затемняем фон при перетаскивании
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ThemeHeronic.colors.backgroundPrimary.copy(alpha = .5f))
-            .zIndex(if (isDragStart) 0f else -1f),
-        contentAlignment = Alignment.TopCenter
-    ) {
-        Row(
+    if (isDragStart) {
+        Box(
             modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.small_def_padding))
-                .padding(top = dimensionResource(R.dimen.default_padding))
-                .height(50.dp)
-                .fillMaxWidth(.9f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .fillMaxSize()
+                .background(ThemeHeronic.colors.backgroundPrimary.copy(alpha = .5f))
+                .zIndex(if (isDragStart) 0f else -1f),
+            contentAlignment = Alignment.TopCenter
         ) {
-            Box(
+            Row(
                 modifier = Modifier
-                    .padding(bottom = dimensionResource(R.dimen.default_padding))
-                    .size(25.dp),
-            )
+                    .padding(horizontal = dimensionResource(R.dimen.small_def_padding))
+                    .padding(top = dimensionResource(R.dimen.default_padding))
+                    .height(50.dp)
+                    .fillMaxWidth(.9f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Box(
+                    modifier = Modifier
+                        .padding(bottom = dimensionResource(R.dimen.default_padding))
+                        .size(25.dp),
+                )
 
-            Spacer(Modifier.weight(1f))
+                Spacer(Modifier.weight(1f))
 
-            Icon(
-                modifier = Modifier
-                    .padding(bottom = dimensionResource(R.dimen.default_padding))
-                    .size(24.dp)
-                    .dragAndDropTarget(
-                        shouldStartDragAndDrop = { event ->
-                            event
-                                .mimeTypes()
-                                .contains(ClipDescription.MIMETYPE_TEXT_PLAIN)
-                        },
-                        target = callback
-                    ),
-                painter = painterResource(R.drawable.ic_trashcan),
-                contentDescription = "",
-                tint = ThemeHeronic.colors.pink100
-            )
+                Icon(
+                    modifier = Modifier
+                        .padding(bottom = dimensionResource(R.dimen.default_padding))
+                        .size(24.dp)
+                        .dragAndDropTarget(
+                            shouldStartDragAndDrop = { event ->
+                                event
+                                    .mimeTypes()
+                                    .contains(ClipDescription.MIMETYPE_TEXT_PLAIN)
+                            },
+                            target = callback
+                        ),
+                    painter = painterResource(R.drawable.ic_trashcan),
+                    contentDescription = "",
+                    tint = ThemeHeronic.colors.pink100
+                )
+            }
         }
     }
 
@@ -370,6 +382,17 @@ private fun Week(
             onNoClick = { meetingIdForDelete = null }
         )
     }
+
+//    meetingIdForShowDetails?.let { meetingId ->
+//        Box(modifier = Modifier.fillMaxSize()) {
+//            MeetingShortInfo(
+//                modifier = Modifier
+//                    .align(Alignment.BottomCenter)
+//                    .padding(dimensionResource(R.dimen.default_padding)),
+//                meeting = meetingId
+//            )
+//        }
+//    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -377,6 +400,7 @@ private fun Week(
 private fun BoxScope.CustomWeekDay(
     day: WeekDay,
     meetings: List<CalendarMeeting>,
+    onMeetingClick: (String) -> Unit
 ) {
     Column(
         modifier = Modifier.align(Alignment.TopCenter),
@@ -408,32 +432,34 @@ private fun BoxScope.CustomWeekDay(
                 )
                 .fillMaxWidth()
                 .drawBehind {
-                    // border bottom
+                    // horizontal borders
+                    (0..24 step 2).forEach { i ->
+                        drawLine(
+                            color = drawLineColor,
+                            start = Offset(
+                                x = 0f,
+                                y = (i * size.height / 24.dp.toPx()).dp.toPx() - borderSize.toPx() / 2
+                            ),
+                            end = Offset(
+                                x = size.width,
+                                y = (i * size.height / 24.dp.toPx()).dp.toPx() - borderSize.toPx() / 2
+                            ),
+                            strokeWidth = borderSize.toPx()
+                        )
+                    }
+
+                    // vertical border
                     drawLine(
                         color = drawLineColor,
-                        start = Offset(x = 0f, size.height - borderSize.toPx() / 2),
-                        end = Offset(size.width, size.height - borderSize.toPx() / 2),
-                        strokeWidth = borderSize.toPx()
-                    )
-                    // border top
-                    drawLine(
-                        color = drawLineColor,
-                        start = Offset(x = 0f, y = 0f + borderSize.toPx() / 2),
-                        end = Offset(size.width, 0f + borderSize.toPx() / 2),
-                        strokeWidth = borderSize.toPx()
-                    )
-                    // border right
-                    drawLine(
-                        color = drawLineColor,
-                        start = Offset(x = 0f + borderSize.toPx() / 2, 0f),
-                        end = Offset(x = 0f + borderSize.toPx() / 2, size.height),
+                        start = Offset(x = 0f + borderSize.toPx() / 2, y = 0f),
+                        end = Offset(x = 0f + borderSize.toPx() / 2, y = size.height),
                         strokeWidth = borderSize.toPx()
                     )
                 }
         ) {
             meetings
                 .filter { (it.startDate.substringBefore(' ') == day.date.transformToRu()) }
-                .forEach { meeting ->
+                .forEachIndexed { index, meeting ->
                     // top padding for card - (this / 2).dp
                     val minutesFromStartDate = meeting.startDate.getMinutesFromDateTime()
                     // height for card - (this / 2).dp
@@ -442,6 +468,7 @@ private fun BoxScope.CustomWeekDay(
                     Column(
                         modifier = Modifier
                             .padding(top = (minutesFromStartDate / 2).dp)
+                            .padding(1.dp)
                             .dragAndDropSource {
                                 detectTapGestures(
                                     onLongPress = { offset ->
@@ -456,14 +483,18 @@ private fun BoxScope.CustomWeekDay(
                                     }
                                 )
                             }
-                            // TODO надо устанавливать высоту по диапазону времени
-                            .height((differenceMinutesBetweenEndAndStartDate / 2).dp)
+                            .height((differenceMinutesBetweenEndAndStartDate / 2).run {
+                                if (this < 60) 60.dp else this.dp
+                            })
                             .fillMaxWidth()
+                            .clip(ThemeHeronic.shape.smallAll)
+                            .background(ThemeHeronic.colors.backgroundSecondary)
                             .border(
                                 width = dimensionResource(R.dimen.line_height),
                                 color = ThemeHeronic.colors.pink100,
                                 shape = ThemeHeronic.shape.smallAll
                             )
+                            .zIndex(index.toFloat())
                     ) {
                         Text(
                             modifier = Modifier
