@@ -44,7 +44,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
@@ -63,15 +62,19 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.DialogYesOrNo
 import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.getMinutesFromDateTime
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.transformToRu
-import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.CalendarMeeting
+import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.models.api.MeetingDetails
 import ru.axas.heronic.models.local.MyDayOfWeek
+import ru.axas.heronic.screens.main_home.map.MeetingShortInfo
 import ru.axas.heronic.ui.theme.ThemeHeronic
 import java.time.LocalDate
 import java.time.YearMonth
@@ -92,8 +95,11 @@ class CalendarScreen(
 
         CalendarContent(
             meetings = viewState.meetings,
+            currentMeeting = viewState.currentMeeting,
             onDelete = viewModel::leaveMeeting,
-            goToNew = viewModel::goToNewMeeting
+            goToNew = viewModel::goToNewMeeting,
+            onMeetingClick = viewModel::getMeetingDetails,
+            onMeetingClose = viewModel::closeMeetingDetails
         )
 
         LaunchedEffect(key1 = Unit) {
@@ -105,13 +111,19 @@ class CalendarScreen(
 @Composable
 private fun CalendarContent(
     meetings: List<CalendarMeeting>,
+    currentMeeting: MeetingDetails?,
     onDelete: (String) -> Unit,
-    goToNew: () -> Unit
+    goToNew: () -> Unit,
+    onMeetingClick: (String) -> Unit,
+    onMeetingClose: () -> Unit
 ) {
     Week(
         meetings = meetings,
+        currentMeeting = currentMeeting,
         onDelete = onDelete,
-        goToNew = goToNew
+        goToNew = goToNew,
+        onMeetingClick = onMeetingClick,
+        onMeetingClose = onMeetingClose
     )
 }
 
@@ -119,8 +131,11 @@ private fun CalendarContent(
 @Composable
 private fun Week(
     meetings: List<CalendarMeeting>,
+    currentMeeting: MeetingDetails?,
     onDelete: (String) -> Unit,
-    goToNew: () -> Unit
+    goToNew: () -> Unit,
+    onMeetingClick: (String) -> Unit,
+    onMeetingClose: () -> Unit
 ) {
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
@@ -144,7 +159,7 @@ private fun Week(
     val scope = rememberCoroutineScope()
     var isDragStart by rememberState { false }
     var meetingIdForDelete by rememberState<String?> { null }
-    var meetingIdForShowDetails by rememberState<String?> { null }
+    var currentTab by rememberState { 3 }
 
     val callback = remember {
         object : DragAndDropTarget {
@@ -250,28 +265,43 @@ private fun Week(
                     Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.backgroundSecondary),
+                            .background(
+                                if (currentTab == 1) ThemeHeronic.colors.pink100
+                                else ThemeHeronic.colors.backgroundSecondary
+                            )
+                            .clickableNoRipple { currentTab = 1 },
                         text = R.string.calendar_screen_tab_1.asString(),
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.textPrimary
+                        color = if (currentTab == 1) ThemeHeronic.colors.onPink100
+                        else ThemeHeronic.colors.textPrimary
                     )
 
                     Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.backgroundSecondary),
+                            .background(
+                                if (currentTab == 2) ThemeHeronic.colors.pink100
+                                else ThemeHeronic.colors.backgroundSecondary
+                            )
+                            .clickableNoRipple { currentTab = 2 },
                         text = R.string.calendar_screen_tab_2.asString(),
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.textPrimary
+                        color = if (currentTab == 1) ThemeHeronic.colors.onPink100
+                        else ThemeHeronic.colors.textPrimary
                     )
 
                     Text(
                         modifier = Modifier
                             .weight(1f)
-                            .background(ThemeHeronic.colors.pink100),
+                            .background(
+                                if (currentTab == 3) ThemeHeronic.colors.pink100
+                                else ThemeHeronic.colors.backgroundSecondary
+                            )
+                            .clickableNoRipple { currentTab = 3 },
                         text = R.string.calendar_screen_tab_3.asString(),
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.onPink100
+                        color = if (currentTab == 1) ThemeHeronic.colors.onPink100
+                        else ThemeHeronic.colors.textPrimary
                     )
                 }
             }
@@ -315,7 +345,7 @@ private fun Week(
                     CustomWeekDay(
                         day = day,
                         meetings = meetings,
-                        onMeetingClick = { meetingIdForShowDetails = it }
+                        onMeetingClick = onMeetingClick
                     )
                 },
                 userScrollEnabled = false
@@ -378,16 +408,47 @@ private fun Week(
         )
     }
 
-//    meetingIdForShowDetails?.let { meetingId ->
-//        Box(modifier = Modifier.fillMaxSize()) {
-//            MeetingShortInfo(
-//                modifier = Modifier
-//                    .align(Alignment.BottomCenter)
-//                    .padding(dimensionResource(R.dimen.default_padding)),
-//                meeting = meetingId
-//            )
-//        }
-//    }
+    currentMeeting?.let {
+        // TODO - костыль, заменить параметр meeting на карточке на конкретные данные
+//        Popup(
+//            onDismissRequest = onMeetingClose,
+//            properties = PopupProperties(
+//                usePlatformDefaultWidth = false,
+//                focusable = true,
+//                excludeFromSystemGesture = false
+//            ),
+//            alignment = Alignment.BottomCenter
+//        ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(ThemeHeronic.colors.backgroundPrimary.copy(0.5f))
+                .clickableNoRipple(onClick = onMeetingClose)
+        ) {
+            MeetingShortInfo(
+                modifier = Modifier
+                    .padding(dimensionResource(R.dimen.default_padding))
+                    .align(Alignment.BottomCenter)
+                    .clickable(null, null) {}
+                ,
+                meeting = Meeting(
+                    id = it.id,
+                    name = it.name,
+                    description = it.description,
+                    senseTags = it.senseTags,
+                    author = Author("", "", "", "", ""),
+                    startDate = it.startDate.transformToRu(),
+                    maxParticipants = 0,
+                    currentParticipants = 0,
+                    contactParticipants = 0,
+                    latitude = it.latitude,
+                    longitude = it.longitude,
+                    coverId = it.coverUrl.split('/').last(),
+                    promoUrl = ""
+                )
+            )
+        }
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -461,6 +522,7 @@ private fun BoxScope.CustomWeekDay(
                     // height for card - (this / 2).dp
                     val differenceMinutesBetweenEndAndStartDate =
                         meeting.endDate.getMinutesFromDateTime() - minutesFromStartDate
+
                     Column(
                         modifier = Modifier
                             .padding(top = (minutesFromStartDate / 2).dp)
@@ -476,6 +538,9 @@ private fun BoxScope.CustomWeekDay(
                                                 localState = offset
                                             )
                                         )
+                                    },
+                                    onTap = {
+                                        onMeetingClick(meeting.id)
                                     }
                                 )
                             }

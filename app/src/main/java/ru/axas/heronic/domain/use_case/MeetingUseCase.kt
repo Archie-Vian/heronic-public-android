@@ -7,6 +7,7 @@ import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.CreateMeetingBody
 import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.models.api.MeetingDetails
 import javax.inject.Inject
 
 class MeetingUseCase @Inject constructor(
@@ -133,6 +134,24 @@ class MeetingUseCase @Inject constructor(
             tag = TAG,
             context = context,
             result = api::getMyMeetings,
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun getMeetingDetails(
+        meetingId: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (MeetingDetails) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = { api.getMeetingDetails(meetingId) },
             startFlow = startFlow,
             messageFlow = messageFlow,
             errorFlow = errorFlow,

@@ -179,6 +179,7 @@ fun MapScreen(
 }
 
 // TODO убрать как отдельный компонент
+// TODO - костыль, заменить параметр meeting на карточке на конкретные данные
 @OptIn(ExperimentalLayoutApi::class)
 @Preview
 @Composable

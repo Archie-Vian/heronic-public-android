@@ -98,6 +98,12 @@ fun Int.unixToDateDDMMMMString(): String =
 
 fun LocalDate.transformToRu(): String = this.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
 
+fun String.transformToRu(): String {
+    return LocalDate
+        .parse(this, DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX"))
+        .transformToRu()
+}
+
 /**
  * 0L - это значит, что не удалось преобразовать дату
  */

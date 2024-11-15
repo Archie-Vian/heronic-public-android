@@ -9,6 +9,7 @@ import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.CreateMeetingBody
 import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.models.api.MeetingDetails
 import ru.axas.heronic.models.api.RudApi
 
 interface MeetingApi {
@@ -39,4 +40,8 @@ interface MeetingApi {
     // Мои встречи (пагинация)
     @GET("meeting/self")
     suspend fun getMyMeetings(): Response<RudApi<List<Meeting>>>
+
+    // Детали встречи
+    @GET("meeting/{meetingId}")
+    suspend fun getMeetingDetails(@Path("meetingId") meetingId: String): Response<RudApi<MeetingDetails>>
 }

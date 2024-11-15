@@ -31,6 +31,22 @@ data class Meeting(
 )
 
 @Serializable
+data class MeetingDetails(
+    val id: String,
+    val name: String,
+    val description: String,
+    val fee: Int,
+    val senseTags: List<Sense>,
+    val startDate: String,
+    val endDate: String,
+    val latitude: Double,
+    val longitude: Double,
+    val place: String,
+    val coverUrl: String,
+    val participants: List<Author>
+)
+
+@Serializable
 data class Author(
     val id: String,
     @SerializedName("name")

@@ -9,23 +9,27 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.models.api.CalendarMeeting
+import ru.axas.heronic.models.api.MeetingDetails
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreen
 import javax.inject.Inject
 
-data class CalendarScreenState(val meetings: List<CalendarMeeting> = emptyList())
+data class CalendarScreenState(
+    val meetings: List<CalendarMeeting> = emptyList(),
+    val currentMeeting: MeetingDetails? = null
+)
 
 @HiltViewModel
 class CalendarViewModel @Inject constructor(
-    private val calendarUseCase: MeetingUseCase
+    private val meetingUseCase: MeetingUseCase
 ) : BaseViewModel() {
     private var _viewState = MutableStateFlow(CalendarScreenState())
     val viewState = _viewState.asStateFlow()
 
     fun getMeetings() {
         viewModelScope.launch {
-            calendarUseCase.getMeetings(
+            meetingUseCase.getMeetings(
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
@@ -38,7 +42,7 @@ class CalendarViewModel @Inject constructor(
 
     fun leaveMeeting(meetingId: String) {
         viewModelScope.launch {
-            calendarUseCase.leaveMeeting(
+            meetingUseCase.leaveMeeting(
                 meetingId = meetingId,
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
@@ -48,7 +52,7 @@ class CalendarViewModel @Inject constructor(
                 }
             )
 
-            calendarUseCase.getMeetings(
+            meetingUseCase.getMeetings(
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
@@ -62,6 +66,24 @@ class CalendarViewModel @Inject constructor(
 
         // можно тут делать запрос на получение обновленных данных (getMeetings)
         // либо удалять локально + Launched effect на список
+    }
+
+    fun getMeetingDetails(meetingId: String) {
+        viewModelScope.launch {
+            meetingUseCase.getMeetingDetails(
+                meetingId = meetingId,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update { it.copy(currentMeeting = newValue) }
+                }
+            )
+        }
+    }
+
+    fun closeMeetingDetails() {
+        _viewState.update { it.copy(currentMeeting = null) }
     }
 
     fun goToNewMeeting() {
