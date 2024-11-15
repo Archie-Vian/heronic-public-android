@@ -1,0 +1,65 @@
+package ru.axas.heronic.models.api
+
+import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class CalendarMeeting(
+    val id: String,
+    val name: String,
+    val description: String,
+    val currentParticipants: Int,
+    val startDate: String,
+    val endDate: String
+)
+
+@Serializable
+data class Meeting(
+    val id: String,
+    val name: String,
+    val description: String,
+    val senseTags: List<Sense>,
+    val author: Author,
+    val startDate: String,
+    val maxParticipants: Int,
+    val currentParticipants: Int,
+    val contactParticipants: Int,
+    val latitude: Double,
+    val longitude: Double,
+    val coverId: String,
+    val promoUrl: String
+)
+
+@Serializable
+data class MeetingDetails(
+    val id: String,
+    val name: String,
+    val description: String,
+    val fee: Int,
+    val senseTags: List<Sense>,
+    val startDate: String,
+    val endDate: String,
+    val latitude: Double,
+    val longitude: Double,
+    val place: String,
+    val coverUrl: String,
+    val participants: List<Author>
+)
+
+@Serializable
+data class Author(
+    val id: String,
+    @SerializedName("name")
+    val fullName: String,
+    @SerializedName("title")
+    val status: String,
+    val nickname: String,
+    @SerializedName("avatarImageId")
+    val avatarId: String
+)
+
+@Serializable
+data class Sense(
+    val code: String,
+    val name: String
+)

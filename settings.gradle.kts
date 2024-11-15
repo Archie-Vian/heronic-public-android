@@ -16,9 +16,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven(url = "https://jitpack.io")
     }
 }
 
 rootProject.name = "Heronic"
 include(":app")
- 
+include(":video_trimmer")
+include(":video_compressor")

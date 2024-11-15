@@ -1,0 +1,37 @@
+package ru.axas.heronic.models.api
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class User(
+    val id: String? = null,
+    val nickname: String? = null,
+    val phoneNumber: String? = null,
+    val firstname: String? = null,
+    val lastname: String? = null,
+    val middlename: String? = null,
+    val title: String? = null,
+    val avatarImageId: String? = null,
+)
+
+@Serializable
+data class CreatingUser(
+    val phoneNumber: String? = null,
+    val hashKey: String? = null,
+    val login: String? = null,
+    val nickname: String? = null,
+    val password: String? = null,
+    val firstname: String? = null,
+    val lastname: String? = null,
+    val middlename: String? = null,
+    val title: String? = null,
+    val avatarImageId: String? = null
+)
+
+data class GettingHashCode(
+    val code: String
+)
+
+data class GettingUsername(
+    val username: String
+)

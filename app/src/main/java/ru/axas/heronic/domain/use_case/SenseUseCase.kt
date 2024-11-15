@@ -1,0 +1,32 @@
+package ru.axas.heronic.domain.use_case
+
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
+import ru.axas.heronic.data.api.sense.SenseApi
+import ru.axas.heronic.models.api.Sense
+import javax.inject.Inject
+
+class SenseUseCase @Inject constructor(
+    private val api: SenseApi,
+    @ApplicationContext private val context: Context
+) {
+    private val TAG = javaClass.simpleName
+
+    suspend fun getSenses(
+        name: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<Sense>) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = { api.getSenses(name) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+}

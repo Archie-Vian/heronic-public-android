@@ -1,0 +1,270 @@
+<resources>
+    <!-- Beispiel
+    <string name="Bildschirmname_Aktion">Text</string>
+    -->
+
+    <!-- App-Name -->
+    <string name="app_name">Heronic</string>
+
+    <!-- ProfileScreen -->
+    <string name="profile_screen_track_events">Ereignisse verfolgen</string>
+    <string name="profile_screen_not_track_events">Ereignisse nicht verfolgen</string>
+    <string name="profile_screen_add_to_contacts">Zu Kontakten hinzufügen</string>
+    <string name="profile_screen_remove_from_contacts">Aus Kontakten entfernen</string>
+    <string name="profile_screen_notifications">Benachrichtigungen</string>
+    <string name="profile_screen_edit_profile">Profil bearbeiten</string>
+    <string name="profile_screen_tracking">Verfolgt</string>
+    <string name="profile_screen_edit_status">Status bearbeiten</string>
+    <string name="profile_screen_settings">Einstellungen</string>
+    <string name="profile_screen_share">Teilen</string>
+    <string name="profile_screen_senses">Werte</string>
+    <string name="profile_screen_empty_senses">Noch keine Werte</string>
+    <string name="profile_screen_see_all_senses">Alle anzeigen</string>
+    <string name="profile_screen_hide_senses">Verbergen</string>
+    <string name="profile_screen_activity">Aktivität</string>
+    <string name="profile_screen_empty_meetings">Noch keine Treffen</string>
+    <string name="profile_screen_favorite_meetings">Favoriten</string>
+    <string name="profile_screen_recent_meetings">Zuletzt besucht</string>
+    <string name="profile_screen_my_meetings">Meine</string>
+    <string name="profile_screen_delete_meeting">Löschen</string>
+    <string name="profile_screen_input_new_status">Text eingeben</string>
+    <string name="profile_screen_done_status">Fertig</string>
+
+    <!-- MeetingShortInfo -->
+    <plurals name="meeting_short_info_days_count">
+        <item quantity="one">In %d Tag</item>
+        <item quantity="other">In %d Tagen</item>
+    </plurals>
+    <string name="meeting_short_info_past">Die Veranstaltung ist bereits vorbei</string>
+    <string name="meeting_short_info_today">Die Veranstaltung ist heute</string>
+    <string name="meeting_short_info_members">%1$s Personen von %2$s</string>
+    <string name="meeting_short_info_go">Ich komme</string>
+    <string name="meeting_short_info_not_go">Ich komme nicht</string>
+
+    <!-- EditProfileScreen -->
+    <string name="edit_profile_screen_title">Profil bearbeiten</string>
+    <string name="edit_profile_screen_add_photo">Foto hinzufügen</string>
+    <string name="edit_profile_screen_nickname_long">Spitzname</string>
+    <string name="edit_profile_screen_nickname_short">Nick</string>
+    <string name="edit_profile_screen_save">Speichern</string>
+    <string name="edit_profile_screen_personal_data">Persönliche Daten</string>
+    <string name="edit_profile_screen_first_name">Vorname</string>
+    <string name="edit_profile_screen_last_name">Nachname</string>
+    <string name="edit_profile_screen_middle_name">Zweiter Vorname</string>
+    <string name="edit_profile_screen_change_password">Passwort ändern</string>
+    <string name="edit_profile_screen_login">Anmeldung</string>
+    <string name="edit_profile_screen_password">Passwort</string>
+    <string name="edit_profile_screen_confirm_password">Passwort bestätigen</string>
+    <string name="edit_profile_screen_change">Ändern</string>
+
+    <!-- SettingsScreen -->
+    <string name="settings_screen_title">Einstellungen</string>
+    <string name="settings_screen_edit_profile">Profil bearbeiten</string>
+    <string name="settings_screen_verify_profile">Profil verifizieren</string>
+    <string name="settings_screen_change_phone_number">Telefonnummer ändern</string>
+    <string name="settings_screen_about_app">Über die App</string>
+    <string name="settings_screen_user_agreement">Nutzervereinbarung</string>
+    <string name="settings_screen_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="settings_screen_about_developer">Über den Entwickler</string>
+    <string name="settings_screen_notifications">Benachrichtigungen</string>
+    <string name="settings_screen_logout">Abmelden</string>
+    <string name="settings_screen_delete_account">Konto löschen</string>
+
+    <!-- AboutDeveloperScreen -->
+    <string name="about_developer_title">Über den Entwickler</string>
+    <string name="about_developer_developed">Entwickelt in Zusammenarbeit mit einer Digital-Agentur</string>
+    <string name="about_developer_version">Version %1$s</string>
+    <string name="about_developer_contact">Entwickler kontaktieren</string>
+    <string name="about_developer_feedback">Feedback geben</string>
+    <string name="about_developer_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="about_developer_terms_of_use">Nutzungsbedingungen</string>
+
+    <!-- NewMeetingScreen -->
+    <string name="new_meeting_screen_title">Neues Event</string>
+    <string name="new_meeting_screen_think">Geben Sie einen Titel und eine Beschreibung für das Event ein</string>
+    <string name="new_meeting_screen_meeting_title">Titel</string>
+    <string name="new_meeting_screen_meeting_description">Beschreibung</string>
+    <string name="new_meeting_screen_add_cover">Kartenkopf hinzufügen</string>
+    <string name="new_meeting_screen_record_promo">Weiter</string>
+    <string name="new_meeting_screen_start">Beginn</string>
+    <string name="new_meeting_screen_start_date">Anfangsdatum</string>
+    <string name="new_meeting_screen_start_time">Anfangszeit</string>
+    <string name="new_meeting_screen_end">Ende</string>
+    <string name="new_meeting_screen_end_date">Enddatum</string>
+    <string name="new_meeting_screen_end_time">Endzeit</string>
+    <string name="new_meeting_screen_location">Ort</string>
+    <string name="new_meeting_screen_address">Adresse</string>
+    <string name="new_meeting_screen_place">Platz</string>
+    <string name="new_meeting_screen_meeting_with_check">Veranstaltung mit Prüfung</string>
+    <string name="new_meeting_screen_max_members">Maximale Teilnehmerzahl</string>
+    <string name="new_meeting_screen_meeting_with_fee">Veranstaltung mit Gebühr</string>
+    <string name="new_meeting_screen_private_meeting">Geschlossene Veranstaltung</string>
+    <string name="new_meeting_screen_fee_for_party">Teilnahmegebühr</string>
+    <string name="new_meeting_screen_fee_amount">Betrag</string>
+    <string name="new_meeting_screen_senses">Werte</string>
+    <string name="new_meeting_screen_empty_senses">Wählen Sie eine Liste von Werten aus, um ein besseres Ergebnis zu erzielen</string>
+    <string name="new_meeting_screen_add_sense">Wert hinzufügen</string>
+    <string name="new_meeting_screen_save">Speichern</string>
+    <string name="new_meeting_screen_done">Fertig</string>
+    <string name="new_meeting_screen_search_senses">Suche</string>
+    <string name="new_meeting_screen_senses_not_found">Werte nicht gefunden</string>
+
+    <!-- MeetingScreen -->
+    <string name="meeting_screen_expand_description">Erweitern</string>
+    <string name="meeting_screen_collapse_description">Zusammenklappen</string>
+    <string name="meeting_screen_senses">Werte</string>
+    <string name="meeting_screen_empty_senses">Noch keine Werte</string>
+    <string name="meeting_screen_see_all_senses">Alle anzeigen</string>
+    <string name="meeting_screen_hide_senses">Verbergen</string>
+    <string name="meeting_screen_invite_members">Teilnehmer einladen</string>
+    <string name="meeting_screen_members">Teilnehmer (%1$s)</string>
+    <string name="meeting_screen_organizer">Organisator</string>
+    <string name="meeting_screen_make_responsible">Verantwortlichen ernennen</string>
+    <string name="meeting_screen_delete_member">Löschen</string>
+    <string name="meeting_screen_expect_members">Warten auf Bestätigung (%1$s)</string>
+    <string name="meeting_screen_confirm">Bestätigen</string>
+    <string name="meeting_screen_decline">Ablehnen</string>
+    <string name="meeting_screen_go">Ich komme</string>
+    <string name="meeting_screen_not_go">Ich komme nicht</string>
+    <string name="meeting_screen_here">Ich bin da</string>
+
+    <!-- InviteUsersScreen -->
+    <string name="invite_users_screen_title">Einladung zur Veranstaltung</string>
+    <string name="invite_users_screen_search">Suche</string>
+    <string name="invite_users_screen_not_found">Benutzer nicht gefunden</string>
+
+    <!-- VideoScreen -->
+    <string name="video_screen_more_details">Mehr Details</string>
+
+    <!-- NotificationScreen -->
+    <string name="notification_screen_title">Benachrichtigungen</string>
+    <string name="notification_screen_go">Ich komme</string>
+    <string name="notification_screen_not_go">Ich komme nicht</string>
+    <string name="notification_screen_accept">Annehmen</string>
+    <string name="notification_screen_refuse">Ablehnen</string>
+    <string name="notification_screen_time">In %1$s Tagen</string>
+    <string name="notification_screen_empty">Noch keine Benachrichtigungen</string>
+
+    <!-- FiltersScreen -->
+    <string name="filters_screen_title">Filter</string>
+    <string name="filters_screen_reset">Zurücksetzen</string>
+    <string name="filters_screen_parameters">Parameter</string>
+    <string name="filters_screen_region">Region</string>
+    <string name="filters_screen_start_date">Startdatum</string>
+    <string name="filters_screen_end_date">Enddatum</string>
+    <string name="filters_screen_start_time">Startzeit</string>
+    <string name="filters_screen_end_time">Endzeit</string>
+    <string name="filters_screen_start_fee">Gebühr ab</string>
+    <string name="filters_screen_end_fee">Gebühr bis</string>
+    <string name="filters_screen_open_meetings">Offene Treffen</string>
+    <string name="filters_screen_meetings_with_check">Treffen mit Überprüfung</string>
+    <string name="filters_screen_senses">Werte</string>
+    <string name="filters_screen_empty_senses">Wählen Sie eine Werteliste aus, um ein passenderes Ergebnis zu erhalten</string>
+    <string name="filters_screen_add_sense">Wert hinzufügen</string>
+    <string name="filters_screen_apply">Anwenden</string>
+    <string name="filters_screen_search_senses">Suche</string>
+    <string name="filters_screen_senses_not_found">Werte nicht gefunden</string>
+    <string name="filters_screen_save">Speichern</string>
+
+    <!-- RegistrationScreen -->
+    <string name="registration_screen_title">Registrierung</string>
+    <string name="registration_screen_provide_your_data">Geben Sie Ihre Daten an</string>
+    <string name="registration_screen_add_photo">Foto hinzufügen</string>
+    <string name="registration_screen_nickname">Spitzname</string>
+    <string name="registration_screen_first_name">Vorname</string>
+    <string name="registration_screen_last_name">Nachname</string>
+    <string name="registration_screen_middle_name">Vatersname</string>
+    <string name="registration_screen_tell_about_yourself">Erzählen Sie uns von sich</string>
+    <string name="registration_screen_login">Benutzername</string>
+    <string name="registration_screen_password">Passwort</string>
+    <string name="registration_screen_confirm_password">Passwort bestätigen</string>
+    <string name="registration_screen_continue">Weiter</string>
+
+    <!-- PhoneInterScreen -->
+    <string name="phone_inter_screen_title_registration">Registrierung</string>
+    <string name="phone_inter_screen_title_login">Anmeldung</string>
+    <string name="phone_inter_screen_login_field">Benutzername</string>
+    <string name="phone_inter_screen_password">Passwort</string>
+    <string name="phone_inter_screen_phone_mask">(###) ###-##-##</string>
+    <string name="phone_inter_screen_agree_1">"Ich gebe </string>
+    <string name="phone_inter_screen_agree_2">Zustimmung</string>
+    <string name="phone_inter_screen_agree_3">" zur Verarbeitung personenbezogener Daten"</string>
+    <string name="phone_inter_screen_have_account">Haben Sie bereits ein Konto?</string>
+    <string name="phone_inter_screen_login_link">Einloggen</string>
+    <string name="phone_inter_screen_have_not_account">Erstmal bei uns?</string>
+    <string name="phone_inter_screen_register">Registrieren</string>
+    <string name="phone_inter_screen_get_code">Code anfordern</string>
+    <string name="phone_inter_screen_login_button">Einloggen</string>
+
+    <!-- CodeInterScreen -->
+    <string name="code_inter_screen_title">Telefonbestätigung</string>
+    <string name="code_inter_screen_from_sms">Geben Sie den Code aus der SMS ein</string>
+    <string name="code_inter_screen_send_code_to">Wir haben den Code an die Nummer %1$s gesendet</string>
+    <string name="code_inter_screen_send_code_again">"Code erneut senden "</string>
+    <string name="code_inter_screen_send_code_again_after">in %1$s</string>
+    <string name="code_inter_screen_continue">Weiter</string>
+
+    <!-- VerificationScreen -->
+    <string name="verification_screen_title">Benutzervalidierung</string>
+    <string name="verification_screen_lets_intro">Lass uns vorstellen</string>
+    <string name="verification_screen_take_selfie">Machen Sie ein Selfie mit einer markanten Geste</string>
+    <string name="verification_screen_gesture_info">Mit dieser Geste können Sie sich identifizieren, wenn Sie den Account wiederherstellen möchten</string>
+    <string name="verification_screen_add_photo">Foto hinzufügen</string>
+    <string name="verification_screen_verify_later">Später bestätigen</string>
+    <string name="verification_screen_verify_next">Hallo!</string>
+
+    <!-- CalendarScreen -->
+    <string name="calendar_screen_tab_1">1T</string>
+    <string name="calendar_screen_tab_2">3T</string>
+    <string name="calendar_screen_tab_3">7T</string>
+    <string name="calendar_screen_dialog">Sind Sie sicher, dass Sie das Ereignis aus dem Kalender löschen möchten?</string>
+
+    <!-- ContactsScreen -->
+    <string name="contacts_screen_title">Kontakte</string>
+    <string name="contacts_screen_search">Suche</string>
+    <string name="contacts_screen_not_found">Keine Benutzer gefunden</string>
+
+
+    <!-- Common TODO (for example: done, save, search, etc...) -->
+    <string name="common_collapse">Zusammenklappen</string>
+    <string name="common_expand">Erweitern</string>
+    <string name="common_hide">Verstecken</string>
+    <string name="common_show">Anzeigen</string>
+    <string name="common_done">Fertig</string>
+    <string name="common_delete">Löschen</string>
+    <string name="common_cancel">Abbrechen</string>
+    <string name="common_login">Anmelden</string>
+    <string name="common_password">Passwort</string>
+    <string name="common_continue">Weiter</string>
+    <string name="common_reset">Zurücksetzen</string>
+    <string name="common_no">Nein</string>
+    <string name="common_yes">Ja</string>
+
+
+    <string name="pas_vis_toggle">Passwort-Sichtbarkeit umschalten</string>
+    <string name="text_exit_app">Möchten Sie die App verlassen?</string>
+
+    <string name="text_something_wrong">Etwas ist schief gelaufen</string>
+    <string name="text_missing_permission">Erforderliche Berechtigungen fehlen</string>
+    <string name="button_open_camera">Kamera öffnen</string>
+    <string name="button_open_galery">Galerie öffnen</string>
+    <string name="error_empty_nick_name">Geben Sie einen Spitznamen ein</string>
+    <string name="error_empty_first_name">Geben Sie einen Vornamen ein</string>
+    <string name="error_empty_last_name">Geben Sie einen Nachnamen ein</string>
+    <string name="error_empty_login">Geben Sie einen Benutzernamen ein</string>
+    <string name="error_empty_password">Geben Sie ein Passwort ein</string>
+    <string name="error_empty_confirm_password">Bestätigen Sie das Passwort</string>
+    <string name="error_password_match">Passwörter stimmen nicht überein</string>
+
+    <string name="holder_symbol_limit">Sie haben das Zeichenlimit überschritten</string>
+    <string name="intent_link_tg">tg://resolve?domain=</string>
+    <string name="intent_link_tg_https">https://t.me/</string>
+    <string name="iAXAS">iAXAS</string>
+    <string name="intent_link_market">market://details?id=</string>
+    <string name="intent_link_market_https">https://play.google.com/store/apps/details?id=</string>
+
+    <!-- Snackbar TODO -->
+    <string name="successful_password">Passwort aktualisiert</string>
+    <string name="successful_personal">Persönliche Daten aktualisiert</string>
+    <string name="successful_nickname">Spitzname aktualisiert</string>
+</resources>

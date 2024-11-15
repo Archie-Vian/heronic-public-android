@@ -1,0 +1,510 @@
+package ru.axas.heronic.screens.main_home.map
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.paint
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
+import coil.compose.rememberAsyncImagePainter
+import coil.request.ImageRequest
+import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
+import com.google.maps.android.compose.GoogleMap
+import com.google.maps.android.compose.MapUiSettings
+import com.google.maps.android.compose.MarkerInfoWindow
+import com.google.maps.android.compose.rememberCameraPositionState
+import com.google.maps.android.compose.rememberMarkerState
+import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.DropMenuDeleteActivity
+import ru.axas.heronic.base.compose_items.utils.PermissionsModule
+import ru.axas.heronic.base.compose_items.utils.bitmapDescriptorFromVector
+import ru.axas.heronic.base.compose_items.utils.getLocationDevice
+import ru.axas.heronic.base.extensions.asPlural
+import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.base.extensions.clickableRipple
+import ru.axas.heronic.base.extensions.dateToMillis
+import ru.axas.heronic.base.extensions.dateToMillisForMeetingCard
+import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.extensions.subtractMillis
+import ru.axas.heronic.models.api.Author
+import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.models.api.Sense
+import ru.axas.heronic.models.local.GlobalDada
+import ru.axas.heronic.models.local.gDCurrentPosition
+import ru.axas.heronic.models.local.gDSetGeo
+import ru.axas.heronic.ui.theme.ThemeHeronic
+import java.time.LocalDate
+
+@Composable
+fun MapScreen(
+    meetingsList: List<Meeting> = tempMeetings,
+    currentMeeting: Meeting? = null,
+    setNewInfo: (Meeting) -> Unit = {},
+    releaseInfo: () -> Unit = {},
+    onBackClick: () -> Unit = {}
+) {
+    val context = LocalContext.current
+
+    BackHandler(onBack = onBackClick)
+
+    PermissionsModule.SetLocation(
+        address = { address ->
+            gDSetGeo(address)
+        }
+    ).let {
+        getLocationDevice(
+            context = context,
+            localGeo = { gDCurrentPosition(LatLng(it.first, it.second)) }
+        )
+    }
+
+    var isChoosed by rememberState { false }
+
+    var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
+    val cameraPositionState = rememberCameraPositionState()
+
+    LaunchedEffect(key1 = Unit) {
+        GlobalDada.value?.currentPosition?.let { coordinates = it }
+        cameraPositionState.position = CameraPosition.fromLatLngZoom(coordinates, 16f)
+    }
+
+    val uiSettings by remember {
+        mutableStateOf(
+            MapUiSettings(
+                zoomControlsEnabled = false,
+                mapToolbarEnabled = false,
+                myLocationButtonEnabled = false,
+            )
+        )
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        GoogleMap(
+            cameraPositionState = cameraPositionState,
+            uiSettings = uiSettings
+        ) {
+            meetingsList.forEach { meeting ->
+                val markerState = rememberMarkerState(
+                    key = null,
+                    position = LatLng(meeting.latitude, meeting.longitude)
+                )
+                MarkerInfoWindow(
+                    state = markerState,
+                    icon = if (currentMeeting == meeting)
+                        bitmapDescriptorFromVector(context, R.drawable.ic_marker, 1.5)
+                    else
+                        bitmapDescriptorFromVector(context, R.drawable.ic_marker),
+                    infoWindowAnchor = Offset(0.5f, 1.5f),
+                    content = {
+                        Column(
+                            modifier = Modifier.background(Color.Transparent),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = ("@" + meeting.author.nickname),
+                                color = ThemeHeronic.colors.backgroundPrimary,
+                                style = ThemeHeronic.typography.caption2
+                            )
+                            Text(
+                                text = meeting.description,
+                                color = ThemeHeronic.colors.backgroundPrimary,
+                                style = ThemeHeronic.typography.caption2
+                            )
+                        }
+                    },
+                    onClick = {
+                        if (isChoosed) {
+                            isChoosed = false
+                            releaseInfo()
+                        } else {
+                            isChoosed = true
+                            setNewInfo(meeting)
+                        }
+                        false
+                    }
+                )
+            }
+        }
+
+        if (currentMeeting != null) {
+            MeetingShortInfo(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(dimensionResource(R.dimen.default_padding)),
+                meeting = currentMeeting
+            )
+        }
+    }
+}
+
+// TODO убрать как отдельный компонент
+// TODO - костыль, заменить параметр meeting на карточке на конкретные данные
+@OptIn(ExperimentalLayoutApi::class)
+@Preview
+@Composable
+fun MeetingShortInfo(
+    modifier: Modifier = Modifier,
+    meeting: Meeting = tempMeetings.first(),
+    isMy: Boolean = false,
+    isGo: Boolean = false,
+    onGoClick: () -> Unit = {}
+) {
+    val avatarPainter = rememberAsyncImagePainter(
+        model = ImageRequest.Builder(LocalContext.current)
+            .data(meeting.author.avatarId)
+            .crossfade(true)
+            .build()
+    )
+
+    var isExpandDropMenu by remember { mutableStateOf(false) }
+    val meetingDays = remember {
+        val currentDateMillis = LocalDate.now().dateToMillis()
+        val meetingDateMillis = meeting.startDate.dateToMillisForMeetingCard()
+        val days = meetingDateMillis.subtractMillis(currentDateMillis)
+//        logE("Card days $days check recompose")
+        return@remember days
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(ThemeHeronic.shape.mediumAll)
+            .background(ThemeHeronic.colors.backgroundSecondary)
+    ) {
+        Column {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(128.dp)
+                    .paint(
+                        painter = painterResource(R.drawable.dota_temp),
+                        contentScale = ContentScale.Crop
+                    )
+            )
+
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = if (meetingDays > 1L) R.plurals.meeting_short_info_days_count.asPlural(
+                            meetingDays.toInt()
+                        )
+                        else if (meetingDays > 0L) R.string.meeting_short_info_today.asString()
+                        else R.string.meeting_short_info_past.asString(),
+                        color = ThemeHeronic.colors.pink100,
+                        style = ThemeHeronic.typography.caption
+                    )
+
+                    Row(
+                        modifier = Modifier.padding(end = dimensionResource(R.dimen.small_def_padding)),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
+                            painter = painterResource(R.drawable.ic_eye),
+                            contentDescription = "don't know",
+                            tint = ThemeHeronic.colors.pink100
+                        )
+
+                        Icon(
+                            painter = painterResource(R.drawable.ic_cash_dollar),
+                            contentDescription = "cash",
+                            tint = ThemeHeronic.colors.pink100
+                        )
+                    }
+                }
+
+                Text(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                    text = meeting.name,
+                    color = ThemeHeronic.colors.textPrimary,
+                    style = ThemeHeronic.typography.titleMedium
+                )
+
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    meeting.senseTags.forEach { tag ->
+                        Text(
+                            modifier = Modifier
+                                .background(
+                                    color = ThemeHeronic.colors.backgroundTertiary,
+                                    shape = CircleShape
+                                )
+                                .padding(
+                                    vertical = 4.dp,
+                                    horizontal = 12.dp
+                                ),
+                            text = tag.name,
+                            color = ThemeHeronic.colors.textPrimary,
+                            style = ThemeHeronic.typography.caption,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(top = 16.dp),
+                    color = ThemeHeronic.colors.backgroundTertiary
+                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // TODO - Заменить на аватарки участников
+                    Image(
+                        modifier = Modifier
+                            .zIndex(2f)
+                            .size(24.dp)
+                            .clip(CircleShape)
+                            .background(Color.Red)
+                            .border(1.dp, ThemeHeronic.colors.backgroundTertiary, CircleShape),
+                        painter = painterResource(R.drawable.ic_avatar),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop
+                    )
+                    Image(
+                        modifier = Modifier
+                            .zIndex(1f)
+                            .offset((-8).dp)
+                            .size(24.dp)
+                            .clip(CircleShape)
+                            .background(Color.Green)
+                            .border(1.dp, ThemeHeronic.colors.backgroundTertiary, CircleShape),
+                        painter = painterResource(R.drawable.ic_photo),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop
+                    )
+                    Image(
+                        modifier = Modifier
+                            .zIndex(0f)
+                            .offset((-16).dp)
+                            .size(24.dp)
+                            .clip(CircleShape)
+                            .background(Color.Blue)
+                            .border(1.dp, ThemeHeronic.colors.backgroundTertiary, CircleShape),
+                        painter = painterResource(R.drawable.ic_settings),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop
+                    )
+                    // TODO - друзей и человек
+                    Text(
+                        modifier = Modifier.offset((-8).dp),
+                        text = R.string.meeting_short_info_members.asString(
+                            meeting.currentParticipants,
+                            meeting.maxParticipants
+                        ),
+                        color = ThemeHeronic.colors.textSecondary,
+                        style = ThemeHeronic.typography.caption
+                    )
+                }
+
+                if (!isMy) {
+                    ButtonApp(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = if (isGo) R.string.meeting_short_info_not_go.asString()
+                        else R.string.meeting_short_info_go.asString(),
+                        contentColor = if (isGo) ThemeHeronic.colors.onPink20
+                        else ThemeHeronic.colors.onPink100,
+                        backgroundColor = if (isGo) ThemeHeronic.colors.pink20
+                        else ThemeHeronic.colors.pink100,
+                        contentPadding = PaddingValues(vertical = 12.dp),
+                        onClick = onGoClick
+                    )
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .padding(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                modifier = Modifier
+                    .clip(ThemeHeronic.shape.largeAll)
+                    .background(ThemeHeronic.colors.topIconBackground)
+                    .padding(vertical = 4.dp, horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .clickableRipple { }
+                        .background(color = ThemeHeronic.colors.pink20)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(dimensionResource(R.dimen.meet_short_info_avatar_size))
+                            .paint(
+                                painter = avatarPainter,
+                                contentScale = ContentScale.Fit,
+                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.pink100)
+                            )
+                    )
+                }
+                Text(
+                    text = meeting.author.nickname,
+                    color = ThemeHeronic.colors.pink100,
+                    style = ThemeHeronic.typography.caption
+                )
+            }
+
+            if (isMy) {
+                DropMenuDeleteActivity(
+                    modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+                    expanded = isExpandDropMenu,
+                    onDismiss = { isExpandDropMenu = false },
+                    onDelete = { }, // TODO
+                    content = {
+                        FilledTonalIconButton(
+                            modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
+                            colors = IconButtonDefaults.iconButtonColors(
+                                containerColor = ThemeHeronic.colors.topIconBackground,
+                                contentColor = ThemeHeronic.colors.topIconTint
+                            ),
+                            onClick = { isExpandDropMenu = !isExpandDropMenu }
+                        ) {
+                            Icon(
+                                modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
+                                painter = painterResource(R.drawable.ic_horiz),
+                                contentDescription = ""
+                            )
+                        }
+                    }
+                )
+            }
+        }
+    }
+}
+
+val tempMeetings: List<Meeting> = listOf(
+    Meeting(
+        id = "1",
+        name = "Всем приветик",
+        description = "Описание",
+        author = Author(
+            id = "1",
+            fullName = "Alex",
+            status = "Gooool",
+            nickname = "Alex228",
+            avatarId = ""
+        ),
+        latitude = 60.064258,
+        longitude = 30.467577,
+        currentParticipants = 3,
+        maxParticipants = 25,
+        contactParticipants = 0,
+        senseTags = listOf(
+            Sense(
+                code = "qwe",
+                name = "всем",
+            ),
+            Sense(
+                code = "wer",
+                name = "привет",
+            ),
+            Sense(
+                code = "ert",
+                name = "ранетки",
+            )
+        ),
+        startDate = "23.09.2024",
+        coverId = "",
+        promoUrl = ""
+    ),
+    Meeting(
+        id = "2",
+        name = "Катаем в дотку",
+        description = "Описание",
+        author = Author(
+            id = "1",
+            fullName = "Alex",
+            status = "Gooool",
+            nickname = "SteLeNa",
+            avatarId = ""
+        ),
+        latitude = 60.064258,
+        longitude = 30.465577,
+        currentParticipants = 3,
+        maxParticipants = 25,
+        contactParticipants = 0,
+        senseTags = listOf(
+            Sense(
+                code = "qwe",
+                name = "dota",
+            ),
+            Sense(
+                code = "wer",
+                name = "game",
+            ),
+            Sense(
+                code = "ert",
+                name = "FreeDurov",
+            )
+        ),
+        startDate = "26.09.2024",
+        coverId = "",
+        promoUrl = ""
+    )
+)

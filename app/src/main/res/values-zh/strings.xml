@@ -1,0 +1,272 @@
+<resources>
+    <!-- 示例
+    <string name="НазваниеЭкрана_Действие">文本</string>
+    -->
+
+    <!-- App Name -->
+    <string name="app_name">Heronic</string>
+
+    <!-- ProfileScreen -->
+    <string name="profile_screen_track_events">跟踪事件</string>
+    <string name="profile_screen_not_track_events">不跟踪事件</string>
+    <string name="profile_screen_add_to_contacts">添加到联系人</string>
+    <string name="profile_screen_remove_from_contacts">从联系人中删除</string>
+    <string name="profile_screen_notifications">通知</string>
+    <string name="profile_screen_edit_profile">编辑个人资料</string>
+    <string name="profile_screen_tracking">跟踪中</string>
+    <string name="profile_screen_edit_status">编辑状态</string>
+    <string name="profile_screen_settings">设置</string>
+    <string name="profile_screen_share">分享</string>
+    <string name="profile_screen_senses">价值观</string>
+    <string name="profile_screen_empty_senses">暂无价值观</string>
+    <string name="profile_screen_see_all_senses">查看全部</string>
+    <string name="profile_screen_hide_senses">隐藏</string>
+    <string name="profile_screen_activity">活动</string>
+    <string name="profile_screen_empty_meetings">暂无会议</string>
+    <string name="profile_screen_favorite_meetings">收藏</string>
+    <string name="profile_screen_recent_meetings">最近</string>
+    <string name="profile_screen_my_meetings">我的</string>
+    <string name="profile_screen_delete_meeting">删除</string>
+    <string name="profile_screen_input_new_status">输入文本</string>
+    <string name="profile_screen_done_status">完成</string>
+
+    <!-- MeetingShortInfo -->
+    <plurals name="meeting_short_info_days_count">
+        <item quantity="other">在 %d 天内</item>
+    </plurals>
+    <string name="meeting_short_info_past">活动已结束</string>
+    <string name="meeting_short_info_today">活动在今天</string>
+    <string name="meeting_short_info_members">%1$s 人，共 %2$s 人</string>
+    <string name="meeting_short_info_go">我会去</string>
+    <string name="meeting_short_info_not_go">我不来</string>
+
+    <!-- EditProfileScreen -->
+    <string name="edit_profile_screen_title">编辑个人资料</string>
+    <string name="edit_profile_screen_add_photo">添加\n照片</string>
+    <string name="edit_profile_screen_nickname_long">昵称</string>
+    <string name="edit_profile_screen_nickname_short">昵称</string>
+    <string name="edit_profile_screen_save">保存</string>
+    <string name="edit_profile_screen_personal_data">个人信息</string>
+    <string name="edit_profile_screen_first_name">名</string>
+    <string name="edit_profile_screen_last_name">姓</string>
+    <string name="edit_profile_screen_middle_name">中间名</string>
+    <string name="edit_profile_screen_change_password">更改密码</string>
+    <string name="edit_profile_screen_login">登录名</string>
+    <string name="edit_profile_screen_password">密码</string>
+    <string name="edit_profile_screen_confirm_password">确认密码</string>
+    <string name="edit_profile_screen_change">更改</string>
+
+    <!-- SettingsScreen -->
+    <string name="settings_screen_title">设置</string>
+    <string name="settings_screen_edit_profile">编辑个人资料</string>
+    <string name="settings_screen_verify_profile">验证资料</string>
+    <string name="settings_screen_change_phone_number">更改电话号码</string>
+    <string name="settings_screen_about_app">关于应用</string>
+    <string name="settings_screen_user_agreement">用户协议</string>
+    <string name="settings_screen_privacy_policy">隐私政策</string>
+    <string name="settings_screen_about_developer">关于开发者</string>
+    <string name="settings_screen_notifications">通知</string>
+    <string name="settings_screen_logout">退出账户</string>
+    <string name="settings_screen_delete_account">删除账户</string>
+
+    <!-- AboutDeveloperScreen -->
+    <string name="about_developer_title">关于开发者</string>
+    <string name="about_developer_developed">与数字工作室共同开发</string>
+    <string name="about_developer_version">版本 %1$s</string>
+    <string name="about_developer_contact">联系开发者</string>
+    <string name="about_developer_feedback">留下反馈</string>
+    <string name="about_developer_privacy_policy">隐私政策</string>
+    <string name="about_developer_terms_of_use">使用条款</string>
+
+    <!-- NewMeetingScreen -->
+    <string name="new_meeting_screen_title">新活动</string>
+    <string name="new_meeting_screen_think">想一个活动标题\n和描述</string>
+    <string name="new_meeting_screen_meeting_title">标题</string>
+    <string name="new_meeting_screen_meeting_description">描述</string>
+    <string name="new_meeting_screen_add_cover">添加封面</string>
+    <string name="new_meeting_screen_record_promo">继续</string>
+    <string name="new_meeting_screen_start">开始</string>
+    <string name="new_meeting_screen_start_date">开始日期</string>
+    <string name="new_meeting_screen_start_time">开始时间</string>
+    <string name="new_meeting_screen_end">结束</string>
+    <string name="new_meeting_screen_end_date">结束日期</string>
+    <string name="new_meeting_screen_end_time">结束时间</string>
+    <string name="new_meeting_screen_location">位置</string>
+    <string name="new_meeting_screen_address">地址</string>
+    <string name="new_meeting_screen_place">地点</string>
+    <string name="new_meeting_screen_meeting_with_check">带检查的活动</string>
+    <string name="new_meeting_screen_max_members">最大参与人数</string>
+    <string name="new_meeting_screen_meeting_with_fee">收费活动</string>
+    <string name="new_meeting_screen_private_meeting">私人活动</string>
+    <string name="new_meeting_screen_fee_for_party">参与费</string>
+    <string name="new_meeting_screen_fee_amount">金额</string>
+    <string name="new_meeting_screen_senses">价值观</string>
+    <string name="new_meeting_screen_empty_senses">选择价值观列表，以获得更好的结果</string>
+    <string name="new_meeting_screen_add_sense">添加价值观</string>
+    <string name="new_meeting_screen_save">保存</string>
+    <string name="new_meeting_screen_done">完成</string>
+    <string name="new_meeting_screen_search_senses">搜索</string>
+    <string name="new_meeting_screen_senses_not_found">未找到价值观</string>
+
+    <!-- MeetingScreen -->
+    <string name="meeting_screen_expand_description">展开</string>
+    <string name="meeting_screen_collapse_description">折叠</string>
+    <string name="meeting_screen_senses">价值观</string>
+    <string name="meeting_screen_empty_senses">暂无价值观</string>
+    <string name="meeting_screen_see_all_senses">查看全部</string>
+    <string name="meeting_screen_hide_senses">隐藏</string>
+    <string name="meeting_screen_invite_members">邀请参与者</string>
+    <string name="meeting_screen_members">参与者 (%1$s)</string>
+    <string name="meeting_screen_organizer">组织者</string>
+    <string name="meeting_screen_make_responsible">指定为负责人</string>
+    <string name="meeting_screen_delete_member">删除</string>
+    <string name="meeting_screen_expect_members">等待确认 (%1$s)</string>
+    <string name="meeting_screen_confirm">确认</string>
+    <string name="meeting_screen_decline">拒绝</string>
+    <string name="meeting_screen_go">我会来</string>
+    <string name="meeting_screen_not_go">我不来</string>
+    <string name="meeting_screen_here">我在现场</string>
+
+    <!-- InviteUsersScreen -->
+    <string name="invite_users_screen_title">邀请到活动</string>
+    <string name="invite_users_screen_search">搜索</string>
+    <string name="invite_users_screen_not_found">未找到用户</string>
+
+    <!-- VideoScreen -->
+    <string name="video_screen_more_details">详情</string>
+
+    <!-- NotificationScreen -->
+    <string name="notification_screen_title">通知</string>
+    <string name="notification_screen_go">我会去</string>
+    <string name="notification_screen_not_go">我不会去</string>
+    <string name="notification_screen_accept">接受</string>
+    <string name="notification_screen_refuse">拒绝</string>
+    <string name="notification_screen_time">在 %1$s 天后</string>
+    <string name="notification_screen_empty">暂时没有通知</string>
+
+    <!-- FiltersScreen -->
+    <string name="filters_screen_title">过滤器</string>
+    <string name="filters_screen_reset">重置</string>
+    <string name="filters_screen_parameters">参数</string>
+    <string name="filters_screen_region">地区</string>
+    <string name="filters_screen_start_date">开始日期</string>
+    <string name="filters_screen_end_date">结束日期</string>
+    <string name="filters_screen_start_time">开始时间</string>
+    <string name="filters_screen_end_time">结束时间</string>
+    <string name="filters_screen_start_fee">费用从</string>
+    <string name="filters_screen_end_fee">费用至</string>
+    <string name="filters_screen_open_meetings">公开会议</string>
+    <string name="filters_screen_meetings_with_check">带有审核的会议</string>
+    <string name="filters_screen_senses">价值观</string>
+    <string name="filters_screen_empty_senses">选择价值观列表以获得更匹配的结果</string>
+    <string name="filters_screen_add_sense">添加价值观</string>
+    <string name="filters_screen_apply">应用</string>
+    <string name="filters_screen_search_senses">搜索</string>
+    <string name="filters_screen_senses_not_found">未找到价值观</string>
+    <string name="filters_screen_save">保存</string>
+
+    <!-- RegistrationScreen -->
+    <string name="registration_screen_title">注册</string>
+    <string name="registration_screen_provide_your_data">提供您的信息</string>
+    <string name="registration_screen_add_photo">添加\n照片</string>
+    <string name="registration_screen_nickname">昵称</string>
+    <string name="registration_screen_first_name">名字</string>
+    <string name="registration_screen_last_name">姓氏</string>
+    <string name="registration_screen_middle_name">中间名</string>
+    <string name="registration_screen_tell_about_yourself">介绍一下自己</string>
+    <string name="registration_screen_login">登录名</string>
+    <string name="registration_screen_password">密码</string>
+    <string name="registration_screen_confirm_password">确认密码</string>
+    <string name="registration_screen_continue">继续</string>
+
+    <!-- PhoneInterScreen -->
+    <string name="phone_inter_screen_title_registration">注册</string>
+    <string name="phone_inter_screen_title_login">登录</string>
+    <string name="phone_inter_screen_login_field">登录名</string>
+    <string name="phone_inter_screen_password">密码</string>
+    <string name="phone_inter_screen_phone_mask">(###) ###-##-##</string>
+    <string name="phone_inter_screen_agree_1">"我同意 "</string>
+    <string name="phone_inter_screen_agree_2">处理个人数据</string>
+    <string name="phone_inter_screen_agree_3">" 的协议"</string>
+    <string name="phone_inter_screen_have_account">已有账号？</string>
+    <string name="phone_inter_screen_login_link">登录</string>
+    <string name="phone_inter_screen_have_not_account">第一次使用？</string>
+    <string name="phone_inter_screen_register">注册</string>
+    <string name="phone_inter_screen_get_code">获取验证码</string>
+    <string name="phone_inter_screen_login_button">登录</string>
+
+    <!-- CodeInterScreen -->
+    <string name="code_inter_screen_title">手机验证</string>
+    <string name="code_inter_screen_from_sms">输入短信验证码</string>
+    <string name="code_inter_screen_send_code_to">验证码已发送到 %1$s</string>
+    <string name="code_inter_screen_send_code_again">"重新发送验证码 "</string>
+    <string name="code_inter_screen_send_code_again_after">后 %1$s</string>
+    <string name="code_inter_screen_continue">继续</string>
+
+    <!-- VerificationScreen -->
+    <string name="verification_screen_title">用户验证</string>
+    <string name="verification_screen_lets_intro">让我们认识一下</string>
+    <string name="verification_screen_take_selfie">拍一张带有特别手势的自拍</string>
+    <string name="verification_screen_gesture_info">如果需要恢复账户，这个手势将帮助您</string>
+    <string name="verification_screen_add_photo">添加照片</string>
+    <string name="verification_screen_verify_later">稍后验证</string>
+    <string name="verification_screen_verify_next">你好!</string>
+
+    <!-- CalendarScreen -->
+    <string name="calendar_screen_tab_1">1天</string>
+    <string name="calendar_screen_tab_2">3天</string>
+    <string name="calendar_screen_tab_3">7天</string>
+    <string name="calendar_screen_dialog">您确定要从日历中删除该事件吗？</string>
+
+    <!-- ContactsScreen -->
+    <string name="contacts_screen_title">联系人</string>
+    <string name="contacts_screen_search">搜索</string>
+    <string name="contacts_screen_not_found">未找到用户</string>
+
+
+    <!-- Common TODO (for example: done, save, search, etc...) -->
+    <!-- Example: name="common_..." -->
+    <!-- TODO - 排列成字母顺序 (a-z) -->
+    <string name="common_collapse">收起</string>
+    <string name="common_expand">展开</string>
+    <string name="common_hide">隐藏</string>
+    <string name="common_show">显示</string>
+    <string name="common_done">完成</string>
+    <string name="common_delete">删除</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_login">登录名</string>
+    <string name="common_password">密码</string>
+    <string name="common_continue">继续</string>
+    <string name="common_reset">重置</string>
+    <string name="common_no">否</string>
+    <string name="common_yes">是</string>
+
+
+    <string name="pas_vis_toggle">切换密码可见性</string>
+    <string name="text_exit_app">要退出应用吗？</string>
+
+    <string name="text_something_wrong">出了点问题</string>
+    <string name="text_missing_permission">缺少必要权限</string>
+    <string name="button_open_camera">打开相机</string>
+    <string name="button_open_galery">打开图库</string>
+    <string name="error_empty_nick_name">请输入昵称</string>
+    <string name="error_empty_first_name">请输入名字</string>
+    <string name="error_empty_last_name">请输入姓氏</string>
+    <string name="error_empty_login">请输入登录名</string>
+    <string name="error_empty_password">请输入密码</string>
+    <string name="error_empty_confirm_password">请确认密码</string>
+    <string name="error_password_match">密码不匹配</string>
+
+    <string name="holder_symbol_limit">您已超过字符限制</string>
+    <string name="intent_link_tg">tg://resolve?domain=</string>
+    <string name="intent_link_tg_https">https://t.me/</string>
+    <string name="iAXAS">iAXAS</string>
+    <string name="intent_link_market">market://details?id=</string>
+    <string name="intent_link_market_https">https://play.google.com/store/apps/details?id=</string>
+
+    <!-- Snackbar TODO -->
+    <!-- Example: name="snackbar_..." -->
+    <string name="successful_password">密码已更新</string>
+    <string name="successful_personal">个人信息已更新</string>
+    <string name="successful_nickname">昵称已更新</string>
+</resources>

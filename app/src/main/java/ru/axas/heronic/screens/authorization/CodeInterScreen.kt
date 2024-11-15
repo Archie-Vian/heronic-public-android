@@ -1,0 +1,197 @@
+package ru.axas.heronic.screens.authorization
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.ButtonCounter
+import ru.axas.heronic.base.compose_items.OtpTextField
+import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.compose_items.utils.BackPressHandler
+import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.models.local.StatusCode
+import ru.axas.heronic.ui.theme.ThemeHeronic
+
+@Preview(showBackground = true)
+@Composable()
+fun CodeInterScreen(
+    phoneNumber: String = "",
+    counterValue: String = "",
+    onBackClick: () -> Unit = {},
+    onButtonClick: (String, StatusCode) -> Unit = { _, _ -> },
+    triggerLightText: Int = 4
+) {
+    var imeVisible by rememberState { false }
+    BackPressHandler { if (imeVisible) imeVisible = false else onBackClick() }
+
+    var codeInter by rememberState { "" }
+    var statusCode by rememberState { StatusCode.NO_READY }
+
+    val enableButton = remember(statusCode) {
+        when (statusCode) {
+            StatusCode.NO_READY -> false
+            StatusCode.GO_SEND_AGAIN -> false
+            StatusCode.SEND -> true
+        }
+    }
+
+    val enableCode = codeInter.length == triggerLightText
+    val enableCounter = counterValue == "00"
+
+    LaunchedEffect(
+        key1 = enableCode,
+        key2 = enableCounter
+    ) {
+        statusCode = if (enableCode) {
+            StatusCode.SEND
+        } else if (enableCounter) {
+            StatusCode.GO_SEND_AGAIN
+        } else {
+            StatusCode.NO_READY
+        }
+    }
+
+    val sendCodeUnit = remember(statusCode, codeInter) { { onButtonClick(codeInter, statusCode) } }
+
+    Box {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = dimensionResource(R.dimen.top_panel_height))
+                .background(color = ThemeHeronic.colors.backgroundPrimary)
+                .verticalScroll(rememberScrollState())
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .padding(top = dimensionResource(R.dimen.default_padding) * 7)
+                    .weight(1f)
+            ) {
+                Text(
+                    text = R.string.code_inter_screen_from_sms.asString(),
+                    style = ThemeHeronic.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                    color = ThemeHeronic.colors.textPrimary
+                )
+
+                Text(
+                    modifier = Modifier.padding(dimensionResource(R.dimen.default_padding)),
+                    text = R.string.code_inter_screen_send_code_to.asString(phoneNumber),
+                    style = ThemeHeronic.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                    color = ThemeHeronic.colors.textPrimary
+                )
+
+                FieldsForCode(
+                    modifier = Modifier.padding(dimensionResource(R.dimen.default_padding)),
+                    codeInter = codeInter,
+                    inputCodeInter = { codeInter = it },
+                    onClickSend = { if (enableButton) sendCodeUnit.invoke() },
+                    backgroundColor = ThemeHeronic.colors.backgroundSecondary
+                )
+
+                Row(
+                    modifier = Modifier.padding(dimensionResource(R.dimen.default_padding)),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ButtonCounter(
+                        textPrimary = R.string.code_inter_screen_send_code_again.asString(),
+                        textSecondary = if (counterValue == "00") ""
+                        else R.string.code_inter_screen_send_code_again_after.asString(counterValue),
+                        contentPrimaryColor = ThemeHeronic.colors.pink100,
+                        enabled = enableCounter,
+                        onClick = { onButtonClick(codeInter, statusCode) }
+                    )
+                }
+            }
+
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            )
+
+            ButtonApp(
+                modifier = Modifier
+                    .padding(dimensionResource(R.dimen.default_padding))
+                    .fillMaxWidth(),
+                text = R.string.code_inter_screen_continue.asString(),
+                enabled = true,
+                backgroundColor = ThemeHeronic.colors.pink100,
+                contentColor = ThemeHeronic.colors.onPink100,
+                onClick = sendCodeUnit
+            )
+        }
+
+        TopPanelBack(
+            text = R.string.code_inter_screen_title.asString(),
+            onBackClick = onBackClick
+        )
+    }
+
+    LaunchedEffect(Unit) { onButtonClick("", StatusCode.NO_READY) }
+}
+
+@Composable
+fun FieldsForCode(
+    modifier: Modifier = Modifier,
+    codeInter: String,
+    inputCodeInter: (String) -> Unit,
+    onClickSend: () -> Unit,
+    backgroundColor: Color
+) {
+    val imeHelp = LocalFocusManager.current
+    val focusRequester = remember { FocusRequester() }
+
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        OtpTextField(
+            modifier = Modifier
+                .focusRequester(focusRequester)
+                .width(dimensionResource(R.dimen.aut_code_frame_width)),
+            otpText = codeInter,
+            background = backgroundColor,
+            otpCount = 4,
+            onOtpTextChange = inputCodeInter,
+            keyboardActions = KeyboardActions(
+                onSend = {
+                    onClickSend.invoke()
+                    imeHelp.clearFocus()
+                }
+            )
+        )
+    }
+
+    LaunchedEffect(key1 = Unit) { focusRequester.requestFocus() }
+}

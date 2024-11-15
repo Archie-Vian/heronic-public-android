@@ -1,0 +1,161 @@
+package ru.axas.heronic.domain.use_case
+
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
+import ru.axas.heronic.data.api.meeting.MeetingApi
+import ru.axas.heronic.models.api.CalendarMeeting
+import ru.axas.heronic.models.api.CreateMeetingBody
+import ru.axas.heronic.models.api.FilterMeetingBody
+import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.models.api.MeetingDetails
+import javax.inject.Inject
+
+class MeetingUseCase @Inject constructor(
+    private val api: MeetingApi,
+    @ApplicationContext private val context: Context
+) {
+    private val TAG = javaClass.simpleName
+
+    suspend fun getMeetings(
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<CalendarMeeting>) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = api::getMeetings,
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun leaveMeeting(
+        meetingId: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: () -> Unit,
+    ) {
+        postRequest(
+            tag = TAG,
+            context = context,
+            result = { api.leaveMeeting(meetingId) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    // TODO - ещё нужен?
+    suspend fun filterMeetings(
+        filterBody: FilterMeetingBody,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<Meeting>) -> Unit,
+    ) {
+        postRequest(
+            tag = TAG,
+            context = context,
+            result = { api.filterMeetings(filterBody) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun createMeeting(
+        body: CreateMeetingBody,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (Unit) -> Unit,
+    ) {
+        postRequest(
+            tag = TAG,
+            context = context,
+            result = { api.createMeeting(body) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun getFavoriteMeetings(
+        userId: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<Meeting>) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = { api.getFavoriteMeetings(userId) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun getRecentMeetings(
+        userId: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<Meeting>) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = { api.getRecentMeetings(userId) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun getMyMeetings(
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<Meeting>) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = api::getMyMeetings,
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun getMeetingDetails(
+        meetingId: String,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (MeetingDetails) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = { api.getMeetingDetails(meetingId) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+}
