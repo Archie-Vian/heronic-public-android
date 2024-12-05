@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.domain.use_case.RegionUseCase
+import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop

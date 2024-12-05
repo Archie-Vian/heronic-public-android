@@ -3,10 +3,16 @@ package ru.axas.heronic.base.compose_items.utils
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import ru.axas.heronic.base.compose_items.DialogExitOrNo
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.DialogExitOrNo
 
 @Composable
 fun BackPressHandler(

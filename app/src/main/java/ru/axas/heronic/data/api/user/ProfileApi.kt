@@ -9,9 +9,9 @@ import retrofit2.http.Path
 import ru.axas.heronic.models.api.AddOrRemoveContactResult
 import ru.axas.heronic.models.api.ContactUser
 import ru.axas.heronic.models.api.NewAvatar
-import ru.axas.heronic.models.api.NewPersonal
 import ru.axas.heronic.models.api.NewNickname
 import ru.axas.heronic.models.api.NewPassword
+import ru.axas.heronic.models.api.NewPersonal
 import ru.axas.heronic.models.api.NewTitle
 import ru.axas.heronic.models.api.RudApi
 import ru.axas.heronic.models.api.UserData

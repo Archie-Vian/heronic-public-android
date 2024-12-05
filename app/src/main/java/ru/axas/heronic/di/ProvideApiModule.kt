@@ -10,10 +10,10 @@ import ru.axas.heronic.data.api.auth.EntryApi
 import ru.axas.heronic.data.api.media.MediaApi
 import ru.axas.heronic.data.api.meeting.MeetingApi
 import ru.axas.heronic.data.api.notification.NotificationApi
-import ru.axas.heronic.data.api.video.RedditApi
 import ru.axas.heronic.data.api.region.RegionApi
 import ru.axas.heronic.data.api.sense.SenseApi
 import ru.axas.heronic.data.api.user.ProfileApi
+import ru.axas.heronic.data.api.video.RedditApi
 
 @Module
 @InstallIn(ViewModelComponent::class)

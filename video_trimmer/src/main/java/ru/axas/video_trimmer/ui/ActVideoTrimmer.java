@@ -51,6 +51,12 @@ import com.google.android.exoplayer2.upstream.DataSource;
 import com.google.android.exoplayer2.upstream.DefaultDataSource;
 import com.google.gson.Gson;
 
+import java.io.File;
+import java.util.Calendar;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.concurrent.Executors;
+
 import ru.axas.video_trimmer.R;
 import ru.axas.video_trimmer.ui.seekbar.widgets.CrystalRangeSeekbar;
 import ru.axas.video_trimmer.ui.seekbar.widgets.CrystalSeekbar;
@@ -62,12 +68,6 @@ import ru.axas.video_trimmer.utils.TrimVideo;
 import ru.axas.video_trimmer.utils.TrimVideoOptions;
 import ru.axas.video_trimmer.utils.TrimmerUtils;
 import ru.axas.video_trimmer.utils.ViewUtil;
-
-import java.io.File;
-import java.util.Calendar;
-import java.util.Locale;
-import java.util.Objects;
-import java.util.concurrent.Executors;
 
 public class ActVideoTrimmer extends LocalizationActivity {
 

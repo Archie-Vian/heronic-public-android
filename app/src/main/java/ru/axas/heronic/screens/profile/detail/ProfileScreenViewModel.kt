@@ -18,8 +18,8 @@ import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
-import ru.axas.heronic.screens.profile.edit.EditProfileScreen
 import ru.axas.heronic.screens.main_home.notification.NotificationScreen
+import ru.axas.heronic.screens.profile.edit.EditProfileScreen
 import ru.axas.heronic.screens.profile.settings.SettingsScreen
 import javax.inject.Inject
 

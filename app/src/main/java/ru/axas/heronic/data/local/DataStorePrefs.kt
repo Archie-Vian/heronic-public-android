@@ -1,6 +1,5 @@
 package ru.axas.heronic.data.local
 
-import ru.axas.heronic.BuildConfig
 import android.content.Context
 import androidx.datastore.core.Serializer
 import androidx.datastore.dataStore
@@ -9,6 +8,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import ru.axas.heronic.BuildConfig
 import ru.axas.heronic.base.utils.logD
 import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.local.LocalAppData

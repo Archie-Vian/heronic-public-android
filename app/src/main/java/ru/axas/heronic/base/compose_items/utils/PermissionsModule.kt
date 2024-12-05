@@ -27,12 +27,12 @@ import com.google.android.gms.location.LocationServices
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import ru.axas.heronic.base.utils.logD
-import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.extensions.LocaleRu
 import ru.axas.heronic.base.extensions.getFileRealPatch
 import ru.axas.heronic.base.extensions.makeUri
 import ru.axas.heronic.base.extensions.outputFile
+import ru.axas.heronic.base.utils.logD
+import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.base.utils.logIRRealise
 import java.util.Locale
 

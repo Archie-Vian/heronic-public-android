@@ -1,7 +1,7 @@
 package ru.axas.video_compressor
 
 import android.media.MediaMetadataRetriever
-import java.io.*
+import java.io.File
 import java.util.concurrent.TimeUnit
 
 object VideoUtils {
