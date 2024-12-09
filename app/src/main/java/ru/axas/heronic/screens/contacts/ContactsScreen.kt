@@ -32,7 +32,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.InputTextField
@@ -40,18 +39,20 @@ import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
+import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.screens.contacts.model.User
 import ru.axas.heronic.ui.theme.AppTheme
 
 class ContactsScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
-) {
+    navBuilder: NavGraphBuilder,
+    navController: NavHostController
+) : BaseScreen(navBuilder, navController) {
+
     companion object : ScreenCompanionRouter() {
         override fun route(host: NavHostController?) = host?.navigate(route)
     }
 
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
+    fun addScreen() = addScreenWithAnimation(route) { entry ->
         val viewModel = hiltViewModelApp<ContactsViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 

@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
@@ -49,17 +48,19 @@ import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
+import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.ui.theme.AppTheme
 
 class SettingsScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
-) {
+    navBuilder: NavGraphBuilder,
+    navController: NavHostController
+) : BaseScreen(navBuilder, navController) {
+    
     companion object : ScreenCompanionRouter() {
         override fun route(host: NavHostController?) = host?.navigate(route)
     }
 
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
+    fun addScreen() = addScreenWithAnimation(route) { entry ->
         val viewModel = hiltViewModelApp<SettingsViewModel>(navController, entry)
 
         SettingsContent(

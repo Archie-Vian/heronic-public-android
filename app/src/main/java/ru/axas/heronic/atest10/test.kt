@@ -19,10 +19,12 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.fragment.app.Fragment
 
 @Preview
 @Composable
 fun HomeScreen() {
+    Fragment()
     val logs = remember { mutableStateListOf<String>() }
     Column {
         Box(

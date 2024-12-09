@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CropCamera
@@ -50,12 +49,14 @@ import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
+import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.ui.theme.AppTheme
 
 class RegistrationScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
-) {
+    navBuilder: NavGraphBuilder,
+    navController: NavHostController
+) : BaseScreen(navBuilder, navController) {
+
     companion object : ScreenCompanionRouter() {
         override fun route(host: NavHostController?) = host?.navigate(route) {
             popUpTo(host.graph.findStartDestination().id) { saveState = true }
@@ -64,7 +65,7 @@ class RegistrationScreen(
         }
     }
 
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
+    fun addScreen() = addScreenWithAnimation(route) { entry ->
         val viewModel = hiltViewModelApp<RegistrationViewModel>(navController, entry)
 
 //        val avatar by model.avatar.collectAsState()

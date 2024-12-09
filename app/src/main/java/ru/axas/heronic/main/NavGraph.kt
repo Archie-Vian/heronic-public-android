@@ -97,9 +97,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
             .systemBarsPadding()
             .fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
-        bottomBar = {
-            BottomNavigationBar(navController = navController)
-        },
+        bottomBar = { BottomNavigationBar(navController) },
         snackbarHost = {
             SnackbarHost(
                 modifier = Modifier
@@ -119,24 +117,24 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
             startDestination = Splash.route,
             route = GraphApp.ROOT_GRAPH.name
         ) {
-            Splash(this, navController).addRoute()
-            AuthorizationScreen(this, navController).addRoute()
-            RegistrationScreen(this, navController).addRoute()
+            Splash(this, navController).addScreen()
+            AuthorizationScreen(this, navController).addScreen()
+            RegistrationScreen(this, navController).addScreen()
 
             navigation(
                 startDestination = MainHomeScreen.route,
                 route = GraphApp.MAIN_GRAPH.name
             ) {
-                MainHomeScreen(this, navController).addRoute()
-                ProfileScreen(this, navController).addRoute()
-                EditProfileScreen(this, navController).addRoute()
-                AboutDeveloperScreen(this, navController).addRoute()
-                SettingsScreen(this, navController).addRoute()
-                NotificationScreen(this, navController).addRoute()
-                CalendarScreen(this, navController).addRoute()
-                VerificationScreen(this, navController).addRoute()
-                NewMeetingScreen(this, navController).addRoute()
-                ContactsScreen(this, navController).addRoute()
+                MainHomeScreen(this, navController).addScreen()
+                ProfileScreen(this, navController).addScreen()
+                EditProfileScreen(this, navController).addScreen()
+                AboutDeveloperScreen(this, navController).addScreen()
+                SettingsScreen(this, navController).addScreen()
+                NotificationScreen(this, navController).addScreen()
+                CalendarScreen(this, navController).addScreen()
+                VerificationScreen(this, navController).addScreen()
+                NewMeetingScreen(this, navController).addScreen()
+                ContactsScreen(this, navController).addScreen()
             }
         }
     }

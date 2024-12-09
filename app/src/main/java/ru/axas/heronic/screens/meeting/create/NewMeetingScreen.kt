@@ -7,23 +7,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
+import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.screens.meeting.create.content.NewMeetingDescriptionScreen
 import ru.axas.heronic.screens.meeting.create.content.NewMeetingDetailsScreen
 import ru.axas.heronic.screens.meeting.create.content.NewMeetingPromoScreen
 import ru.axas.heronic.screens.meeting.create.content.NewMeetingSensesScreen
 
 class NewMeetingScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
-) {
+    navBuilder: NavGraphBuilder,
+    navController: NavHostController
+) : BaseScreen(navBuilder, navController) {
+
     companion object : ScreenCompanionRouter() {
         override fun route(host: NavHostController?) = host?.navigate(route)
     }
 
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
+    fun addScreen() = addScreenWithAnimation(route) { entry ->
         val viewModel = hiltViewModelApp<NewMeetingViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 

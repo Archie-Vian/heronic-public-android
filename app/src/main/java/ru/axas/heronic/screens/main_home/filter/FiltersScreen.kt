@@ -53,28 +53,6 @@ import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.ui.theme.AppTheme
 
-//@Deprecated("")
-//private class FiltersScreen(
-//    private val navBuilder: NavGraphBuilder,
-//    private val navController: NavHostController
-//) {
-//    companion object {
-//        private val keyName = object {}::class.getQualifiedName + "/"
-//        val route = keyName.setNameNavArguments()
-//        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
-//    }
-//
-//    fun addRoute() = navBuilder.composable(route = route) { entry ->
-//        val viewModel = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
-//        val viewState by viewModel.viewState.collectAsState()
-//
-//        FiltersScreenContent(
-//            viewModel = viewModel,
-//            viewState = viewState
-//        )
-//    }
-//}
-
 @Composable
 fun FiltersScreenContent(
     viewModel: FiltersScreenViewModel,

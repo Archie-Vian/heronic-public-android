@@ -58,7 +58,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import com.kizitonwose.calendar.compose.WeekCalendar
 import com.kizitonwose.calendar.compose.weekcalendar.rememberWeekCalendarState
 import com.kizitonwose.calendar.core.WeekDay
@@ -74,6 +73,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.transformToRu
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
+import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.Meeting
@@ -85,14 +85,15 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 class CalendarScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
-) {
+    navBuilder: NavGraphBuilder,
+    navController: NavHostController
+) : BaseScreen(navBuilder, navController) {
+
     companion object : ScreenCompanionRouter() {
         override fun route(host: NavHostController?) = host?.navigate(route)
     }
 
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
+    fun addScreen() = addScreenWithAnimation(route) { entry ->
         val viewModel = hiltViewModelApp<CalendarViewModel>(navController, entry)
         val viewState by viewModel.viewState.collectAsState()
 
@@ -105,7 +106,7 @@ class CalendarScreen(
             onMeetingClose = viewModel::closeMeetingDetails
         )
 
-        LaunchedEffect(key1 = Unit) {
+        LaunchedEffect(Unit) {
             viewModel.getMeetings()
         }
     }

@@ -22,12 +22,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
+import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.screens.main_home.filter.FiltersScreenContent
 import ru.axas.heronic.screens.main_home.filter.FiltersScreenViewModel
 import ru.axas.heronic.screens.main_home.map.MapScreen
@@ -37,9 +37,10 @@ import ru.axas.heronic.screens.main_home.video.VideoViewModel
 import ru.axas.heronic.ui.theme.AppTheme
 
 class MainHomeScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
-) {
+    navBuilder: NavGraphBuilder,
+    navController: NavHostController
+) : BaseScreen(navBuilder, navController) {
+
     companion object : ScreenCompanionRouter() {
         override fun route(host: NavHostController?) = host?.navigate(route) {
             popUpTo(host.graph.findStartDestination().id) { saveState = true }
@@ -48,7 +49,7 @@ class MainHomeScreen(
         }
     }
 
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
+    fun addScreen() = addScreenWithAnimation(route) { entry ->
         val mainViewModel = hiltViewModelApp<MainHomeScreenViewModel>(navController, entry)
         val videoViewModel = hiltViewModelApp<VideoViewModel>(navController, entry)
         val mapViewModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)

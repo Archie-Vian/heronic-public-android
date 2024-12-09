@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import ru.axas.heronic.BuildConfig
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonRowOutLine
@@ -38,17 +37,19 @@ import ru.axas.heronic.base.compose_items.utils.rememberOpenIntentUrl
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
+import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.ui.theme.AppTheme
 
 class AboutDeveloperScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
-) {
+    navBuilder: NavGraphBuilder,
+    navController: NavHostController
+) : BaseScreen(navBuilder, navController) {
+
     companion object : ScreenCompanionRouter() {
         override fun route(host: NavHostController?) = host?.navigate(route)
     }
 
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
+    fun addScreen() = addScreenWithAnimation(route) { entry ->
         val viewModel = hiltViewModelApp<AboutDeveloperViewModel>(navController, entry)
         val context = LocalContext.current
         val uriHandler = rememberOpenIntentUrl()

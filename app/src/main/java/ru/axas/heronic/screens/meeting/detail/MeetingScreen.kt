@@ -50,7 +50,6 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CommonTopBar
@@ -60,6 +59,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.ignoreHorizontalParentPadding
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
+import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.ui.SenseTag
 import ru.axas.heronic.screens.meeting.detail.model.Member
 import ru.axas.heronic.screens.profile.detail.AnimateExpandableFlowRow
@@ -68,14 +68,15 @@ import ru.axas.heronic.ui.theme.HeronicTheme
 import kotlin.math.min
 
 class MeetingScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController
-) {
+    navBuilder: NavGraphBuilder,
+    navController: NavHostController
+) : BaseScreen(navBuilder, navController) {
+
     companion object: ScreenCompanionRouter() {
         override fun route(host: NavHostController?) = host?.navigate(route)
     }
 
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
+    fun addScreen() = addScreenWithAnimation(route) { entry ->
         val viewModel = hiltViewModelApp<MeetingViewModel>(navController, entry)
 
 //        MeetingContent(

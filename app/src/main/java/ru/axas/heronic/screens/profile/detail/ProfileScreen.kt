@@ -58,7 +58,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CommonTopBar
@@ -71,6 +70,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.navigation.addArgs
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
+import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.api.UserSenseTag
@@ -80,9 +80,10 @@ import ru.axas.heronic.ui.theme.AppTheme
 import kotlin.math.max
 
 class ProfileScreen(
-    private val navBuilder: NavGraphBuilder,
-    private val navController: NavHostController,
-) {
+    navBuilder: NavGraphBuilder,
+    navController: NavHostController
+) : BaseScreen(navBuilder, navController) {
+
     companion object : ScreenCompanionRouter() {
         private const val USER_ID_KEY = "userId"
         override val route = keyName.addArgs(USER_ID_KEY)
@@ -92,7 +93,7 @@ class ProfileScreen(
         }
     }
 
-    fun addRoute() = navBuilder.composable(route) { entry ->
+    fun addScreen() = addScreenWithAnimation(route) { entry ->
         val userId = entry.arguments?.getString(USER_ID_KEY)
         val isMy = userId == null
 
