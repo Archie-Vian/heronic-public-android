@@ -1,6 +1,7 @@
 package ru.axas.heronic.screens.calendar
 
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -86,7 +87,7 @@ class CalendarViewModel @Inject constructor(
         _viewState.update { it.copy(currentMeeting = null) }
     }
 
-    fun goToNewMeeting() {
+    fun goToNewMeeting(navController: NavHostController) {
         NewMeetingScreen.route(navController)
     }
 }

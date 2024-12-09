@@ -8,18 +8,16 @@ import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class VerificationViewModel @Inject constructor(
-
-): BaseViewModel() {
+class VerificationViewModel @Inject constructor() : BaseViewModel() {
 
     private var _gesturePhoto = MutableStateFlow<Bitmap?>(null)
     val gesturePhoto = _gesturePhoto.asStateFlow()
 
-    fun setGesture(newGesture: Bitmap){
+    fun setGesture(newGesture: Bitmap) {
         _gesturePhoto.value = newGesture
     }
 
-    fun clearGesture(){
+    fun clearGesture() {
         _gesturePhoto.value = null
     }
 }

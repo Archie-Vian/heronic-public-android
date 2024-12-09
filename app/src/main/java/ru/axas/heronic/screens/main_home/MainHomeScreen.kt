@@ -50,7 +50,7 @@ class MainHomeScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val mainViewModel = hiltViewModelApp<MainHomeScreenViewModel>(navController, entry)
+        val mainViewModel = hiltViewModelApp<MainHomeViewModel>(navController, entry)
         val videoViewModel = hiltViewModelApp<VideoViewModel>(navController, entry)
         val mapViewModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)
         val filtersViewModel = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
@@ -59,17 +59,19 @@ class MainHomeScreen(
             mainViewModel = mainViewModel,
             videoViewModel = videoViewModel,
             mapViewModel = mapViewModel,
-            filtersViewModel = filtersViewModel
+            filtersViewModel = filtersViewModel,
+            navController = navController
         )
     }
 }
 
 @Composable
 private fun MainHomeContent(
-    mainViewModel: MainHomeScreenViewModel,
+    mainViewModel: MainHomeViewModel,
     videoViewModel: VideoViewModel,
     mapViewModel: MapScreenViewModel,
-    filtersViewModel: FiltersScreenViewModel
+    filtersViewModel: FiltersScreenViewModel,
+    navController: NavHostController
 ) {
     val viewState by mainViewModel.viewState.collectAsState()
     val prevContentState = viewState.prevContentState
@@ -113,7 +115,7 @@ private fun MainHomeContent(
         if (currentContentState != MainHomeContentState.FILTERS) {
             val isVideo = currentContentState == MainHomeContentState.VIDEO
             MainScreenControls(
-                onNotificationClick = mainViewModel::goToNotification,
+                onNotificationClick = { mainViewModel.goToNotification(navController) },
                 onMapClick = if (isVideo) mainViewModel::goToMap else mainViewModel::goToVideo,
                 onFiltersClick = mainViewModel::goToFilters,
                 isVideo = isVideo

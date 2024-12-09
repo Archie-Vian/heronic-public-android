@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.core.text.isDigitsOnly
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.zelory.compressor.Compressor
 import id.zelory.compressor.constraint.default
@@ -332,7 +333,7 @@ class NewMeetingViewModel @Inject constructor(
         }
     }
 
-    fun createMeeting(context: Context) {
+    fun createMeeting(context: Context, navController: NavHostController) {
         val showMessage: () -> Unit
         val state = viewState.value
         val isSuccess = when {
@@ -433,7 +434,7 @@ class NewMeetingViewModel @Inject constructor(
                     errorFlow = ::gDLoaderStop,
                     successFlow = {
                         showMessage()
-                        goBackStack()
+                        popBackStack(navController)
                     }
                 )
             }
@@ -467,8 +468,8 @@ class NewMeetingViewModel @Inject constructor(
         }
     }
 
-    fun backToCalendar() {
-        goBackStack()
+    fun backToCalendar(navController: NavHostController) {
+        popBackStack(navController)
     }
 
     fun updateSearchValue(newValue: TextFieldValue) {

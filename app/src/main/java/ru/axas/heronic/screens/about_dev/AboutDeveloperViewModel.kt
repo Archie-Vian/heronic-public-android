@@ -5,9 +5,4 @@ import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class AboutDeveloperViewModel @Inject constructor(
-
-): BaseViewModel() {
-
-
-}
+class AboutDeveloperViewModel @Inject constructor() : BaseViewModel()

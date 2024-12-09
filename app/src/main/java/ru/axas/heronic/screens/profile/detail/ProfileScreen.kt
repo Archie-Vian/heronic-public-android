@@ -113,10 +113,10 @@ class ProfileScreen(
             is ProfileScreenState.Success -> {
                 ProfileContent(
                     isMy = isMy,
-                    onBackClick = viewModel::goBackStack,
-                    onProfileEdit = viewModel::goToEditProfile,
-                    onSettings = viewModel::goToSettings,
-                    onNotification = viewModel::goToNotification,
+                    onBackClick = { viewModel.popBackStack(navController) },
+                    onProfileEdit = { viewModel.goToEditProfile(navController) },
+                    onSettings = { viewModel.goToSettings(navController) },
+                    onNotification = { viewModel.goToNotification(navController) },
                     saveNewStatus = viewModel::updateStatus,
                     addToContacts = viewModel::addOrRemoveContact,
                     trackEvents = viewModel::watchOrNoContact,
@@ -129,7 +129,7 @@ class ProfileScreen(
             }
         }
 
-        LaunchedEffect(key1 = Unit) {
+        LaunchedEffect(Unit) {
             viewModel.getScreenData(userId ?: "")
         }
     }

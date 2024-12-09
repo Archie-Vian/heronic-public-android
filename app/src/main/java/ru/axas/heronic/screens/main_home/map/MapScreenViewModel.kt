@@ -13,9 +13,7 @@ data class MapViewState(
 )
 
 @HiltViewModel
-class MapScreenViewModel @Inject constructor(
-
-) : BaseViewModel() {
+class MapScreenViewModel @Inject constructor() : BaseViewModel() {
     private var _meetingShortInfo = MutableStateFlow<Meeting?>(null)
     val meetingShortInfo = _meetingShortInfo.asStateFlow()
 

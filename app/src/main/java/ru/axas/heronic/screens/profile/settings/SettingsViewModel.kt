@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.profile.settings
 
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
@@ -11,17 +12,17 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val prefs: DataStorePrefs
-): BaseViewModel() {
+) : BaseViewModel() {
 
-    fun goToEditProfile(){
+    fun goToEditProfile(navController: NavHostController) {
         EditProfileScreen.route(navController)
     }
 
-    fun goToAboutDeveloper(){
+    fun goToAboutDeveloper(navController: NavHostController) {
         AboutDeveloperScreen.route(navController)
     }
 
-    fun executeExitUser() {
+    fun executeExitUser(navController: NavHostController) {
         prefs.deleteLocalData()
         navController.popBackStack(Splash.route, false)
     }

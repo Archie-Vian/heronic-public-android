@@ -2,6 +2,8 @@ package ru.axas.heronic.screens.profile.detail
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -241,15 +243,15 @@ class ProfileScreenViewModel @Inject constructor(
         }
     }
 
-    fun goToEditProfile() {
+    fun goToEditProfile(navController: NavHostController) {
         EditProfileScreen.route(navController)
     }
 
-    fun goToSettings() {
+    fun goToSettings(navController: NavHostController) {
         SettingsScreen.route(navController)
     }
 
-    fun goToNotification() {
+    fun goToNotification(navController: NavHostController) {
         NotificationScreen.route(navController)
     }
 

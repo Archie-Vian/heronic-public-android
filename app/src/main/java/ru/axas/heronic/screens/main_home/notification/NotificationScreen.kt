@@ -62,7 +62,7 @@ class NotificationScreen(
 
         NotificationContent(
             viewModel = viewModel,
-            onBackClick = viewModel::goBackStack,
+            onBackClick = { viewModel.popBackStack(navController) },
             notifications = buildList {
                 addAll(viewState.notifications)
                 addAll(viewState.invites)

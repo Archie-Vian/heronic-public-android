@@ -76,7 +76,7 @@ class EditProfileScreen(
             is EditProfileScreenState.Success -> {
                 EditProfileContent(
                     viewModel = viewModel,
-                    onBackClick = viewModel::goBackStack,
+                    onBackClick = { viewModel.popBackStack(navController) },
                     updateNickname = viewModel::updateNickname,
                     updatePersonal = viewModel::updatePersonal,
                     updatePassword = viewModel::updatePassword,

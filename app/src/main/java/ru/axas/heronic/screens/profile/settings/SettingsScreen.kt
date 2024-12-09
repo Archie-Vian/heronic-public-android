@@ -55,7 +55,7 @@ class SettingsScreen(
     navBuilder: NavGraphBuilder,
     navController: NavHostController
 ) : BaseScreen(navBuilder, navController) {
-    
+
     companion object : ScreenCompanionRouter() {
         override fun route(host: NavHostController?) = host?.navigate(route)
     }
@@ -64,15 +64,15 @@ class SettingsScreen(
         val viewModel = hiltViewModelApp<SettingsViewModel>(navController, entry)
 
         SettingsContent(
-            onBackClick = viewModel::goBackStack,
-            onEditProfileClick = viewModel::goToEditProfile,
+            onBackClick = { viewModel.popBackStack(navController) },
+            onEditProfileClick = { viewModel.goToEditProfile(navController) },
             onVerifyProfileClick = {},
             onEditPhoneClick = {},
             onAboutAppClick = {},
             onUserAgreementClick = {},
             onPolicyClick = {},
-            onAboutDevClick = viewModel::goToAboutDeveloper,
-            onLeaveClick = viewModel::executeExitUser,
+            onAboutDevClick = { viewModel.goToAboutDeveloper(navController) },
+            onLeaveClick = { viewModel.executeExitUser(navController) },
             onDeleteClick = {},
         )
     }

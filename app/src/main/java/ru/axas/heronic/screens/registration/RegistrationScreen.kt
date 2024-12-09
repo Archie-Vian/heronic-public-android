@@ -79,9 +79,32 @@ class RegistrationScreen(
 //            uploadGesture = {/*Сделать когда будет понятно откуда брать ссылку*/},
 //            deleteGesture = model::clearGesture,
 //            goToVerification = model::goToVerification,
-            onBackClick = viewModel::goBackStack,
+            onBackClick = { viewModel.popBackStack(navController) },
 //            goToPrev = model::goBackPrev,
-            onSendData = viewModel::finishRegistration
+            onSendData = { avatarImageId,
+                           nickname,
+                           firstName,
+                           lastName,
+                           middleName,
+                           aboutMyself,
+                           login,
+                           password,
+                           confirmPassword,
+                           context ->
+                viewModel.finishRegistration(
+                    avatarImageId = avatarImageId,
+                    nickname = nickname,
+                    firstName = firstName,
+                    lastName = lastName,
+                    middleName = middleName,
+                    aboutMyself = aboutMyself,
+                    login = login,
+                    password = password,
+                    confirmPassword = confirmPassword,
+                    context = context,
+                    navController = navController
+                )
+            }
         )
     }
 }

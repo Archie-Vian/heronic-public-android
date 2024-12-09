@@ -8,21 +8,31 @@ import android.provider.OpenableColumns
 import androidx.annotation.DrawableRes
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisallowComposableCalls
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.unit.IntOffset
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.media3.common.MediaItem
 import androidx.navigation.NavHostController
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.models.api.MeetingPromo
+import ru.axas.heronic.models.ui.NextDirection
 import java.io.File
 import java.io.FileOutputStream
 import java.util.UUID
@@ -109,8 +119,6 @@ fun Context.findActivity(): Activity? = when (this) {
     else -> null
 }
 
-fun Boolean.ifTrue(run: () -> Unit) = if (this) run() else Unit
-
 @Composable
 fun @receiver:StringRes Int.asString() = stringResource(this)
 
@@ -122,3 +130,45 @@ fun @receiver:PluralsRes Int.asPlural(count: Int) = pluralStringResource(this, c
 
 @Composable
 fun @receiver:DrawableRes Int.asPainter() = painterResource(this)
+
+@Composable
+fun @receiver:DrawableRes Int.asVector() = ImageVector.vectorResource(this)
+
+/**
+ * slideInTransition и slideOutTransition - функции, имитирующие поведение
+ * входа и выхода composable как при анимации экранов в навигации
+ *
+ * NextDirection - направление навигации (RIGHT - вперёд, LEFT - назад)
+ */
+@Composable
+fun slideInTransition(
+    nextDirection: NextDirection = NextDirection.RIGHT,
+    animationSpec: FiniteAnimationSpec<IntOffset> = tween(300),
+    initialOffsetX: (fullWidth: Int) -> Int = {
+        when (nextDirection) {
+            NextDirection.RIGHT -> it
+            NextDirection.LEFT -> -it
+        }
+    }
+) = slideInHorizontally(animationSpec, initialOffsetX)
+
+@Composable
+fun slideOutTransition(
+    nextDirection: NextDirection = NextDirection.RIGHT,
+    animationSpec: FiniteAnimationSpec<IntOffset> = tween(300),
+    targetOffsetX: (fullWidth: Int) -> Int = {
+        when (nextDirection) {
+            NextDirection.RIGHT -> -it
+            NextDirection.LEFT -> it
+        }
+    }
+) = slideOutHorizontally(animationSpec, targetOffsetX)
+
+/**
+ * Проверка жизненного цикла экрана в navController, чтобы корректно сделать, например, popBackStack
+ */
+fun NavHostController.checkLifecycleResumed(action: () -> Unit) {
+    if (this.currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) {
+        action()
+    }
+}

@@ -60,7 +60,8 @@ class ContactsScreen(
             viewModel = viewModel,
             users = viewState.users,
             search = TextFieldValue(),
-            onSearchChange = {}
+            onSearchChange = {}, // TODO
+            navController = navController
         )
     }
 }
@@ -70,7 +71,8 @@ fun ContactsScreenContent(
     viewModel: ContactsViewModel,
     users: List<User>,
     search: TextFieldValue,
-    onSearchChange: (TextFieldValue) -> Unit
+    onSearchChange: (TextFieldValue) -> Unit,
+    navController: NavHostController
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -124,7 +126,7 @@ fun ContactsScreenContent(
                         fullName = user.fullName,
                         status = user.status,
                         nickname = user.nickname,
-                        onCardClick = { viewModel.goToProfile(user.id) }
+                        onCardClick = { viewModel.goToProfile(user.id, navController) }
                     )
                 }
             } else {

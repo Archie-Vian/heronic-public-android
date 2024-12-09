@@ -36,18 +36,18 @@ class AuthorizationScreen(
         val codeSuccessForeSend by viewModel.codeSuccessForeSend.collectAsState()
         val phoneSuccessOld by viewModel.phoneSuccessOld.collectAsState()
         val resetCounterValue by viewModel.resetCounterValue.collectAsState()
-        val isChooseTerms by viewModel.isCheekedTerms.collectAsState()
+        val isTermsChoose by viewModel.isCheekedTerms.collectAsState()
 
         AuthorizationContent(
             phoneSuccessForeSend = phoneSuccessForeSend,
             codeSuccessForeSend = codeSuccessForeSend,
             phoneSuccessOld = phoneSuccessOld,
             resetCounterValue = resetCounterValue,
-            onClickSendPhone = viewModel::sendPhone,
-            onClickSendLogAndPas = viewModel::login,
-            onClickSendCode = viewModel::sendCode,
-            onClickBack = viewModel::clearPhoneAndCode,
-            isChooseTerms = isChooseTerms,
+            onSendPhoneClick = viewModel::sendPhone,
+            onSendLogAndPassClick = { log, pass -> viewModel.login(log, pass, navController) },
+            onSendCodeClick = { code, status -> viewModel.sendCode(code, status, navController) },
+            onBackClick = viewModel::clearPhoneAndCode,
+            isTermsChoose = isTermsChoose,
             checkTerms = viewModel::changeChecked
         )
     }
@@ -59,11 +59,11 @@ private fun AuthorizationContent(
     codeSuccessForeSend: Boolean = false,
     phoneSuccessOld: String = "",
     resetCounterValue: String = "",
-    onClickSendPhone: (String) -> Unit = {},
-    onClickSendLogAndPas: (String, String) -> Unit = { _, _ -> },
-    onClickSendCode: (String, StatusCode) -> Unit = { _, _ -> },
-    onClickBack: () -> Unit = {},
-    isChooseTerms: Boolean,
+    onSendPhoneClick: (String) -> Unit = {},
+    onSendLogAndPassClick: (String, String) -> Unit = { _, _ -> },
+    onSendCodeClick: (String, StatusCode) -> Unit = { _, _ -> },
+    onBackClick: () -> Unit = {},
+    isTermsChoose: Boolean,
     checkTerms: () -> Unit
 ) {
     AnimatedVisibility(
@@ -74,9 +74,9 @@ private fun AuthorizationContent(
     ) {
         InterPhoneScreen(
             phoneSuccessOld = phoneSuccessOld,
-            onClickSignIn = onClickSendLogAndPas,
-            onClickSignUp = onClickSendPhone,
-            isChooseTerms = isChooseTerms,
+            onClickSignIn = onSendLogAndPassClick,
+            onClickSignUp = onSendPhoneClick,
+            isChooseTerms = isTermsChoose,
             checkTerms = checkTerms
         )
     }
@@ -88,8 +88,8 @@ private fun AuthorizationContent(
         exit = fadeOut()
     ) {
         CodeInterScreen(
-            onButtonClick = onClickSendCode,
-            onBackClick = onClickBack,
+            onButtonClick = onSendCodeClick,
+            onBackClick = onBackClick,
             counterValue = resetCounterValue,
             phoneNumber = phoneSuccessForeSend,
         )

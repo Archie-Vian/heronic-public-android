@@ -1,6 +1,8 @@
 package ru.axas.heronic.screens.splash
 
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -30,7 +32,7 @@ class SplashViewModel @Inject constructor(
 //    }
 //
 
-    fun nextStepScreen() = viewModelScope.launch {
+    fun nextStepScreen(navController: NavHostController) = viewModelScope.launch {
         delay(1000)
         /*Исправить когда будет нормальная авторизация и получение пользователя*/
         if (prefs.UserData().get().firstname.isNullOrBlank()) {

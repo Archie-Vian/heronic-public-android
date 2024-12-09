@@ -1,6 +1,7 @@
 package ru.axas.heronic.screens.contacts
 
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -50,7 +51,7 @@ class ContactsViewModel @Inject constructor(
         )
     }
 
-    fun goToProfile(userId: String) {
+    fun goToProfile(userId: String, navController: NavHostController) {
         ProfileScreen.route(navController, userId)
     }
 }

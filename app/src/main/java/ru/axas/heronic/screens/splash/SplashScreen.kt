@@ -32,7 +32,7 @@ class Splash(
     fun addScreen() = addScreenWithAnimation(route) { entry ->
         val viewModel = hiltViewModelApp<SplashViewModel>(navController, entry)
 
-        LifeScreen(onStart = { viewModel.nextStepScreen() })
+        LifeScreen(onStart = { viewModel.nextStepScreen(navController) })
         SplashScreen()
     }
 }

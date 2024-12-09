@@ -31,7 +31,8 @@ class NewMeetingScreen(
         NewMeetingContent(
             viewModel = viewModel,
             viewState = viewState,
-            makeMessage = viewModel::makeMessage
+            makeMessage = viewModel::makeMessage,
+            navController = navController
         )
     }
 }
@@ -40,7 +41,8 @@ class NewMeetingScreen(
 private fun NewMeetingContent(
     viewModel: NewMeetingViewModel,
     viewState: NewMeetingScreenState,
-    makeMessage: (String) -> Unit = {}
+    makeMessage: (String) -> Unit = {},
+    navController: NavHostController
 ) {
     when (viewState.contentState) {
         NewMeetingContentState.DESCRIPTION -> {
@@ -48,7 +50,7 @@ private fun NewMeetingContent(
                 viewModel = viewModel,
                 viewState = viewState,
                 makeMessage = makeMessage,
-                onBackClick = viewModel::backToCalendar,
+                onBackClick = { viewModel.backToCalendar(navController) },
                 onNextClick = viewModel::goToPromo
             )
         }
@@ -136,7 +138,7 @@ private fun NewMeetingContent(
                 viewModel = viewModel,
                 viewState = viewState,
                 onBackClick = viewModel::prevState,
-                onNextClick = { viewModel.createMeeting(context) },
+                onNextClick = { viewModel.createMeeting(context, navController) },
                 makeMessage = makeMessage
             )
         }

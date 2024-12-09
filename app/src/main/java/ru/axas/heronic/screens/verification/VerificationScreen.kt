@@ -61,7 +61,7 @@ class VerificationScreen(
             uploadGesture = {/*TODO*/ },
             nextWithGesture = {/*TODO*/ },
             newtWithoutGesture = {/*TODO*/ },
-            onBackClick = viewModel::goBackStack
+            onBackClick = { viewModel.popBackStack(navController) }
         )
     }
 }

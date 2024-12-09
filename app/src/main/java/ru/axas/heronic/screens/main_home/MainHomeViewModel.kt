@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.main_home
 
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,7 +19,7 @@ data class MainHomeScreenState(
 )
 
 @HiltViewModel
-class MainHomeScreenViewModel @Inject constructor() : BaseViewModel() {
+class MainHomeViewModel @Inject constructor() : BaseViewModel() {
 
     private val _viewState = MutableStateFlow(MainHomeScreenState())
     val viewState = _viewState.asStateFlow()
@@ -27,7 +28,7 @@ class MainHomeScreenViewModel @Inject constructor() : BaseViewModel() {
 //        FiltersScreen.route(navController)
 //    }
 
-    fun goToNotification() {
+    fun goToNotification(navController: NavHostController) {
         NotificationScreen.route(navController)
     }
 

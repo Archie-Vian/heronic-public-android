@@ -55,7 +55,7 @@ class AboutDeveloperScreen(
         val uriHandler = rememberOpenIntentUrl()
 
         AboutDeveloperContent(
-            onBackClick = viewModel::goBackStack,
+            onBackClick = { viewModel.popBackStack(navController) },
             onContactDeveloperClick = {
                 if (!uriHandler.invoke(
                         context.getString(R.string.intent_link_tg),

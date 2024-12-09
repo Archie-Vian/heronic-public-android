@@ -1,6 +1,8 @@
 package ru.axas.heronic.screens.authorization
 
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CompletableJob
 import kotlinx.coroutines.CoroutineScope
@@ -26,7 +28,7 @@ import javax.inject.Inject
 class AuthorizationViewModel @Inject constructor(
     private val api: EntryUseCase,
     private val prefs: DataStorePrefs
-): BaseViewModel() {
+) : BaseViewModel() {
     private var viewModelJob: CompletableJob? = null
 
     private val _resetCounterValue = MutableStateFlow("00")
@@ -58,21 +60,25 @@ class AuthorizationViewModel @Inject constructor(
         _viewModelScope = null
     }
 
-    fun changeChecked(){
+    fun changeChecked() {
         _isCheekedTerms.value = !_isCheekedTerms.value
     }
 
-    fun login(login: String, password: String) = getViewModelScope().launch{
-        if (login.isBlank() || password.isBlank()){
+    fun login(
+        login: String,
+        password: String,
+        navController: NavHostController
+    ) = getViewModelScope().launch {
+        if (login.isBlank() || password.isBlank()) {
             message("Введите логин и пароль")
-        } else{
+        } else {
             api.logIn(
                 login,
                 password,
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
-                successFlow = {token , user ->
+                successFlow = { token, user ->
                     gDLoaderStop()
                     prefs.TokenData().putToken(token)
                     prefs.UserData().update { user }
@@ -83,24 +89,25 @@ class AuthorizationViewModel @Inject constructor(
     }
 
     fun sendPhone(phone: String) = getViewModelScope().launch {
-        val pattern: Pattern = Pattern.compile("^((8|\\+7)[\\- ]?)?(\\(?\\d{3}\\)?[\\- ]?)?[\\d\\- ]{7,10}$")
-        if (!pattern.matcher(phone).matches()){
+        val pattern: Pattern =
+            Pattern.compile("^((8|\\+7)[\\- ]?)?(\\(?\\d{3}\\)?[\\- ]?)?[\\d\\- ]{7,10}$")
+        if (!pattern.matcher(phone).matches()) {
             message("Некорректный номер телефона")
-        } else if (!_isCheekedTerms.value){
+        } else if (!_isCheekedTerms.value) {
             message("Подтвердите согласие на обработку данных")
-        } else{
+        } else {
             api.smsRequest(
-            tel = phone,
-            startFlow = ::gDLoaderStart,
-            messageFlow = ::message,
-            errorFlow = ::gDLoaderStop,
-            successFlow = {
-                gDLoaderStop()
-                _phoneSuccessForeSend.value = phone
-                _phoneSuccessOld.value = phone
-                _codeSuccessForeSend.value = true
-            }
-        )
+                tel = phone,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    gDLoaderStop()
+                    _phoneSuccessForeSend.value = phone
+                    _phoneSuccessOld.value = phone
+                    _codeSuccessForeSend.value = true
+                }
+            )
 //            _phoneSuccessForeSend.value = phone
 //            _phoneSuccessOld.value = phone
 //            _codeSuccessForeSend.value = true
@@ -112,18 +119,26 @@ class AuthorizationViewModel @Inject constructor(
         _codeSuccessForeSend.value = false
     }
 
-    fun sendCode(code: String, status: StatusCode) {
+    fun sendCode(
+        code: String,
+        status: StatusCode,
+        navController: NavHostController
+    ) {
         when (status) {
             StatusCode.NO_READY -> restartCounter()
             StatusCode.GO_SEND_AGAIN -> {
                 sendPhone()
                 restartCounter()
             }
-            StatusCode.SEND -> sendCode(code)
+
+            StatusCode.SEND -> sendCode(code, navController)
         }
     }
 
-    private fun sendCode(code: String) = getViewModelScope().launch {
+    private fun sendCode(
+        code: String,
+        navController: NavHostController
+    ) = getViewModelScope().launch {
         val phone = _phoneSuccessForeSend.value
         if (phone.isEmpty()) return@launch
         api.smsCodeInput(
@@ -152,7 +167,7 @@ class AuthorizationViewModel @Inject constructor(
                 messageFlow = ::message,
                 errorFlow = {},
                 successFlow = {}
-        )
+            )
     }
 
     fun restartCounter() {

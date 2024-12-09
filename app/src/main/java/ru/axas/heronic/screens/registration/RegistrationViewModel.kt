@@ -3,6 +3,8 @@ package ru.axas.heronic.screens.registration
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,7 +23,7 @@ import javax.inject.Inject
 class RegistrationViewModel @Inject constructor(
     private val api: EntryUseCase,
     private val prefs: DataStorePrefs
-): BaseViewModel(){
+) : BaseViewModel() {
 
     private var _viewModelScope: CoroutineScope? = null
 
@@ -35,7 +37,7 @@ class RegistrationViewModel @Inject constructor(
         return _viewModelScope!!
     }
 
-    fun setAvatar(newAvatar: Bitmap){
+    fun setAvatar(newAvatar: Bitmap) {
         _avatar.value = newAvatar
     }
 
@@ -49,43 +51,51 @@ class RegistrationViewModel @Inject constructor(
         login: String = "",
         password: String = "",
         confirmPassword: String = "",
-        context: Context
+        context: Context,
+        navController: NavHostController
     ) {
 
-        val isSuccess = when{
-            nickname.isBlank() ->{
+        val isSuccess = when {
+            nickname.isBlank() -> {
                 message(context.getString(R.string.error_empty_nick_name))
                 false
             }
-            firstName.isBlank() ->{
+
+            firstName.isBlank() -> {
                 message(context.getString(R.string.error_empty_first_name))
                 false
             }
-            lastName.isBlank() ->{
+
+            lastName.isBlank() -> {
                 message(context.getString(R.string.error_empty_last_name))
                 false
             }
-            login.isBlank() ->{
+
+            login.isBlank() -> {
                 message(context.getString(R.string.error_empty_login))
                 false
             }
-            password.isBlank() ->{
+
+            password.isBlank() -> {
                 message(context.getString(R.string.error_empty_password))
                 false
             }
-            confirmPassword.isBlank() ->{
+
+            confirmPassword.isBlank() -> {
                 message(context.getString(R.string.error_empty_confirm_password))
                 false
             }
-            password != confirmPassword ->{
+
+            password != confirmPassword -> {
                 message(context.getString(R.string.error_password_match))
                 false
             }
+
             else -> true
         }
         val phone = prefs.UserData().get().phoneNumber
         val hash = prefs.getHash()
-        if (isSuccess) getViewModelScope().launch{
+        if (isSuccess) getViewModelScope().launch {
 //            prefs.UserData().update{
 //                User(
 //                    id = "1",
@@ -101,7 +111,7 @@ class RegistrationViewModel @Inject constructor(
             api.creatingUser(
                 phoneNumber = phone!!,
                 hashCode = hash!!,
-                login =login,
+                login = login,
                 nickname = nickname,
                 password = password,
                 firstName = firstName,
@@ -114,7 +124,7 @@ class RegistrationViewModel @Inject constructor(
                 errorFlow = ::gDLoaderStop,
                 successFlow = {
                     gDLoaderStop()
-                    getViewModelScope().launch{
+                    getViewModelScope().launch {
                         api.logIn(
                             login = login,
                             password = password,
@@ -124,7 +134,7 @@ class RegistrationViewModel @Inject constructor(
                             successFlow = { token, user ->
                                 prefs.TokenData().putToken(token)
                                 prefs.UserData().update { user }
-                                goToMain()
+                                goToMain(navController)
                             }
                         )
                     }
@@ -133,7 +143,7 @@ class RegistrationViewModel @Inject constructor(
         }
     }
 
-   fun goToMain(){
-       MainHomeScreen.route(navController)
-   }
+    fun goToMain(navController: NavHostController) {
+        MainHomeScreen.route(navController)
+    }
 }

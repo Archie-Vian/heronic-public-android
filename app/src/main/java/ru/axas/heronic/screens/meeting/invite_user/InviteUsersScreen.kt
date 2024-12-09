@@ -1,6 +1,5 @@
 package ru.axas.heronic.screens.meeting.invite_user
 
-//import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

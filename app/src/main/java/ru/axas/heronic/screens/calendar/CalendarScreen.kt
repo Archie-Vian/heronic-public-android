@@ -101,7 +101,7 @@ class CalendarScreen(
             meetings = viewState.meetings,
             currentMeeting = viewState.currentMeeting,
             onDelete = viewModel::leaveMeeting,
-            goToNew = viewModel::goToNewMeeting,
+            goToNew = { viewModel.goToNewMeeting(navController) },
             onMeetingClick = viewModel::getMeetingDetails,
             onMeetingClose = viewModel::closeMeetingDetails
         )
