@@ -4,7 +4,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen

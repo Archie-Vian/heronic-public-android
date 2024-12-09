@@ -24,7 +24,7 @@ import com.canhub.cropper.CropImageContract
 import com.canhub.cropper.CropImageContractOptions
 import com.canhub.cropper.CropImageOptions
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.video_trimmer.utils.TrimVideo
 import java.io.File
 

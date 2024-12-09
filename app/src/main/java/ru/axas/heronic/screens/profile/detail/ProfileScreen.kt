@@ -67,11 +67,10 @@ import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
-import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.base.utils.navigation.sendArgs
-import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.base.utils.navigation.addArgs
+import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.api.UserSenseTag
@@ -84,21 +83,17 @@ class ProfileScreen(
     private val navBuilder: NavGraphBuilder,
     private val navController: NavHostController,
 ) {
-    companion object {
-        private val keyName = object {}::class.getQualifiedName + "/"
-        private const val userIdName = "userId"
-        val route = keyName.setNameNavArguments(userIdName)
-        fun route(
-            host: NavHostController?,
-            userId: String
-        ) {
-            val routeArg = "$keyName?${sendArgs(userIdName, userId)}"
+    companion object : ScreenCompanionRouter() {
+        private const val USER_ID_KEY = "userId"
+        override val route = keyName.addArgs(USER_ID_KEY)
+        fun route(host: NavHostController?, userId: String) {
+            val routeArg = keyName.addArgs(USER_ID_KEY to userId)
             host?.navigate(routeArg)
         }
     }
 
-    fun addRoute() = navBuilder.composable(route = route) { entry ->
-        val userId = entry.arguments?.getString(userIdName)
+    fun addRoute() = navBuilder.composable(route) { entry ->
+        val userId = entry.arguments?.getString(USER_ID_KEY)
         val isMy = userId == null
 
         val viewModel = hiltViewModelApp<ProfileScreenViewModel>(navController, entry)

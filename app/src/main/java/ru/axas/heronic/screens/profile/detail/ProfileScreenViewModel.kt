@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.extensions.toImageBitmap
-import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
+import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.MediaUseCase
 import ru.axas.heronic.domain.use_case.MeetingUseCase

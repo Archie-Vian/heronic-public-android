@@ -8,7 +8,7 @@ import okhttp3.MultipartBody
 import okhttp3.ResponseBody
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.data.api.media.MediaApi
 import ru.axas.heronic.data.api.media.MediaResult
 import ru.axas.heronic.models.api.RudApi

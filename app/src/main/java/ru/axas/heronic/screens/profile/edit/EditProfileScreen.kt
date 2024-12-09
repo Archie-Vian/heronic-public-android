@@ -45,9 +45,8 @@ import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
-import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
-import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.ui.theme.AppTheme
 
@@ -55,10 +54,8 @@ class EditProfileScreen(
     private val navBuilder: NavGraphBuilder,
     private val navController: NavHostController
 ) {
-    companion object {
-        private val keyName = object {}::class.getQualifiedName + "/"
-        val route = keyName.setNameNavArguments()
-        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
+    companion object : ScreenCompanionRouter() {
+        override fun route(host: NavHostController?) = host?.navigate(route)
     }
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->

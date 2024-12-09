@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
-import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.ui.effect.AnimationEffect

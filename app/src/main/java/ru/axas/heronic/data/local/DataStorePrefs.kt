@@ -9,7 +9,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import ru.axas.heronic.BuildConfig
-import ru.axas.heronic.base.utils.logD
+import ru.axas.heronic.base.utils.log.logD
 import ru.axas.heronic.models.api.User
 import ru.axas.heronic.models.local.LocalAppData
 import java.io.InputStream

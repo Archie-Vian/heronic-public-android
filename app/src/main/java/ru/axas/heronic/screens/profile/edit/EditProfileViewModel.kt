@@ -17,8 +17,8 @@ import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toImageBitmap
-import ru.axas.heronic.base.utils.BaseViewModel
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
+import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.MediaUseCase
 import ru.axas.heronic.domain.use_case.ProfileUseCase

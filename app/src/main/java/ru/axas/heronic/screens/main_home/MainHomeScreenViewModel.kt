@@ -4,7 +4,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.screens.main_home.notification.NotificationScreen
 import javax.inject.Inject
 

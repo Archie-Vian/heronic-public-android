@@ -4,7 +4,7 @@ import android.content.Context
 import retrofit2.Response
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.models.api.RudApi
 
 suspend fun <T> getRequest(

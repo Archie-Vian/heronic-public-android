@@ -67,7 +67,7 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.findActivity
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
@@ -87,10 +87,7 @@ fun VideoScreen(
     ) {
         val state by viewModel.viewState.collectAsState()
 
-        VideoPager(
-            state = state,
-            viewModel = viewModel
-        )
+        VideoPager(state, viewModel)
     }
 
     DisposableEffect(Unit) {

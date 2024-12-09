@@ -56,26 +56,23 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
-import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.ignoreHorizontalParentPadding
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.models.ui.SenseTag
 import ru.axas.heronic.screens.meeting.detail.model.Member
 import ru.axas.heronic.screens.profile.detail.AnimateExpandableFlowRow
-import ru.axas.heronic.ui.theme.HeronicTheme
 import ru.axas.heronic.ui.theme.AppTheme
+import ru.axas.heronic.ui.theme.HeronicTheme
 import kotlin.math.min
 
 class MeetingScreen(
     private val navBuilder: NavGraphBuilder,
     private val navController: NavHostController
 ) {
-    companion object {
-        private val keyName = object {}::class.getQualifiedName + "/"
-        val route = keyName.setNameNavArguments()
-        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
+    companion object: ScreenCompanionRouter() {
+        override fun route(host: NavHostController?) = host?.navigate(route)
     }
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->

@@ -70,11 +70,10 @@ import ru.axas.heronic.base.compose_items.DialogYesOrNo
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.getMinutesFromDateTime
-import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.transformToRu
-import ru.axas.heronic.base.utils.navigation.setNameNavArguments
+import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.Meeting
@@ -89,10 +88,8 @@ class CalendarScreen(
     private val navBuilder: NavGraphBuilder,
     private val navController: NavHostController
 ) {
-    companion object {
-        private val keyName = object {}::class.getQualifiedName + "/"
-        val route = keyName.setNameNavArguments()
-        fun route(host: NavHostController?) = host?.navigate(route) ?: Unit
+    companion object : ScreenCompanionRouter() {
+        override fun route(host: NavHostController?) = host?.navigate(route)
     }
 
     fun addRoute() = navBuilder.composable(route = route) { entry ->

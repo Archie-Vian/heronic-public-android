@@ -6,7 +6,7 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody.Companion.toRequestBody
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.data.api.auth.EntryApi
 import ru.axas.heronic.models.api.CreatingUser
 import ru.axas.heronic.models.api.GettingHashCode

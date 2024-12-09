@@ -9,22 +9,6 @@ import androidx.compose.ui.text.TextStyle
 
 @Immutable
 data class ColorScheme(
-//    val primary: Color,
-//    val onPrimary: Color,
-//    val primaryVariant: Color,
-//    val onPrimaryVariant: Color,
-//    val secondary: Color,
-//    val secondaryVariant: Color,
-//    val attentionContent: Color,
-//    val lightGrey: Color,
-//    val greyNotification: Color,
-//    val captionRed: Color,
-//    val notificationsBackground: Color,
-//    val calendarGrey: Color,
-//    val profileTabsBackground: Color,
-//    val topBarIconBackground: Color,
-//    val memberNameColor: Color,
-//    val memberDescriptionColor: Color,
     val pink100: Color,
     val pink20: Color,
     val pink50: Color,

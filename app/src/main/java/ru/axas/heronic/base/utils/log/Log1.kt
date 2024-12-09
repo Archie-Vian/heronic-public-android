@@ -1,4 +1,4 @@
-package ru.axas.heronic.base.utils
+package ru.axas.heronic.base.utils.log
 
 import android.util.Log
 import ru.axas.heronic.BuildConfig

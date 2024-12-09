@@ -1,7 +1,7 @@
 package ru.axas.heronic.screens.profile.settings
 
 import dagger.hilt.android.lifecycle.HiltViewModel
-import ru.axas.heronic.base.utils.BaseViewModel
+import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.profile.edit.EditProfileScreen

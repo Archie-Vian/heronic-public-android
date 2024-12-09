@@ -10,7 +10,7 @@ import androidx.lifecycle.Observer
 import com.google.android.gms.maps.model.LatLng
 import ru.axas.heronic.base.utils.EventProject
 import ru.axas.heronic.base.utils.SingleLiveEvent
-import ru.axas.heronic.base.utils.logD
+import ru.axas.heronic.base.utils.log.logD
 //import ru.axas.heronic.base.utils.EventProject
 //import ru.axas.heronic.base.utils.SingleLiveEvent
 //import ru.axas.heronic.models.api.GettingEvent

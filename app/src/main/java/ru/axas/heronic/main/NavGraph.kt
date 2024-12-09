@@ -29,7 +29,7 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.BottomNavBar
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.navigation.NavigationActionsBar
 import ru.axas.heronic.models.local.DataSingleLive
 import ru.axas.heronic.models.local.GlobalDada
@@ -98,19 +98,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
             .fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
         bottomBar = {
-//            Box(
-//                modifier = Modifier
-//                    .animateContentSize()
-//                    .onSizeChanged { intSize ->
-//                        scope.launch {
-//                            val newHeight = with(des) { intSize.height.toDp() }
-//                            gDNavHeight(newHeight)
-//                        }
-//                    }
-//                    .fillMaxWidth()
-//            ) {
             BottomNavigationBar(navController = navController)
-//            }
         },
         snackbarHost = {
             SnackbarHost(
@@ -140,7 +128,6 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 route = GraphApp.MAIN_GRAPH.name
             ) {
                 MainHomeScreen(this, navController).addRoute()
-//                FiltersScreen(this, navController).addRoute()
                 ProfileScreen(this, navController).addRoute()
                 EditProfileScreen(this, navController).addRoute()
                 AboutDeveloperScreen(this, navController).addRoute()
@@ -150,23 +137,6 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 VerificationScreen(this, navController).addRoute()
                 NewMeetingScreen(this, navController).addRoute()
                 ContactsScreen(this, navController).addRoute()
-
-                //                MainProfile(this, navController).addRoute()
-                //                MainEventsScreen(this, navController).addRoute()
-                //
-                //                //Child Screens
-                //                SettingsPort(this, navController).addRoute()
-                //                UpdateUser(this, navController).addRoute()
-                //                AboutTheDeveloper(this, navController).addRoute()
-                //                AboutTheAppAuthor(this, navController).addRoute()
-                //                AboutApp(this, navController).addRoute()
-                //                ProjectSupport(this, navController).addRoute()
-                //                NewPost(this, navController).addRoute()
-                //                Chat(this, navController).addRoute()
-                //                NotificationProfile(this, navController).addRoute()
-                //                AboutEventScreen(this, navController).addRoute()
-                //                CreateEventScreen(this, navController).addRoute()
-                //                AboutUser(this, navController).addRoute()
             }
         }
     }

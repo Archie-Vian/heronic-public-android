@@ -31,9 +31,9 @@ import ru.axas.heronic.base.extensions.LocaleRu
 import ru.axas.heronic.base.extensions.getFileRealPatch
 import ru.axas.heronic.base.extensions.makeUri
 import ru.axas.heronic.base.extensions.outputFile
-import ru.axas.heronic.base.utils.logD
-import ru.axas.heronic.base.utils.logE
-import ru.axas.heronic.base.utils.logIRRealise
+import ru.axas.heronic.base.utils.log.logD
+import ru.axas.heronic.base.utils.log.logE
+import ru.axas.heronic.base.utils.log.logIRRealise
 import java.util.Locale
 
 class PermissionsModule(val context: Context) {

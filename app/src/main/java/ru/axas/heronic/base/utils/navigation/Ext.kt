@@ -1,17 +1,20 @@
 package ru.axas.heronic.base.utils.navigation
 
-fun String.setNameNavArguments(vararg str: String): String {
-    if (str.isEmpty()) return this
-    var stringConcat = this
-    str.forEachIndexed { index, s ->
-        stringConcat += if (index == 0) "?$s={$s}" else ",$s={$s}"
-    }
-    return stringConcat
+fun String.addArgs(vararg args: Any) = if (args.isEmpty()) {
+    this
+} else {
+    val argsString = args.joinToString(prefix = "?", separator = ",") { "$it={$it}" }
+    "$this$argsString"
 }
 
-fun sendArgs(name: String, arg: Any?): String {
-    return buildString {
-        append("${name}=")
-        append("$arg")
-    }
+inline fun <reified T> String.addArgs(vararg args: Pair<Any, T>) = if (args.isEmpty()) {
+    this
+} else {
+    val argsString = args.joinToString(prefix = "?", separator = ",") { "${it.first}=${it.second}" }
+    "$this$argsString"
 }
+
+fun String.setNameNavArguments(vararg str: String) = if (str.isEmpty()) this
+else str.joinToString(prefix = "?", separator = ",") { "$it=$it" }
+
+fun String.sendArgs(arg: Any?) = "$this=$arg"

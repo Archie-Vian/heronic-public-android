@@ -4,7 +4,7 @@ import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.errorBodyToMap
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.data.api.user.ProfileApi
 import ru.axas.heronic.models.api.ContactUser
 import ru.axas.heronic.models.api.NewAvatar

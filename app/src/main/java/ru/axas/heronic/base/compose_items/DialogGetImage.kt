@@ -27,7 +27,7 @@ import com.nicos.imagepickerandroid.image_picker.pickSingleImage
 import com.nicos.imagepickerandroid.image_picker.takeSingleCameraImage
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
-import ru.axas.heronic.base.utils.logD
+import ru.axas.heronic.base.utils.log.logD
 import ru.axas.heronic.models.local.gDMessage
 import ru.axas.heronic.ui.theme.AppTheme
 

@@ -3,7 +3,7 @@ package ru.axas.heronic.models.api
 import android.content.res.Resources
 import kotlinx.serialization.Serializable
 import ru.axas.heronic.R
-import ru.axas.heronic.base.utils.logE
+import ru.axas.heronic.base.utils.log.logE
 
 @Serializable
 data class RudApi<T>(
