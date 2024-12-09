@@ -49,7 +49,7 @@ import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.UserData
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 class EditProfileScreen(
     private val navBuilder: NavGraphBuilder,
@@ -135,7 +135,7 @@ private fun EditProfileContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 text = R.string.edit_profile_screen_title.asString(),
@@ -230,7 +230,7 @@ private fun AvatarSection(
             .size(dimensionResource(R.dimen.avatar_background_size))
             .clip(CircleShape)
             .clickableRipple { onClick() }
-            .background(color = ThemeHeronic.colors.pink100.copy(alpha = .15f))
+            .background(color = AppTheme.colors.pink100.copy(alpha = .15f))
     ) {
         if (bitmap != null) {
             Image(
@@ -250,15 +250,15 @@ private fun AvatarSection(
                         .paint(
                             painter = painterResource(R.drawable.ic_photo),
                             contentScale = ContentScale.Fit,
-                            colorFilter = ColorFilter.tint(ThemeHeronic.colors.pink100)
+                            colorFilter = ColorFilter.tint(AppTheme.colors.pink100)
                         )
                 )
                 Text(
                     modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
                     text = R.string.edit_profile_screen_add_photo.asString(),
-                    color = ThemeHeronic.colors.pink100,
+                    color = AppTheme.colors.pink100,
                     textAlign = TextAlign.Center,
-                    style = ThemeHeronic.typography.caption
+                    style = AppTheme.typography.caption
                 )
             }
         }
@@ -275,28 +275,28 @@ private fun NicknameSection(
         Text(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.edit_profile_screen_nickname_long.asString(),
-            color = ThemeHeronic.colors.textPrimary,
-            style = ThemeHeronic.typography.titleMedium
+            color = AppTheme.colors.textPrimary,
+            style = AppTheme.typography.titleMedium
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundSecondary,
+            containerColor = AppTheme.colors.backgroundSecondary,
             value = nickname,
             onValueChange = onNicknameChange,
             placeholder = { Text(text = R.string.edit_profile_screen_nickname_short.asString()) },
             minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-            borderColor = ThemeHeronic.colors.pink100,
+            noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+            borderColor = AppTheme.colors.pink100,
             maxLines = 1,
-            placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary
+            placeholderContainerColor = AppTheme.colors.backgroundSecondary
         )
 
         ButtonApp(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.edit_profile_screen_save.asString(),
             onClick = onSaveClick,
-            backgroundColor = ThemeHeronic.colors.pink100,
-            contentColor = ThemeHeronic.colors.onPink100
+            backgroundColor = AppTheme.colors.pink100,
+            contentColor = AppTheme.colors.onPink100
         )
     }
 }
@@ -315,52 +315,52 @@ private fun FioSection(
         Text(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.edit_profile_screen_personal_data.asString(),
-            color = ThemeHeronic.colors.textPrimary,
-            style = ThemeHeronic.typography.titleMedium
+            color = AppTheme.colors.textPrimary,
+            style = AppTheme.typography.titleMedium
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundSecondary,
+            containerColor = AppTheme.colors.backgroundSecondary,
             value = firstName,
             onValueChange = onFirstNameChange,
             placeholder = { Text(text = R.string.edit_profile_screen_first_name.asString()) },
             minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-            borderColor = ThemeHeronic.colors.pink100,
+            noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+            borderColor = AppTheme.colors.pink100,
             maxLines = 1,
-            placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary
+            placeholderContainerColor = AppTheme.colors.backgroundSecondary
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundSecondary,
+            containerColor = AppTheme.colors.backgroundSecondary,
             value = lastName,
             onValueChange = onLastNameChange,
             placeholder = { Text(text = R.string.edit_profile_screen_last_name.asString()) },
             minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-            borderColor = ThemeHeronic.colors.pink100,
+            noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+            borderColor = AppTheme.colors.pink100,
             maxLines = 1,
-            placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary
+            placeholderContainerColor = AppTheme.colors.backgroundSecondary
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundSecondary,
+            containerColor = AppTheme.colors.backgroundSecondary,
             value = middleName,
             onValueChange = onMiddleNameChange,
             placeholder = { Text(text = R.string.edit_profile_screen_middle_name.asString()) },
             minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-            borderColor = ThemeHeronic.colors.pink100,
+            noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+            borderColor = AppTheme.colors.pink100,
             maxLines = 1,
-            placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary
+            placeholderContainerColor = AppTheme.colors.backgroundSecondary
         )
 
         ButtonApp(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.edit_profile_screen_save.asString(),
             onClick = onSaveClick,
-            backgroundColor = ThemeHeronic.colors.pink100,
-            contentColor = ThemeHeronic.colors.onPink100
+            backgroundColor = AppTheme.colors.pink100,
+            contentColor = AppTheme.colors.onPink100
         )
     }
 }
@@ -379,52 +379,52 @@ private fun PasswordSection(
         Text(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.edit_profile_screen_change_password.asString(),
-            color = ThemeHeronic.colors.textPrimary,
-            style = ThemeHeronic.typography.titleMedium
+            color = AppTheme.colors.textPrimary,
+            style = AppTheme.typography.titleMedium
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundSecondary,
+            containerColor = AppTheme.colors.backgroundSecondary,
             value = login,
             onValueChange = onLoginChange,
             placeholder = { Text(text = R.string.edit_profile_screen_login.asString()) },
             minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-            borderColor = ThemeHeronic.colors.pink100,
+            noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+            borderColor = AppTheme.colors.pink100,
             maxLines = 1,
-            placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary
+            placeholderContainerColor = AppTheme.colors.backgroundSecondary
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundSecondary,
+            containerColor = AppTheme.colors.backgroundSecondary,
             value = password,
             onValueChange = onPasswordChange,
             placeholder = { Text(text = R.string.edit_profile_screen_password.asString()) },
             minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-            borderColor = ThemeHeronic.colors.pink100,
+            noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+            borderColor = AppTheme.colors.pink100,
             maxLines = 1,
-            placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary
+            placeholderContainerColor = AppTheme.colors.backgroundSecondary
         )
 
         OutlinedTextFieldApp(
-            containerColor = ThemeHeronic.colors.backgroundSecondary,
+            containerColor = AppTheme.colors.backgroundSecondary,
             value = confirmPassword,
             onValueChange = onConfirmPasswordChange,
             placeholder = { Text(text = R.string.edit_profile_screen_confirm_password.asString()) },
             minLinesForeHeight = 2,
-            noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-            borderColor = ThemeHeronic.colors.pink100,
+            noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+            borderColor = AppTheme.colors.pink100,
             maxLines = 1,
-            placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary
+            placeholderContainerColor = AppTheme.colors.backgroundSecondary
         )
 
         ButtonApp(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.edit_profile_screen_change.asString(),
             onClick = onSaveClick,
-            backgroundColor = ThemeHeronic.colors.pink100,
-            contentColor = ThemeHeronic.colors.onPink100
+            backgroundColor = AppTheme.colors.pink100,
+            contentColor = AppTheme.colors.onPink100
         )
     }
 }

@@ -42,7 +42,7 @@ import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.screens.contacts.model.User
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 class ContactsScreen(
     private val navBuilder: NavGraphBuilder,
@@ -76,18 +76,18 @@ fun ContactsScreenContent(
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             Column {
                 CommonTopBar(
                     textTitle = R.string.contacts_screen_title.asString(),
-                    textStyle = ThemeHeronic.typography.titleSmall,
+                    textStyle = AppTheme.typography.titleSmall,
                     rightContent = {
                         Icon(
                             modifier = Modifier.size(24.dp),
                             painter = painterResource(R.drawable.ic_add_in_contacts),
                             contentDescription = null,
-                            tint = ThemeHeronic.colors.purple
+                            tint = AppTheme.colors.purple
                         )
                     }
                 )
@@ -96,14 +96,14 @@ fun ContactsScreenContent(
                     value = search,
                     onValueChange = onSearchChange,
                     placeholder = R.string.contacts_screen_search.asString(),
-                    textStyle = ThemeHeronic.typography.bodyLarge,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
+                    textStyle = AppTheme.typography.bodyLarge,
+                    containerColor = AppTheme.colors.backgroundSecondary,
                     leadingIcon = {
                         Icon(
                             modifier = Modifier.size(24.dp),
                             imageVector = Icons.Default.Search,
                             contentDescription = null,
-                            tint = ThemeHeronic.colors.textSecondary
+                            tint = AppTheme.colors.textSecondary
                         )
                     }
                 )
@@ -137,8 +137,8 @@ fun ContactsScreenContent(
                             .padding(dimensionResource(R.dimen.default_padding)),
                         text = R.string.contacts_screen_not_found.asString(),
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.textSecondary,
-                        style = ThemeHeronic.typography.bodyLarge
+                        color = AppTheme.colors.textSecondary,
+                        style = AppTheme.typography.bodyLarge
                     )
                 }
             }
@@ -157,7 +157,7 @@ private fun UserCard(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(ThemeHeronic.colors.backgroundSecondary)
+            .background(AppTheme.colors.backgroundSecondary)
             .clickableRipple(onCardClick)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -176,22 +176,22 @@ private fun UserCard(
         ) {
             Text(
                 text = fullName,
-                style = ThemeHeronic.typography.titleSmall,
-                color = ThemeHeronic.colors.textPrimary,
+                style = AppTheme.typography.titleSmall,
+                color = AppTheme.colors.textPrimary,
                 maxLines = 1
             )
             if (status.isNotBlank()) {
                 Text(
                     text = status,
-                    style = ThemeHeronic.typography.caption,
-                    color = ThemeHeronic.colors.textSecondary,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.textSecondary,
                     maxLines = 3
                 )
             }
             Text(
                 text = "@$nickname",
-                style = ThemeHeronic.typography.caption2,
-                color = ThemeHeronic.colors.pink100,
+                style = AppTheme.typography.caption2,
+                color = AppTheme.colors.pink100,
                 maxLines = 1
             )
         }

@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 
 @Immutable
-data class ColorsScheme(
+data class ColorScheme(
 //    val primary: Color,
 //    val onPrimary: Color,
 //    val primaryVariant: Color,
@@ -83,14 +83,14 @@ data class TypographyScheme(
     val calendarDateName: TextStyle
 )
 
-val LocalColors = staticCompositionLocalOf { LightPalette }
-val LocalTypography = staticCompositionLocalOf { HeronicTypography.Typography }
-val LocalShape = staticCompositionLocalOf { HeronicShapes.Shapes }
+val LocalColor = staticCompositionLocalOf { LightColorSchemeImpl }
+val LocalTypography = staticCompositionLocalOf { TypographySchemeImpl }
+val LocalShape = staticCompositionLocalOf { ShapeSchemeImpl }
 
-object ThemeHeronic {
-    val colors: ColorsScheme
+object AppTheme {
+    val colors: ColorScheme
         @Composable
-        get() = LocalColors.current
+        get() = LocalColor.current
     val typography: TypographyScheme
         @Composable
         get() = LocalTypography.current

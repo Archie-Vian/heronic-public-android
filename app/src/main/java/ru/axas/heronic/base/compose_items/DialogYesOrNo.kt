@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.asString
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun DialogYesOrNo(
@@ -27,8 +27,8 @@ fun DialogYesOrNo(
     Dialog(onDismissRequest = onNoClick) {
         Column(
             modifier = Modifier
-                .clip(ThemeHeronic.shape.mediumAll)
-                .background(ThemeHeronic.colors.backgroundSecondary)
+                .clip(AppTheme.shape.mediumAll)
+                .background(AppTheme.colors.backgroundSecondary)
                 .padding(dimensionResource(R.dimen.default_padding))
         ) {
             Text(
@@ -37,8 +37,8 @@ fun DialogYesOrNo(
                     .padding(bottom = dimensionResource(R.dimen.default_padding)),
                 textAlign = TextAlign.Center,
                 text = title,
-                style = ThemeHeronic.typography.titleLarge,
-                color = ThemeHeronic.colors.textPrimary
+                style = AppTheme.typography.titleLarge,
+                color = AppTheme.colors.textPrimary
             )
 
             Row(
@@ -49,15 +49,15 @@ fun DialogYesOrNo(
                     modifier = Modifier.weight(1f),
                     text = R.string.common_no.asString(),
                     onClick = onNoClick,
-                    backgroundColor = ThemeHeronic.colors.pink20,
-                    contentColor = ThemeHeronic.colors.onPink20
+                    backgroundColor = AppTheme.colors.pink20,
+                    contentColor = AppTheme.colors.onPink20
                 )
                 ButtonApp(
                     modifier = Modifier.weight(1f),
                     text = R.string.common_yes.asString(),
                     onClick = onYesClick,
-                    backgroundColor = ThemeHeronic.colors.pink100,
-                    contentColor = ThemeHeronic.colors.onPink100
+                    backgroundColor = AppTheme.colors.pink100,
+                    contentColor = AppTheme.colors.onPink100
                 )
             }
         }

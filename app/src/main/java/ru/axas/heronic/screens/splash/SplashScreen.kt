@@ -19,7 +19,7 @@ import ru.axas.heronic.base.compose_items.utils.LifeScreen
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 class Splash(
     private val navBuilder: NavGraphBuilder,
@@ -45,7 +45,7 @@ private fun SplashScreen() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ThemeHeronic.colors.backgroundPrimary)
+            .background(AppTheme.colors.backgroundPrimary)
     ) {
         Box(
             modifier = Modifier
@@ -55,7 +55,7 @@ private fun SplashScreen() {
             Icon(
                 painter = painterResource(R.drawable.ic_heronic_logo),
                 contentDescription = "splash",
-                tint = ThemeHeronic.colors.pink100
+                tint = AppTheme.colors.pink100
             )
         }
     }

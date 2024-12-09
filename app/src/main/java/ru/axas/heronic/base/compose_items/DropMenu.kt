@@ -37,7 +37,7 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.asString
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 //@Composable
 //private fun DropMenuItemLocal(
@@ -81,7 +81,7 @@ fun <T> TextDropMenu(
     take: Int = Int.MAX_VALUE,
     ratioHeightDrop: Float = .4f,
     checkItem: (T) -> Unit = { _ -> },
-    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    backgroundColor: Color = AppTheme.colors.backgroundPrimary,
 ) {
     val maxHeight = LocalConfiguration.current.screenHeightDp * ratioHeightDrop
     val focus = LocalFocusManager.current
@@ -142,8 +142,8 @@ fun DropMenuProfileNotMy(
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.backgroundPrimary)
-                .clip(ThemeHeronic.shape.smallAll),
+                .background(AppTheme.colors.backgroundPrimary)
+                .clip(AppTheme.shape.smallAll),
             expanded = expanded,
             onDismissRequest = onDismiss,
             properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
@@ -158,13 +158,13 @@ fun DropMenuProfileNotMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_bell),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
                             text = if (!inWatches) R.string.profile_screen_track_events.asString()
                             else R.string.profile_screen_not_track_events.asString(),
-                            color = ThemeHeronic.colors.textPrimary
+                            color = AppTheme.colors.textPrimary
                         )
                     }
                 },
@@ -183,13 +183,13 @@ fun DropMenuProfileNotMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
                             text = if (!inContacts) R.string.profile_screen_add_to_contacts.asString()
                             else R.string.profile_screen_remove_from_contacts.asString(),
-                            color = ThemeHeronic.colors.textPrimary
+                            color = AppTheme.colors.textPrimary
                         )
                     }
                 },
@@ -220,8 +220,8 @@ fun DropMenuProfileMy(
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.backgroundPrimary)
-                .clip(ThemeHeronic.shape.smallAll),
+                .background(AppTheme.colors.backgroundPrimary)
+                .clip(AppTheme.shape.smallAll),
             expanded = expanded,
             onDismissRequest = onDismiss,
             properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
@@ -236,12 +236,12 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_bell),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
                             text = R.string.profile_screen_notifications.asString(),
-                            color = ThemeHeronic.colors.textPrimary
+                            color = AppTheme.colors.textPrimary
                         )
                     }
                 },
@@ -260,12 +260,12 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
                             text = R.string.profile_screen_edit_profile.asString(),
-                            color = ThemeHeronic.colors.textPrimary
+                            color = AppTheme.colors.textPrimary
                         )
                     }
                 },
@@ -284,12 +284,12 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
                             text = R.string.profile_screen_tracking.asString(),
-                            color = ThemeHeronic.colors.textPrimary
+                            color = AppTheme.colors.textPrimary
                         )
                     }
                 },
@@ -308,12 +308,12 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_edit),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
                             text = R.string.profile_screen_edit_status.asString(),
-                            color = ThemeHeronic.colors.textPrimary
+                            color = AppTheme.colors.textPrimary
                         )
                     }
                 },
@@ -332,12 +332,12 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_settings),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
                             text = R.string.profile_screen_settings.asString(),
-                            color = ThemeHeronic.colors.textPrimary
+                            color = AppTheme.colors.textPrimary
                         )
                     }
                 },
@@ -356,12 +356,12 @@ fun DropMenuProfileMy(
                         Icon(
                             painter = painterResource(R.drawable.ic_share),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
                             text = R.string.profile_screen_share.asString(),
-                            color = ThemeHeronic.colors.textPrimary
+                            color = AppTheme.colors.textPrimary
                         )
                     }
                 },
@@ -387,8 +387,8 @@ fun DropMenuDeleteActivity(
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.backgroundPrimary)
-                .clip(ThemeHeronic.shape.smallAll),
+                .background(AppTheme.colors.backgroundPrimary)
+                .clip(AppTheme.shape.smallAll),
             expanded = expanded,
             onDismissRequest = onDismiss,
             properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
@@ -403,12 +403,12 @@ fun DropMenuDeleteActivity(
                         Icon(
                             painter = painterResource(R.drawable.ic_person),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
                         Text(
                             modifier = Modifier.padding(start = dimensionResource(R.dimen.default_padding)),
                             text = R.string.common_delete.asString(),
-                            color = ThemeHeronic.colors.textPrimary
+                            color = AppTheme.colors.textPrimary
                         )
                     }
                 },

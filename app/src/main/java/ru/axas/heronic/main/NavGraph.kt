@@ -48,7 +48,7 @@ import ru.axas.heronic.screens.profile.settings.SettingsScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
 import ru.axas.heronic.screens.splash.Splash
 import ru.axas.heronic.screens.verification.VerificationScreen
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 enum class GraphApp {
     ROOT_GRAPH,
@@ -96,7 +96,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
         modifier = Modifier
             .systemBarsPadding()
             .fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         bottomBar = {
 //            Box(
 //                modifier = Modifier
@@ -175,8 +175,8 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
 @Composable
 fun CustomSnackBar(
     message: String,
-    containerColor: Color = ThemeHeronic.colors.textPrimary.copy(alpha = .8f),
-    contentColor: Color = ThemeHeronic.colors.backgroundPrimary
+    containerColor: Color = AppTheme.colors.textPrimary.copy(alpha = .8f),
+    contentColor: Color = AppTheme.colors.backgroundPrimary
 ) {
     Snackbar(
         containerColor = containerColor,

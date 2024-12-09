@@ -37,7 +37,7 @@ import ru.axas.heronic.base.compose_items.utils.BackPressHandler
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.models.local.StatusCode
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Preview(showBackground = true)
 @Composable()
@@ -85,7 +85,7 @@ fun CodeInterScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = dimensionResource(R.dimen.top_panel_height))
-                .background(color = ThemeHeronic.colors.backgroundPrimary)
+                .background(color = AppTheme.colors.backgroundPrimary)
                 .verticalScroll(rememberScrollState())
         ) {
             Column(
@@ -97,17 +97,17 @@ fun CodeInterScreen(
             ) {
                 Text(
                     text = R.string.code_inter_screen_from_sms.asString(),
-                    style = ThemeHeronic.typography.titleMedium,
+                    style = AppTheme.typography.titleMedium,
                     textAlign = TextAlign.Center,
-                    color = ThemeHeronic.colors.textPrimary
+                    color = AppTheme.colors.textPrimary
                 )
 
                 Text(
                     modifier = Modifier.padding(dimensionResource(R.dimen.default_padding)),
                     text = R.string.code_inter_screen_send_code_to.asString(phoneNumber),
-                    style = ThemeHeronic.typography.bodyMedium,
+                    style = AppTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
-                    color = ThemeHeronic.colors.textPrimary
+                    color = AppTheme.colors.textPrimary
                 )
 
                 FieldsForCode(
@@ -115,7 +115,7 @@ fun CodeInterScreen(
                     codeInter = codeInter,
                     inputCodeInter = { codeInter = it },
                     onClickSend = { if (enableButton) sendCodeUnit.invoke() },
-                    backgroundColor = ThemeHeronic.colors.backgroundSecondary
+                    backgroundColor = AppTheme.colors.backgroundSecondary
                 )
 
                 Row(
@@ -126,7 +126,7 @@ fun CodeInterScreen(
                         textPrimary = R.string.code_inter_screen_send_code_again.asString(),
                         textSecondary = if (counterValue == "00") ""
                         else R.string.code_inter_screen_send_code_again_after.asString(counterValue),
-                        contentPrimaryColor = ThemeHeronic.colors.pink100,
+                        contentPrimaryColor = AppTheme.colors.pink100,
                         enabled = enableCounter,
                         onClick = { onButtonClick(codeInter, statusCode) }
                     )
@@ -145,8 +145,8 @@ fun CodeInterScreen(
                     .fillMaxWidth(),
                 text = R.string.code_inter_screen_continue.asString(),
                 enabled = true,
-                backgroundColor = ThemeHeronic.colors.pink100,
-                contentColor = ThemeHeronic.colors.onPink100,
+                backgroundColor = AppTheme.colors.pink100,
+                contentColor = AppTheme.colors.onPink100,
                 onClick = sendCodeUnit
             )
         }

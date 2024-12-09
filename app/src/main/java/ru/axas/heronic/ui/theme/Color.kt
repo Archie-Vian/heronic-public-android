@@ -125,7 +125,7 @@ val captionRed = Color(0xFFC92626)
 //    memberDescriptionColor = MemberDescriptionColor,
 //)
 
-val LightPalette = ColorsScheme(
+val LightColorSchemeImpl = ColorScheme(
     pink100 = pinkLight100,
     pink20 = pinkLight20,
     pink50 = pinkLight50,
@@ -153,7 +153,7 @@ val LightPalette = ColorsScheme(
     captionRed = captionRed
 )
 
-val DarkPalette = ColorsScheme(
+val DarkColorSchemeImpl = ColorScheme(
     pink100 = pinkDark100,
     pink20 = pinkDark20,
     pink50 = pinkDark50,

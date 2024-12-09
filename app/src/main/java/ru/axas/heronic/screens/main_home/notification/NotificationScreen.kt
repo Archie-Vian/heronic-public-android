@@ -45,7 +45,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
 import ru.axas.heronic.models.api.Notification
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 class NotificationScreen(
     private val navBuilder: NavGraphBuilder,
@@ -84,7 +84,7 @@ private fun NotificationContent(
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 text = R.string.notification_screen_title.asString(),
@@ -118,8 +118,8 @@ private fun NotificationContent(
                     .padding(top = 12.dp),
                 text = R.string.notification_screen_empty.asString(),
                 textAlign = TextAlign.Center,
-                color = ThemeHeronic.colors.textSecondary,
-                style = ThemeHeronic.typography.bodyLarge
+                color = AppTheme.colors.textSecondary,
+                style = AppTheme.typography.bodyLarge
             )
         }
     }
@@ -141,7 +141,7 @@ private fun NotificationItem(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                color = ThemeHeronic.colors.backgroundSecondary,
+                color = AppTheme.colors.backgroundSecondary,
                 shape = RoundedCornerShape(16.dp)
             )
             .padding(dimensionResource(R.dimen.default_padding))
@@ -150,7 +150,7 @@ private fun NotificationItem(
             modifier = Modifier
                 .size(dimensionResource(R.dimen.notification_avatar_size))
                 .clip(CircleShape)
-                .background(ThemeHeronic.colors.pink100)
+                .background(AppTheme.colors.pink100)
         ) {
             Box(
                 modifier = Modifier
@@ -177,8 +177,8 @@ private fun NotificationItem(
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = notification.author.nickname,
-                        color = ThemeHeronic.colors.pink100,
-                        style = ThemeHeronic.typography.titleSmall2
+                        color = AppTheme.colors.pink100,
+                        style = AppTheme.typography.titleSmall2
                     )
                     // Сообщение
                     Text(
@@ -186,8 +186,8 @@ private fun NotificationItem(
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = Notification.Invite.message,
-                        color = ThemeHeronic.colors.textSecondary,
-                        style = ThemeHeronic.typography.span
+                        color = AppTheme.colors.textSecondary,
+                        style = AppTheme.typography.span
                     )
                     // Название мероприятия
                     Text(
@@ -195,8 +195,8 @@ private fun NotificationItem(
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = notification.eventName,
-                        color = ThemeHeronic.colors.textPrimary,
-                        style = ThemeHeronic.typography.titleSmall
+                        color = AppTheme.colors.textPrimary,
+                        style = AppTheme.typography.titleSmall
                     )
                     // Через сколько времени
                     Text(
@@ -204,8 +204,8 @@ private fun NotificationItem(
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = "через ${notification.date} дней", // TODO - заменить на timestamp
-                        color = ThemeHeronic.colors.textSecondary,
-                        style = ThemeHeronic.typography.span
+                        color = AppTheme.colors.textSecondary,
+                        style = AppTheme.typography.span
                     )
 
                     // Пойду/не пойду
@@ -217,7 +217,7 @@ private fun NotificationItem(
                                 vertical = dimensionResource(R.dimen.small_def_padding) / 2
                             ),
                             shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
-                            backgroundColor = ThemeHeronic.colors.textSecondary,
+                            backgroundColor = AppTheme.colors.textSecondary,
                             contentColor = Color.White,
                             onClick = { viewModel.dismissInvite(notification.id) }
                         )
@@ -228,8 +228,8 @@ private fun NotificationItem(
                                 vertical = dimensionResource(R.dimen.small_def_padding) / 2
                             ),
                             shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
-                            backgroundColor = ThemeHeronic.colors.pink100,
-                            contentColor = ThemeHeronic.colors.onPink100,
+                            backgroundColor = AppTheme.colors.pink100,
+                            contentColor = AppTheme.colors.onPink100,
                             onClick = { viewModel.acceptInvite(notification.id) },
                         )
                     }
@@ -319,8 +319,8 @@ private fun NotificationItem(
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = notification.eventName,
-                        color = ThemeHeronic.colors.textPrimary,
-                        style = ThemeHeronic.typography.titleSmall2
+                        color = AppTheme.colors.textPrimary,
+                        style = AppTheme.typography.titleSmall2
                     )
                     // Сообщение
                     Text(
@@ -328,8 +328,8 @@ private fun NotificationItem(
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                         text = Notification.Info.message,
-                        color = ThemeHeronic.colors.textPrimary,
-                        style = ThemeHeronic.typography.span
+                        color = AppTheme.colors.textPrimary,
+                        style = AppTheme.typography.span
                     )
                 }
             }

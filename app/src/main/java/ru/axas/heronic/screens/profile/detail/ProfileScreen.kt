@@ -77,7 +77,7 @@ import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.api.UserSenseTag
 import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.screens.main_home.map.MeetingShortInfo
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 import kotlin.math.max
 
 class ProfileScreen(
@@ -163,7 +163,7 @@ private fun ProfileContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             val rightIconId = if (isMy) R.drawable.ic_horiz else R.drawable.ic_plus
 
@@ -171,8 +171,8 @@ private fun ProfileContent(
                 FilledTonalIconButton(
                     modifier = Modifier.size(32.dp),
                     colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = ThemeHeronic.colors.pink100,
-                        contentColor = ThemeHeronic.colors.onPink100
+                        containerColor = AppTheme.colors.pink100,
+                        contentColor = AppTheme.colors.onPink100
                     ),
                     onClick = { isExpandDropMenu = !isExpandDropMenu }
                 ) {
@@ -188,8 +188,8 @@ private fun ProfileContent(
                 FilledTonalIconButton(
                     modifier = Modifier.size(32.dp),
                     colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = ThemeHeronic.colors.topIconBackground,
-                        contentColor = ThemeHeronic.colors.topIconTint
+                        containerColor = AppTheme.colors.topIconBackground,
+                        contentColor = AppTheme.colors.topIconTint
                     ),
                     onClick = onBackClick
                 ) {
@@ -207,7 +207,7 @@ private fun ProfileContent(
                 CommonTopBar(
                     rightContent = {
                         DropMenuProfileMy(
-                            modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+                            modifier = Modifier.clip(AppTheme.shape.mediumAll),
                             expanded = isExpandDropMenu,
                             onDismiss = { isExpandDropMenu = false },
                             onNotification = onNotification,
@@ -227,7 +227,7 @@ private fun ProfileContent(
                     },
                     rightContent = {
                         DropMenuProfileNotMy(
-                            modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+                            modifier = Modifier.clip(AppTheme.shape.mediumAll),
                             expanded = isExpandDropMenu,
                             onDismiss = { isExpandDropMenu = false },
                             onTrack = trackEvents,
@@ -289,7 +289,7 @@ private fun LazyListScope.avatarSection(bitmap: ImageBitmap?) {
             modifier = Modifier
                 .size(dimensionResource(R.dimen.profile_avatar_size))
                 .clip(CircleShape)
-                .background(color = ThemeHeronic.colors.pink20)
+                .background(color = AppTheme.colors.pink20)
         ) {
             if (bitmap != null) {
                 Image(
@@ -331,24 +331,24 @@ private fun LazyListScope.infoSection(
             Text(
                 modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                 text = "@$nickname",
-                color = ThemeHeronic.colors.pink100,
-                style = ThemeHeronic.typography.titleLarge,
+                color = AppTheme.colors.pink100,
+                style = AppTheme.typography.titleLarge,
                 textAlign = TextAlign.Center
             )
 
             Text(
                 modifier = Modifier.padding(bottom = dimensionResource(R.dimen.default_padding)),
                 text = fullName,
-                color = ThemeHeronic.colors.textSecondary,
-                style = ThemeHeronic.typography.bodyLarge,
+                color = AppTheme.colors.textSecondary,
+                style = AppTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
 
             Text(
                 modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                 text = status,
-                color = ThemeHeronic.colors.textSecondary,
-                style = ThemeHeronic.typography.titleSmall,
+                color = AppTheme.colors.textSecondary,
+                style = AppTheme.typography.titleSmall,
                 textAlign = TextAlign.Center
             )
         }
@@ -456,8 +456,8 @@ private fun LazyListScope.sensesSection(
                 .padding(bottom = dimensionResource(R.dimen.default_padding))
                 .fillMaxWidth(),
             text = R.string.profile_screen_senses.asString(),
-            style = ThemeHeronic.typography.titleMedium,
-            color = ThemeHeronic.colors.textPrimary
+            style = AppTheme.typography.titleMedium,
+            color = AppTheme.colors.textPrimary
         )
     }
 
@@ -468,10 +468,10 @@ private fun LazyListScope.sensesSection(
                     Text(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .background(ThemeHeronic.colors.pink100)
+                            .background(AppTheme.colors.pink100)
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         text = sense.name,
-                        color = ThemeHeronic.colors.onPink100
+                        color = AppTheme.colors.onPink100
                     )
                 }
             }
@@ -485,8 +485,8 @@ private fun LazyListScope.sensesSection(
                         .fillMaxWidth()
                         .clickableNoRipple(onClick = onButtonClick),
                     text = R.string.profile_screen_see_all_senses.asString(),
-                    color = ThemeHeronic.colors.pink50,
-                    style = ThemeHeronic.typography.button
+                    color = AppTheme.colors.pink50,
+                    style = AppTheme.typography.button
                 )
             }
         } else {
@@ -497,8 +497,8 @@ private fun LazyListScope.sensesSection(
                         .fillMaxWidth()
                         .clickableNoRipple(onClick = onButtonClick),
                     text = R.string.profile_screen_hide_senses.asString(),
-                    color = ThemeHeronic.colors.pink50,
-                    style = ThemeHeronic.typography.button
+                    color = AppTheme.colors.pink50,
+                    style = AppTheme.typography.button
                 )
             }
         }
@@ -508,8 +508,8 @@ private fun LazyListScope.sensesSection(
                 modifier = Modifier.padding(top = dimensionResource(R.dimen.small_def_padding)),
                 text = R.string.profile_screen_empty_senses.asString(),
                 textAlign = TextAlign.Center,
-                color = ThemeHeronic.colors.textSecondary,
-                style = ThemeHeronic.typography.bodyLarge
+                color = AppTheme.colors.textSecondary,
+                style = AppTheme.typography.bodyLarge
             )
         }
     }
@@ -529,8 +529,8 @@ private fun LazyListScope.activitySection(
                 .fillMaxWidth()
                 .padding(vertical = dimensionResource(R.dimen.default_padding)),
             text = R.string.profile_screen_activity.asString(),
-            color = ThemeHeronic.colors.textPrimary,
-            style = ThemeHeronic.typography.titleMedium
+            color = AppTheme.colors.textPrimary,
+            style = AppTheme.typography.titleMedium
         )
     }
 
@@ -539,7 +539,7 @@ private fun LazyListScope.activitySection(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    color = ThemeHeronic.colors.backgroundSecondary,
+                    color = AppTheme.colors.backgroundSecondary,
                     shape = RoundedCornerShape(8.dp)
                 ),
             horizontalArrangement = Arrangement.SpaceEvenly
@@ -594,20 +594,20 @@ private fun RowScope.ActivitySectionRowTab(
 ) {
     @Composable
     fun getBackgroundColor(expected: ActivitiesType, actual: ActivitiesType): Color {
-        return if (expected == actual) ThemeHeronic.colors.backgroundPrimary
-        else ThemeHeronic.colors.backgroundSecondary
+        return if (expected == actual) AppTheme.colors.backgroundPrimary
+        else AppTheme.colors.backgroundSecondary
     }
 
     @Composable
     fun getContentColor(expected: ActivitiesType, actual: ActivitiesType): Color {
-        return if (expected == actual) ThemeHeronic.colors.pink100
-        else ThemeHeronic.colors.textSecondary
+        return if (expected == actual) AppTheme.colors.pink100
+        else AppTheme.colors.textSecondary
     }
 
     Box(
         modifier = Modifier
             .padding(4.dp)
-            .clip(ThemeHeronic.shape.smallAll)
+            .clip(AppTheme.shape.smallAll)
             .background(getBackgroundColor(selectedActivityType, activityType))
             .clickableNoRipple { onTabSelect(activityType) }
             .padding(vertical = 8.dp)
@@ -618,7 +618,7 @@ private fun RowScope.ActivitySectionRowTab(
             text = textResId.asString(),
             maxLines = 1,
             textAlign = TextAlign.Center,
-            style = ThemeHeronic.typography.bodyLarge,
+            style = AppTheme.typography.bodyLarge,
             color = getContentColor(selectedActivityType, activityType)
         )
     }
@@ -632,7 +632,7 @@ private fun LazyListScope.activitySectionMeetings(meetings: List<Meeting>, isMy:
                     .padding(vertical = dimensionResource(R.dimen.small_def_padding))
                     .shadow(
                         elevation = 3.dp,
-                        shape = ThemeHeronic.shape.mediumAll
+                        shape = AppTheme.shape.mediumAll
                     ),
                 meeting = meeting,
                 isMy = isMy
@@ -644,8 +644,8 @@ private fun LazyListScope.activitySectionMeetings(meetings: List<Meeting>, isMy:
                 modifier = Modifier.padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                 text = R.string.profile_screen_empty_meetings.asString(),
                 textAlign = TextAlign.Center,
-                color = ThemeHeronic.colors.textSecondary,
-                style = ThemeHeronic.typography.bodyLarge
+                color = AppTheme.colors.textSecondary,
+                style = AppTheme.typography.bodyLarge
             )
         }
     }
@@ -669,14 +669,14 @@ private fun BottomSheet(
         modifier = modifier,
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = ThemeHeronic.colors.backgroundPrimary
+        containerColor = AppTheme.colors.backgroundPrimary
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(0.5f)
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
-                .background(ThemeHeronic.colors.backgroundPrimary),
+                .background(AppTheme.colors.backgroundPrimary),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
@@ -688,9 +688,9 @@ private fun BottomSheet(
             ) {
                 Text(
                     text = R.string.profile_screen_edit_status.asString(),
-                    style = ThemeHeronic.typography.titleLarge,
+                    style = AppTheme.typography.titleLarge,
                     textAlign = TextAlign.Center,
-                    color = ThemeHeronic.colors.textPrimary
+                    color = AppTheme.colors.textPrimary
                 )
 
                 Icon(
@@ -700,13 +700,13 @@ private fun BottomSheet(
                     },
                     painter = painterResource(R.drawable.ic_cross),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.textPrimary
+                    tint = AppTheme.colors.textPrimary
                 )
             }
 
             HorizontalDivider(
                 modifier = Modifier.padding(top = 8.dp),
-                color = ThemeHeronic.colors.backgroundSecondary
+                color = AppTheme.colors.backgroundSecondary
             )
 
             OutlinedTextFieldApp(
@@ -718,13 +718,13 @@ private fun BottomSheet(
                 onValueChange = { newStatus = it },
                 alignmentText = Alignment.Top,
                 alignmentTrailingIcon = Alignment.TopEnd,
-                containerColor = ThemeHeronic.colors.backgroundPrimary,
+                containerColor = AppTheme.colors.backgroundPrimary,
                 isPlaceholderCollapse = false,
                 paddingHorizontalForeText = 0.dp,
                 placeholder = {
                     Text(
                         text = R.string.profile_screen_input_new_status.asString(),
-                        color = ThemeHeronic.colors.textSecondary
+                        color = AppTheme.colors.textSecondary
                     )
                 },
                 trailingIcon = {
@@ -754,8 +754,8 @@ private fun BottomSheet(
                     saveNewStatus(newStatus.text)
                     onDismiss()
                 },
-                contentColor = ThemeHeronic.colors.onPink100,
-                backgroundColor = ThemeHeronic.colors.pink100,
+                contentColor = AppTheme.colors.onPink100,
+                backgroundColor = AppTheme.colors.pink100,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .fillMaxWidth()

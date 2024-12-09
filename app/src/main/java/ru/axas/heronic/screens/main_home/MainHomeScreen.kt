@@ -35,7 +35,7 @@ import ru.axas.heronic.screens.main_home.map.MapScreen
 import ru.axas.heronic.screens.main_home.map.MapScreenViewModel
 import ru.axas.heronic.screens.main_home.video.VideoScreen
 import ru.axas.heronic.screens.main_home.video.VideoViewModel
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 class MainHomeScreen(
     private val navBuilder: NavGraphBuilder,
@@ -144,7 +144,7 @@ private fun MainScreenControls(
             modifier = Modifier
                 .size(dimensionResource(R.dimen.scroller_icon_size))
                 .clip(CircleShape)
-                .background(ThemeHeronic.colors.topIconBackground.copy(0.7f))
+                .background(AppTheme.colors.topIconBackground.copy(0.7f))
                 .clickableRipple(onNotificationClick)
         ) {
             Icon(
@@ -153,7 +153,7 @@ private fun MainScreenControls(
                     .padding(dimensionResource(R.dimen.small_def_padding) / 2),
                 painter = painterResource(R.drawable.ic_bell),
                 contentDescription = "Уведомления",
-                tint = ThemeHeronic.colors.topIconTint
+                tint = AppTheme.colors.topIconTint
             )
         }
 
@@ -163,7 +163,7 @@ private fun MainScreenControls(
                     .padding(horizontal = dimensionResource(R.dimen.default_padding))
                     .size(dimensionResource(R.dimen.scroller_icon_size))
                     .clip(CircleShape)
-                    .background(ThemeHeronic.colors.topIconBackground.copy(0.7f))
+                    .background(AppTheme.colors.topIconBackground.copy(0.7f))
                     .clickableRipple(onFiltersClick)
             ) {
                 Icon(
@@ -172,7 +172,7 @@ private fun MainScreenControls(
                         .padding(dimensionResource(R.dimen.small_def_padding) / 2),
                     painter = painterResource(R.drawable.ic_filters),
                     contentDescription = "Фильтры",
-                    tint = ThemeHeronic.colors.topIconTint
+                    tint = AppTheme.colors.topIconTint
                 )
             }
 
@@ -180,7 +180,7 @@ private fun MainScreenControls(
                 modifier = Modifier
                     .size(dimensionResource(R.dimen.scroller_icon_size))
                     .clip(CircleShape)
-                    .background(ThemeHeronic.colors.topIconBackground.copy(0.7f))
+                    .background(AppTheme.colors.topIconBackground.copy(0.7f))
                     .clickableRipple(onMapClick)
             ) {
                 Icon(
@@ -189,7 +189,7 @@ private fun MainScreenControls(
                         .padding(dimensionResource(R.dimen.small_def_padding) / 2),
                     painter = if (isVideo) painterResource(R.drawable.ic_map) else painterResource(R.drawable.ic_video),
                     contentDescription = "Карта",
-                    tint = ThemeHeronic.colors.topIconTint
+                    tint = AppTheme.colors.topIconTint
                 )
             }
         }

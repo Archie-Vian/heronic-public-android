@@ -32,7 +32,7 @@ import ru.axas.heronic.base.extensions.getMonth
 import ru.axas.heronic.base.extensions.getYear
 import ru.axas.heronic.base.extensions.toDateString
 import ru.axas.heronic.base.extensions.unixToTimeString
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 import java.time.LocalDate
 import java.util.Calendar
 
@@ -63,14 +63,14 @@ fun AlertDatePicker(
 fun ItemForeInterData(
     modifier: Modifier = Modifier,
     textPlaceholder: String,
-    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
-    shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
+    placeholderColor: Color = AppTheme.colors.textSecondary,
+    shape: CornerBasedShape = AppTheme.shape.smallAll,
     dataB: Long?,
     interDataB: (Long) -> Unit,
-    style: TextStyle = ThemeHeronic.typography.bodyLarge,
-    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    style: TextStyle = AppTheme.typography.bodyLarge,
+    backgroundColor: Color = AppTheme.colors.backgroundPrimary,
     trailingIcon: Painter? = null,
-    trailingIconColor: Color = ThemeHeronic.colors.textSecondary,
+    trailingIconColor: Color = AppTheme.colors.textSecondary,
     trailingIconRotation: Float = 90f
 ) {
     var alertBirthdate by remember { mutableStateOf(false) }
@@ -114,8 +114,8 @@ fun ItemForeInterData(
         singleLine = true,
         shape = shape,
         textStyle = style,
-        borderColor = ThemeHeronic.colors.backgroundPrimary,
-        noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary.copy(0f),
+        borderColor = AppTheme.colors.backgroundPrimary,
+        noActiveBorderColor = AppTheme.colors.backgroundPrimary.copy(0f),
         sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
     )
 
@@ -165,14 +165,14 @@ fun AlertTimePicker(
 fun ItemForeInterTime(
     modifier: Modifier = Modifier,
     textPlaceholder: String,
-    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
-    shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
+    placeholderColor: Color = AppTheme.colors.textSecondary,
+    shape: CornerBasedShape = AppTheme.shape.smallAll,
     timeB: Long?,
     interTimeB: (Long) -> Unit,
-    style: TextStyle = ThemeHeronic.typography.bodyLarge,
-    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    style: TextStyle = AppTheme.typography.bodyLarge,
+    backgroundColor: Color = AppTheme.colors.backgroundPrimary,
     trailingIcon: Painter? = null,
-    trailingIconColor: Color = ThemeHeronic.colors.textSecondary,
+    trailingIconColor: Color = AppTheme.colors.textSecondary,
     trailingIconRotation: Float = 90f
 ) {
     var alertTime by remember { mutableStateOf(false) }
@@ -216,8 +216,8 @@ fun ItemForeInterTime(
         singleLine = true,
         shape = shape,
         textStyle = style,
-        borderColor = ThemeHeronic.colors.backgroundPrimary,
-        noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary.copy(0f),
+        borderColor = AppTheme.colors.backgroundPrimary,
+        noActiveBorderColor = AppTheme.colors.backgroundPrimary.copy(0f),
         sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
     )
 

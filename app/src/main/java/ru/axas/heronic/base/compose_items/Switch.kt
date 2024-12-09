@@ -10,7 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Preview(showBackground = true)
 @Composable
@@ -26,15 +26,15 @@ fun SwitchApp(
         modifier = modifier,
         enabled = isEnabled,
         colors = SwitchDefaults.colors(
-            checkedThumbColor = ThemeHeronic.colors.backgroundPrimary,
-            checkedTrackColor = ThemeHeronic.colors.pink100,
-            uncheckedThumbColor = ThemeHeronic.colors.textSecondary,
-            uncheckedTrackColor = ThemeHeronic.colors.backgroundSecondary,
-            disabledCheckedThumbColor = ThemeHeronic.colors.backgroundPrimary.copy(.5f),
-            disabledCheckedTrackColor = ThemeHeronic.colors.textSecondary,
-            disabledUncheckedThumbColor = ThemeHeronic.colors.textSecondary.copy(.5f),
-            disabledUncheckedTrackColor = ThemeHeronic.colors.attentionRed,
-            uncheckedBorderColor = ThemeHeronic.colors.textPrimary.copy(.0f)
+            checkedThumbColor = AppTheme.colors.backgroundPrimary,
+            checkedTrackColor = AppTheme.colors.pink100,
+            uncheckedThumbColor = AppTheme.colors.textSecondary,
+            uncheckedTrackColor = AppTheme.colors.backgroundSecondary,
+            disabledCheckedThumbColor = AppTheme.colors.backgroundPrimary.copy(.5f),
+            disabledCheckedTrackColor = AppTheme.colors.textSecondary,
+            disabledUncheckedThumbColor = AppTheme.colors.textSecondary.copy(.5f),
+            disabledUncheckedTrackColor = AppTheme.colors.attentionRed,
+            uncheckedBorderColor = AppTheme.colors.textPrimary.copy(.0f)
         )
     )
 }
@@ -43,11 +43,11 @@ fun SwitchApp(
 fun SwitchRow(
     modifier: Modifier = Modifier,
     isCheck: Boolean,
-    style: TextStyle = ThemeHeronic.typography.bodyLarge,
+    style: TextStyle = AppTheme.typography.bodyLarge,
     onSwitch: (Boolean) -> Unit,
     text: String,
 ) {
-    val contentColor = ThemeHeronic.colors.textPrimary
+    val contentColor = AppTheme.colors.textPrimary
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,

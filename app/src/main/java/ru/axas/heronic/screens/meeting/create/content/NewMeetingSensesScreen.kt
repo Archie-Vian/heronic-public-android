@@ -33,7 +33,7 @@ import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.models.ui.SenseTag
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -49,12 +49,12 @@ fun NewMeetingSensesScreen(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
                 text = R.string.new_meeting_screen_senses.asString(),
-                textStyle = ThemeHeronic.typography.titleSmall,
+                textStyle = AppTheme.typography.titleSmall,
                 onBackClick = onBackClick
             )
         },
@@ -65,8 +65,8 @@ fun NewMeetingSensesScreen(
                     .padding(dimensionResource(R.dimen.default_padding)),
                 text = R.string.new_meeting_screen_save.asString(),
                 onClick = onSaveClick,
-                backgroundColor = ThemeHeronic.colors.pink100,
-                contentColor = ThemeHeronic.colors.onPink100
+                backgroundColor = AppTheme.colors.pink100,
+                contentColor = AppTheme.colors.onPink100
             )
         }
     ) { innerPadding ->
@@ -85,14 +85,14 @@ fun NewMeetingSensesScreen(
                 value = searchSenseTag,
                 onValueChange = onSearchSenseTagChange,
                 placeholder = R.string.new_meeting_screen_search_senses.asString(),
-                textStyle = ThemeHeronic.typography.bodyLarge,
-                containerColor = ThemeHeronic.colors.backgroundSecondary,
+                textStyle = AppTheme.typography.bodyLarge,
+                containerColor = AppTheme.colors.backgroundSecondary,
                 leadingIcon = {
                     Icon(
                         modifier = Modifier.size(24.dp),
                         imageVector = Icons.Default.Search,
                         contentDescription = null,
-                        tint = ThemeHeronic.colors.textSecondary
+                        tint = AppTheme.colors.textSecondary
                     )
                 }
             )
@@ -110,14 +110,14 @@ fun NewMeetingSensesScreen(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
-                                    if (value.selected) ThemeHeronic.colors.pink100
-                                    else ThemeHeronic.colors.pink20
+                                    if (value.selected) AppTheme.colors.pink100
+                                    else AppTheme.colors.pink20
                                 )
                                 .padding(horizontal = 14.dp, vertical = 8.dp)
                                 .clickableNoRipple { onDeleteSenseTag(value.code) },
                             text = value.name,
-                            color = if (value.selected) ThemeHeronic.colors.onPink100
-                            else ThemeHeronic.colors.onPink20
+                            color = if (value.selected) AppTheme.colors.onPink100
+                            else AppTheme.colors.onPink20
                         )
                     }
                 }
@@ -128,8 +128,8 @@ fun NewMeetingSensesScreen(
                         .padding(dimensionResource(R.dimen.default_padding)),
                     text = R.string.new_meeting_screen_senses_not_found.asString(),
                     textAlign = TextAlign.Center,
-                    color = ThemeHeronic.colors.textSecondary,
-                    style = ThemeHeronic.typography.bodyLarge
+                    color = AppTheme.colors.textSecondary,
+                    style = AppTheme.typography.bodyLarge
                 )
             }
         }

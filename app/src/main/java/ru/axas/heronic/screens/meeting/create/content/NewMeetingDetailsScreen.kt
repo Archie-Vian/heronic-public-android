@@ -53,7 +53,7 @@ import ru.axas.heronic.base.utils.logE
 import ru.axas.heronic.models.ui.SenseTag
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreenState
 import ru.axas.heronic.screens.meeting.create.NewMeetingViewModel
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun NewMeetingDetailsScreen(
@@ -96,12 +96,12 @@ fun NewMeetingDetailsScreen(
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            containerColor = AppTheme.colors.backgroundPrimary,
             topBar = {
                 TopPanelBack(
                     modifier = Modifier,
                     text = R.string.new_meeting_screen_title.asString(),
-                    textStyle = ThemeHeronic.typography.titleSmall,
+                    textStyle = AppTheme.typography.titleSmall,
                     onBackClick = onBackClick
                 )
             },
@@ -112,8 +112,8 @@ fun NewMeetingDetailsScreen(
                         .padding(16.dp),
                     text = R.string.new_meeting_screen_save.asString(),
                     onClick = onNextClick,
-                    backgroundColor = ThemeHeronic.colors.pink100,
-                    contentColor = ThemeHeronic.colors.onPink100
+                    backgroundColor = AppTheme.colors.pink100,
+                    contentColor = AppTheme.colors.onPink100
                 )
             }
         ) { innerPadding ->
@@ -159,17 +159,17 @@ fun NewMeetingDetailsScreen(
                     isCheck = viewState.isValidated,
                     onSwitch = viewModel::updateIsValidated,
                     text = R.string.new_meeting_screen_meeting_with_check.asString(),
-                    style = ThemeHeronic.typography.bodyLarge
+                    style = AppTheme.typography.bodyLarge
                 )
 
                 InputTextField(
                     value = viewState.maxParticipants,
                     onValueChange = { viewModel.updateMaxParticipants(it) },
                     placeholder = R.string.new_meeting_screen_max_members.asString(),
-                    textStyle = ThemeHeronic.typography.bodyLarge,
-                    textColor = ThemeHeronic.colors.textPrimary,
+                    textStyle = AppTheme.typography.bodyLarge,
+                    textColor = AppTheme.colors.textPrimary,
                     keyboardType = KeyboardType.Number,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
                 )
 
                 // Мероприятие со взносом
@@ -178,7 +178,7 @@ fun NewMeetingDetailsScreen(
                     isCheck = viewState.hasFee,
                     onSwitch = viewModel::updateHasFee,
                     text = R.string.new_meeting_screen_meeting_with_fee.asString(),
-                    style = ThemeHeronic.typography.bodyLarge
+                    style = AppTheme.typography.bodyLarge
                 )
 
                 // Закрытое мероприятие
@@ -186,7 +186,7 @@ fun NewMeetingDetailsScreen(
                     isCheck = viewState.isClosed,
                     onSwitch = viewModel::updateIsClosed,
                     text = R.string.new_meeting_screen_private_meeting.asString(),
-                    style = ThemeHeronic.typography.bodyLarge
+                    style = AppTheme.typography.bodyLarge
                 )
 
                 Row(
@@ -195,22 +195,22 @@ fun NewMeetingDetailsScreen(
                 ) {
                     Text(
                         text = R.string.new_meeting_screen_fee_for_party.asString(),
-                        color = ThemeHeronic.colors.textSecondary,
-                        style = ThemeHeronic.typography.bodyMedium
+                        color = AppTheme.colors.textSecondary,
+                        style = AppTheme.typography.bodyMedium
                     )
                     Box(
                         modifier = Modifier
                             .size(20.dp)
                             .background(
-                                color = ThemeHeronic.colors.topIconBackground,
+                                color = AppTheme.colors.topIconBackground,
                                 shape = CircleShape
                             ),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = "i",
-                            color = ThemeHeronic.colors.textPrimary,
-                            style = ThemeHeronic.typography.bodyMedium,
+                            color = AppTheme.colors.textPrimary,
+                            style = AppTheme.typography.bodyMedium,
                             textAlign = TextAlign.Center
                         )
                     }
@@ -220,9 +220,9 @@ fun NewMeetingDetailsScreen(
                     value = viewState.fee,
                     onValueChange = { viewModel.updateFee(it) },
                     placeholder = R.string.new_meeting_screen_fee_amount.asString(),
-                    textStyle = ThemeHeronic.typography.bodyLarge,
+                    textStyle = AppTheme.typography.bodyLarge,
                     keyboardType = KeyboardType.Number,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
                 )
 
                 // Ценности
@@ -251,8 +251,8 @@ private fun StartSection(
             bottom = 8.dp
         ),
         text = R.string.new_meeting_screen_start.asString(),
-        color = ThemeHeronic.colors.textPrimary,
-        style = ThemeHeronic.typography.bodyMedium
+        color = AppTheme.colors.textPrimary,
+        style = AppTheme.typography.bodyMedium
     )
 
     Row(
@@ -265,7 +265,7 @@ private fun StartSection(
             dataB = startDateMillis,
             interDataB = onUpdateStartDateMillis,
             trailingIcon = painterResource(R.drawable.ic_arrow),
-            backgroundColor = ThemeHeronic.colors.backgroundSecondary
+            backgroundColor = AppTheme.colors.backgroundSecondary
         )
         ItemForeInterTime(
             modifier = Modifier.weight(1f),
@@ -273,7 +273,7 @@ private fun StartSection(
             timeB = startTimeMillis,
             interTimeB = onUpdateStartTimeMillis,
             trailingIcon = painterResource(R.drawable.ic_arrow),
-            backgroundColor = ThemeHeronic.colors.backgroundSecondary
+            backgroundColor = AppTheme.colors.backgroundSecondary
         )
     }
 }
@@ -291,8 +291,8 @@ private fun EndSection(
             bottom = 8.dp
         ),
         text = R.string.new_meeting_screen_end.asString(),
-        color = ThemeHeronic.colors.textPrimary,
-        style = ThemeHeronic.typography.bodyMedium
+        color = AppTheme.colors.textPrimary,
+        style = AppTheme.typography.bodyMedium
     )
 
     Row(
@@ -305,7 +305,7 @@ private fun EndSection(
             dataB = endDateMillis,
             interDataB = onUpdateEndDateMillis,
             trailingIcon = painterResource(R.drawable.ic_arrow),
-            backgroundColor = ThemeHeronic.colors.backgroundSecondary
+            backgroundColor = AppTheme.colors.backgroundSecondary
         )
         ItemForeInterTime(
             modifier = Modifier.weight(1f),
@@ -313,7 +313,7 @@ private fun EndSection(
             timeB = endTimeMillis,
             interTimeB = onUpdateEndTimeMillis,
             trailingIcon = painterResource(R.drawable.ic_arrow),
-            backgroundColor = ThemeHeronic.colors.backgroundSecondary
+            backgroundColor = AppTheme.colors.backgroundSecondary
         )
     }
 }
@@ -331,16 +331,16 @@ private fun LocationSection(
             bottom = 8.dp
         ),
         text = R.string.new_meeting_screen_location.asString(),
-        color = ThemeHeronic.colors.textPrimary,
-        style = ThemeHeronic.typography.bodyMedium
+        color = AppTheme.colors.textPrimary,
+        style = AppTheme.typography.bodyMedium
     )
 
     ItemInterMap(
         value = markerPlace,
         onClick = onMarkerPlaceClick,
         textPlaceholder = R.string.new_meeting_screen_address.asString(),
-        style = ThemeHeronic.typography.bodyLarge,
-        backgroundColor = ThemeHeronic.colors.backgroundSecondary
+        style = AppTheme.typography.bodyLarge,
+        backgroundColor = AppTheme.colors.backgroundSecondary
     )
 
     Spacer(Modifier.height(16.dp))
@@ -349,8 +349,8 @@ private fun LocationSection(
         value = customPlace,
         onValueChange = onUpdateCustomPlace,
         placeholder = R.string.new_meeting_screen_place.asString(),
-        textStyle = ThemeHeronic.typography.bodyLarge,
-        containerColor = ThemeHeronic.colors.backgroundSecondary,
+        textStyle = AppTheme.typography.bodyLarge,
+        containerColor = AppTheme.colors.backgroundSecondary,
     )
 }
 
@@ -368,8 +368,8 @@ private fun SensesSection(
     ) {
         Text(
             text = R.string.new_meeting_screen_senses.asString(),
-            color = ThemeHeronic.colors.textPrimary,
-            style = ThemeHeronic.typography.titleMedium
+            color = AppTheme.colors.textPrimary,
+            style = AppTheme.typography.titleMedium
         )
 
         if (senseTags.isNotEmpty()) {
@@ -381,18 +381,18 @@ private fun SensesSection(
                 ) {
                     OutlinedTextFieldApp(
                         modifier = Modifier.fillMaxWidth(),
-                        containerColor = ThemeHeronic.colors.backgroundSecondary,
+                        containerColor = AppTheme.colors.backgroundSecondary,
                         value = TextFieldValue(sense.name),
                         readOnly = true,
                         onValueChange = {},
                         isEnabledBorder = false,
                         minLinesForeHeight = 2,
-                        textColor = ThemeHeronic.colors.textPrimary,
+                        textColor = AppTheme.colors.textPrimary,
                         trailingIcon = {
                             Icon(
                                 modifier = Modifier
                                     .background(
-                                        color = ThemeHeronic.colors.topIconBackground,
+                                        color = AppTheme.colors.topIconBackground,
                                         shape = CircleShape
                                     )
                                     .clip(CircleShape)
@@ -401,7 +401,7 @@ private fun SensesSection(
                                     .size(16.dp),
                                 painter = painterResource(R.drawable.ic_cross),
                                 contentDescription = "",
-                                tint = ThemeHeronic.colors.topIconTint
+                                tint = AppTheme.colors.topIconTint
                             )
                         },
                     )
@@ -414,8 +414,8 @@ private fun SensesSection(
                     .padding(dimensionResource(R.dimen.default_padding)),
                 text = R.string.new_meeting_screen_empty_senses.asString(),
                 textAlign = TextAlign.Center,
-                color = ThemeHeronic.colors.textSecondary,
-                style = ThemeHeronic.typography.bodyLarge
+                color = AppTheme.colors.textSecondary,
+                style = AppTheme.typography.bodyLarge
             )
         }
     }
@@ -435,14 +435,14 @@ private fun SensesSection(
                 .rotate(45f),
             painter = painterResource(R.drawable.ic_cross),
             contentDescription = "",
-            tint = ThemeHeronic.colors.pink100
+            tint = AppTheme.colors.pink100
         )
 
         Text(
             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
             text = R.string.new_meeting_screen_add_sense.asString(),
-            color = ThemeHeronic.colors.pink100,
-            style = ThemeHeronic.typography.button
+            color = AppTheme.colors.pink100,
+            style = AppTheme.typography.button
         )
     }
 }

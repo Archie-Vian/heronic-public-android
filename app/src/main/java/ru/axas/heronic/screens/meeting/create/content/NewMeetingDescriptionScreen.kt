@@ -45,7 +45,7 @@ import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreenState
 import ru.axas.heronic.screens.meeting.create.NewMeetingViewModel
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun NewMeetingDescriptionScreen(
@@ -64,12 +64,12 @@ fun NewMeetingDescriptionScreen(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
                 text = R.string.new_meeting_screen_title.asString(),
-                textStyle = ThemeHeronic.typography.titleSmall,
+                textStyle = AppTheme.typography.titleSmall,
                 onBackClick = onBackClick
             )
         },
@@ -80,8 +80,8 @@ fun NewMeetingDescriptionScreen(
                     .padding(dimensionResource(R.dimen.default_padding)),
                 text = R.string.new_meeting_screen_record_promo.asString(),
                 onClick = onNextClick,
-                backgroundColor = ThemeHeronic.colors.pink100,
-                contentColor = ThemeHeronic.colors.onPink100
+                backgroundColor = AppTheme.colors.pink100,
+                contentColor = AppTheme.colors.onPink100
             )
         }
     ) { innerPadding ->
@@ -103,16 +103,16 @@ fun NewMeetingDescriptionScreen(
                     .padding(vertical = dimensionResource(R.dimen.default_padding)),
                 text = R.string.new_meeting_screen_think.asString(),
                 textAlign = TextAlign.Center,
-                style = ThemeHeronic.typography.titleMedium,
-                color = ThemeHeronic.colors.textPrimary
+                style = AppTheme.typography.titleMedium,
+                color = AppTheme.colors.textPrimary
             )
 
             InputTextField(
                 value = viewState.title,
                 onValueChange = viewModel::updateTitle,
                 placeholder = R.string.new_meeting_screen_meeting_title.asString(),
-                containerColor = ThemeHeronic.colors.backgroundSecondary,
-                textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
+                containerColor = AppTheme.colors.backgroundSecondary,
+                textStyle = AppTheme.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 
             InputTextField(
@@ -127,8 +127,8 @@ fun NewMeetingDescriptionScreen(
                 singleLine = false,
                 supportingText = "${viewState.description.text.length}/$descriptionLimiter",
                 placeholder = R.string.new_meeting_screen_meeting_description.asString(),
-                containerColor = ThemeHeronic.colors.backgroundSecondary,
-                textStyle = ThemeHeronic.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
+                containerColor = AppTheme.colors.backgroundSecondary,
+                textStyle = AppTheme.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
 
             if (headerBitmap != null) {
@@ -136,11 +136,11 @@ fun NewMeetingDescriptionScreen(
                     modifier = Modifier
                         .height(dimensionResource(R.dimen.gesture_photo_height))
                         .fillMaxWidth()
-                        .clip(ThemeHeronic.shape.smallAll)
+                        .clip(AppTheme.shape.smallAll)
                         .border(
                             width = dimensionResource(R.dimen.line_height),
-                            color = ThemeHeronic.colors.pink100,
-                            shape = ThemeHeronic.shape.smallAll
+                            color = AppTheme.colors.pink100,
+                            shape = AppTheme.shape.smallAll
                         )
                 ) {
                     headerBitmap?.let {
@@ -157,14 +157,14 @@ fun NewMeetingDescriptionScreen(
                             .padding(dimensionResource(R.dimen.default_padding) / 2)
                             .size(20.dp)
                             .background(
-                                color = ThemeHeronic.colors.topIconBackground,
+                                color = AppTheme.colors.topIconBackground,
                                 shape = CircleShape
                             )
                             .clip(CircleShape)
                             .clickable { /* TODO */ }
                             .padding(4.dp),
                         painter = painterResource(R.drawable.ic_cross),
-                        tint = ThemeHeronic.colors.topIconTint,
+                        tint = AppTheme.colors.topIconTint,
                         contentDescription = "remove gesture photo"
                     )
                 }
@@ -173,7 +173,7 @@ fun NewMeetingDescriptionScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            color = ThemeHeronic.colors.backgroundSecondary,
+                            color = AppTheme.colors.backgroundSecondary,
                             shape = RoundedCornerShape(8.dp)
                         )
                         .clip(RoundedCornerShape(8.dp))
@@ -184,14 +184,14 @@ fun NewMeetingDescriptionScreen(
                     Icon(
                         painter = painterResource(R.drawable.ic_image),
                         contentDescription = "add photo",
-                        tint = ThemeHeronic.colors.pink100
+                        tint = AppTheme.colors.pink100
                     )
 
                     Text(
                         modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
                         text = R.string.new_meeting_screen_add_cover.asString(),
-                        style = ThemeHeronic.typography.button,
-                        color = ThemeHeronic.colors.pink100
+                        style = AppTheme.typography.button,
+                        color = AppTheme.colors.pink100
                     )
                 }
             }

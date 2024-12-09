@@ -72,7 +72,7 @@ import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun VideoScreen(
@@ -151,8 +151,8 @@ private fun VideoPager(
                 ) {
                     Box(
                         modifier = Modifier
-                            .clip(ThemeHeronic.shape.smallAll)
-                            .background(ThemeHeronic.colors.backgroundSecondary.copy(0.4f))
+                            .clip(AppTheme.shape.smallAll)
+                            .background(AppTheme.colors.backgroundSecondary.copy(0.4f))
                     ) {
                         Text(
                             modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding)),
@@ -171,8 +171,8 @@ private fun VideoPager(
                     Box(modifier = Modifier.fillMaxWidth(.6f)) {
                         Row(
                             modifier = Modifier
-                                .clip(ThemeHeronic.shape.largeAll)
-                                .background(ThemeHeronic.colors.backgroundSecondary.copy(0.4f))
+                                .clip(AppTheme.shape.largeAll)
+                                .background(AppTheme.colors.backgroundSecondary.copy(0.4f))
                                 .padding(4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -188,14 +188,14 @@ private fun VideoPager(
                                     modifier = Modifier.align(Alignment.Center),
                                     painter = painterResource(R.drawable.ic_heronic_logo),
                                     contentDescription = "Аватар",
-                                    tint = ThemeHeronic.colors.pink100
+                                    tint = AppTheme.colors.pink100
                                 )
                             }
 
                             Text(
                                 text = "@никнейм автора",
-                                color = ThemeHeronic.colors.pink100,
-                                style = ThemeHeronic.typography.caption2
+                                color = AppTheme.colors.pink100,
+                                style = AppTheme.typography.caption2
                             )
                         }
                     }
@@ -203,9 +203,9 @@ private fun VideoPager(
                     ButtonApp(
                         modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
                         text = R.string.video_screen_more_details.asString(),
-                        contentColor = ThemeHeronic.colors.onPink100,
+                        contentColor = AppTheme.colors.onPink100,
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
-                        backgroundColor = ThemeHeronic.colors.pink100,
+                        backgroundColor = AppTheme.colors.pink100,
                         contentPadding = PaddingValues(
                             vertical = dimensionResource(R.dimen.small_def_padding) / 2,
                             horizontal = dimensionResource(R.dimen.default_padding)

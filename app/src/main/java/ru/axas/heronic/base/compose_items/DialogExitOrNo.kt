@@ -19,7 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import ru.axas.heronic.R
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Preview
 @Composable
@@ -32,8 +32,8 @@ fun DialogExitOrNo(
     Dialog(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
-                .clip(ThemeHeronic.shape.mediumAll)
-                .background(ThemeHeronic.colors.backgroundPrimary)
+                .clip(AppTheme.shape.mediumAll)
+                .background(AppTheme.colors.backgroundPrimary)
                 .padding(dimensionResource(R.dimen.default_padding))
         ) {
             Text(
@@ -42,8 +42,8 @@ fun DialogExitOrNo(
                     .padding(bottom = dimensionResource(R.dimen.default_padding)),
                 textAlign = TextAlign.Center,
                 text = title,
-                style = ThemeHeronic.typography.titleLarge,
-                color = ThemeHeronic.colors.textPrimary
+                style = AppTheme.typography.titleLarge,
+                color = AppTheme.colors.textPrimary
             )
 
             Row(modifier = Modifier.fillMaxWidth()) {

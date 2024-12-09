@@ -51,7 +51,7 @@ import ru.axas.heronic.base.compose_items.TopPanelBackWithReset
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 //@Deprecated("")
 //private class FiltersScreen(
@@ -112,7 +112,7 @@ private fun FiltersScreenLocal(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             TopPanelBackWithReset(
                 modifier = Modifier.padding(horizontal = 16.dp),
@@ -128,8 +128,8 @@ private fun FiltersScreenLocal(
                     .padding(16.dp),
                 text = R.string.filters_screen_apply.asString(),
                 onClick = onBackClick,
-                backgroundColor = ThemeHeronic.colors.pink100,
-                contentColor = ThemeHeronic.colors.onPink100
+                backgroundColor = AppTheme.colors.pink100,
+                contentColor = AppTheme.colors.onPink100
             )
         }
     ) { innerPadding ->
@@ -150,8 +150,8 @@ private fun FiltersScreenLocal(
                             vertical = dimensionResource(R.dimen.small_def_padding)
                         ),
                     text = R.string.filters_screen_parameters.asString(),
-                    color = ThemeHeronic.colors.textPrimary,
-                    style = ThemeHeronic.typography.titleMedium
+                    color = AppTheme.colors.textPrimary,
+                    style = AppTheme.typography.titleMedium
                 )
 
                 // Регионы
@@ -168,17 +168,17 @@ private fun FiltersScreenLocal(
                             placeholder = {
                                 Text(
                                     text = R.string.filters_screen_region.asString(),
-                                    color = ThemeHeronic.colors.textSecondary,
-                                    style = ThemeHeronic.typography.bodyLarge
+                                    color = AppTheme.colors.textSecondary,
+                                    style = AppTheme.typography.bodyLarge
                                 )
                             },
-                            containerColor = ThemeHeronic.colors.backgroundSecondary,
+                            containerColor = AppTheme.colors.backgroundSecondary,
                             isPlaceholderCollapse = false,
                             singleLine = true,
-                            shape = ThemeHeronic.shape.smallAll,
-                            textStyle = ThemeHeronic.typography.bodyLarge,
-                            borderColor = ThemeHeronic.colors.backgroundSecondary,
-                            noActiveBorderColor = ThemeHeronic.colors.backgroundSecondary.copy(0f),
+                            shape = AppTheme.shape.smallAll,
+                            textStyle = AppTheme.typography.bodyLarge,
+                            borderColor = AppTheme.colors.backgroundSecondary,
+                            noActiveBorderColor = AppTheme.colors.backgroundSecondary.copy(0f),
                             sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
                         )
                     },
@@ -188,12 +188,12 @@ private fun FiltersScreenLocal(
                             modifier = Modifier.fillMaxWidth(),
                             textAlign = TextAlign.Start,
                             softWrap = false,
-                            style = ThemeHeronic.typography.bodyLarge,
-                            color = ThemeHeronic.colors.textPrimary,
+                            style = AppTheme.typography.bodyLarge,
+                            color = AppTheme.colors.textPrimary,
                             text = it
                         )
                     },
-                    backgroundColor = ThemeHeronic.colors.backgroundTertiary
+                    backgroundColor = AppTheme.colors.backgroundTertiary
                 )
 
                 // Даты начала и конца
@@ -208,7 +208,7 @@ private fun FiltersScreenLocal(
                         textPlaceholder = R.string.filters_screen_start_date.asString(),
                         dataB = viewState.startDate,
                         interDataB = viewModel::updateStartDate,
-                        backgroundColor = ThemeHeronic.colors.backgroundSecondary
+                        backgroundColor = AppTheme.colors.backgroundSecondary
                     )
 
                     ItemForeInterData(
@@ -216,7 +216,7 @@ private fun FiltersScreenLocal(
                         textPlaceholder = R.string.filters_screen_end_date.asString(),
                         dataB = viewState.endDate,
                         interDataB = viewModel::updateEndDate,
-                        backgroundColor = ThemeHeronic.colors.backgroundSecondary
+                        backgroundColor = AppTheme.colors.backgroundSecondary
                     )
                 }
 
@@ -232,7 +232,7 @@ private fun FiltersScreenLocal(
                         textPlaceholder = R.string.filters_screen_start_time.asString(),
                         timeB = viewState.startTime,
                         interTimeB = viewModel::updateStartTime,
-                        backgroundColor = ThemeHeronic.colors.backgroundSecondary
+                        backgroundColor = AppTheme.colors.backgroundSecondary
                     )
 
                     ItemForeInterTime(
@@ -240,7 +240,7 @@ private fun FiltersScreenLocal(
                         textPlaceholder = R.string.filters_screen_end_time.asString(),
                         timeB = viewState.endTime,
                         interTimeB = viewModel::updateEndTime,
-                        backgroundColor = ThemeHeronic.colors.backgroundSecondary
+                        backgroundColor = AppTheme.colors.backgroundSecondary
                     )
                 }
 
@@ -253,13 +253,13 @@ private fun FiltersScreenLocal(
                 ) {
                     OutlinedTextFieldApp(
                         modifier = Modifier.weight(1f),
-                        containerColor = ThemeHeronic.colors.backgroundSecondary,
+                        containerColor = AppTheme.colors.backgroundSecondary,
                         value = viewState.startPrice,
                         onValueChange = viewModel::updateStartPrice,
                         placeholder = {
                             Text(
                                 text = R.string.filters_screen_start_fee.asString(),
-                                color = ThemeHeronic.colors.textSecondary
+                                color = AppTheme.colors.textSecondary
                             )
                         },
                         minLinesForeHeight = 1,
@@ -274,13 +274,13 @@ private fun FiltersScreenLocal(
 
                     OutlinedTextFieldApp(
                         modifier = Modifier.weight(1f),
-                        containerColor = ThemeHeronic.colors.backgroundSecondary,
+                        containerColor = AppTheme.colors.backgroundSecondary,
                         value = viewState.endPrice,
                         onValueChange = viewModel::updateEndPrice,
                         placeholder = {
                             Text(
                                 text = R.string.filters_screen_end_fee.asString(),
-                                color = ThemeHeronic.colors.textSecondary
+                                color = AppTheme.colors.textSecondary
                             )
                         },
                         minLinesForeHeight = 1,
@@ -305,7 +305,7 @@ private fun FiltersScreenLocal(
                     isCheck = viewState.isMeetingsOpen,
                     onSwitch = viewModel::updateIsMeetingOpen,
                     text = R.string.filters_screen_open_meetings.asString(),
-                    style = ThemeHeronic.typography.bodyLarge
+                    style = AppTheme.typography.bodyLarge
                 )
 
                 // Встречи с проверкой
@@ -316,7 +316,7 @@ private fun FiltersScreenLocal(
                     isCheck = viewState.isMeetingsCheck,
                     onSwitch = viewModel::updateIsMeetingCheck,
                     text = R.string.filters_screen_meetings_with_check.asString(),
-                    style = ThemeHeronic.typography.bodyLarge
+                    style = AppTheme.typography.bodyLarge
                 )
 
                 // Ценности
@@ -331,8 +331,8 @@ private fun FiltersScreenLocal(
                 ) {
                     Text(
                         text = R.string.filters_screen_senses.asString(),
-                        color = ThemeHeronic.colors.textPrimary,
-                        style = ThemeHeronic.typography.titleMedium
+                        color = AppTheme.colors.textPrimary,
+                        style = AppTheme.typography.titleMedium
                     )
 
                     val senses by rememberUpdatedState(viewState.senses.filter { it.selected })
@@ -341,17 +341,17 @@ private fun FiltersScreenLocal(
                         senses.forEach { sense ->
                             OutlinedTextFieldApp(
                                 modifier = Modifier.fillMaxWidth(),
-                                containerColor = ThemeHeronic.colors.backgroundSecondary,
+                                containerColor = AppTheme.colors.backgroundSecondary,
                                 value = TextFieldValue(sense.name),
                                 onValueChange = {},
                                 isEnabledBorder = false,
                                 minLinesForeHeight = 2,
-                                textColor = ThemeHeronic.colors.textPrimary,
+                                textColor = AppTheme.colors.textPrimary,
                                 trailingIcon = {
                                     Icon(
                                         modifier = Modifier
                                             .background(
-                                                color = ThemeHeronic.colors.deleteIconBackground,
+                                                color = AppTheme.colors.deleteIconBackground,
                                                 shape = CircleShape
                                             )
                                             .clip(CircleShape)
@@ -360,7 +360,7 @@ private fun FiltersScreenLocal(
                                             .size(16.dp),
                                         painter = painterResource(R.drawable.ic_cross),
                                         contentDescription = "",
-                                        tint = ThemeHeronic.colors.deleteIconTint
+                                        tint = AppTheme.colors.deleteIconTint
                                     )
                                 },
                             )
@@ -372,8 +372,8 @@ private fun FiltersScreenLocal(
                                 .padding(dimensionResource(R.dimen.default_padding)),
                             text = R.string.filters_screen_empty_senses.asString(),
                             textAlign = TextAlign.Center,
-                            color = ThemeHeronic.colors.textSecondary,
-                            style = ThemeHeronic.typography.bodyLarge
+                            color = AppTheme.colors.textSecondary,
+                            style = AppTheme.typography.bodyLarge
                         )
                     }
 
@@ -392,14 +392,14 @@ private fun FiltersScreenLocal(
                                 .rotate(45f),
                             painter = painterResource(R.drawable.ic_cross),
                             contentDescription = "",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
 
                         Text(
                             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
                             text = R.string.filters_screen_add_sense.asString(),
-                            color = ThemeHeronic.colors.pink100,
-                            style = ThemeHeronic.typography.button
+                            color = AppTheme.colors.pink100,
+                            style = AppTheme.typography.button
                         )
                     }
                 }
@@ -420,12 +420,12 @@ private fun SensesScreen(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
                 text = R.string.filters_screen_senses.asString(),
-                textStyle = ThemeHeronic.typography.titleSmall,
+                textStyle = AppTheme.typography.titleSmall,
                 onBackClick = viewModel::prevState
             )
         },
@@ -436,8 +436,8 @@ private fun SensesScreen(
                     .padding(dimensionResource(R.dimen.default_padding)),
                 text = R.string.filters_screen_save.asString(),
                 onClick = viewModel::prevState,
-                backgroundColor = ThemeHeronic.colors.pink100,
-                contentColor = ThemeHeronic.colors.onPink100
+                backgroundColor = AppTheme.colors.pink100,
+                contentColor = AppTheme.colors.onPink100
             )
         }
     ) { innerPadding ->
@@ -456,15 +456,15 @@ private fun SensesScreen(
                 value = viewState.searchSenseValue,
                 onValueChange = viewModel::updateSearchSenseValue,
                 placeholder = R.string.filters_screen_search_senses.asString(),
-                textStyle = ThemeHeronic.typography.bodyLarge,
-                textColor = ThemeHeronic.colors.textPrimary,
-                containerColor = ThemeHeronic.colors.backgroundSecondary,
+                textStyle = AppTheme.typography.bodyLarge,
+                textColor = AppTheme.colors.textPrimary,
+                containerColor = AppTheme.colors.backgroundSecondary,
                 leadingIcon = {
                     Icon(
                         modifier = Modifier.size(24.dp),
                         imageVector = Icons.Default.Search,
                         contentDescription = null,
-                        tint = ThemeHeronic.colors.textSecondary
+                        tint = AppTheme.colors.textSecondary
                     )
                 }
             )
@@ -482,14 +482,14 @@ private fun SensesScreen(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
-                                    if (sense.selected) ThemeHeronic.colors.pink100
-                                    else ThemeHeronic.colors.pink20
+                                    if (sense.selected) AppTheme.colors.pink100
+                                    else AppTheme.colors.pink20
                                 )
                                 .padding(horizontal = 14.dp, vertical = 8.dp)
                                 .clickableNoRipple { viewModel.selectSense(sense.code) },
                             text = sense.name,
-                            color = if (sense.selected) ThemeHeronic.colors.onPink100
-                            else ThemeHeronic.colors.onPink20
+                            color = if (sense.selected) AppTheme.colors.onPink100
+                            else AppTheme.colors.onPink20
                         )
                     }
                 }
@@ -500,8 +500,8 @@ private fun SensesScreen(
                         .padding(dimensionResource(R.dimen.default_padding)),
                     text = R.string.filters_screen_senses_not_found.asString(),
                     textAlign = TextAlign.Center,
-                    color = ThemeHeronic.colors.textSecondary,
-                    style = ThemeHeronic.typography.bodyLarge
+                    color = AppTheme.colors.textSecondary,
+                    style = AppTheme.typography.bodyLarge
                 )
             }
         }

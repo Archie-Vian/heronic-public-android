@@ -14,7 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
 import ru.axas.heronic.R
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun AnnotatedClickableTextAgree(
@@ -27,13 +27,13 @@ fun AnnotatedClickableTextAgree(
     val uriHandler = LocalUriHandler.current
 
     val annotatedText = buildAnnotatedString {
-        withStyle(style = SpanStyle(color = ThemeHeronic.colors.textSecondary)) {
+        withStyle(style = SpanStyle(color = AppTheme.colors.textSecondary)) {
             append(text1)
         }
-        withStyle(style = SpanStyle(color = ThemeHeronic.colors.pink100)) {
+        withStyle(style = SpanStyle(color = AppTheme.colors.pink100)) {
             appendLink(text2, agreementUrl)
         }
-        withStyle(style = SpanStyle(color = ThemeHeronic.colors.textSecondary)) {
+        withStyle(style = SpanStyle(color = AppTheme.colors.textSecondary)) {
             append(text3)
         }
     }

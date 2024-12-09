@@ -81,7 +81,7 @@ import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.MeetingDetails
 import ru.axas.heronic.models.local.MyDayOfWeek
 import ru.axas.heronic.screens.main_home.map.MeetingShortInfo
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -145,15 +145,9 @@ private fun Week(
 ) {
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
-//    val startOfWeek = remember {
-//        currentDate.minusDays((currentDate.dayOfWeek.value - DayOfWeek.MONDAY.value).toLong())
-//    }
-//    val endOfOneDay = remember { startOfWeek }
-//    val endOfThreeDays = remember { startOfWeek.plusDays(2) }
-//    val endOfWeek = remember { startOfWeek.plusDays(6) }
-    val startDate = remember { currentMonth.minusMonths(100).atStartOfMonth() } // Adjust as needed
-    val endDate = remember { currentMonth.plusMonths(100).atEndOfMonth() } // Adjust as needed
-    val firstDayOfWeek = remember { firstDayOfWeekFromLocale() } // Available from the library
+    val startDate = remember { currentMonth.atStartOfMonth() }
+    val endDate = remember { currentMonth.atEndOfMonth() }
+    val firstDayOfWeek = remember { firstDayOfWeekFromLocale() }
 
     val state = rememberWeekCalendarState(
         startDate = startDate,
@@ -192,7 +186,7 @@ private fun Week(
         modifier = Modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            .background(ThemeHeronic.colors.backgroundPrimary),
+            .background(AppTheme.colors.backgroundPrimary),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row(
@@ -211,7 +205,7 @@ private fun Week(
                     .clickable(onClick = goToNew),
                 painter = painterResource(R.drawable.ic_new_meeting),
                 contentDescription = "",
-                tint = ThemeHeronic.colors.pink100
+                tint = AppTheme.colors.pink100
             )
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -233,14 +227,14 @@ private fun Week(
                             },
                         painter = painterResource(R.drawable.ic_arrow_long),
                         contentDescription = "",
-                        tint = ThemeHeronic.colors.purple
+                        tint = AppTheme.colors.purple
                     )
 
                     Text(
                         modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
                         text = "${state.firstVisibleWeek.days.first().date.transformToRu()} - ${state.firstVisibleWeek.days.last().date.transformToRu()}",
-                        color = ThemeHeronic.colors.pink100,
-                        style = ThemeHeronic.typography.titleSmall2
+                        color = AppTheme.colors.pink100,
+                        style = AppTheme.typography.titleSmall2
                     )
 
                     Icon(
@@ -258,7 +252,7 @@ private fun Week(
                             },
                         painter = painterResource(R.drawable.ic_arrow_long),
                         contentDescription = "",
-                        tint = ThemeHeronic.colors.purple
+                        tint = AppTheme.colors.purple
                     )
                 }
 
@@ -272,42 +266,42 @@ private fun Week(
                         modifier = Modifier
                             .weight(1f)
                             .background(
-                                if (currentTab == 1) ThemeHeronic.colors.pink100
-                                else ThemeHeronic.colors.backgroundSecondary
+                                if (currentTab == 1) AppTheme.colors.pink100
+                                else AppTheme.colors.backgroundSecondary
                             )
                             .clickableNoRipple { currentTab = 1 },
                         text = R.string.calendar_screen_tab_1.asString(),
                         textAlign = TextAlign.Center,
-                        color = if (currentTab == 1) ThemeHeronic.colors.onPink100
-                        else ThemeHeronic.colors.textPrimary
+                        color = if (currentTab == 1) AppTheme.colors.onPink100
+                        else AppTheme.colors.textPrimary
                     )
 
                     Text(
                         modifier = Modifier
                             .weight(1f)
                             .background(
-                                if (currentTab == 2) ThemeHeronic.colors.pink100
-                                else ThemeHeronic.colors.backgroundSecondary
+                                if (currentTab == 2) AppTheme.colors.pink100
+                                else AppTheme.colors.backgroundSecondary
                             )
                             .clickableNoRipple { currentTab = 2 },
                         text = R.string.calendar_screen_tab_2.asString(),
                         textAlign = TextAlign.Center,
-                        color = if (currentTab == 1) ThemeHeronic.colors.onPink100
-                        else ThemeHeronic.colors.textPrimary
+                        color = if (currentTab == 1) AppTheme.colors.onPink100
+                        else AppTheme.colors.textPrimary
                     )
 
                     Text(
                         modifier = Modifier
                             .weight(1f)
                             .background(
-                                if (currentTab == 3) ThemeHeronic.colors.pink100
-                                else ThemeHeronic.colors.backgroundSecondary
+                                if (currentTab == 3) AppTheme.colors.pink100
+                                else AppTheme.colors.backgroundSecondary
                             )
                             .clickableNoRipple { currentTab = 3 },
                         text = R.string.calendar_screen_tab_3.asString(),
                         textAlign = TextAlign.Center,
-                        color = if (currentTab == 1) ThemeHeronic.colors.onPink100
-                        else ThemeHeronic.colors.textPrimary
+                        color = if (currentTab == 1) AppTheme.colors.onPink100
+                        else AppTheme.colors.textPrimary
                     )
                 }
             }
@@ -318,7 +312,7 @@ private fun Week(
                     .size(24.dp),
                 painter = painterResource(R.drawable.ic_trashcan),
                 contentDescription = "",
-                tint = if (isDragStart) ThemeHeronic.colors.pink100 else ThemeHeronic.colors.purple
+                tint = if (isDragStart) AppTheme.colors.pink100 else AppTheme.colors.purple
             )
         }
         Box(modifier = Modifier.fillMaxWidth()) {
@@ -336,8 +330,8 @@ private fun Week(
                             .padding(top = dimensionResource(R.dimen.calendar_week_cell_height))
                             .height(dimensionResource(R.dimen.calendar_week_hour_height)),
                         text = if (i < 10) "0$i" else i.toString(),
-                        color = ThemeHeronic.colors.purple,
-                        style = ThemeHeronic.typography.caption
+                        color = AppTheme.colors.purple,
+                        style = AppTheme.typography.caption
                     )
                 }
             }
@@ -363,7 +357,7 @@ private fun Week(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(ThemeHeronic.colors.backgroundPrimary.copy(alpha = .5f))
+            .background(AppTheme.colors.backgroundPrimary.copy(alpha = .5f))
             .zIndex(if (isDragStart) 0f else -1f),
         contentAlignment = Alignment.TopCenter
     ) {
@@ -398,7 +392,7 @@ private fun Week(
                     ),
                 painter = painterResource(R.drawable.ic_trashcan),
                 contentDescription = "",
-                tint = ThemeHeronic.colors.pink100
+                tint = AppTheme.colors.pink100
             )
         }
     }
@@ -439,7 +433,7 @@ private fun Week(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(ThemeHeronic.colors.backgroundPrimary.copy(0.5f))
+                .background(AppTheme.colors.backgroundPrimary.copy(0.5f))
                 .clickableNoRipple(onClick = onMeetingClose)
         ) {
             currentMeeting?.let {
@@ -488,17 +482,17 @@ private fun BoxScope.CustomWeekDay(
         ) {
             Text(
                 text = day.date.dayOfMonth.toString(),
-                color = ThemeHeronic.colors.purple,
-                style = ThemeHeronic.typography.calendarDateNumber
+                color = AppTheme.colors.purple,
+                style = AppTheme.typography.calendarDateNumber
             )
             Text(
                 text = MyDayOfWeek().getDayText(day.date.dayOfWeek.toString()),
-                color = ThemeHeronic.colors.purple,
-                style = ThemeHeronic.typography.calendarDateName
+                color = AppTheme.colors.purple,
+                style = AppTheme.typography.calendarDateName
             )
         }
 
-        val drawLineColor = ThemeHeronic.colors.backgroundSecondary
+        val drawLineColor = AppTheme.colors.backgroundSecondary
         Box(
             modifier = Modifier
                 .height(
@@ -566,12 +560,12 @@ private fun BoxScope.CustomWeekDay(
                                 if (this < 60) 60.dp else this.dp
                             })
                             .fillMaxWidth()
-                            .clip(ThemeHeronic.shape.smallAll)
-                            .background(ThemeHeronic.colors.backgroundSecondary)
+                            .clip(AppTheme.shape.smallAll)
+                            .background(AppTheme.colors.backgroundSecondary)
                             .border(
                                 width = dimensionResource(R.dimen.line_height),
-                                color = ThemeHeronic.colors.pink100,
-                                shape = ThemeHeronic.shape.smallAll
+                                color = AppTheme.colors.pink100,
+                                shape = AppTheme.shape.smallAll
                             )
                             .zIndex(index.toFloat())
                     ) {
@@ -582,8 +576,8 @@ private fun BoxScope.CustomWeekDay(
                                 .weight(1f)
                                 .fillMaxWidth(),
                             text = meeting.name,
-                            color = ThemeHeronic.colors.textPrimary,
-                            style = ThemeHeronic.typography.caption,
+                            color = AppTheme.colors.textPrimary,
+                            style = AppTheme.typography.caption,
                             overflow = TextOverflow.Ellipsis
                         )
                         Row(
@@ -599,12 +593,12 @@ private fun BoxScope.CustomWeekDay(
                                 modifier = Modifier.size(12.dp),
                                 painter = painterResource(R.drawable.ic_person),
                                 contentDescription = null,
-                                tint = ThemeHeronic.colors.pink100
+                                tint = AppTheme.colors.pink100
                             )
                             Text(
                                 text = meeting.currentParticipants.toString(),
-                                color = ThemeHeronic.colors.purple,
-                                style = ThemeHeronic.typography.caption
+                                color = AppTheme.colors.purple,
+                                style = AppTheme.typography.caption
                             )
                         }
                     }

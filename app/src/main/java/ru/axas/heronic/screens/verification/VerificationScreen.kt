@@ -42,7 +42,7 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 class VerificationScreen(
     private val navBuilder: NavGraphBuilder,
@@ -86,7 +86,7 @@ private fun VerificationContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = dimensionResource(R.dimen.top_panel_height))
-                .background(ThemeHeronic.colors.backgroundPrimary)
+                .background(AppTheme.colors.backgroundPrimary)
         ) {
             Column(
                 modifier = Modifier
@@ -101,7 +101,7 @@ private fun VerificationContent(
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.default_padding)),
                     text = R.string.verification_screen_lets_intro.asString(),
-                    style = ThemeHeronic.typography.titleMedium,
+                    style = AppTheme.typography.titleMedium,
                     textAlign = TextAlign.Center
                 )
 
@@ -110,7 +110,7 @@ private fun VerificationContent(
                         .fillMaxWidth()
                         .padding(dimensionResource(R.dimen.default_padding)),
                     text = R.string.verification_screen_take_selfie.asString(),
-                    style = ThemeHeronic.typography.titleSmall2,
+                    style = AppTheme.typography.titleSmall2,
                     textAlign = TextAlign.Center
                 )
 
@@ -120,7 +120,7 @@ private fun VerificationContent(
                         .padding(horizontal = dimensionResource(R.dimen.default_padding))
                         .padding(bottom = dimensionResource(R.dimen.default_padding)),
                     text = R.string.verification_screen_gesture_info.asString(),
-                    style = ThemeHeronic.typography.titleSmall2,
+                    style = AppTheme.typography.titleSmall2,
                     textAlign = TextAlign.Center
                 )
             }
@@ -136,11 +136,11 @@ private fun VerificationContent(
                         modifier = Modifier
                             .height(dimensionResource(R.dimen.gesture_photo_height))
                             .fillMaxWidth()
-                            .clip(ThemeHeronic.shape.smallAll)
+                            .clip(AppTheme.shape.smallAll)
                             .border(
                                 width = dimensionResource(R.dimen.line_height),
-                                color = ThemeHeronic.colors.pink100,
-                                shape = ThemeHeronic.shape.smallAll
+                                color = AppTheme.colors.pink100,
+                                shape = AppTheme.shape.smallAll
                             )
                     ) {
                         gestureBitmap?.let {
@@ -160,7 +160,7 @@ private fun VerificationContent(
                                     gestureBitmap = null
                                 },
                             painter = painterResource(R.drawable.ic_cross),
-                            tint = ThemeHeronic.colors.textSecondary,
+                            tint = AppTheme.colors.textSecondary,
                             contentDescription = "remove gesture photo"
                         )
                     }
@@ -169,7 +169,7 @@ private fun VerificationContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
-                                color = ThemeHeronic.colors.backgroundSecondary,
+                                color = AppTheme.colors.backgroundSecondary,
                                 shape = RoundedCornerShape(8.dp)
                             )
                             .clip(RoundedCornerShape(8.dp))
@@ -180,14 +180,14 @@ private fun VerificationContent(
                         Icon(
                             painter = painterResource(R.drawable.ic_image),
                             contentDescription = "add photo",
-                            tint = ThemeHeronic.colors.pink100
+                            tint = AppTheme.colors.pink100
                         )
 
                         Text(
                             modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
                             text = R.string.verification_screen_add_photo.asString(),
-                            style = ThemeHeronic.typography.button,
-                            color = ThemeHeronic.colors.pink100
+                            style = AppTheme.typography.button,
+                            color = AppTheme.colors.pink100
                         )
                     }
                 }
@@ -200,8 +200,8 @@ private fun VerificationContent(
                         .padding(horizontal = dimensionResource(R.dimen.default_padding)),
                     text = R.string.verification_screen_verify_later.asString(),
                     onClick = newtWithoutGesture,
-                    backgroundColor = ThemeHeronic.colors.backgroundPrimary,
-                    contentColor = ThemeHeronic.colors.pink100
+                    backgroundColor = AppTheme.colors.backgroundPrimary,
+                    contentColor = AppTheme.colors.pink100
                 )
 
                 ButtonApp(
@@ -211,10 +211,10 @@ private fun VerificationContent(
                     text = R.string.verification_screen_verify_next.asString(),
                     onClick = nextWithGesture,
                     enabled = gestureBitmap != null,
-                    backgroundDisableColor = ThemeHeronic.colors.pink20,
-                    contentDisableColor = ThemeHeronic.colors.onPink20,
-                    backgroundColor = ThemeHeronic.colors.pink100,
-                    contentColor = ThemeHeronic.colors.onPink100
+                    backgroundDisableColor = AppTheme.colors.pink20,
+                    contentDisableColor = AppTheme.colors.onPink20,
+                    backgroundColor = AppTheme.colors.pink100,
+                    contentColor = AppTheme.colors.onPink100
                 )
             }
         }

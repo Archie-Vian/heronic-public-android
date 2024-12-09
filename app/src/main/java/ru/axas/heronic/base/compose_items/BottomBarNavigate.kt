@@ -57,7 +57,7 @@ import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.models.local.LocalGlobalData
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 import kotlin.math.roundToInt
 
 @Composable
@@ -103,12 +103,12 @@ fun BottomNavBar(
 @Composable
 fun NavBottomBar(
     modifier: Modifier = Modifier,
-    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    containerColor: Color = AppTheme.colors.backgroundPrimary,
     contentColors: ContentNavColors = ContentNavColors(
-        contentSelectColor = ThemeHeronic.colors.bottomIconTintSelected,
-        contentUnselectColor = ThemeHeronic.colors.bottomIconTintUnselected
+        contentSelectColor = AppTheme.colors.bottomIconTintSelected,
+        contentUnselectColor = AppTheme.colors.bottomIconTintUnselected
     ),
-    textStyleContent: TextStyle = ThemeHeronic.typography.caption,
+    textStyleContent: TextStyle = AppTheme.typography.caption,
     content: @Composable RowScope.() -> Unit
 ) {
     val windowInsets = WindowInsets.systemBars

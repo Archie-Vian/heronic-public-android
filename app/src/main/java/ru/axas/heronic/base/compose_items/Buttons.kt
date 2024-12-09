@@ -26,7 +26,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.minLinesHeight
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun ButtonApp(
@@ -34,12 +34,12 @@ fun ButtonApp(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
     enabled: Boolean = true,
-    shape: Shape = ThemeHeronic.shape.smallAll,
-    backgroundColor: Color = ThemeHeronic.colors.textPrimary,
-    contentColor: Color = ThemeHeronic.colors.backgroundPrimary,
-    backgroundDisableColor: Color = ThemeHeronic.colors.backgroundPrimary,
-    contentDisableColor: Color = ThemeHeronic.colors.textPrimary,
-    textStyle: TextStyle = ThemeHeronic.typography.button,
+    shape: Shape = AppTheme.shape.smallAll,
+    backgroundColor: Color = AppTheme.colors.textPrimary,
+    contentColor: Color = AppTheme.colors.backgroundPrimary,
+    backgroundDisableColor: Color = AppTheme.colors.backgroundPrimary,
+    contentDisableColor: Color = AppTheme.colors.textPrimary,
+    textStyle: TextStyle = AppTheme.typography.button,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding
 ) {
     val contentColorFinal = if (enabled) contentColor else contentDisableColor
@@ -74,11 +74,11 @@ fun ButtonCounter(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
     enabled: Boolean = true,
-    shape: Shape = ThemeHeronic.shape.smallAll,
-    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary,
-    contentPrimaryColor: Color = ThemeHeronic.colors.textPrimary,
-    contentSecondaryColor: Color = ThemeHeronic.colors.textSecondary,
-    textStyle: TextStyle = ThemeHeronic.typography.button
+    shape: Shape = AppTheme.shape.smallAll,
+    backgroundColor: Color = AppTheme.colors.backgroundPrimary,
+    contentPrimaryColor: Color = AppTheme.colors.textPrimary,
+    contentSecondaryColor: Color = AppTheme.colors.textSecondary,
+    textStyle: TextStyle = AppTheme.typography.button
 ) {
     Button(
         modifier = modifier.clip(shape),
@@ -119,12 +119,12 @@ fun ButtonRowOutLine(
     text: String,
     contentEnd: (@Composable () -> Unit)? = null,
     contentStart: (@Composable () -> Unit)? = null,
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
+    contentColor: Color = AppTheme.colors.textPrimary,
     borderColor: Color = contentColor,
-    containerColor: Color = ThemeHeronic.colors.pink20,
-    shape: Shape = ThemeHeronic.shape.smallAll,
+    containerColor: Color = AppTheme.colors.pink20,
+    shape: Shape = AppTheme.shape.smallAll,
     textAlign: TextAlign = TextAlign.Center,
-    styleContent: TextStyle = ThemeHeronic.typography.button,
+    styleContent: TextStyle = AppTheme.typography.button,
     minLinesForeHeight: Int = 3,
 ) {
     Row(

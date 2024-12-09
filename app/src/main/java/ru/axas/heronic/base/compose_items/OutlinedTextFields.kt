@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.minLinesHeight
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun OtpTextField(
@@ -62,8 +62,8 @@ fun OtpTextField(
     otpCount: Int,
     onOtpTextChange: (String) -> Unit,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    background: Color = ThemeHeronic.colors.textField,
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
+    background: Color = AppTheme.colors.textField,
+    contentColor: Color = AppTheme.colors.textPrimary,
     border: Dp = 0.dp,
     shape: Shape = RoundedCornerShape(8.dp),
 ) {
@@ -92,7 +92,7 @@ fun OtpTextField(
             ) {
                 repeat(otpCount) { index ->
                     CodeFieldBoxChar(
-                        modifier = Modifier.clip(ThemeHeronic.shape.smallAll),
+                        modifier = Modifier.clip(AppTheme.shape.smallAll),
                         index = index,
                         text = otpText,
                         background = background,
@@ -112,9 +112,9 @@ private fun CodeFieldBoxChar(
     modifier: Modifier = Modifier,
     text: String,
     index: Int,
-    background: Color = ThemeHeronic.colors.backgroundPrimary,
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
-    style: TextStyle = ThemeHeronic.typography.titleLarge,
+    background: Color = AppTheme.colors.backgroundPrimary,
+    contentColor: Color = AppTheme.colors.textPrimary,
+    style: TextStyle = AppTheme.typography.titleLarge,
     shape: Shape = RoundedCornerShape(8.dp),
     sizeBoxHeight: Dp = dimensionResource(R.dimen.aut_code_height),
     border: Dp = dimensionResource(R.dimen.line_height),
@@ -140,7 +140,7 @@ private fun CodeFieldBoxChar(
         modifier = modifier
             .width(sizeBoxHeight)
             .clip(shape)
-            .border(BorderStroke(border, ThemeHeronic.colors.backgroundPrimary))
+            .border(BorderStroke(border, AppTheme.colors.backgroundPrimary))
             .background(background)
             .padding(vertical = 8.dp),
         contentAlignment = Alignment.Center
@@ -161,7 +161,7 @@ fun OutlinedTextFieldApp(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     readOnly: Boolean = false,
-    textStyle: TextStyle = ThemeHeronic.typography.bodyLarge,
+    textStyle: TextStyle = AppTheme.typography.bodyLarge,
     placeholder: @Composable (() -> Unit)? = null,
     isPlaceholderCollapse: Boolean = true,
     leadingIcon: @Composable (() -> Unit)? = null,
@@ -183,15 +183,15 @@ fun OutlinedTextFieldApp(
     alignmentText: Alignment.Vertical = Alignment.Top,
     paddingVerticalForeText: Dp = 12.dp,
     paddingHorizontalForeText: Dp = 16.dp,
-    textColor: Color = ThemeHeronic.colors.textPrimary,
-    borderColor: Color = ThemeHeronic.colors.textPrimary,
-    noActiveColor: Color = ThemeHeronic.colors.textSecondary,
-    noActiveBorderColor: Color = ThemeHeronic.colors.textSecondary,
-    disabledColor: Color = ThemeHeronic.colors.textSecondary,
-    placeholderContainerColor: Color = ThemeHeronic.colors.backgroundPrimary,
-    attentionColor: Color = ThemeHeronic.colors.attentionRed,
-    shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
-    containerColor: Color = ThemeHeronic.colors.textField,
+    textColor: Color = AppTheme.colors.textPrimary,
+    borderColor: Color = AppTheme.colors.textPrimary,
+    noActiveColor: Color = AppTheme.colors.textSecondary,
+    noActiveBorderColor: Color = AppTheme.colors.textSecondary,
+    disabledColor: Color = AppTheme.colors.textSecondary,
+    placeholderContainerColor: Color = AppTheme.colors.backgroundPrimary,
+    attentionColor: Color = AppTheme.colors.attentionRed,
+    shape: CornerBasedShape = AppTheme.shape.smallAll,
+    containerColor: Color = AppTheme.colors.textField,
     containerColorCommon: Color = containerColor.copy(0F),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     paddingForePlaceholderTextInput: Dp = 20.dp,

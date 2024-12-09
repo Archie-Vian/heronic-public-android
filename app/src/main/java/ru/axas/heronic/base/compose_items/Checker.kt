@@ -9,7 +9,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun CheckerApp(
@@ -26,10 +26,10 @@ fun CheckerApp(
                 enabled = false,
                 onCheckedChange = {},
                 colors = CheckboxDefaults.colors(
-                    checkedColor = ThemeHeronic.colors.backgroundPrimary,
-                    uncheckedColor = ThemeHeronic.colors.textSecondary,
-                    disabledCheckedColor = ThemeHeronic.colors.backgroundPrimary,
-                    disabledUncheckedColor = ThemeHeronic.colors.textSecondary,
+                    checkedColor = AppTheme.colors.backgroundPrimary,
+                    uncheckedColor = AppTheme.colors.textSecondary,
+                    disabledCheckedColor = AppTheme.colors.backgroundPrimary,
+                    disabledUncheckedColor = AppTheme.colors.textSecondary,
                 )
             )
             Checkbox(
@@ -39,8 +39,8 @@ fun CheckerApp(
                 onCheckedChange = onCheckedChange,
                 colors = CheckboxDefaults.colors(
                     checkedColor = Color.Transparent,
-                    uncheckedColor = ThemeHeronic.colors.textSecondary,
-                    checkmarkColor = ThemeHeronic.colors.pink100,
+                    uncheckedColor = AppTheme.colors.textSecondary,
+                    checkmarkColor = AppTheme.colors.pink100,
                 ),
             )
         }

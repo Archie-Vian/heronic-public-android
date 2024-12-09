@@ -25,16 +25,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.clickableRipple
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun TopPanelBack(
     modifier: Modifier = Modifier,
     text: String = "",
     onBackClick: () -> Unit = { },
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
-    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
-    textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
+    contentColor: Color = AppTheme.colors.textPrimary,
+    containerColor: Color = AppTheme.colors.backgroundPrimary,
+    textStyle: TextStyle = AppTheme.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
     Row(
@@ -48,13 +48,13 @@ fun TopPanelBack(
         Icon(
             modifier = Modifier
                 .clip(CircleShape)
-                .background(ThemeHeronic.colors.topIconBackground)
+                .background(AppTheme.colors.topIconBackground)
                 .rotate(180f)
                 .clickableRipple(onClick = onBackClick)
                 .padding(8.dp),
             painter = painterResource(R.drawable.ic_arrow),
             contentDescription = "Click back",
-            tint = ThemeHeronic.colors.topIconTint
+            tint = AppTheme.colors.topIconTint
         )
 
         Text(
@@ -77,9 +77,9 @@ fun TopPanelBackWithReset(
     resetText: String = stringResource(R.string.common_reset),
     onBackClick: () -> Unit = {},
     onResetClick: () -> Unit = {},
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
-    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
-    textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
+    contentColor: Color = AppTheme.colors.textPrimary,
+    containerColor: Color = AppTheme.colors.backgroundPrimary,
+    textStyle: TextStyle = AppTheme.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
     Row(
@@ -94,13 +94,13 @@ fun TopPanelBackWithReset(
             Icon(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(ThemeHeronic.colors.topIconBackground)
+                    .background(AppTheme.colors.topIconBackground)
                     .rotate(180f)
                     .clickableRipple(onClick = onBackClick)
                     .padding(8.dp),
                 painter = painterResource(R.drawable.ic_arrow),
                 contentDescription = "Click back",
-                tint = ThemeHeronic.colors.topIconTint
+                tint = AppTheme.colors.topIconTint
             )
 
             Text(
@@ -120,8 +120,8 @@ fun TopPanelBackWithReset(
                 .clickableRipple(onClick = onResetClick)
                 .padding(4.dp),
             text = resetText,
-            color = ThemeHeronic.colors.pink100,
-            style = ThemeHeronic.typography.titleSmall
+            color = AppTheme.colors.pink100,
+            style = AppTheme.typography.titleSmall
         )
     }
 }
@@ -177,18 +177,18 @@ fun TopPanelBackWithReset(
 fun CommonTopBar(
     modifier: Modifier = Modifier,
     textTitle: String = "",
-    textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
+    textStyle: TextStyle = AppTheme.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start,
     @DrawableRes leftIconId: Int? = null,
     @DrawableRes rightIconId: Int? = null,
     onLeftClick: () -> Unit = {},
     onRightClick: () -> Unit = {},
-    leftIconBackground: Color = ThemeHeronic.colors.topIconBackground,
-    rightIconBackground: Color = ThemeHeronic.colors.topIconBackground,
-    leftIconTint: Color = ThemeHeronic.colors.topIconTint,
-    rightIconTint: Color = ThemeHeronic.colors.topIconTint,
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
-    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    leftIconBackground: Color = AppTheme.colors.topIconBackground,
+    rightIconBackground: Color = AppTheme.colors.topIconBackground,
+    leftIconTint: Color = AppTheme.colors.topIconTint,
+    rightIconTint: Color = AppTheme.colors.topIconTint,
+    contentColor: Color = AppTheme.colors.textPrimary,
+    containerColor: Color = AppTheme.colors.backgroundPrimary,
 ) {
     Row(
         modifier = modifier
@@ -239,12 +239,12 @@ fun CommonTopBar(
 fun CommonTopBar(
     modifier: Modifier = Modifier,
     textTitle: String = "",
-    textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
+    textStyle: TextStyle = AppTheme.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start,
     leftContent: (@Composable () -> Unit)? = null,
     rightContent: (@Composable () -> Unit)? = null,
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
-    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    contentColor: Color = AppTheme.colors.textPrimary,
+    containerColor: Color = AppTheme.colors.backgroundPrimary,
 ) {
     Row(
         modifier = modifier

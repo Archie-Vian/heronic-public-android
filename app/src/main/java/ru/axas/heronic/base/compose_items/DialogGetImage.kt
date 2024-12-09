@@ -29,7 +29,7 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.utils.logD
 import ru.axas.heronic.models.local.gDMessage
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 //@Composable
 //fun DialogGetImage(
@@ -151,8 +151,8 @@ fun DialogGetImageNew(
             Column(
                 modifier = Modifier
                     .wrapContentHeight()
-                    .clip(ThemeHeronic.shape.mediumAll)
-                    .background(ThemeHeronic.colors.backgroundPrimary)
+                    .clip(AppTheme.shape.mediumAll)
+                    .background(AppTheme.colors.backgroundPrimary)
                     .padding(dimensionResource(R.dimen.default_padding))
             ) {
                 ButtonRowOutLine(
@@ -231,8 +231,8 @@ fun DialogGetMultiImageNew(
             Column(
                 modifier = Modifier
                     .wrapContentHeight()
-                    .clip(ThemeHeronic.shape.mediumAll)
-                    .background(ThemeHeronic.colors.backgroundPrimary)
+                    .clip(AppTheme.shape.mediumAll)
+                    .background(AppTheme.colors.backgroundPrimary)
                     .padding(dimensionResource(R.dimen.default_padding))
             ) {
                 ButtonRowOutLine(

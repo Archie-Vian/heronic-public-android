@@ -43,7 +43,7 @@ import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.screens.meeting.invite_user.model.User
 import ru.axas.heronic.ui.theme.HeronicTheme
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Preview
 @Composable
@@ -88,13 +88,13 @@ fun InviteUsersScreen(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             Column {
                 TopPanelBack(
                     modifier = Modifier,
                     text = R.string.invite_users_screen_title.asString(),
-                    textStyle = ThemeHeronic.typography.titleSmall,
+                    textStyle = AppTheme.typography.titleSmall,
                     onBackClick = onBackClick
                 )
                 InputTextField(
@@ -102,14 +102,14 @@ fun InviteUsersScreen(
                     value = searchSenseTag,
                     onValueChange = onSearchSenseTagChange,
                     placeholder = R.string.invite_users_screen_search.asString(),
-                    textStyle = ThemeHeronic.typography.bodyLarge,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
+                    textStyle = AppTheme.typography.bodyLarge,
+                    containerColor = AppTheme.colors.backgroundSecondary,
                     leadingIcon = {
                         Icon(
                             modifier = Modifier.size(24.dp),
                             imageVector = Icons.Default.Search,
                             contentDescription = null,
-                            tint = ThemeHeronic.colors.textSecondary
+                            tint = AppTheme.colors.textSecondary
                         )
                     }
                 )
@@ -123,7 +123,7 @@ fun InviteUsersScreen(
                     top = innerPadding.calculateTopPadding(),
                     bottom = innerPadding.calculateBottomPadding()
                 )
-                .background(ThemeHeronic.colors.backgroundPrimary),
+                .background(AppTheme.colors.backgroundPrimary),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(16.dp)
         ) {
@@ -143,8 +143,8 @@ fun InviteUsersScreen(
                             .padding(dimensionResource(R.dimen.default_padding)),
                         text = R.string.invite_users_screen_not_found.asString(),
                         textAlign = TextAlign.Center,
-                        color = ThemeHeronic.colors.textSecondary,
-                        style = ThemeHeronic.typography.bodyLarge
+                        color = AppTheme.colors.textSecondary,
+                        style = AppTheme.typography.bodyLarge
                     )
                 }
             }
@@ -163,7 +163,7 @@ private fun UserCard(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(ThemeHeronic.colors.backgroundSecondary)
+            .background(AppTheme.colors.backgroundSecondary)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -177,8 +177,8 @@ private fun UserCard(
                 if (added) R.drawable.ic_add_in_invite_users
                 else R.drawable.ic_delete_in_invite_users
             ),
-            tint = if (added) ThemeHeronic.colors.pink100
-            else ThemeHeronic.colors.textPrimary,
+            tint = if (added) AppTheme.colors.pink100
+            else AppTheme.colors.textPrimary,
             contentDescription = null
         )
         Image(
@@ -195,22 +195,22 @@ private fun UserCard(
         ) {
             Text(
                 text = fullName,
-                style = ThemeHeronic.typography.titleSmall,
-                color = ThemeHeronic.colors.textPrimary,
+                style = AppTheme.typography.titleSmall,
+                color = AppTheme.colors.textPrimary,
                 maxLines = 1
             )
             if (about.isNotBlank()) {
                 Text(
                     text = about,
-                    style = ThemeHeronic.typography.caption,
-                    color = ThemeHeronic.colors.textSecondary,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.textSecondary,
                     maxLines = 3
                 )
             }
             Text(
                 text = "@$nickname",
-                style = ThemeHeronic.typography.caption2,
-                color = ThemeHeronic.colors.pink100,
+                style = AppTheme.typography.caption2,
+                color = AppTheme.colors.pink100,
                 maxLines = 1
             )
         }

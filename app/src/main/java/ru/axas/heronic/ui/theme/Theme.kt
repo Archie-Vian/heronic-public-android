@@ -11,9 +11,9 @@ import androidx.core.view.WindowCompat
 
 @Composable
 fun HeronicTheme(
-    colors: ColorsScheme = if (isSystemInDarkTheme()) DarkPalette else LightPalette,
-    typography: TypographyScheme = HeronicTypography.Typography,
-    shape: ShapeScheme = HeronicShapes.Shapes,
+    colors: ColorScheme = if (isSystemInDarkTheme()) DarkColorSchemeImpl else LightColorSchemeImpl,
+    typography: TypographyScheme = TypographySchemeImpl,
+    shape: ShapeScheme = ShapeSchemeImpl,
     content: @Composable () -> Unit
 ) {
 //    var globalData by rememberState { GlobalDada.value ?: DataSingleLive() }
@@ -29,7 +29,7 @@ fun HeronicTheme(
     }
 
     CompositionLocalProvider(
-        LocalColors provides colors,
+        LocalColor provides colors,
         LocalTypography provides typography,
         LocalShape provides shape,
 //        LocalGlobalData provides globalData,

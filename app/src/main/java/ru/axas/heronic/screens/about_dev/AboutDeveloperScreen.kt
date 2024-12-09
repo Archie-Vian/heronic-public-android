@@ -39,7 +39,7 @@ import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 class AboutDeveloperScreen(
     private val navBuilder: NavGraphBuilder,
@@ -87,20 +87,20 @@ private fun AboutDeveloperContent(
 ) {
     Column(
         modifier = Modifier
-            .background(ThemeHeronic.colors.backgroundPrimary)
+            .background(AppTheme.colors.backgroundPrimary)
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         TopPanelBack(
             text = R.string.about_developer_title.asString(),
-            containerColor = ThemeHeronic.colors.backgroundPrimary,
+            containerColor = AppTheme.colors.backgroundPrimary,
             onBackClick = onBackClick
         )
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(ThemeHeronic.colors.pink100)
+                .background(AppTheme.colors.pink100)
         ) {
             Icon(
                 modifier = Modifier
@@ -109,7 +109,7 @@ private fun AboutDeveloperContent(
                     .padding(vertical = 8.dp),
                 painter = painterResource(R.drawable.ic_heronic_logo),
                 contentDescription = "",
-                tint = ThemeHeronic.colors.onPink100
+                tint = AppTheme.colors.onPink100
             )
         }
 
@@ -119,8 +119,8 @@ private fun AboutDeveloperContent(
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
                 textAlign = TextAlign.Center,
-                style = ThemeHeronic.typography.bodyMedium,
-                color = ThemeHeronic.colors.textSecondary,
+                style = AppTheme.typography.bodyMedium,
+                color = AppTheme.colors.textSecondary,
                 text = R.string.about_developer_developed.asString()
             )
 
@@ -133,7 +133,7 @@ private fun AboutDeveloperContent(
                     .align(Alignment.CenterHorizontally)
                     .paint(
                         painter = painterResource(R.drawable.logo_axas),
-                        colorFilter = ColorFilter.tint(ThemeHeronic.colors.textPrimary)
+                        colorFilter = ColorFilter.tint(AppTheme.colors.textPrimary)
                     )
             )
 
@@ -142,8 +142,8 @@ private fun AboutDeveloperContent(
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
                 textAlign = TextAlign.Center,
-                style = ThemeHeronic.typography.bodyMedium,
-                color = ThemeHeronic.colors.textSecondary,
+                style = AppTheme.typography.bodyMedium,
+                color = AppTheme.colors.textSecondary,
                 text = R.string.about_developer_version.asString(BuildConfig.VERSION_NAME)
             )
 
@@ -155,7 +155,7 @@ private fun AboutDeveloperContent(
                 text = R.string.about_developer_contact.asString(),
                 onClick = onContactDeveloperClick,
                 image = painterResource(R.drawable.ic_email_info),
-                borderColor = ThemeHeronic.colors.textSecondary
+                borderColor = AppTheme.colors.textSecondary
             )
 
             RowButtonDev(
@@ -165,8 +165,8 @@ private fun AboutDeveloperContent(
                 text = R.string.about_developer_feedback.asString(),
                 onClick = onLeaveCommentClick,
                 image = painterResource(R.drawable.ic_like),
-                contentColor = ThemeHeronic.colors.pink100,
-                borderColor = ThemeHeronic.colors.pink100
+                contentColor = AppTheme.colors.pink100,
+                borderColor = AppTheme.colors.pink100
             )
 
             Column(
@@ -178,16 +178,16 @@ private fun AboutDeveloperContent(
             ) {
                 Text(
                     modifier = Modifier.fillMaxWidth(),
-                    style = ThemeHeronic.typography.bodyMedium,
-                    color = ThemeHeronic.colors.textSecondary,
+                    style = AppTheme.typography.bodyMedium,
+                    color = AppTheme.colors.textSecondary,
                     text = R.string.about_developer_privacy_policy.asString(),
                     textDecoration = TextDecoration.Underline
                 )
 
                 Text(
                     modifier = Modifier.fillMaxWidth(),
-                    style = ThemeHeronic.typography.bodyMedium,
-                    color = ThemeHeronic.colors.textSecondary,
+                    style = AppTheme.typography.bodyMedium,
+                    color = AppTheme.colors.textSecondary,
                     text = R.string.about_developer_terms_of_use.asString(),
                     textDecoration = TextDecoration.Underline
                 )
@@ -204,7 +204,7 @@ private fun RowButtonDev(
     image: Painter,
     borderColor: Color,
     imageSize: Dp = dimensionResource(R.dimen.button_text_icon_size),
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
+    contentColor: Color = AppTheme.colors.textPrimary,
 ) {
     ButtonRowOutLine(
         modifier = modifier,
@@ -223,7 +223,7 @@ private fun RowButtonDev(
             )
         },
         textAlign = TextAlign.Start,
-        styleContent = ThemeHeronic.typography.bodyLarge,
-        containerColor = ThemeHeronic.colors.backgroundPrimary
+        styleContent = AppTheme.typography.bodyLarge,
+        containerColor = AppTheme.colors.backgroundPrimary
     )
 }

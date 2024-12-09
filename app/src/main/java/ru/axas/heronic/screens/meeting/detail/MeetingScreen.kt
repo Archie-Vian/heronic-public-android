@@ -1,6 +1,7 @@
 package ru.axas.heronic.screens.meeting.detail
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -64,7 +65,7 @@ import ru.axas.heronic.models.ui.SenseTag
 import ru.axas.heronic.screens.meeting.detail.model.Member
 import ru.axas.heronic.screens.profile.detail.AnimateExpandableFlowRow
 import ru.axas.heronic.ui.theme.HeronicTheme
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 import kotlin.math.min
 
 class MeetingScreen(
@@ -116,7 +117,7 @@ private fun MeetingContent(
     val headerImageHeightPx = with(density) { headerImageDp.toPx() }
     val topBarHeightPx = with(density) { topBarHeightDp.toPx() }
     val scrollOffset = min(1f, (scrollState.value / (headerImageHeightPx - topBarHeightPx)))
-    val topBarContainerColor = ThemeHeronic.colors.backgroundPrimary.copy(alpha = scrollOffset)
+    val topBarContainerColor = AppTheme.colors.backgroundPrimary.copy(alpha = scrollOffset)
 //    val topBarIconBackground = if (scrollOffset == 1f)
 //        ThemeHeronic.colors.topIconBackground
 //    else
@@ -130,7 +131,7 @@ private fun MeetingContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             CommonTopBar(
                 leftIconId = R.drawable.ic_cross,
@@ -156,7 +157,7 @@ private fun MeetingContent(
                         ButtonApp(
                             modifier = Modifier.weight(1f),
                             text = R.string.meeting_screen_not_go.asString(),
-                            backgroundColor = ThemeHeronic.colors.textSecondary,
+                            backgroundColor = AppTheme.colors.textSecondary,
                             contentColor = Color.White,
                             onClick = { willCome = !willCome } // TODO
                         )
@@ -164,8 +165,8 @@ private fun MeetingContent(
                             modifier = Modifier.weight(1f),
                             text = R.string.meeting_screen_here.asString(),
                             onClick = { /* TODO */ },
-                            backgroundColor = ThemeHeronic.colors.pink100,
-                            contentColor = ThemeHeronic.colors.onPink100
+                            backgroundColor = AppTheme.colors.pink100,
+                            contentColor = AppTheme.colors.onPink100
                         )
                     }
                 } else {
@@ -174,8 +175,8 @@ private fun MeetingContent(
                             .fillMaxWidth()
                             .padding(16.dp),
                         text = R.string.meeting_screen_go.asString(),
-                        backgroundColor = ThemeHeronic.colors.pink100,
-                        contentColor = ThemeHeronic.colors.onPink100,
+                        backgroundColor = AppTheme.colors.pink100,
+                        contentColor = AppTheme.colors.onPink100,
                         onClick = { willCome = !willCome }
                     )
                 }
@@ -207,31 +208,31 @@ private fun MeetingContent(
                 Text(
                     modifier = Modifier.weight(1f),
                     text = tempState.title,
-                    style = ThemeHeronic.typography.titleMedium,
-                    color = ThemeHeronic.colors.textPrimary
+                    style = AppTheme.typography.titleMedium,
+                    color = AppTheme.colors.textPrimary
                 )
                 ButtonApp(
                     text = tempState.price.toString(),
                     enabled = false,
                     onClick = onBuyClick,
                     shape = CircleShape,
-                    backgroundDisableColor = ThemeHeronic.colors.pink100,
-                    contentDisableColor = ThemeHeronic.colors.onPink100,
-                    backgroundColor = ThemeHeronic.colors.pink100,
-                    contentColor = ThemeHeronic.colors.onPink100
+                    backgroundDisableColor = AppTheme.colors.pink100,
+                    contentDisableColor = AppTheme.colors.onPink100,
+                    backgroundColor = AppTheme.colors.pink100,
+                    contentColor = AppTheme.colors.onPink100
                 )
             }
 
             Text(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateContentSize(),
                 text = tempState.description,
-                style = ThemeHeronic.typography.bodyLarge,
+                style = AppTheme.typography.bodyLarge,
                 maxLines = if (isDescriptionHide) maxDescriptionLines else Int.MAX_VALUE,
-                onTextLayout = { result ->
-                    currentDescriptionLines = result.lineCount
-                },
+                onTextLayout = { result -> currentDescriptionLines = result.lineCount },
                 overflow = TextOverflow.Ellipsis,
-                color = ThemeHeronic.colors.textPrimary
+                color = AppTheme.colors.textPrimary
             )
 
             Text(
@@ -243,8 +244,8 @@ private fun MeetingContent(
                     R.string.meeting_screen_collapse_description.asString()
                 else
                     R.string.meeting_screen_expand_description.asString(),
-                color = ThemeHeronic.colors.pink100,
-                style = ThemeHeronic.typography.button
+                color = AppTheme.colors.pink100,
+                style = AppTheme.typography.button
             )
 
             SensesSection(senses = tempState.senses)
@@ -264,8 +265,8 @@ private fun MeetingContent(
                 ButtonApp(
                     modifier = Modifier.weight(1f),
                     text = R.string.meeting_screen_invite_members.asString(),
-                    contentColor = ThemeHeronic.colors.pink100,
-                    backgroundColor = ThemeHeronic.colors.backgroundPrimary,
+                    contentColor = AppTheme.colors.pink100,
+                    backgroundColor = AppTheme.colors.backgroundPrimary,
                     onClick = { /*TODO*/ }
                 )
             }
@@ -303,8 +304,8 @@ private fun SensesSection(senses: List<SenseTag>) {
                 bottom = 8.dp
             ),
         text = R.string.meeting_screen_senses.asString(),
-        style = ThemeHeronic.typography.titleMedium,
-        color = ThemeHeronic.colors.textPrimary
+        style = AppTheme.typography.titleMedium,
+        color = AppTheme.colors.textPrimary
     )
 
     AnimateExpandableFlowRow(isSensesExpanded = isSensesExpanded) {
@@ -312,7 +313,7 @@ private fun SensesSection(senses: List<SenseTag>) {
             Text(
                 modifier = Modifier
                     .background(
-                        color = ThemeHeronic.colors.pink100,
+                        color = AppTheme.colors.pink100,
                         shape = RoundedCornerShape(8.dp)
                     )
                     .padding(
@@ -320,8 +321,8 @@ private fun SensesSection(senses: List<SenseTag>) {
                         horizontal = 12.dp
                     ),
                 text = sense.name,
-                style = ThemeHeronic.typography.span,
-                color = ThemeHeronic.colors.onPink100,
+                style = AppTheme.typography.span,
+                color = AppTheme.colors.onPink100,
             )
         }
     }
@@ -337,8 +338,8 @@ private fun SensesSection(senses: List<SenseTag>) {
             R.string.meeting_screen_hide_senses.asString()
         else
             R.string.meeting_screen_see_all_senses.asString(),
-        color = ThemeHeronic.colors.pink100,
-        style = ThemeHeronic.typography.button
+        color = AppTheme.colors.pink100,
+        style = AppTheme.typography.button
     )
 }
 
@@ -362,23 +363,23 @@ private fun DateAndLocationSection(
             Icon(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(ThemeHeronic.colors.pink20)
+                    .background(AppTheme.colors.pink20)
                     .padding(8.dp),
                 painter = painterResource(iconResId),
                 contentDescription = null,
-                tint = ThemeHeronic.colors.pink100
+                tint = AppTheme.colors.pink100
             )
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = title,
-                    style = ThemeHeronic.typography.bodyMedium,
-                    color = ThemeHeronic.colors.textSecondary,
+                    style = AppTheme.typography.bodyMedium,
+                    color = AppTheme.colors.textSecondary,
                     maxLines = 1
                 )
                 Text(
                     text = description,
-                    style = ThemeHeronic.typography.bodyMedium,
-                    color = ThemeHeronic.colors.textPrimary,
+                    style = AppTheme.typography.bodyMedium,
+                    color = AppTheme.colors.textPrimary,
                     maxLines = 1
                 )
             }
@@ -389,7 +390,7 @@ private fun DateAndLocationSection(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(ThemeHeronic.colors.backgroundSecondary)
+            .background(AppTheme.colors.backgroundSecondary)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -422,8 +423,8 @@ private fun MembersSection(
                 bottom = 8.dp
             ),
         text = sectionTitle,
-        style = ThemeHeronic.typography.titleMedium,
-        color = ThemeHeronic.colors.textPrimary
+        style = AppTheme.typography.titleMedium,
+        color = AppTheme.colors.textPrimary
     )
 
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -477,30 +478,30 @@ private fun InfoRow(
         ) {
             Text(
                 text = fullName,
-                style = ThemeHeronic.typography.titleSmall,
-                color = ThemeHeronic.colors.textPrimary,
+                style = AppTheme.typography.titleSmall,
+                color = AppTheme.colors.textPrimary,
                 maxLines = 1
             )
             if (about.isNotBlank()) {
                 Text(
                     text = about,
-                    style = ThemeHeronic.typography.caption,
-                    color = ThemeHeronic.colors.textSecondary,
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.textSecondary,
                     maxLines = 3
                 )
             }
             Text(
                 text = "@$nickname",
-                style = ThemeHeronic.typography.caption2,
-                color = ThemeHeronic.colors.pink100,
+                style = AppTheme.typography.caption2,
+                color = AppTheme.colors.pink100,
                 maxLines = 1
             )
         }
         if (isOrganizer) {
             Text(
                 text = R.string.meeting_screen_organizer.asString(),
-                style = ThemeHeronic.typography.caption,
-                color = ThemeHeronic.colors.pink100
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.pink100
             )
         } else if (isMy) {
             var isExpandDropMenu by rememberState { false }
@@ -533,7 +534,7 @@ private fun InfoRow(
             }
 
             CommonDropMenu(
-                modifier = Modifier.clip(ThemeHeronic.shape.mediumAll),
+                modifier = Modifier.clip(AppTheme.shape.mediumAll),
                 expanded = isExpandDropMenu,
                 onDismiss = { isExpandDropMenu = false },
                 actions = actions,
@@ -541,8 +542,8 @@ private fun InfoRow(
                     FilledTonalIconButton(
                         modifier = Modifier.size(dimensionResource(R.dimen.profile_top_panel_button_size)),
                         colors = IconButtonDefaults.iconButtonColors(
-                            containerColor = ThemeHeronic.colors.backgroundSecondary,
-                            contentColor = ThemeHeronic.colors.textPrimary
+                            containerColor = AppTheme.colors.backgroundSecondary,
+                            contentColor = AppTheme.colors.textPrimary
                         ),
                         onClick = { isExpandDropMenu = true }
                     ) {
@@ -578,8 +579,8 @@ private fun CommonDropMenu(
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
-                .background(ThemeHeronic.colors.backgroundPrimary)
-                .clip(ThemeHeronic.shape.smallAll),
+                .background(AppTheme.colors.backgroundPrimary)
+                .clip(AppTheme.shape.smallAll),
             expanded = expanded,
             onDismissRequest = onDismiss,
             properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
@@ -597,12 +598,12 @@ private fun CommonDropMenu(
                                 modifier = Modifier.size(24.dp),
                                 painter = painterResource(iconResId),
                                 contentDescription = null,
-                                tint = ThemeHeronic.colors.pink100
+                                tint = AppTheme.colors.pink100
                             )
                             Text(
                                 text = title,
-                                style = ThemeHeronic.typography.bodyMedium,
-                                color = ThemeHeronic.colors.textPrimary
+                                style = AppTheme.typography.bodyMedium,
+                                color = AppTheme.colors.textPrimary
                             )
                         }
                     },

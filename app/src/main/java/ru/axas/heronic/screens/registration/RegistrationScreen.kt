@@ -51,7 +51,7 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 class RegistrationScreen(
     private val navBuilder: NavGraphBuilder,
@@ -141,7 +141,7 @@ private fun RegistrationContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 text = R.string.registration_screen_title.asString(),
@@ -160,8 +160,8 @@ private fun RegistrationContent(
             Text(
                 modifier = Modifier.padding(vertical = dimensionResource(R.dimen.default_padding)),
                 text = R.string.registration_screen_provide_your_data.asString(),
-                style = ThemeHeronic.typography.titleMedium,
-                color = ThemeHeronic.colors.textPrimary
+                style = AppTheme.typography.titleMedium,
+                color = AppTheme.colors.textPrimary
             )
 
             Box(
@@ -174,7 +174,7 @@ private fun RegistrationContent(
                         .fillMaxSize()
                         .clip(CircleShape)
                         .clickableRipple { alertGetImage = true }
-                        .background(color = ThemeHeronic.colors.pink100.copy(alpha = .15f))
+                        .background(color = AppTheme.colors.pink100.copy(alpha = .15f))
                 ) {
                     avatarBitmap?.let {
                         Image(
@@ -194,15 +194,15 @@ private fun RegistrationContent(
                                     .paint(
                                         painter = painterResource(R.drawable.ic_photo),
                                         contentScale = ContentScale.Fit,
-                                        colorFilter = ColorFilter.tint(ThemeHeronic.colors.pink100)
+                                        colorFilter = ColorFilter.tint(AppTheme.colors.pink100)
                                     )
                             )
                             Text(
                                 modifier = Modifier.padding(top = dimensionResource(R.dimen.default_padding) / 2),
                                 text = R.string.registration_screen_add_photo.asString(),
-                                color = ThemeHeronic.colors.pink100,
+                                color = AppTheme.colors.pink100,
                                 textAlign = TextAlign.Center,
-                                style = ThemeHeronic.typography.caption
+                                style = AppTheme.typography.caption
                             )
                         }
                     }
@@ -220,10 +220,10 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_nickname.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
-                    borderColor = ThemeHeronic.colors.pink100,
+                    noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+                    placeholderContainerColor = AppTheme.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
+                    borderColor = AppTheme.colors.pink100,
                     maxLines = 1
                 )
 
@@ -235,10 +235,10 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_first_name.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
-                    borderColor = ThemeHeronic.colors.pink100,
+                    noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+                    placeholderContainerColor = AppTheme.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
+                    borderColor = AppTheme.colors.pink100,
                     maxLines = 1
                 )
 
@@ -250,10 +250,10 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_last_name.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
-                    borderColor = ThemeHeronic.colors.pink100,
+                    noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+                    placeholderContainerColor = AppTheme.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
+                    borderColor = AppTheme.colors.pink100,
                     maxLines = 1
                 )
 
@@ -265,10 +265,10 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_middle_name.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
-                    borderColor = ThemeHeronic.colors.pink100,
+                    noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+                    placeholderContainerColor = AppTheme.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
+                    borderColor = AppTheme.colors.pink100,
                     maxLines = 1
                 )
 
@@ -280,10 +280,10 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_tell_about_yourself.asString())
                     },
                     minLinesForeHeight = 6,
-                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
-                    borderColor = ThemeHeronic.colors.pink100
+                    noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+                    placeholderContainerColor = AppTheme.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
+                    borderColor = AppTheme.colors.pink100
                 )
 
                 // Логин
@@ -294,10 +294,10 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_login.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
-                    borderColor = ThemeHeronic.colors.pink100,
+                    noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+                    placeholderContainerColor = AppTheme.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
+                    borderColor = AppTheme.colors.pink100,
                     maxLines = 1
                 )
 
@@ -309,10 +309,10 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_password.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
-                    borderColor = ThemeHeronic.colors.pink100,
+                    noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+                    placeholderContainerColor = AppTheme.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
+                    borderColor = AppTheme.colors.pink100,
                     maxLines = 1
                 )
 
@@ -324,10 +324,10 @@ private fun RegistrationContent(
                         Text(text = R.string.registration_screen_confirm_password.asString())
                     },
                     minLinesForeHeight = 2,
-                    noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary,
-                    placeholderContainerColor = ThemeHeronic.colors.backgroundSecondary,
-                    containerColor = ThemeHeronic.colors.backgroundSecondary,
-                    borderColor = ThemeHeronic.colors.pink100,
+                    noActiveBorderColor = AppTheme.colors.backgroundPrimary,
+                    placeholderContainerColor = AppTheme.colors.backgroundSecondary,
+                    containerColor = AppTheme.colors.backgroundSecondary,
+                    borderColor = AppTheme.colors.pink100,
                     maxLines = 1
                 )
             }
@@ -352,8 +352,8 @@ private fun RegistrationContent(
                         context
                     )
                 },
-                backgroundColor = ThemeHeronic.colors.pink100,
-                contentColor = ThemeHeronic.colors.onPink100,
+                backgroundColor = AppTheme.colors.pink100,
+                contentColor = AppTheme.colors.onPink100,
             )
         }
     }

@@ -50,7 +50,7 @@ import ru.axas.heronic.base.extensions.getQualifiedName
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.navigation.setNameNavArguments
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 class SettingsScreen(
     private val navBuilder: NavGraphBuilder,
@@ -113,7 +113,7 @@ private fun SettingsContent(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = ThemeHeronic.colors.backgroundPrimary,
+        containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             TopPanelBack(
                 text = R.string.settings_screen_title.asString(),
@@ -168,22 +168,22 @@ private fun SettingsContent(
 
             SwitchRow(
                 modifier = Modifier
-                    .background(ThemeHeronic.colors.backgroundPrimary)
+                    .background(AppTheme.colors.backgroundPrimary)
                     .padding(16.dp),
                 isCheck = isNotificationOn,
                 text = R.string.settings_screen_notifications.asString(),
                 onSwitch = { context.startActivity(notificationIntent) },
-                style = ThemeHeronic.typography.bodyMedium
+                style = AppTheme.typography.bodyMedium
             )
 
-            HorizontalDivider(color = ThemeHeronic.colors.backgroundSecondary)
+            HorizontalDivider(color = AppTheme.colors.backgroundSecondary)
 
             DestructAccountSetting(
                 textResId = R.string.settings_screen_logout,
                 onClick = onLeaveClick
             )
 
-            HorizontalDivider(color = ThemeHeronic.colors.backgroundSecondary)
+            HorizontalDivider(color = AppTheme.colors.backgroundSecondary)
 
             DestructAccountSetting(
                 textResId = R.string.settings_screen_delete_account,
@@ -198,10 +198,10 @@ private fun RowButtonSetting(
     modifier: Modifier = Modifier,
     text: String,
     onClick: () -> Unit,
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
-    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
+    contentColor: Color = AppTheme.colors.textPrimary,
+    containerColor: Color = AppTheme.colors.backgroundPrimary,
     shape: Shape = RectangleShape,
-    styleContent: TextStyle = ThemeHeronic.typography.bodyMedium,
+    styleContent: TextStyle = AppTheme.typography.bodyMedium,
 ) {
     Column {
         Row(
@@ -233,7 +233,7 @@ private fun RowButtonSetting(
                 tint = contentColor
             )
         }
-        HorizontalDivider(color = ThemeHeronic.colors.backgroundSecondary)
+        HorizontalDivider(color = AppTheme.colors.backgroundSecondary)
     }
 }
 
@@ -251,10 +251,10 @@ fun DestructAccountSetting(
                 role = Role.Button,
                 onClick = onClick
             )
-            .background(ThemeHeronic.colors.backgroundPrimary)
+            .background(AppTheme.colors.backgroundPrimary)
             .padding(16.dp),
         text = stringResource(textResId),
-        style = ThemeHeronic.typography.bodyMedium,
-        color = ThemeHeronic.colors.pink100
+        style = AppTheme.typography.bodyMedium,
+        color = AppTheme.colors.pink100
     )
 }

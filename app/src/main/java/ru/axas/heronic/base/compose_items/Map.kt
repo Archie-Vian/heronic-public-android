@@ -47,7 +47,7 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.models.local.GlobalDada
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun MapAddress(
@@ -118,8 +118,8 @@ fun MapAddress(
             Box(
                 modifier = Modifier
                     .size(56.dp)
-                    .clip(ThemeHeronic.shape.mediumAll)
-                    .background(ThemeHeronic.colors.topIconBackground)
+                    .clip(AppTheme.shape.mediumAll)
+                    .background(AppTheme.colors.topIconBackground)
                     .clickable(onClick = onBackClick)
             ) {
                 Icon(
@@ -129,7 +129,7 @@ fun MapAddress(
                         .rotate(180f),
                     painter = painterResource(R.drawable.ic_arrow),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.topIconTint
+                    tint = AppTheme.colors.topIconTint
                 )
             }
 
@@ -137,18 +137,18 @@ fun MapAddress(
             Box(
                 modifier = Modifier
                     .height(56.dp)
-                    .clip(ThemeHeronic.shape.mediumAll)
-                    .background(ThemeHeronic.colors.topIconBackground)
+                    .clip(AppTheme.shape.mediumAll)
+                    .background(AppTheme.colors.topIconBackground)
             ) {
                 Text(
                     modifier = Modifier
                         .align(Alignment.Center)
                         .padding(horizontal = dimensionResource(R.dimen.default_padding)),
                     text = markerAddressDetail,
-                    style = ThemeHeronic.typography.bodyLarge,
+                    style = AppTheme.typography.bodyLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = ThemeHeronic.colors.topIconTint
+                    color = AppTheme.colors.topIconTint
                 )
             }
         }
@@ -162,8 +162,8 @@ fun MapAddress(
             Box(
                 modifier = Modifier
                     .size(dimensionResource(R.dimen.map_contorls_size))
-                    .clip(ThemeHeronic.shape.mapControlsAll)
-                    .background(ThemeHeronic.colors.topIconBackground)
+                    .clip(AppTheme.shape.mapControlsAll)
+                    .background(AppTheme.colors.topIconBackground)
                     .clickable(onClick = {
                         scope.launch {
                             cameraPositionState.animate(
@@ -180,15 +180,15 @@ fun MapAddress(
                         .size(16.dp),
                     painter = painterResource(R.drawable.ic_cross),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.topIconTint
+                    tint = AppTheme.colors.topIconTint
                 )
             }
 
             Box(
                 modifier = Modifier
                     .size(dimensionResource(R.dimen.map_contorls_size))
-                    .clip(ThemeHeronic.shape.mapControlsAll)
-                    .background(ThemeHeronic.colors.topIconBackground)
+                    .clip(AppTheme.shape.mapControlsAll)
+                    .background(AppTheme.colors.topIconBackground)
                     .clickable(onClick = {
                         scope.launch {
                             cameraPositionState.animate(
@@ -204,7 +204,7 @@ fun MapAddress(
                         .size(20.dp),
                     painter = painterResource(R.drawable.ic_minus),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.topIconTint
+                    tint = AppTheme.colors.topIconTint
                 )
             }
         }
@@ -217,8 +217,8 @@ fun MapAddress(
                     bottom = dimensionResource(R.dimen.default_padding) * 6
                 )
                 .size(dimensionResource(R.dimen.map_contorls_size))
-                .clip(ThemeHeronic.shape.mapControlsAll)
-                .background(ThemeHeronic.colors.topIconBackground)
+                .clip(AppTheme.shape.mapControlsAll)
+                .background(AppTheme.colors.topIconBackground)
                 .clickable(onClick = {
 //                    coordinates = LatLng(LocationServices.getFusedLocationProviderClient(context).lastLocation.result.latitude, LocationServices.getFusedLocationProviderClient(context).lastLocation.result.latitude)
 //                    scope.launch {
@@ -240,15 +240,15 @@ fun MapAddress(
                     .size(20.dp),
                 painter = painterResource(R.drawable.ic_location),
                 contentDescription = "",
-                tint = ThemeHeronic.colors.topIconTint
+                tint = AppTheme.colors.topIconTint
             )
         }
 
         ButtonApp(
             text = stringResource(R.string.common_done),
             onClick = onNext,
-            contentColor = ThemeHeronic.colors.onPink100,
-            backgroundColor = ThemeHeronic.colors.pink100,
+            contentColor = AppTheme.colors.onPink100,
+            backgroundColor = AppTheme.colors.pink100,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
@@ -261,12 +261,12 @@ fun MapAddress(
 fun ItemInterMap(
     modifier: Modifier = Modifier,
     textPlaceholder: String = "",
-    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
-    shape: CornerBasedShape = ThemeHeronic.shape.smallAll,
+    placeholderColor: Color = AppTheme.colors.textSecondary,
+    shape: CornerBasedShape = AppTheme.shape.smallAll,
     value: TextFieldValue,
     onClick: () -> Unit,
-    style: TextStyle = ThemeHeronic.typography.bodyLarge,
-    backgroundColor: Color = ThemeHeronic.colors.backgroundPrimary
+    style: TextStyle = AppTheme.typography.bodyLarge,
+    backgroundColor: Color = AppTheme.colors.backgroundPrimary
 ) {
     OutlinedTextFieldApp(
         modifier = modifier,
@@ -296,7 +296,7 @@ fun ItemInterMap(
                         .align(Alignment.Center),
                     painter = painterResource(R.drawable.ic_arrow),
                     contentDescription = "",
-                    tint = ThemeHeronic.colors.textSecondary
+                    tint = AppTheme.colors.textSecondary
                 )
             }
         },
@@ -304,8 +304,8 @@ fun ItemInterMap(
         singleLine = true,
         shape = shape,
         textStyle = style,
-        borderColor = ThemeHeronic.colors.backgroundPrimary,
-        noActiveBorderColor = ThemeHeronic.colors.backgroundPrimary.copy(0f),
+        borderColor = AppTheme.colors.backgroundPrimary,
+        noActiveBorderColor = AppTheme.colors.backgroundPrimary.copy(0f),
         sizeStrokeWidthLoaderHomeScreen = dimensionResource(R.dimen.line_height)
     )
 }

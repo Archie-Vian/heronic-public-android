@@ -38,7 +38,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.NavigateCurrent.textStyle
-import ru.axas.heronic.ui.theme.ThemeHeronic
+import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun PhoneTextField(
@@ -48,13 +48,13 @@ fun PhoneTextField(
     onNextClick: () -> Unit
 ) {
     val imeHelp = LocalFocusManager.current
-    val colorPrimary = ThemeHeronic.colors.textPrimary
-    val colorSecondary = ThemeHeronic.colors.textSecondary
+    val colorPrimary = AppTheme.colors.textPrimary
+    val colorSecondary = AppTheme.colors.textSecondary
 
     TextField(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape = ThemeHeronic.shape.smallAll),
+            .clip(shape = AppTheme.shape.smallAll),
         value = phoneNumber,
         onValueChange = phoneNumberChange,
         placeholder = {
@@ -74,14 +74,14 @@ fun PhoneTextField(
             }
         ),
         singleLine = true,
-        textStyle = ThemeHeronic.typography.bodyMedium,
+        textStyle = AppTheme.typography.bodyMedium,
         colors = TextFieldDefaults.colors(
-            unfocusedTextColor = ThemeHeronic.colors.textPrimary,
-            disabledTextColor = ThemeHeronic.colors.textPrimary,
-            focusedTextColor = ThemeHeronic.colors.textPrimary,
-            focusedContainerColor = ThemeHeronic.colors.backgroundSecondary,
-            unfocusedContainerColor = ThemeHeronic.colors.backgroundSecondary,
-            disabledContainerColor = ThemeHeronic.colors.backgroundSecondary,
+            unfocusedTextColor = AppTheme.colors.textPrimary,
+            disabledTextColor = AppTheme.colors.textPrimary,
+            focusedTextColor = AppTheme.colors.textPrimary,
+            focusedContainerColor = AppTheme.colors.backgroundSecondary,
+            unfocusedContainerColor = AppTheme.colors.backgroundSecondary,
+            disabledContainerColor = AppTheme.colors.backgroundSecondary,
             focusedIndicatorColor = Color.Transparent,
             unfocusedIndicatorColor = Color.Transparent,
             disabledIndicatorColor = Color.Transparent
@@ -191,13 +191,13 @@ fun InputTextField(
     placeholder: String = "",
     supportingText: String = "",
     singleLine: Boolean = true,
-    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
-    textColor: Color = ThemeHeronic.colors.textPrimary,
-    containerColor: Color = ThemeHeronic.colors.textField,
+    placeholderColor: Color = AppTheme.colors.textSecondary,
+    textColor: Color = AppTheme.colors.textPrimary,
+    containerColor: Color = AppTheme.colors.textField,
     indicatorColor: Color = Color.Transparent,
-    supportingColor: Color = ThemeHeronic.colors.textSecondary,
-    supportingStyle: TextStyle = ThemeHeronic.typography.caption,
-    textStyle: TextStyle = ThemeHeronic.typography.bodyMedium,
+    supportingColor: Color = AppTheme.colors.textSecondary,
+    supportingStyle: TextStyle = AppTheme.typography.caption,
+    textStyle: TextStyle = AppTheme.typography.bodyMedium,
     keyboardType: KeyboardType = KeyboardType.Text,
     leadingIcon: @Composable() (() -> Unit)? = null
 ) {
@@ -207,7 +207,7 @@ fun InputTextField(
         TextField(
             modifier = modifier
                 .fillMaxWidth()
-                .clip(shape = ThemeHeronic.shape.smallAll),
+                .clip(shape = AppTheme.shape.smallAll),
             value = value,
             onValueChange = onValueChange,
             placeholder = {
@@ -266,12 +266,12 @@ fun PasswordInputTextField(
     onValueChange: (TextFieldValue) -> Unit,
     onClickNext: () -> Unit = {},
     placeholder: String = "",
-    placeholderColor: Color = ThemeHeronic.colors.textSecondary,
-    textColor: Color = ThemeHeronic.colors.textPrimary,
-    containerColor: Color = ThemeHeronic.colors.textField,
+    placeholderColor: Color = AppTheme.colors.textSecondary,
+    textColor: Color = AppTheme.colors.textPrimary,
+    containerColor: Color = AppTheme.colors.textField,
     indicatorColor: Color = Color.Transparent,
     keyboardType: KeyboardType = KeyboardType.Password,
-    trailingIconColor: Color = ThemeHeronic.colors.textSecondary
+    trailingIconColor: Color = AppTheme.colors.textSecondary
 ) {
     val imeHelp = LocalFocusManager.current
     var showPassword by remember { mutableStateOf(false) }
@@ -280,7 +280,7 @@ fun PasswordInputTextField(
     TextField(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape = ThemeHeronic.shape.smallAll),
+            .clip(shape = AppTheme.shape.smallAll),
         value = value,
         onValueChange = onValueChange,
         placeholder = {
@@ -316,7 +316,7 @@ fun PasswordInputTextField(
             }
         ),
         singleLine = true,
-        textStyle = ThemeHeronic.typography.bodyMedium,
+        textStyle = AppTheme.typography.bodyMedium,
         colors = TextFieldDefaults.colors(
             unfocusedTextColor = textColor,
             disabledTextColor = textColor,
