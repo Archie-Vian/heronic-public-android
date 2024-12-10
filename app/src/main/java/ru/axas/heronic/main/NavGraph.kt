@@ -11,6 +11,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,7 +47,7 @@ import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import ru.axas.heronic.screens.profile.edit.EditProfileScreen
 import ru.axas.heronic.screens.profile.settings.SettingsScreen
 import ru.axas.heronic.screens.registration.RegistrationScreen
-import ru.axas.heronic.screens.splash.Splash
+import ru.axas.heronic.screens.splash.SplashScreen
 import ru.axas.heronic.screens.verification.VerificationScreen
 import ru.axas.heronic.ui.theme.AppTheme
 
@@ -99,6 +100,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
         containerColor = AppTheme.colors.backgroundPrimary,
         bottomBar = { BottomNavigationBar(navController) },
         snackbarHost = {
+            CompositionLocalProvider(LocalContext provides LocalContext.current) { }
             SnackbarHost(
                 modifier = Modifier
                     .padding(16.dp)
@@ -114,10 +116,10 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 .padding(bottom = innerPadding.calculateBottomPadding())
                 .fillMaxSize(),
             navController = navController,
-            startDestination = Splash.route,
+            startDestination = SplashScreen.route,
             route = GraphApp.ROOT_GRAPH.name
         ) {
-            Splash(this, navController).addScreen()
+            SplashScreen(this, navController).addScreen()
             AuthorizationScreen(this, navController).addScreen()
             RegistrationScreen(this, navController).addScreen()
 

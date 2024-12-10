@@ -143,8 +143,8 @@ private fun Week(
 ) {
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
-    val startDate = remember { currentMonth.atStartOfMonth() }
-    val endDate = remember { currentMonth.atEndOfMonth() }
+    val startDate = remember { currentMonth.atStartOfMonth().minusYears(10) }
+    val endDate = remember { currentMonth.atEndOfMonth().plusYears(10) }
     val firstDayOfWeek = remember { firstDayOfWeekFromLocale() }
 
     val state = rememberWeekCalendarState(

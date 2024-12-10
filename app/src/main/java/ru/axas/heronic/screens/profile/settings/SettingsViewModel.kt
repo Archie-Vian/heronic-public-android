@@ -6,7 +6,7 @@ import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.profile.edit.EditProfileScreen
-import ru.axas.heronic.screens.splash.Splash
+import ru.axas.heronic.screens.splash.SplashScreen
 import javax.inject.Inject
 
 @HiltViewModel
@@ -24,6 +24,6 @@ class SettingsViewModel @Inject constructor(
 
     fun executeExitUser(navController: NavHostController) {
         prefs.deleteLocalData()
-        navController.popBackStack(Splash.route, false)
+        navController.popBackStack(SplashScreen.route, false)
     }
 }

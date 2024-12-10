@@ -20,7 +20,7 @@ import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.ui.theme.AppTheme
 
-class Splash(
+class SplashScreen(
     navBuilder: NavGraphBuilder,
     navController: NavHostController
 ) : BaseScreen(navBuilder, navController) {
