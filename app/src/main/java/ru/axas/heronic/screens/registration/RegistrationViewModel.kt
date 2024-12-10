@@ -3,7 +3,6 @@ package ru.axas.heronic.screens.registration
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope

@@ -25,7 +25,7 @@ class NewMeetingScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<NewMeetingViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<NewMeetingViewModel>()
         val viewState by viewModel.viewState.collectAsState()
 
         NewMeetingContent(

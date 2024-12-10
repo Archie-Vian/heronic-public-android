@@ -30,7 +30,7 @@ class AuthorizationScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<AuthorizationViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<AuthorizationViewModel>()
 
         val phoneSuccessForeSend by viewModel.phoneSuccessForeSend.collectAsState()
         val codeSuccessForeSend by viewModel.codeSuccessForeSend.collectAsState()

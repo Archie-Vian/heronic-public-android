@@ -14,11 +14,9 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisallowComposableCalls
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -51,17 +49,10 @@ inline fun <T> rememberState(crossinline producer: @DisallowComposableCalls () -
 
 @Composable
 inline fun <reified VM : BaseViewModel> hiltViewModelApp(
-    navController: NavHostController,
-    viewModelStoreOwner: ViewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current) {
+    owner: ViewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current) {
         "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
-    }
-): VM {
-    val viewModel = hiltViewModel<VM>(viewModelStoreOwner)
-    LaunchedEffect(key1 = Unit, block = {
-        viewModel.initNavController(navController)
-    })
-    return viewModel
-}
+    },
+) = hiltViewModel<VM>(owner)
 
 fun Context.getFileRealPatch(documentUri: Uri): File {
     val inputStream = contentResolver?.openInputStream(documentUri)

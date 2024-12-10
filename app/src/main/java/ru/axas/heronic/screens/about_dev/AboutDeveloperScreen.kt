@@ -50,7 +50,7 @@ class AboutDeveloperScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<AboutDeveloperViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<AboutDeveloperViewModel>()
         val context = LocalContext.current
         val uriHandler = rememberOpenIntentUrl()
 

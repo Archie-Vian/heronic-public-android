@@ -53,7 +53,7 @@ class ContactsScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<ContactsViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<ContactsViewModel>()
         val viewState by viewModel.viewState.collectAsState()
 
         ContactsScreenContent(

@@ -61,7 +61,7 @@ class SettingsScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<SettingsViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<SettingsViewModel>()
 
         SettingsContent(
             onBackClick = { viewModel.popBackStack(navController) },

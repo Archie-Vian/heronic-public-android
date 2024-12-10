@@ -66,7 +66,7 @@ class RegistrationScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<RegistrationViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<RegistrationViewModel>()
 
 //        val avatar by model.avatar.collectAsState()
 

@@ -60,7 +60,7 @@ class EditProfileScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<EditProfileViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<EditProfileViewModel>()
         val viewState by viewModel.viewState.collectAsState()
 
         when (val state = viewState) {

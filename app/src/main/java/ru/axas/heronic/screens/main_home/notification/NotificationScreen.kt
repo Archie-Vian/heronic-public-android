@@ -57,7 +57,7 @@ class NotificationScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<NotificationViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<NotificationViewModel>()
         val viewState by viewModel.viewState.collectAsState()
 
         NotificationContent(

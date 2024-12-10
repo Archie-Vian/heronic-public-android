@@ -50,10 +50,10 @@ class MainHomeScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val mainViewModel = hiltViewModelApp<MainHomeViewModel>(navController, entry)
-        val videoViewModel = hiltViewModelApp<VideoViewModel>(navController, entry)
-        val mapViewModel = hiltViewModelApp<MapScreenViewModel>(navController, entry)
-        val filtersViewModel = hiltViewModelApp<FiltersScreenViewModel>(navController, entry)
+        val mainViewModel = hiltViewModelApp<MainHomeViewModel>()
+        val videoViewModel = hiltViewModelApp<VideoViewModel>()
+        val mapViewModel = hiltViewModelApp<MapScreenViewModel>()
+        val filtersViewModel = hiltViewModelApp<FiltersScreenViewModel>()
 
         MainHomeContent(
             mainViewModel = mainViewModel,

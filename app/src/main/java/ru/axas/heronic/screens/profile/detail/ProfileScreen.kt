@@ -97,7 +97,7 @@ class ProfileScreen(
         val userId = entry.arguments?.getString(USER_ID_KEY)
         val isMy = userId == null
 
-        val viewModel = hiltViewModelApp<ProfileScreenViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<ProfileScreenViewModel>()
         val viewState by viewModel.viewState.collectAsState()
 
         when (val state = viewState) {

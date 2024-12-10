@@ -53,7 +53,7 @@ class VerificationScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<VerificationViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<VerificationViewModel>()
 
         VerificationContent(
             onGestureDelete = viewModel::clearGesture,

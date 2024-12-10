@@ -94,7 +94,7 @@ class CalendarScreen(
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<CalendarViewModel>(navController, entry)
+        val viewModel = hiltViewModelApp<CalendarViewModel>()
         val viewState by viewModel.viewState.collectAsState()
 
         CalendarContent(
