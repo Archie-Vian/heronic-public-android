@@ -183,7 +183,6 @@ private fun Week(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
             .background(AppTheme.colors.backgroundPrimary),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -313,7 +312,11 @@ private fun Week(
                 tint = if (isDragStart) AppTheme.colors.pink100 else AppTheme.colors.purple
             )
         }
-        Box(modifier = Modifier.fillMaxWidth()) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth(.1f)
