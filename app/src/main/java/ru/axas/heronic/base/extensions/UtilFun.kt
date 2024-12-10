@@ -31,6 +31,7 @@ import androidx.navigation.NavHostController
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.models.ui.NextDirection
+import ru.axas.heronic.screens.profile.detail.ProfileViewModel
 import java.io.File
 import java.io.FileOutputStream
 import java.util.UUID
@@ -53,6 +54,16 @@ inline fun <reified VM : BaseViewModel> hiltViewModelApp(
         "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
     },
 ) = hiltViewModel<VM>(owner)
+
+@Composable
+fun hiltViewModelProfile(
+    userId: String,
+    owner: ViewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current) {
+        "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+    },
+) = hiltViewModel<ProfileViewModel, ProfileViewModel.Factory>(owner) { factory ->
+    factory.create(userId)
+}
 
 fun Context.getFileRealPatch(documentUri: Uri): File {
     val inputStream = contentResolver?.openInputStream(documentUri)

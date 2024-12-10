@@ -66,8 +66,9 @@ import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
-import ru.axas.heronic.base.extensions.hiltViewModelApp
+import ru.axas.heronic.base.extensions.hiltViewModelProfile
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.navigation.addArgs
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
@@ -95,9 +96,13 @@ class ProfileScreen(
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
         val userId = entry.arguments?.getString(USER_ID_KEY)
-        val isMy = userId == null
+        // TODO пока хз как пофиксить (не приходит null)
+        val isMy = userId == "{userId}" // userId == null
 
-        val viewModel = hiltViewModelApp<ProfileScreenViewModel>()
+        val viewModel = hiltViewModelProfile(
+            if (userId != null && userId != "{userId}") userId
+            else ""
+        )
         val viewState by viewModel.viewState.collectAsState()
 
         when (val state = viewState) {
@@ -130,7 +135,7 @@ class ProfileScreen(
         }
 
         LaunchedEffect(Unit) {
-            viewModel.getScreenData(userId ?: "")
+            logE("userId = $userId")
         }
     }
 }

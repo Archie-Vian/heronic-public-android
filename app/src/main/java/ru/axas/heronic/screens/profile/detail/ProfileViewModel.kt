@@ -3,6 +3,9 @@ package ru.axas.heronic.screens.profile.detail
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,7 +25,6 @@ import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.main_home.notification.NotificationScreen
 import ru.axas.heronic.screens.profile.edit.EditProfileScreen
 import ru.axas.heronic.screens.profile.settings.SettingsScreen
-import javax.inject.Inject
 
 sealed class ProfileScreenState {
     data object Init : ProfileScreenState()
@@ -35,8 +37,9 @@ sealed class ProfileScreenState {
     ) : ProfileScreenState()
 }
 
-@HiltViewModel
-class ProfileScreenViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = ProfileViewModel.Factory::class)
+class ProfileViewModel @AssistedInject constructor(
+    @Assisted userId: String,
     private val prefs: DataStorePrefs,
     private val profileUseCase: ProfileUseCase,
     private val mediaUseCase: MediaUseCase,
@@ -45,6 +48,12 @@ class ProfileScreenViewModel @Inject constructor(
 
     private var _viewState = MutableStateFlow<ProfileScreenState>(ProfileScreenState.Init)
     val viewState = _viewState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            getScreenData(userId)
+        }
+    }
 
     fun updateStatus(newStatus: String) {
         viewModelScope.launch {
@@ -259,5 +268,10 @@ class ProfileScreenViewModel @Inject constructor(
         prefs.UserData().get().id.apply {
             logE("User ID = $this")
         } ?: ""
+    }
+
+    @AssistedFactory
+    interface Factory {
+        fun create(userId: String): ProfileViewModel
     }
 }

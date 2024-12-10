@@ -1,13 +1,14 @@
 package ru.axas.heronic.base.utils.navigation
 
-fun String.addArgs(vararg args: Any) = if (args.isEmpty()) {
+// TODO - эту функцию можно использовать для обоих случаев
+fun String.addArgs(vararg args: String) = if (args.isEmpty()) {
     this
 } else {
     val argsString = args.joinToString(prefix = "?", separator = ",") { "$it={$it}" }
     "$this$argsString"
 }
 
-inline fun <reified T> String.addArgs(vararg args: Pair<Any, T>) = if (args.isEmpty()) {
+inline fun <reified T> String.addArgs(vararg args: Pair<String, T>) = if (args.isEmpty()) {
     this
 } else {
     val argsString = args.joinToString(prefix = "?", separator = ",") { "${it.first}=${it.second}" }

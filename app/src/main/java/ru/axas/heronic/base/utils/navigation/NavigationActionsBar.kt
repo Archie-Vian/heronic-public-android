@@ -5,7 +5,6 @@ import androidx.navigation.NavHostController
 import ru.axas.heronic.models.local.LevelDestinationBar
 
 class NavigationActionsBar(private val navController: NavHostController) {
-
     fun navigateTo(destination: LevelDestinationBar) {
         destination.route?.let {
             navController.navigate(it) {
@@ -15,13 +14,11 @@ class NavigationActionsBar(private val navController: NavHostController) {
                 popUpTo(navController.graph.findStartDestination().id) {
                     saveState = true
                 }
-
                 // Avoid multiple copies of the same destination when
                 // reselecting the same item
                 launchSingleTop = true
                 // Restore state when reselecting a previously selected item
                 restoreState = true
-
             }
         }
     }
