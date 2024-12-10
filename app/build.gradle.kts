@@ -1,9 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
-    id("kotlin-kapt")
-    id("kotlinx-serialization")
-    id("dagger.hilt.android.plugin")
+    alias(libs.plugins.hilt.android)
+    alias(libs.plugins.kapt)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -63,72 +63,77 @@ android {
 }
 
 dependencies {
-    implementation(libs.exoplayer.common)
-    val retrofitVersion = "2.9.0"
-    val okhttp3Version = "5.0.0-alpha.10"
+    // Accompanist
+    implementation(libs.accompanist.permissions)
 
-    implementation("androidx.navigation:navigation-compose:2.8.4")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+    // Calendar
+    implementation(libs.calendar)
 
-    kapt("com.google.dagger:hilt-compiler:2.49")
-    implementation("com.google.dagger:hilt-android:2.49")
-    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+    // Coil
+    implementation(libs.coil.compose)
+    implementation(libs.coil.svg)
 
-    implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")
-    implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")
-    implementation("com.squareup.retrofit2:converter-scalars:$retrofitVersion")
-    implementation("com.squareup.okhttp3:logging-interceptor:$okhttp3Version")
-    implementation("com.squareup.okhttp3:okhttp:$okhttp3Version")
+    // Compose
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.graphics)
+    debugImplementation(libs.compose.ui.tooling)
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.compose.material3)
+    implementation(libs.activity.compose)
 
-    implementation("com.google.maps.android:maps-compose:2.11.4")
-    implementation("com.google.android.gms:play-services-maps:18.1.0")
-    implementation("com.google.maps.android:android-maps-utils:3.5.3")
-    implementation("com.google.android.gms:play-services-location:21.0.1")
+    // Core
+    implementation(libs.core.ktx)
+    implementation(libs.lifecycle.runtime.ktx)
 
-    implementation("io.coil-kt:coil-compose:2.4.0")
-    implementation("io.coil-kt:coil-svg:2.4.0")
+    // ExoPlayer
+    implementation(libs.exoplayer)
 
-    implementation("androidx.datastore:datastore-preferences:1.0.0")
+    // Google Maps
+    implementation(libs.google.maps.compose)
+    implementation(libs.google.android.maps.utils)
+    implementation(libs.google.play.services.maps)
+    implementation(libs.google.play.services.location)
 
-    implementation("com.github.NicosNicolaou16:ImagePickerAndroid:2.0.16")
+    // Hilt (Dagger)
+    kapt(libs.hilt.compiler)
+    implementation(libs.hilt.android)
+    implementation(libs.hilt.navigation)
 
-    //Calendar
-    implementation("com.kizitonwose.calendar:compose:2.6.0")
+    // Image (Compressor, Cropper, Picker)
+    implementation(libs.image.compressor)
+    implementation(libs.image.cropper)
+    implementation(libs.image.picker)
 
-    // AndroidX Media 3
-    val mediaVersion = "1.4.1"
-    implementation("androidx.media3:media3-exoplayer:$mediaVersion")
-    implementation("androidx.media3:media3-exoplayer-hls:$mediaVersion")
-    implementation("androidx.media3:media3-ui:$mediaVersion")
+    // Kotlin serialization
+    implementation(libs.kotlin.serialization)
 
-    // Image Cropper
-    implementation("com.vanniktech:android-image-cropper:4.5.0")
+    // Media3
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.exoplayer.hls)
+    implementation(libs.media3.ui)
 
-    // New Video Trimmer
-//    implementation("com.github.a914-gowtham:android-video-trimmer:1.7.19")
+    // Navigation
+    implementation(libs.navigation.compose)
 
-    // Video Trimmer (internal lib)
-    implementation(project(":video_trimmer"))
+    // Okhttp
+    implementation(libs.okhttp)
+    implementation(libs.logging.interceptor)
 
-    // Image Compressor
-    implementation("id.zelory:compressor:3.0.1")
+    // Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.converter.scalars)
+    implementation(libs.converter.gson)
+
+    // Splash
+    implementation(libs.splash)
+
+    // Storage
+    implementation(libs.datastore.preferences)
 
     // Video Compressor (internal lib)
-    implementation(project(":video_compressor"))
+    implementation(projects.videoCompressor)
 
-    // Permissions from Accompanist
-//    implementation("")
-
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.ui)
-    implementation(libs.androidx.ui.graphics)
-    implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.androidx.material3)
-    debugImplementation(libs.androidx.ui.tooling)
-    debugImplementation(libs.androidx.ui.test.manifest)
-
-    implementation(libs.splash)
+    // Video Trimmer (internal lib)
+    implementation(projects.videoTrimmer)
 }

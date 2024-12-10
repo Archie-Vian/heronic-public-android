@@ -62,11 +62,11 @@ dependencies {
 //    implementation 'com.arthenica:ffmpeg-kit-min:6.0-1'
     implementation 'com.arthenica:ffmpeg-kit-full-gpl:6.0-1'
     implementation 'com.github.bumptech.glide:glide:4.15.1'
-    implementation platform(libs.androidx.compose.bom)
-    implementation libs.androidx.ui
-    implementation libs.androidx.ui.graphics
-    implementation libs.androidx.ui.tooling.preview
-    implementation libs.androidx.material3
+    implementation platform(libs.compose.bom)
+    implementation libs.compose.ui
+    implementation libs.compose.ui.graphics
+    implementation libs.compose.ui.tooling.preview
+    implementation libs.compose.material3
     annotationProcessor 'com.github.bumptech.glide:compiler:4.15.1'
     implementation 'com.akexorcist:localization:1.2.9'
     implementation 'com.google.code.gson:gson:2.10.1'
