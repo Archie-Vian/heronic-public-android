@@ -87,6 +87,8 @@ class ProfileScreen(
 
     companion object : ScreenCompanionRouter() {
         private const val USER_ID_KEY = "userId"
+        // потому что иначе вместо userId = null придет userId = {userId}
+        val defaultRoute = keyName
         override val route = keyName.addArgs(USER_ID_KEY)
         fun route(host: NavHostController?, userId: String) {
             val routeArg = keyName.addArgs(USER_ID_KEY to userId)
@@ -96,13 +98,9 @@ class ProfileScreen(
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
         val userId = entry.arguments?.getString(USER_ID_KEY)
-        // TODO пока хз как пофиксить (не приходит null)
-        val isMy = userId == "{userId}" // userId == null
+        val isMy = userId == null
 
-        val viewModel = hiltViewModelProfile(
-            if (userId != null && userId != "{userId}") userId
-            else ""
-        )
+        val viewModel = hiltViewModelProfile(userId ?: "")
         val viewState by viewModel.viewState.collectAsState()
 
         when (val state = viewState) {

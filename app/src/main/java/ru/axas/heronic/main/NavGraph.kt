@@ -194,7 +194,7 @@ val LIST_BAR = listOf(
     ),
     // Профиль
     LevelDestinationBar(
-        route = ProfileScreen.route,
+        route = ProfileScreen.defaultRoute,
         iconIdOn = R.drawable.ic_profile,
         iconText = "profile"
     )
