@@ -64,7 +64,6 @@ import ru.axas.heronic.models.ui.SenseTag
 import ru.axas.heronic.screens.meeting.detail.model.Member
 import ru.axas.heronic.screens.profile.detail.AnimateExpandableFlowRow
 import ru.axas.heronic.ui.theme.AppTheme
-import ru.axas.heronic.ui.theme.HeronicTheme
 import kotlin.math.min
 
 class MeetingScreen(
@@ -93,7 +92,7 @@ class MeetingScreen(
 @Preview
 @Composable
 private fun MeetingContentPreview() {
-    HeronicTheme {
+    AppTheme {
         MeetingContent(isMy = true)
     }
 }

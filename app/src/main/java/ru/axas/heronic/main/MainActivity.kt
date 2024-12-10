@@ -8,7 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import dagger.hilt.android.AndroidEntryPoint
-import ru.axas.heronic.ui.theme.HeronicTheme
+import ru.axas.heronic.ui.theme.AppTheme
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -16,7 +16,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            HeronicTheme {
+            AppTheme {
                 CompositionLocalProvider(
                     LocalDensity provides Density(
                         LocalDensity.current.density,

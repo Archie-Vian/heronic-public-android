@@ -29,7 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.axas.video_trimmer.R
-import ru.axas.video_trimmer.ui.theme.ThemeHeronic
+import ru.axas.video_trimmer.ui.theme.AppTheme
 
 fun Modifier.clickableRipple(onClick: () -> Unit) = composed {
     this.clickable(
@@ -46,9 +46,9 @@ fun TopPanelBackWithDone(
     titleText: String = "",
     onClickBack: () -> Unit = {},
     onClickDone: () -> Unit = {},
-    contentColor: Color = ThemeHeronic.colors.textPrimary,
-    containerColor: Color = ThemeHeronic.colors.backgroundPrimary,
-    textStyle: TextStyle = ThemeHeronic.typography.titleSmall,
+    contentColor: Color = AppTheme.colors.textPrimary,
+    containerColor: Color = AppTheme.colors.backgroundPrimary,
+    textStyle: TextStyle = AppTheme.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start
 ) {
     Row(
@@ -64,7 +64,7 @@ fun TopPanelBackWithDone(
             Icon(
                 modifier = Modifier
                     .background(
-                        color = ThemeHeronic.colors.topIconBackground,
+                        color = AppTheme.colors.topIconBackground,
                         shape = CircleShape
                     )
                     .clip(CircleShape)
@@ -73,7 +73,7 @@ fun TopPanelBackWithDone(
                     .padding(8.dp),
                 painter = painterResource(R.drawable.ic_arrow),
                 contentDescription = "Click back",
-                tint = ThemeHeronic.colors.textPrimary
+                tint = AppTheme.colors.textPrimary
             )
 
             Text(
@@ -89,7 +89,7 @@ fun TopPanelBackWithDone(
             Icon(
                 modifier = Modifier
                     .background(
-                        color = ThemeHeronic.colors.topIconBackground,
+                        color = AppTheme.colors.topIconBackground,
                         shape = CircleShape
                     )
                     .clip(CircleShape)
@@ -97,7 +97,7 @@ fun TopPanelBackWithDone(
                     .padding(8.dp),
                 painter = painterResource(R.drawable.ic_done),
                 contentDescription = "Click done",
-                tint = ThemeHeronic.colors.textPrimary
+                tint = AppTheme.colors.textPrimary
             )
         }
     }

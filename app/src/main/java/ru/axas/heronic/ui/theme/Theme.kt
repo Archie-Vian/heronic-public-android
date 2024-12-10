@@ -10,7 +10,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 @Composable
-fun HeronicTheme(
+fun AppTheme(
     colors: ColorScheme = if (isSystemInDarkTheme()) DarkColorSchemeImpl else LightColorSchemeImpl,
     typography: TypographyScheme = TypographySchemeImpl,
     shape: ShapeScheme = ShapeSchemeImpl,

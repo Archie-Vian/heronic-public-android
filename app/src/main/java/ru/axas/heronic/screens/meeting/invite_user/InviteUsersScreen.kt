@@ -42,12 +42,11 @@ import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.screens.meeting.invite_user.model.User
 import ru.axas.heronic.ui.theme.AppTheme
-import ru.axas.heronic.ui.theme.HeronicTheme
 
 @Preview
 @Composable
 private fun PrevInviteUsersScreen() {
-    HeronicTheme {
+    AppTheme {
         InviteUsersScreen(
             users = listOf(
                 User(

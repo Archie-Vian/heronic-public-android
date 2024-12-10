@@ -9,7 +9,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 @Composable
-fun HeronicTheme(
+fun AppTheme(
     colors: ColorsScheme = LightPalette,
     typography: TypographyScheme = HeronicTypography.Typography,
     shape: ShapeScheme = HeronicShapes.Shapes,

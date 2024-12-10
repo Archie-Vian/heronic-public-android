@@ -86,7 +86,7 @@ val LocalColors = staticCompositionLocalOf { LightPalette }
 val LocalTypography = staticCompositionLocalOf { HeronicTypography.Typography }
 val LocalShape = staticCompositionLocalOf { HeronicShapes.Shapes }
 
-object ThemeHeronic {
+object AppTheme {
     val colors: ColorsScheme
         @Composable
         get() = LocalColors.current
