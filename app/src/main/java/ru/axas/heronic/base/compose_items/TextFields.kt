@@ -84,7 +84,8 @@ fun PhoneTextField(
             disabledContainerColor = AppTheme.colors.backgroundSecondary,
             focusedIndicatorColor = Color.Transparent,
             unfocusedIndicatorColor = Color.Transparent,
-            disabledIndicatorColor = Color.Transparent
+            disabledIndicatorColor = Color.Transparent,
+            cursorColor = AppTheme.colors.textPrimary
         ),
         visualTransformation = BaseVisualTransformation(
             colorPrimary = colorPrimary,
@@ -193,6 +194,7 @@ fun InputTextField(
     singleLine: Boolean = true,
     placeholderColor: Color = AppTheme.colors.textSecondary,
     textColor: Color = AppTheme.colors.textPrimary,
+    cursorColor: Color = textColor,
     containerColor: Color = AppTheme.colors.textField,
     indicatorColor: Color = Color.Transparent,
     supportingColor: Color = AppTheme.colors.textSecondary,
@@ -241,7 +243,8 @@ fun InputTextField(
                 disabledContainerColor = containerColor,
                 focusedIndicatorColor = indicatorColor,
                 unfocusedIndicatorColor = indicatorColor,
-                disabledIndicatorColor = indicatorColor
+                disabledIndicatorColor = indicatorColor,
+                cursorColor = cursorColor
             ),
             leadingIcon = leadingIcon
         )
@@ -264,10 +267,11 @@ fun PasswordInputTextField(
     modifier: Modifier = Modifier,
     value: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
-    onClickNext: () -> Unit = {},
+    onNextClick: () -> Unit = {},
     placeholder: String = "",
     placeholderColor: Color = AppTheme.colors.textSecondary,
     textColor: Color = AppTheme.colors.textPrimary,
+    cursorColor: Color = textColor,
     containerColor: Color = AppTheme.colors.textField,
     indicatorColor: Color = Color.Transparent,
     keyboardType: KeyboardType = KeyboardType.Password,
@@ -311,7 +315,7 @@ fun PasswordInputTextField(
         ),
         keyboardActions = KeyboardActions(
             onNext = {
-                if (value.text.isNotBlank()) onClickNext()
+                if (value.text.isNotBlank()) onNextClick()
                 imeHelp.clearFocus()
             }
         ),
@@ -326,7 +330,8 @@ fun PasswordInputTextField(
             disabledContainerColor = containerColor,
             focusedIndicatorColor = indicatorColor,
             unfocusedIndicatorColor = indicatorColor,
-            disabledIndicatorColor = indicatorColor
+            disabledIndicatorColor = indicatorColor,
+            cursorColor = cursorColor
         )
     )
 }

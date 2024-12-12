@@ -51,7 +51,7 @@ import ru.axas.heronic.screens.splash.SplashScreen
 import ru.axas.heronic.screens.verification.VerificationScreen
 import ru.axas.heronic.ui.theme.AppTheme
 
-enum class GraphApp {
+enum class AppGraph {
     ROOT_GRAPH,
     MAIN_GRAPH
 }
@@ -117,7 +117,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 .fillMaxSize(),
             navController = navController,
             startDestination = SplashScreen.route,
-            route = GraphApp.ROOT_GRAPH.name
+            route = AppGraph.ROOT_GRAPH.name
         ) {
             SplashScreen(this, navController).addScreen()
             AuthorizationScreen(this, navController).addScreen()
@@ -125,7 +125,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
 
             navigation(
                 startDestination = MainHomeScreen.route,
-                route = GraphApp.MAIN_GRAPH.name
+                route = AppGraph.MAIN_GRAPH.name
             ) {
                 MainHomeScreen(this, navController).addScreen()
                 ProfileScreen(this, navController).addScreen()

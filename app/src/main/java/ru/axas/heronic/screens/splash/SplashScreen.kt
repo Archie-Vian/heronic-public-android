@@ -52,7 +52,7 @@ private fun SplashScreen() {
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_heronic_logo),
-                contentDescription = "splash",
+                contentDescription = null,
                 tint = AppTheme.colors.pink100
             )
         }

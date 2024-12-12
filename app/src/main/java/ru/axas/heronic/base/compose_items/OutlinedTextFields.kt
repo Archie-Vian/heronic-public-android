@@ -62,8 +62,9 @@ fun OtpTextField(
     otpCount: Int,
     onOtpTextChange: (String) -> Unit,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    background: Color = AppTheme.colors.textField,
+    backgroundColor: Color = AppTheme.colors.textField,
     contentColor: Color = AppTheme.colors.textPrimary,
+    cursorColor: Color = contentColor,
     border: Dp = 0.dp,
     shape: Shape = RoundedCornerShape(8.dp),
 ) {
@@ -95,7 +96,7 @@ fun OtpTextField(
                         modifier = Modifier.clip(AppTheme.shape.smallAll),
                         index = index,
                         text = otpText,
-                        background = background,
+                        background = backgroundColor,
                         border = border,
                         shape = shape,
                         contentColor = contentColor,
@@ -103,7 +104,8 @@ fun OtpTextField(
                     Box(modifier = Modifier.width(10.dp))
                 }
             }
-        }
+        },
+        cursorBrush = SolidColor(cursorColor)
     )
 }
 
@@ -184,6 +186,7 @@ fun OutlinedTextFieldApp(
     paddingVerticalForeText: Dp = 12.dp,
     paddingHorizontalForeText: Dp = 16.dp,
     textColor: Color = AppTheme.colors.textPrimary,
+    cursorColor: Color = textColor,
     borderColor: Color = AppTheme.colors.textPrimary,
     noActiveColor: Color = AppTheme.colors.textSecondary,
     noActiveBorderColor: Color = AppTheme.colors.textSecondary,
@@ -226,7 +229,7 @@ fun OutlinedTextFieldApp(
         enabled = enabled,
         readOnly = readOnly,
         textStyle = textStyle.merge(TextStyle(color = if (enabled) textColor else noActiveColor)),
-        cursorBrush = SolidColor(if (isError) attentionColor else textColor),
+        cursorBrush = SolidColor(if (isError) attentionColor else cursorColor),
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         interactionSource = interactionSource,

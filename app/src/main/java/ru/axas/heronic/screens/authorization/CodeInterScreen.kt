@@ -181,7 +181,7 @@ fun FieldsForCode(
                 .focusRequester(focusRequester)
                 .width(dimensionResource(R.dimen.aut_code_frame_width)),
             otpText = codeInter,
-            background = backgroundColor,
+            backgroundColor = backgroundColor,
             otpCount = 4,
             onOtpTextChange = inputCodeInter,
             keyboardActions = KeyboardActions(
