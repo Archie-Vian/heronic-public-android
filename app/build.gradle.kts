@@ -85,7 +85,9 @@ dependencies {
     implementation(libs.lifecycle.runtime.ktx)
 
     // ExoPlayer
-    implementation(libs.exoplayer)
+    implementation(libs.exoplayer.common)
+    implementation(libs.exoplayer.core)
+    implementation(libs.exoplayer.dash)
 
     // Google Maps
     implementation(libs.google.maps.compose)

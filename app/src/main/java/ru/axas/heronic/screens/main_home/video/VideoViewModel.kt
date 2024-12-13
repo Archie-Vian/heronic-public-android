@@ -118,7 +118,7 @@ class VideoViewModel @Inject constructor(
     fun filterMeetings() {
         _viewState.update {
             // TODO - убрать мок
-            val videos = buildList {
+            val videosMP4 = buildList {
                 add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4")
                 add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")
                 add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4")
@@ -133,8 +133,12 @@ class VideoViewModel @Inject constructor(
                 add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4")
                 add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4")
             }
+            val videosMPD = buildList {
+                add("https://storage.googleapis.com/wvmedia/cenc/h264/tears/tears.mpd")
+                add("https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd")
+            }
             it.copy(
-                videos = videos.mapIndexed { index, meeting ->
+                videos = videosMPD.mapIndexed { index, meeting ->
                     MeetingPromo(index.toString(), meeting)
                 }
             )

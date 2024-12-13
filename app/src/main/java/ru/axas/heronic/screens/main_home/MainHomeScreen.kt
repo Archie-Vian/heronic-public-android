@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -78,11 +77,7 @@ private fun MainHomeContent(
     val currentContentState = viewState.currentContentState
     val currentMeeting by mapViewModel.meetingShortInfo.collectAsState()
 
-    Box(
-        modifier = Modifier
-            .systemBarsPadding()
-            .fillMaxSize()
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         when (currentContentState) {
             MainHomeContentState.VIDEO -> {
                 VideoScreen(viewModel = videoViewModel)

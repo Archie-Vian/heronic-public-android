@@ -1,5 +1,6 @@
 package ru.axas.heronic.main
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -95,12 +96,12 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
 
     Scaffold(
         modifier = Modifier
+            .background(AppTheme.colors.backgroundPrimary)
             .systemBarsPadding()
             .fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
         bottomBar = { BottomNavigationBar(navController) },
         snackbarHost = {
-            CompositionLocalProvider(LocalContext provides LocalContext.current) { }
             SnackbarHost(
                 modifier = Modifier
                     .padding(16.dp)
@@ -161,6 +162,9 @@ fun BottomNavigationBar(navController: NavHostController) {
     val navigationActions = remember(navController) { NavigationActionsBar(navController) }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val selectedDestination = navBackStackEntry?.destination?.route ?: return
+
+    if (selectedDestination == SplashScreen.route) return
+
     val isCheck = LIST_BAR.any { it.route?.split(".")?.get(4) == selectedDestination.split(".")[4] }
     var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
 
