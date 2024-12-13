@@ -84,11 +84,6 @@ dependencies {
     implementation(libs.core.ktx)
     implementation(libs.lifecycle.runtime.ktx)
 
-    // ExoPlayer
-    implementation(libs.exoplayer.common)
-    implementation(libs.exoplayer.core)
-    implementation(libs.exoplayer.dash)
-
     // Google Maps
     implementation(libs.google.maps.compose)
     implementation(libs.google.android.maps.utils)
@@ -111,6 +106,7 @@ dependencies {
     // Media3
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.exoplayer.hls)
+    implementation(libs.media3.exoplayer.dash)
     implementation(libs.media3.ui)
 
     // Navigation

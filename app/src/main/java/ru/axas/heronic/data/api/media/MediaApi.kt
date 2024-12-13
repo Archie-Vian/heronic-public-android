@@ -21,7 +21,7 @@ interface MediaApi {
     ): Response<RudApi<MediaResult>>
 
     @Multipart
-    @POST("file")
+    @POST("video") // @POST("file")
     suspend fun uploadVideo(
         @Part body: MultipartBody.Part?
     ): Response<RudApi<MediaResult>>

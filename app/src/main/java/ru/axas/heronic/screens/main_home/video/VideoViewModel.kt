@@ -118,24 +118,27 @@ class VideoViewModel @Inject constructor(
     fun filterMeetings() {
         _viewState.update {
             // TODO - убрать мок
-            val videosMP4 = buildList {
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4")
-                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4")
-            }
+//            val videosMP4 = buildList {
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4")
+//                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4")
+//            }
             val videosMPD = buildList {
-                add("https://storage.googleapis.com/wvmedia/cenc/h264/tears/tears.mpd")
+                add("http://api.heronic.io/api/video/397e88ac-1705-44fe-b381-7851c02fb284/manifest.mpd") // моё 2
+                add("http://api.heronic.io/api/video/67469d7f-07f6-46de-8e22-332a67f4bbff/manifest.mpd")
                 add("https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd")
+                add("https://dash.akamaized.net/dash264/TestCasesHD/1b/qualcomm/2/MultiRate.mpd")
+                add("http://api.heronic.io/api/video/d7fa45f5-b0e7-4796-892e-c09718f35fdc/manifest.mpd") // моё видео
             }
             it.copy(
                 videos = videosMPD.mapIndexed { index, meeting ->

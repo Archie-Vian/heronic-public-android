@@ -3,7 +3,7 @@ package ru.axas.heronic.screens.main_home.video
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -56,6 +56,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
@@ -67,6 +68,7 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.findActivity
+import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.ui.effect.AnimationEffect
@@ -107,7 +109,7 @@ private fun VideoPager(
     val fling = PagerDefaults.flingBehavior(
         state = pagerState,
         snapAnimationSpec = tween(
-            easing = LinearEasing,
+            easing = FastOutSlowInEasing,
             durationMillis = 300,
         )
     )
@@ -223,21 +225,21 @@ private fun VideoCard(
     viewModel: VideoViewModel
 ) {
     val context = LocalContext.current
+    var aspectRatio by rememberState { 1f }
 
     ComposableLifecycle { _, lifecycleEvent ->
         when (lifecycleEvent) {
             Lifecycle.Event.ON_START -> {
-                logE("VerticalPager [createPlayer]")
+//                logE("VerticalPager [createPlayer]")
                 viewModel.createPlayer(context)
             }
 
             Lifecycle.Event.ON_STOP -> {
-                logE("VerticalPager [releasePlayer]")
+//                logE("VerticalPager [releasePlayer]")
                 viewModel.releasePlayer(context.findActivity()?.isChangingConfigurations == true)
             }
 
-            else -> {
-            }
+            else -> {}
         }
     }
 
@@ -247,30 +249,34 @@ private fun VideoCard(
     ) {
         var showPlayer by remember { mutableStateOf(false) }
         if (player != null) {
-            PlayerListener(player = player) { playerEvent ->
-                when (playerEvent) {
-                    Player.EVENT_RENDERED_FIRST_FRAME -> {
-                        showPlayer = true
-                    }
+            PlayerListener(
+                player = player,
+                onEvent = { playerEvent ->
+                    when (playerEvent) {
+                        Player.EVENT_RENDERED_FIRST_FRAME -> {
+                            showPlayer = true
+                        }
 
-                    Player.EVENT_PLAYER_ERROR -> {
-                        viewModel.onPlayerError()
-                    }
+                        Player.EVENT_PLAYER_ERROR -> {
+                            viewModel.onPlayerError()
+                        }
 
-                    else -> {
+                        else -> {
+                        }
                     }
-                }
-            }
+                },
+                onAspectRatioChange = { aspectRatio = it }
+            )
 
-            val playerView = rememberPlayerView(player = player)
+            val playerView = rememberPlayerView(player)
 
             Player(
                 playerView = playerView,
                 viewModel = viewModel,
-                aspectRatio = 1f
+                aspectRatio = aspectRatio
             )
         }
-        if (!showPlayer) {
+        if (!showPlayer) { // TODO
 //            VideoThumbnail(video = video)
         }
     }
@@ -295,7 +301,7 @@ private fun Player(
     playerView: PlayerView,
     viewModel: VideoViewModel,
     modifier: Modifier = Modifier,
-    aspectRatio: Float,
+    aspectRatio: Float = 1f,
 ) {
     var animatedIconDrawable by remember {
         mutableStateOf(0)
@@ -325,9 +331,7 @@ private fun Player(
 
         AnimatedVisibility(
             visibleState = iconVisibleState,
-            enter = scaleIn(
-                spring(Spring.DampingRatioMediumBouncy)
-            ),
+            enter = scaleIn(spring(Spring.DampingRatioMediumBouncy)),
             exit = scaleOut(tween(150)),
         ) {
             Icon(
@@ -338,7 +342,7 @@ private fun Player(
             )
         }
     }
-    LaunchedEffect(key1 = true) {
+    LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
                 is PlayerErrorEffect -> {
@@ -374,31 +378,25 @@ private fun rememberPlayerView(player: Player): PlayerView {
     val context = LocalContext.current
     val playerView = remember {
         PlayerView(context).apply {
-            layoutParams = ViewGroup.LayoutParams(
-                MATCH_PARENT,
-                MATCH_PARENT
-            )
+            layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
             useController = false
-            resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+            resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
             setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
             this.player = player
         }
     }
-//    DisposableEffect(key1 = player) {
-//        playerView.player = player
-//        onDispose {
-//            playerView.player = null
-//        }
-//    }
     return playerView
 }
 
 @Composable
 private fun PlayerListener(
     player: Player,
-    onEvent: (Int) -> Unit
+    onEvent: (Int) -> Unit,
+    onAspectRatioChange: (aspectRatio: Float) -> Unit
 ) {
-    DisposableEffect(key1 = player) {
+    var aspectRatio by rememberState { 1f }
+
+    DisposableEffect(player) {
         val listener = object : Player.Listener {
             override fun onRenderedFirstFrame() {
                 super.onRenderedFirstFrame()
@@ -408,6 +406,16 @@ private fun PlayerListener(
             override fun onPlayerError(error: PlaybackException) {
                 super.onPlayerError(error)
                 onEvent(Player.EVENT_PLAYER_ERROR)
+            }
+
+            override fun onVideoSizeChanged(videoSize: VideoSize) {
+                logE("VideoSize", "Width: ${videoSize.width}, Height: ${videoSize.height}")
+                aspectRatio = if (videoSize.height != 0) {
+                    videoSize.width.toFloat() / videoSize.height
+                } else {
+                    1f
+                }
+                onAspectRatioChange(aspectRatio)
             }
         }
         player.addListener(listener)
