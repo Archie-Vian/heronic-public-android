@@ -1,0 +1,96 @@
+package ru.axas.heronic.screens.community
+
+import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavHostController
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
+import ru.axas.heronic.domain.use_case.ProfileUseCase
+import ru.axas.heronic.domain.use_case.SenseUseCase
+import ru.axas.heronic.models.api.sense.MarketSense
+import ru.axas.heronic.models.local.gDLoaderStart
+import ru.axas.heronic.models.local.gDLoaderStop
+import ru.axas.heronic.screens.community.model.User
+import ru.axas.heronic.screens.profile.detail.ProfileScreen
+import javax.inject.Inject
+
+enum class CommunityContentState {
+    CONTACTS, SENSES, IDEOLOGS
+}
+
+data class CommunityScreenState(
+    val contentState: CommunityContentState = CommunityContentState.CONTACTS,
+    val contacts: List<User> = emptyList(),
+    val senses: List<MarketSense> = emptyList(),
+    val ideologs: List<User> = emptyList()
+)
+
+@HiltViewModel
+class CommunityViewModel @Inject constructor(
+    private val profileUseCase: ProfileUseCase,
+    private val senseUseCase: SenseUseCase
+) : BaseViewModel() {
+
+    private var _viewState = MutableStateFlow(CommunityScreenState())
+    val viewState = _viewState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            getContacts()
+            getMarketSenses()
+        }
+    }
+
+    private suspend fun getContacts() {
+        profileUseCase.getContacts(
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { value ->
+                _viewState.update {
+                    it.copy(contacts = value.map { user ->
+                        User(
+                            id = user.id,
+                            fullName = user.fullName,
+                            status = user.status,
+                            nickname = user.nickname,
+                            avatarId = user.avatarId
+                        )
+                    })
+                }
+            }
+        )
+    }
+
+    private suspend fun getMarketSenses() {
+        senseUseCase.getMarketSenses(
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { value ->
+                _viewState.update {
+                    it.copy(senses = value)
+                }
+            }
+        )
+    }
+
+    fun setContentStateContacts() {
+        _viewState.update { it.copy(contentState = CommunityContentState.CONTACTS) }
+    }
+
+    fun setContentStateSenses() {
+        _viewState.update { it.copy(contentState = CommunityContentState.SENSES) }
+    }
+
+    fun setContentStateIdeologs() {
+        _viewState.update { it.copy(contentState = CommunityContentState.IDEOLOGS) }
+    }
+
+    fun goToProfile(userId: String, navController: NavHostController) {
+        ProfileScreen.route(navController, userId)
+    }
+}

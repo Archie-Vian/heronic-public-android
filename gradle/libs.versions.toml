@@ -24,6 +24,7 @@ navigationCompose = "2.8.4"
 okhttp = "5.0.0-alpha.10"
 retrofit = "2.9.0"
 splash = "1.0.1"
+constraintlayout = "1.1.0"
 
 [libraries]
 # Accompanist
@@ -35,6 +36,9 @@ calendar = { module = "com.kizitonwose.calendar:compose", version.ref = "calenda
 # Coil
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
 coil-svg = { module = "io.coil-kt:coil-svg", version.ref = "coil" }
+
+# ConstraintLayout
+constraintlayout-compose = { module = "androidx.constraintlayout:constraintlayout-compose", version.ref = "constraintlayout" }
 
 # Compose
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }

@@ -84,7 +84,7 @@ fun NewMeetingSensesScreen(
                 modifier = Modifier.padding(top = 16.dp),
                 value = searchSenseTag,
                 onValueChange = onSearchSenseTagChange,
-                placeholder = R.string.new_meeting_screen_search_senses.asString(),
+                placeholder = R.string.common_search.asString(),
                 textStyle = AppTheme.typography.bodyLarge,
                 containerColor = AppTheme.colors.backgroundSecondary,
                 leadingIcon = {

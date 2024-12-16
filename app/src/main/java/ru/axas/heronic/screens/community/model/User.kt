@@ -1,4 +1,4 @@
-package ru.axas.heronic.screens.contacts.model
+package ru.axas.heronic.screens.community.model
 
 data class User(
     val id: String,

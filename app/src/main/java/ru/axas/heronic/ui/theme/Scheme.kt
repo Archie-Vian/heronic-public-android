@@ -13,6 +13,7 @@ data class ColorScheme(
     val pink20: Color,
     val pink50: Color,
     val purple: Color,
+    val green: Color,
     val textPrimary: Color,
     val textSecondary: Color,
     val textField: Color,

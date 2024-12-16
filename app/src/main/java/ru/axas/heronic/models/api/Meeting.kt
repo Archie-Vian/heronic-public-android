@@ -2,6 +2,7 @@ package ru.axas.heronic.models.api
 
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
+import ru.axas.heronic.models.api.sense.Sense
 
 @Serializable
 data class CalendarMeeting(
@@ -56,10 +57,4 @@ data class Author(
     val nickname: String,
     @SerializedName("avatarImageId")
     val avatarId: String
-)
-
-@Serializable
-data class Sense(
-    val code: String,
-    val name: String
 )

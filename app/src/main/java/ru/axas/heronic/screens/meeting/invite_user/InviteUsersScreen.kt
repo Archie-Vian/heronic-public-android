@@ -99,7 +99,7 @@ fun InviteUsersScreen(
                     modifier = Modifier.padding(16.dp),
                     value = searchSenseTag,
                     onValueChange = onSearchSenseTagChange,
-                    placeholder = R.string.invite_users_screen_search.asString(),
+                    placeholder = R.string.common_search.asString(),
                     textStyle = AppTheme.typography.bodyLarge,
                     containerColor = AppTheme.colors.backgroundSecondary,
                     leadingIcon = {

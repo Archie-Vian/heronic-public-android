@@ -68,7 +68,7 @@ import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.subtractMillis
 import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.Meeting
-import ru.axas.heronic.models.api.Sense
+import ru.axas.heronic.models.api.sense.Sense
 import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo

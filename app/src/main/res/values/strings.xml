@@ -108,7 +108,6 @@
     <string name="new_meeting_screen_add_sense">Добавить ценность</string>
     <string name="new_meeting_screen_save">Сохранить</string>
     <string name="new_meeting_screen_done">Готово</string>
-    <string name="new_meeting_screen_search_senses">Поиск</string>
     <string name="new_meeting_screen_senses_not_found">Ценности не найдены</string>
 
     <!-- MeetingScreen -->
@@ -132,7 +131,6 @@
 
     <!-- InviteUsersScreen -->
     <string name="invite_users_screen_title">Приглашение на мероприятие</string>
-    <string name="invite_users_screen_search">Поиск</string>
     <string name="invite_users_screen_not_found">Пользователи не найдены</string>
 
     <!-- VideoScreen -->
@@ -164,7 +162,6 @@
     <string name="filters_screen_empty_senses">Выберите список ценностей, если хотите получить более подходящий результат</string>
     <string name="filters_screen_add_sense">Добавить ценность</string>
     <string name="filters_screen_apply">Применить</string>
-    <string name="filters_screen_search_senses">Поиск</string>
     <string name="filters_screen_senses_not_found">Ценности не найдены</string>
     <string name="filters_screen_save">Сохранить</string>
 
@@ -221,27 +218,31 @@
     <string name="calendar_screen_tab_3">7Д</string>
     <string name="calendar_screen_dialog">Вы уверены, что хотите удалить мероприятие из календаря?</string>
 
-    <!-- ContactsScreen -->
+    <!-- CommunityScreen (Contacts, Senses, Ideologs) -->
     <string name="contacts_screen_title">Контакты</string>
-    <string name="contacts_screen_search">Поиск</string>
     <string name="contacts_screen_not_found">Пользователи не найдены</string>
+    <string name="senses_screen_title">Ценности</string>
+    <string name="senses_screen_not_found">Ценности не найдены</string>
+    <string name="senses_screen_sense">Ценность</string>
+    <string name="senses_screen_score">Рейтинг</string>
+    <string name="senses_screen_dynamic">Динамика</string>
 
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
-    <!-- TODO - выстроить в алфавитном порядке (a-z) -->
+    <string name="common_cancel">Отмена</string>
     <string name="common_collapse">Свернуть</string>
+    <string name="common_continue">Продолжить</string>
+    <string name="common_delete">Удалить</string>
+    <string name="common_done">Готово</string>
     <string name="common_expand">Развернуть</string>
     <string name="common_hide">Скрыть</string>
-    <string name="common_show">Показать</string>
-    <string name="common_done">Готово</string>
-    <string name="common_delete">Удалить</string>
-    <string name="common_cancel">Отмена</string>
     <string name="common_login">Логин</string>
-    <string name="common_password">Пароль</string>
-    <string name="common_continue">Продолжить</string>
-    <string name="common_reset">Сбросить</string>
     <string name="common_no">Нет</string>
+    <string name="common_password">Пароль</string>
+    <string name="common_reset">Сбросить</string>
+    <string name="common_search">Поиск</string>
+    <string name="common_show">Показать</string>
     <string name="common_yes">Да</string>
 
 

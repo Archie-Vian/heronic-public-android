@@ -12,7 +12,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,7 +39,7 @@ import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.calendar.CalendarScreen
-import ru.axas.heronic.screens.contacts.ContactsScreen
+import ru.axas.heronic.screens.community.CommunityScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.main_home.notification.NotificationScreen
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreen
@@ -137,7 +136,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 CalendarScreen(this, navController).addScreen()
                 VerificationScreen(this, navController).addScreen()
                 NewMeetingScreen(this, navController).addScreen()
-                ContactsScreen(this, navController).addScreen()
+                CommunityScreen(this, navController).addScreen()
             }
         }
     }
@@ -192,9 +191,9 @@ val LIST_BAR = listOf(
         iconIdOn = R.drawable.ic_calendar,
         iconText = "calendar"
     ),
-    // Поиск (контакты)
+    // Поиск (сообщество)
     LevelDestinationBar(
-        route = ContactsScreen.route,
+        route = CommunityScreen.route,
         iconIdOn = R.drawable.ic_search,
         iconText = "search"
     ),

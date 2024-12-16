@@ -433,7 +433,7 @@ private fun SensesScreen(
                 modifier = Modifier.padding(top = 16.dp),
                 value = viewState.searchSenseValue,
                 onValueChange = viewModel::updateSearchSenseValue,
-                placeholder = R.string.filters_screen_search_senses.asString(),
+                placeholder = R.string.common_search.asString(),
                 textStyle = AppTheme.typography.bodyLarge,
                 textColor = AppTheme.colors.textPrimary,
                 containerColor = AppTheme.colors.backgroundSecondary,

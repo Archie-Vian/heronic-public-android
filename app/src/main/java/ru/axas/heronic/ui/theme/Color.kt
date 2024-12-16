@@ -39,6 +39,8 @@ val pinkDark50 = pinkDark100.copy(0.5f)
 val purpleLight = Color(0xFFA57DE7)
 val purpleDark = Color(0xFFA57DE7)
 
+val green = Color(0xFF32EAAA)
+
 val textPrimaryLight = Color(0xFF000000)
 val textPrimaryDark = Color(0xFFFFFFFF)
 //val textPrimaryDark = Color(0xFFD4EAFF)
@@ -55,7 +57,8 @@ val backgroundPrimaryDark = Color(0xFF1F1F1F)
 val backgroundSecondaryLight = Color(0xFFF7F7F7)
 val backgroundSecondaryDark = Color(0xFF282828)
 
-val backgroundTertiaryLight = Color(0xFFEBEBEB) // TODO потом попробовать заменить этим цветом topBackgroundIcon
+val backgroundTertiaryLight =
+    Color(0xFFEBEBEB) // TODO потом попробовать заменить этим цветом topBackgroundIcon
 val backgroundTertiaryDark = Color(0xFF404040)
 
 val transparentBackgroundPrimaryLight = Color(0xFFFFFFFF).copy(0f)
@@ -74,6 +77,7 @@ val meetingCardIconBackgroundLight = Color(0xFF000000).copy(0.4f)
 val meetingCardIconBackgroundDark = Color(0xFF000000).copy(0.4f)
 
 val topIconBackgroundLight = Color(0xFFF0F0F0)
+
 //val topIconBackgroundLight = Color(0xFF000000).copy(0.05f)
 val topIconBackgroundDark = Color(0xFF343C41)
 
@@ -130,6 +134,7 @@ val LightColorSchemeImpl = ColorScheme(
     pink20 = pinkLight20,
     pink50 = pinkLight50,
     purple = purpleLight,
+    green = green,
     textPrimary = textPrimaryLight,
     textSecondary = textSecondaryLight,
     textField = textFieldLight,
@@ -158,6 +163,7 @@ val DarkColorSchemeImpl = ColorScheme(
     pink20 = pinkDark20,
     pink50 = pinkDark50,
     purple = purpleDark,
+    green = green,
     textPrimary = textPrimaryDark,
     textSecondary = textSecondaryDark,
     textField = textFieldDark,

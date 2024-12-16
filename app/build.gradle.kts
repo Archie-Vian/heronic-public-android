@@ -71,6 +71,9 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.svg)
 
+    // ConstraintLayout
+    implementation(libs.constraintlayout.compose)
+
     // Compose
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
