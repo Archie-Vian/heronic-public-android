@@ -41,6 +41,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.DialogYesOrNo
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.utils.LifeScreen
@@ -53,7 +54,8 @@ import ru.axas.heronic.ui.theme.AppTheme
 
 class SettingsScreen(
     navBuilder: NavGraphBuilder,
-    navController: NavHostController
+    navController: NavHostController,
+    private val sendMessageToSnackbar: (message: String) -> Unit,
 ) : BaseScreen(navBuilder, navController) {
 
     companion object : ScreenCompanionRouter() {
@@ -62,19 +64,33 @@ class SettingsScreen(
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
         val viewModel = hiltViewModelApp<SettingsViewModel>()
+        var showDialog by rememberState { false }
 
         SettingsContent(
             onBackClick = { viewModel.popBackStack(navController) },
             onEditProfileClick = { viewModel.goToEditProfile(navController) },
-            onVerifyProfileClick = {},
-            onEditPhoneClick = {},
-            onAboutAppClick = {},
-            onUserAgreementClick = {},
-            onPolicyClick = {},
+            onVerifyProfileClick = { sendMessageToSnackbar("TODO - Подтвердить профиль") }, // TODO
+            onEditPhoneClick = { sendMessageToSnackbar("TODO - Изменить номер телефона") }, // TODO
+            onAboutAppClick = { sendMessageToSnackbar("TODO - О приложении") }, // TODO
+            onUserAgreementClick = { sendMessageToSnackbar("TODO - Соглашение пользователей") }, // TODO
+            onPolicyClick = { sendMessageToSnackbar("TODO - Политика конфиденциальности") }, // TODO
             onAboutDevClick = { viewModel.goToAboutDeveloper(navController) },
-            onLeaveClick = { viewModel.executeExitUser(navController) },
-            onDeleteClick = {},
+            onLeaveClick = { showDialog = true },
+            onDeleteClick = { sendMessageToSnackbar("TODO - Удалить аккаунт") }, // TODO
         )
+
+        if (showDialog) {
+            DialogYesOrNo(
+                title = R.string.common_text_exit.asString(),
+                onYesClick = {
+                    viewModel.executeExitUser(navController)
+                    showDialog = false
+                },
+                onNoClick = {
+                    showDialog = false
+                }
+            )
+        }
     }
 }
 

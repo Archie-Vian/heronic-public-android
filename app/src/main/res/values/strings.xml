@@ -243,12 +243,11 @@
     <string name="common_reset">Сбросить</string>
     <string name="common_search">Поиск</string>
     <string name="common_show">Показать</string>
+    <string name="common_text_exit">Хотите выйти из приложения?</string>
     <string name="common_yes">Да</string>
 
 
     <string name="pas_vis_toggle">Переключение видимости пароля</string>
-    <string name="text_exit_app">Хотите выйти из приложения?</string>
-
     <string name="text_something_wrong">Что-то пошло не так</string>
     <string name="text_missing_permission">Отсутствуют необходимые разрешения</string>
     <string name="button_open_camera">Открыть камеру</string>

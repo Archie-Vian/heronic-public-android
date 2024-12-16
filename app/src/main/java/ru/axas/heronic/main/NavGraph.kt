@@ -28,8 +28,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.BottomNavBar
+import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.navigation.NavigationActionsBar
 import ru.axas.heronic.models.local.DataSingleLive
@@ -58,13 +62,12 @@ enum class AppGraph {
 
 @Composable
 fun NavGraph(navController: NavHostController = rememberNavController()) {
-
     val snackBarHost = remember { SnackbarHostState() }
-
     val context = LocalContext.current.applicationContext
     val des = LocalDensity.current
     val scope = rememberCoroutineScope()
     var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
+    val snackbarText by rememberState { MutableSharedFlow<String?>() }
 
     GlobalDataObserver {
         globalData = it
@@ -88,8 +91,20 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
             logE(text)
             snackBarHost.showSnackbar(
                 message = text,
-                duration = SnackbarDuration.Long
+                duration = SnackbarDuration.Short
             )
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        snackbarText.collectLatest { text ->
+            if (!text.isNullOrEmpty()) {
+                logE(text)
+                snackBarHost.showSnackbar(
+                    message = text,
+                    duration = SnackbarDuration.Short
+                )
+            }
         }
     }
 
@@ -107,7 +122,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                     .imePadding(),
                 hostState = snackBarHost
             ) { snackbarData ->
-                CustomSnackBar(message = snackbarData.visuals.message)
+                CustomSnackBar(snackbarData.visuals.message)
             }
         }
     ) { innerPadding ->
@@ -131,7 +146,10 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 ProfileScreen(this, navController).addScreen()
                 EditProfileScreen(this, navController).addScreen()
                 AboutDeveloperScreen(this, navController).addScreen()
-                SettingsScreen(this, navController).addScreen()
+                SettingsScreen(
+                    this,
+                    navController
+                ) { scope.launch { snackbarText.emit(it) } }.addScreen()
                 NotificationScreen(this, navController).addScreen()
                 CalendarScreen(this, navController).addScreen()
                 VerificationScreen(this, navController).addScreen()
@@ -145,8 +163,8 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
 @Composable
 fun CustomSnackBar(
     message: String,
-    containerColor: Color = AppTheme.colors.textPrimary.copy(alpha = .8f),
-    contentColor: Color = AppTheme.colors.backgroundPrimary
+    containerColor: Color = AppTheme.colors.pink50,
+    contentColor: Color = AppTheme.colors.textPrimary
 ) {
     Snackbar(
         containerColor = containerColor,
