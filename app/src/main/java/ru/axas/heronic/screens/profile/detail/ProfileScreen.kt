@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -68,6 +69,7 @@ import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.hiltViewModelProfile
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.extensions.shareData
 import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.navigation.addArgs
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
@@ -87,6 +89,7 @@ class ProfileScreen(
 
     companion object : ScreenCompanionRouter() {
         private const val USER_ID_KEY = "userId"
+
         // потому что иначе вместо userId = null придет userId = {userId}
         val defaultRoute = keyName
         override val route = keyName.addArgs(USER_ID_KEY)
@@ -155,10 +158,9 @@ private fun ProfileContent(
     myMeetings: List<Meeting>,
 ) {
     var selectedActivityType by rememberState { ActivitiesType.FAVORITE }
-
     var isExpandDropMenu by remember { mutableStateOf(false) }
-
     var showBottomSheet by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -214,7 +216,7 @@ private fun ProfileContent(
                             onTracked = { }, // TODO
                             onStatusEdit = { showBottomSheet = true },
                             onSettings = onSettings,
-                            onShare = { }, // TODO
+                            onShare = { shareData(context = context) }, // TODO
                             content = { drawRightIconButton() }
                         )
                     }

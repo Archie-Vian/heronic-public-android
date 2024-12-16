@@ -5,10 +5,10 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Query
-import ru.axas.heronic.models.api.sense.CreateSenseBody
-import ru.axas.heronic.models.api.sense.MarketSense
 import ru.axas.heronic.models.api.RudApi
+import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.api.sense.Ideolog
+import ru.axas.heronic.models.api.sense.MarketSense
 import ru.axas.heronic.models.api.sense.Sense
 
 interface SenseApi {

@@ -3,6 +3,7 @@ package ru.axas.heronic.base.extensions
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.annotation.DrawableRes
@@ -28,6 +29,7 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.media3.common.MediaItem
 import androidx.navigation.NavHostController
+import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.models.ui.NextDirection
@@ -173,4 +175,28 @@ fun NavHostController.checkLifecycleResumed(action: () -> Unit) {
     if (this.currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) {
         action()
     }
+}
+
+/**
+ * Show a share sheet for a post
+ *
+ * @param post to share
+ * @param context Android context to show the share sheet in
+ */
+fun shareData(
+    title: String = "Заголовок",
+    text: String = "Описание",
+    context: Context
+) {
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+//        putExtra(Intent.EXTRA_TITLE, title)
+        putExtra(Intent.EXTRA_TEXT, text)
+    }
+    context.startActivity(
+        Intent.createChooser(
+            intent,
+            "Share title"
+        )
+    )
 }
