@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.TextFieldValue
@@ -47,7 +48,6 @@ import ru.axas.heronic.base.extensions.slideOutTransition
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.sense.MarketSense
-import ru.axas.heronic.models.ui.NextDirection
 import ru.axas.heronic.screens.community.model.User
 import ru.axas.heronic.ui.theme.AppTheme
 
@@ -64,7 +64,7 @@ class CommunityScreen(
         val viewModel = hiltViewModelApp<CommunityViewModel>()
         val viewState by viewModel.viewState.collectAsState()
         val contentState = viewState.contentState
-        val nextDirection = NextDirection.RIGHT
+        val nextDirection = viewState.nextDirection
         val enterTransition = slideInTransition(nextDirection)
         val exitTransition = slideOutTransition(nextDirection)
 
@@ -92,7 +92,6 @@ class CommunityScreen(
                 senses = viewState.senses,
                 search = TextFieldValue(),
                 onSearchChange = {}, // TODO
-                navController = navController
             )
         }
 
@@ -124,12 +123,15 @@ fun ContactsScreenContent(
                     textStyle = AppTheme.typography.titleSmall,
                     rightContent = {
                         IconButton(
-                            modifier = Modifier.offset(8.dp),
                             imageVector = R.drawable.ic_communities.asVector(),
-                            tint = AppTheme.colors.purple,
+                            tint = AppTheme.colors.topIconTint,
+                            backgroundColor = AppTheme.colors.topIconBackground,
                             hasRipple = true,
                             contentPadding = PaddingValues(8.dp),
-                            onClick = viewModel::setContentStateSenses
+                            onClick = {
+                                viewModel.setNextDirectionRight()
+                                viewModel.setContentStateSenses()
+                            }
                         )
                     }
                 )
@@ -193,8 +195,7 @@ fun SensesScreenContent(
     viewModel: CommunityViewModel,
     senses: List<MarketSense>,
     search: TextFieldValue,
-    onSearchChange: (TextFieldValue) -> Unit,
-    navController: NavHostController
+    onSearchChange: (TextFieldValue) -> Unit
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -204,14 +205,18 @@ fun SensesScreenContent(
                 CommonTopBar(
                     textTitle = R.string.senses_screen_title.asString(),
                     textStyle = AppTheme.typography.titleSmall,
-                    rightContent = {
+                    leftContent = {
                         IconButton(
-                            modifier = Modifier.offset(8.dp),
-                            imageVector = R.drawable.ic_communities.asVector(),
-                            tint = AppTheme.colors.purple,
+                            modifier = Modifier.rotate(180f),
+                            imageVector = R.drawable.ic_arrow.asVector(),
+                            tint = AppTheme.colors.topIconTint,
+                            backgroundColor = AppTheme.colors.topIconBackground,
                             hasRipple = true,
                             contentPadding = PaddingValues(8.dp),
-                            onClick = viewModel::setContentStateContacts
+                            onClick = {
+                                viewModel.setNextDirectionLeft()
+                                viewModel.setContentStateContacts()
+                            }
                         )
                     }
                 )

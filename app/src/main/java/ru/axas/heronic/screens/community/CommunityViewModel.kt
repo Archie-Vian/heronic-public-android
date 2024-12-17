@@ -13,6 +13,7 @@ import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.sense.MarketSense
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
+import ru.axas.heronic.models.ui.NextDirection
 import ru.axas.heronic.screens.community.model.User
 import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import javax.inject.Inject
@@ -23,6 +24,7 @@ enum class CommunityContentState {
 
 data class CommunityScreenState(
     val contentState: CommunityContentState = CommunityContentState.CONTACTS,
+    val nextDirection: NextDirection = NextDirection.RIGHT,
     val contacts: List<User> = emptyList(),
     val senses: List<MarketSense> = emptyList(),
     val ideologs: List<User> = emptyList()
@@ -88,6 +90,14 @@ class CommunityViewModel @Inject constructor(
 
     fun setContentStateIdeologs() {
         _viewState.update { it.copy(contentState = CommunityContentState.IDEOLOGS) }
+    }
+
+    fun setNextDirectionRight() {
+        _viewState.update { it.copy(nextDirection = NextDirection.RIGHT) }
+    }
+
+    fun setNextDirectionLeft() {
+        _viewState.update { it.copy(nextDirection = NextDirection.LEFT) }
     }
 
     fun goToProfile(userId: String, navController: NavHostController) {
