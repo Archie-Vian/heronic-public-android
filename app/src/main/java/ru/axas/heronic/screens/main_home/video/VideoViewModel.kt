@@ -134,6 +134,7 @@ class VideoViewModel @Inject constructor(
 //                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4")
 //            }
             val videosMPD = buildList {
+                add("http://api.heronic.io/api/video/0b4becc1-22a7-48c3-9341-95ed80e02517/playlist.m3u8") // моё 3 (вертикал)
                 add("http://api.heronic.io/api/video/397e88ac-1705-44fe-b381-7851c02fb284/manifest.mpd") // моё 2
                 add("http://api.heronic.io/api/video/67469d7f-07f6-46de-8e22-332a67f4bbff/manifest.mpd")
                 add("https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd")

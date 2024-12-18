@@ -12,7 +12,7 @@ class RegionUseCase @Inject constructor(
 ) {
     private val TAG = javaClass.simpleName
 
-    suspend fun getRegions(
+    suspend fun getRegionsInFilter(
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
@@ -21,7 +21,24 @@ class RegionUseCase @Inject constructor(
         getRequest(
             tag = TAG,
             context = context,
-            result = api::getRegions,
+            result = api::getRegionsInFilter,
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+    suspend fun getRegionsInSenses(
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (List<Region>) -> Unit,
+    ) {
+        getRequest(
+            tag = TAG,
+            context = context,
+            result = api::getRegionsInSenses,
             startFlow = startFlow,
             messageFlow = messageFlow,
             errorFlow = errorFlow,

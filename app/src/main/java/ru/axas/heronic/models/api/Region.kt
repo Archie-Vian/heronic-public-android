@@ -7,5 +7,6 @@ data class Region(
     val id: String,
     val code: String,
     val name: String,
-    val path: String
+    val path: String,
+    val score: Int?
 )

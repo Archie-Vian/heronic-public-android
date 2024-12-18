@@ -6,6 +6,11 @@ import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.api.RudApi
 
 interface RegionApi {
+    // Регионы (фильтр)
     @GET("region")
-    suspend fun getRegions(): Response<RudApi<List<Region>>>
+    suspend fun getRegionsInFilter(): Response<RudApi<List<Region>>>
+
+    // Регионы (рынок смыслов)
+    @GET("region/score")
+    suspend fun getRegionsInSenses(): Response<RudApi<List<Region>>>
 }

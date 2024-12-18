@@ -9,7 +9,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.domain.use_case.ProfileUseCase
+import ru.axas.heronic.domain.use_case.RegionUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
+import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.api.sense.MarketSense
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
@@ -27,13 +29,15 @@ data class CommunityScreenState(
     val nextDirection: NextDirection = NextDirection.RIGHT,
     val contacts: List<User> = emptyList(),
     val senses: List<MarketSense> = emptyList(),
-    val ideologs: List<User> = emptyList()
+    val ideologs: List<User> = emptyList(),
+    val regions: List<Region> = emptyList()
 )
 
 @HiltViewModel
 class CommunityViewModel @Inject constructor(
     private val profileUseCase: ProfileUseCase,
-    private val senseUseCase: SenseUseCase
+    private val senseUseCase: SenseUseCase,
+    private val regionUseCase: RegionUseCase
 ) : BaseViewModel() {
 
     private var _viewState = MutableStateFlow(CommunityScreenState())
@@ -75,6 +79,19 @@ class CommunityViewModel @Inject constructor(
             successFlow = { value ->
                 _viewState.update {
                     it.copy(senses = value)
+                }
+            }
+        )
+    }
+
+    private suspend fun getRegions() {
+        regionUseCase.getRegionsInSenses(
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { value ->
+                _viewState.update {
+                    it.copy(regions = value)
                 }
             }
         )

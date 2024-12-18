@@ -81,7 +81,7 @@ class FiltersScreenViewModel @Inject constructor(
     }
 
     private suspend fun getRegions() {
-        regionUseCase.getRegions(
+        regionUseCase.getRegionsInFilter(
             startFlow = ::gDLoaderStart,
             messageFlow = ::message,
             errorFlow = ::gDLoaderStop,
