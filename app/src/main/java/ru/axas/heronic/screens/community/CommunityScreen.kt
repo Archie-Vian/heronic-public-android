@@ -454,8 +454,7 @@ fun RegionsBottomSheet(
                     .padding(
                         top = innerPadding.calculateTopPadding(),
                         bottom = innerPadding.calculateBottomPadding()
-                    )
-                    .animateContentSize(),
+                    ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(16.dp)
             ) {
@@ -464,43 +463,49 @@ fun RegionsBottomSheet(
                         regions = regions,
                         selectedRegion = selectedRegion,
                         onRegionSelect = { selectedRegion = it }
-                    ) { region ->
+                    ) { region, showDropDown ->
                         if (region.subregions.isNotEmpty()) {
-                            Column(
-                                modifier = Modifier
-                                    .padding(start = 16.dp, top = 8.dp)
-                                    .animateContentSize(),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                RegionsSection(
-                                    regions = region.subregions,
-                                    selectedRegion = selectedRegion,
-                                    onRegionSelect = { selectedRegion = it }
-                                ) { region ->
-                                    if (region.subregions.isNotEmpty()) {
-                                        Column(
-                                            modifier = Modifier
-                                                .padding(start = 16.dp)
-                                                .animateContentSize(),
-                                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            RegionsSection(
-                                                regions = region.subregions,
-                                                selectedRegion = selectedRegion,
-                                                onRegionSelect = { selectedRegion = it }
-                                            ) { region ->
-                                                if (region.subregions.isNotEmpty()) {
-                                                    Column(
-                                                        modifier = Modifier
-                                                            .padding(start = 16.dp)
-                                                            .animateContentSize(),
-                                                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                                                    ) {
-                                                        RegionsSection(
-                                                            regions = region.subregions,
-                                                            selectedRegion = selectedRegion,
-                                                            onRegionSelect = { selectedRegion = it }
-                                                        ) { _ -> }
+                            AnimatedVisibility(showDropDown) {
+                                Column(
+                                    modifier = Modifier.padding(start = 16.dp, top = 8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    RegionsSection(
+                                        regions = region.subregions,
+                                        selectedRegion = selectedRegion,
+                                        onRegionSelect = { selectedRegion = it }
+                                    ) { region, showDropDown ->
+                                        if (region.subregions.isNotEmpty()) {
+                                            AnimatedVisibility(showDropDown) {
+                                                Column(
+                                                    modifier = Modifier.padding(start = 16.dp),
+                                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                                ) {
+                                                    RegionsSection(
+                                                        regions = region.subregions,
+                                                        selectedRegion = selectedRegion,
+                                                        onRegionSelect = { selectedRegion = it }
+                                                    ) { region, showDropDown ->
+                                                        if (region.subregions.isNotEmpty()) {
+                                                            AnimatedVisibility(showDropDown) {
+                                                                Column(
+                                                                    modifier = Modifier.padding(
+                                                                        start = 16.dp
+                                                                    ),
+                                                                    verticalArrangement = Arrangement.spacedBy(
+                                                                        8.dp
+                                                                    )
+                                                                ) {
+                                                                    RegionsSection(
+                                                                        regions = region.subregions,
+                                                                        selectedRegion = selectedRegion,
+                                                                        onRegionSelect = {
+                                                                            selectedRegion = it
+                                                                        }
+                                                                    ) { _, _ -> }
+                                                                }
+                                                            }
+                                                        }
                                                     }
                                                 }
                                             }
@@ -532,7 +537,7 @@ private inline fun LazyListScope.regionsSection(
     regions: List<RegionHierarchy>,
     selectedRegion: RegionHierarchy?,
     crossinline onRegionSelect: (RegionHierarchy) -> Unit,
-    crossinline content: @Composable LazyItemScope.(region: RegionHierarchy) -> Unit
+    crossinline content: @Composable LazyItemScope.(region: RegionHierarchy, showDropDown: Boolean) -> Unit
 ) {
     items(regions) { region ->
         var showDropdown by rememberState {
@@ -574,7 +579,7 @@ private inline fun LazyListScope.regionsSection(
                 )
             }
         }
-        if (showDropdown) content(this, region)
+        content(this, region, showDropdown)
     }
 }
 
@@ -583,7 +588,7 @@ private fun RegionsSection(
     regions: List<RegionHierarchy>,
     selectedRegion: RegionHierarchy?,
     onRegionSelect: (RegionHierarchy) -> Unit,
-    content: @Composable (region: RegionHierarchy) -> Unit
+    content: @Composable (region: RegionHierarchy, showDropDown: Boolean) -> Unit
 ) {
     regions.forEach { region ->
         var showDropdown by rememberState {
@@ -625,7 +630,7 @@ private fun RegionsSection(
                 )
             }
         }
-        if (showDropdown) content(region)
+        content(region, showDropdown)
     }
 }
 
