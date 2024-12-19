@@ -11,11 +11,11 @@ import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.domain.use_case.ProfileUseCase
 import ru.axas.heronic.domain.use_case.RegionUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
-import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.api.sense.MarketSense
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.NextDirection
+import ru.axas.heronic.screens.community.model.RegionHierarchy
 import ru.axas.heronic.screens.community.model.User
 import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import javax.inject.Inject
@@ -30,7 +30,9 @@ data class CommunityScreenState(
     val contacts: List<User> = emptyList(),
     val senses: List<MarketSense> = emptyList(),
     val ideologs: List<User> = emptyList(),
-    val regions: List<Region> = emptyList()
+    val regions: List<RegionHierarchy> = emptyList(),
+    val selectedRegionInRegions: RegionHierarchy? = null,
+    val selectedRegionInSenses: RegionHierarchy? = null,
 )
 
 @HiltViewModel
@@ -47,6 +49,7 @@ class CommunityViewModel @Inject constructor(
         viewModelScope.launch {
             getContacts()
             getMarketSenses()
+            getRegions()
         }
     }
 
@@ -89,9 +92,18 @@ class CommunityViewModel @Inject constructor(
             startFlow = ::gDLoaderStart,
             messageFlow = ::message,
             errorFlow = ::gDLoaderStop,
-            successFlow = { value ->
-                _viewState.update {
-                    it.copy(regions = value)
+            successFlow = { regions ->
+                _viewState.update { state ->
+                    val flatRegions = regions.map { region ->
+                        RegionHierarchy(
+                            id = region.id,
+                            code = region.code,
+                            name = region.name,
+                            path = region.path,
+                            score = region.score ?: 0
+                        )
+                    }
+                    state.copy(regions = RegionHierarchy.build(flatRegions))
                 }
             }
         )
@@ -115,6 +127,14 @@ class CommunityViewModel @Inject constructor(
 
     fun setNextDirectionLeft() {
         _viewState.update { it.copy(nextDirection = NextDirection.LEFT) }
+    }
+
+    fun selectRegionInRegions(value: RegionHierarchy) {
+        _viewState.update { it.copy(selectedRegionInRegions = value) }
+    }
+
+    fun selectRegionInSenses(value: RegionHierarchy?) {
+        _viewState.update { it.copy(selectedRegionInSenses = value) }
     }
 
     fun goToProfile(userId: String, navController: NavHostController) {

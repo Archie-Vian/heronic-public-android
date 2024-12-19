@@ -1,33 +1,48 @@
 package ru.axas.heronic.screens.community
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.TextFieldValue
@@ -43,11 +58,13 @@ import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.asVector
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.hiltViewModelApp
+import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.slideInTransition
 import ru.axas.heronic.base.extensions.slideOutTransition
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.sense.MarketSense
+import ru.axas.heronic.screens.community.model.RegionHierarchy
 import ru.axas.heronic.screens.community.model.User
 import ru.axas.heronic.ui.theme.AppTheme
 
@@ -92,6 +109,9 @@ class CommunityScreen(
                 senses = viewState.senses,
                 search = TextFieldValue(),
                 onSearchChange = {}, // TODO
+                regions = viewState.regions,
+                selectedRegionInRegions = viewState.selectedRegionInRegions,
+                selectedRegionInSenses = viewState.selectedRegionInSenses,
             )
         }
 
@@ -195,16 +215,23 @@ fun SensesScreenContent(
     viewModel: CommunityViewModel,
     senses: List<MarketSense>,
     search: TextFieldValue,
-    onSearchChange: (TextFieldValue) -> Unit
+    onSearchChange: (TextFieldValue) -> Unit,
+    regions: List<RegionHierarchy>,
+    selectedRegionInRegions: RegionHierarchy? = null,
+    selectedRegionInSenses: RegionHierarchy? = null
 ) {
+    var showRegionsBottomSheet by rememberState { false }
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             Column {
                 CommonTopBar(
-                    textTitle = R.string.senses_screen_title.asString(),
+                    textTitle = selectedRegionInSenses?.code
+                        ?: R.string.senses_screen_all_regions.asString(),
                     textStyle = AppTheme.typography.titleSmall,
+                    onTextClick = { showRegionsBottomSheet = true },
                     leftContent = {
                         IconButton(
                             modifier = Modifier.rotate(180f),
@@ -302,6 +329,268 @@ fun SensesScreenContent(
                 }
             }
         }
+    }
+
+    RegionsBottomSheet(
+        viewModel = viewModel,
+        regions = regions,
+        selectedRegion = selectedRegionInRegions,
+        search = TextFieldValue(),
+        onSearchChange = {},
+        show = showRegionsBottomSheet,
+        onDismiss = { showRegionsBottomSheet = false }
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun RegionsBottomSheet(
+    viewModel: CommunityViewModel,
+    regions: List<RegionHierarchy>,
+    selectedRegion: RegionHierarchy? = null,
+    search: TextFieldValue,
+    onSearchChange: (TextFieldValue) -> Unit,
+    show: Boolean,
+    onDismiss: () -> Unit
+) {
+    if (!show) return
+
+    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
+        sheetState = state,
+        onDismissRequest = onDismiss,
+        containerColor = AppTheme.colors.backgroundPrimary,
+        contentColor = Color.Unspecified,
+        scrimColor = Color.Transparent,
+        dragHandle = { BottomSheetDefaults.DragHandle(color = AppTheme.colors.textPrimary) }
+    ) {
+        Scaffold(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.9f),
+            containerColor = AppTheme.colors.backgroundPrimary,
+            topBar = {
+                Column {
+                    CommonTopBar(
+                        textTitle = selectedRegion?.code
+                            ?: R.string.regions_screen_all_regions.asString(),
+                        textStyle = AppTheme.typography.titleSmall,
+                        leftContent = {
+                            IconButton(
+                                imageVector = R.drawable.ic_cross.asVector(),
+                                tint = AppTheme.colors.topIconTint,
+                                backgroundColor = AppTheme.colors.topIconBackground,
+                                hasRipple = true,
+                                contentPadding = PaddingValues(8.dp),
+                                onClick = { onDismiss() }
+                            )
+                        },
+                        rightContent = {
+                            IconButton(
+                                imageVector = R.drawable.ic_add.asVector(),
+                                tint = AppTheme.colors.topIconTint,
+                                backgroundColor = AppTheme.colors.topIconBackground,
+                                hasRipple = true,
+                                contentPadding = PaddingValues(8.dp),
+                                onClick = {
+                                    onDismiss()
+                                    viewModel.selectRegionInSenses(selectedRegion)
+                                }
+                            )
+                        }
+                    )
+                    InputTextField(
+                        modifier = Modifier.padding(16.dp),
+                        value = search,
+                        onValueChange = onSearchChange,
+                        placeholder = R.string.common_search.asString(),
+                        textStyle = AppTheme.typography.bodyLarge,
+                        containerColor = AppTheme.colors.backgroundSecondary,
+                        leadingIcon = {
+                            Icon(
+                                modifier = Modifier.size(24.dp),
+                                imageVector = Icons.Default.Search,
+                                contentDescription = null,
+                                tint = AppTheme.colors.textSecondary
+                            )
+                        }
+                    )
+                }
+            }
+        ) { innerPadding ->
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(
+                        top = innerPadding.calculateTopPadding(),
+                        bottom = innerPadding.calculateBottomPadding()
+                    )
+                    .animateContentSize(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(16.dp)
+            ) {
+                if (regions.isNotEmpty()) {
+                    regionsSection(
+                        regions = regions,
+                        selectedRegion = selectedRegion,
+                        onRegionSelect = viewModel::selectRegionInRegions
+                    ) { region ->
+                        if (region.subregions.isNotEmpty()) {
+                            Column(
+                                modifier = Modifier
+                                    .padding(start = 16.dp, top = 8.dp)
+                                    .animateContentSize(),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                RegionsSection(
+                                    regions = region.subregions,
+                                    selectedRegion = selectedRegion,
+                                    onRegionSelect = viewModel::selectRegionInRegions
+                                ) { region ->
+                                    if (region.subregions.isNotEmpty()) {
+                                        Column(
+                                            modifier = Modifier
+                                                .padding(start = 16.dp)
+                                                .animateContentSize(),
+                                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                                        ) {
+                                            RegionsSection(
+                                                regions = region.subregions,
+                                                selectedRegion = selectedRegion,
+                                                onRegionSelect = viewModel::selectRegionInRegions
+                                            ) { region ->
+                                                if (region.subregions.isNotEmpty()) {
+                                                    Column(
+                                                        modifier = Modifier
+                                                            .padding(start = 16.dp)
+                                                            .animateContentSize(),
+                                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                                                    ) {
+                                                        RegionsSection(
+                                                            regions = region.subregions,
+                                                            selectedRegion = selectedRegion,
+                                                            onRegionSelect = viewModel::selectRegionInRegions
+                                                        ) { _ -> }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    item {
+                        Text(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(dimensionResource(R.dimen.default_padding)),
+                            text = R.string.regions_screen_not_found.asString(),
+                            textAlign = TextAlign.Center,
+                            color = AppTheme.colors.textSecondary,
+                            style = AppTheme.typography.bodyLarge
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private inline fun LazyListScope.regionsSection(
+    regions: List<RegionHierarchy>,
+    selectedRegion: RegionHierarchy?,
+    crossinline onRegionSelect: (RegionHierarchy) -> Unit,
+    crossinline content: @Composable LazyItemScope.(region: RegionHierarchy) -> Unit
+) {
+    items(regions) { region ->
+        var showDropdown by rememberState { false }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            RegionCard(
+                modifier = Modifier
+                    .weight(1f)
+                    .then(
+                        if (selectedRegion?.id == region.id) Modifier.border(
+                            width = 1.dp,
+                            color = AppTheme.colors.pink100,
+                            shape = RoundedCornerShape(8.dp)
+                        ) else Modifier
+                    ),
+                code = region.code,
+                name = region.name,
+                score = region.score,
+                onCardClick = {
+                    onRegionSelect(region)
+                    showDropdown = !showDropdown
+                }
+            )
+            if (region.subregions.isNotEmpty()) {
+                val rotateValue by remember { derivedStateOf { if (showDropdown) 0f else -90f } }
+                val rotateValueAnimate by animateFloatAsState(rotateValue)
+                Icon(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .graphicsLayer { rotationZ = rotateValueAnimate },
+                    imageVector = Icons.Default.ArrowDropDown,
+                    contentDescription = null,
+                    tint = AppTheme.colors.pink100
+                )
+            }
+        }
+        if (showDropdown) content(this, region)
+    }
+}
+
+@Composable
+private fun RegionsSection(
+    regions: List<RegionHierarchy>,
+    selectedRegion: RegionHierarchy?,
+    onRegionSelect: (RegionHierarchy) -> Unit,
+    content: @Composable (region: RegionHierarchy) -> Unit
+) {
+    regions.forEach { region ->
+        var showDropdown by rememberState { false }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            RegionCard(
+                modifier = Modifier
+                    .weight(1f)
+                    .then(
+                        if (selectedRegion?.id == region.id) Modifier.border(
+                            width = 1.dp,
+                            color = AppTheme.colors.pink100,
+                            shape = RoundedCornerShape(8.dp)
+                        ) else Modifier
+                    ),
+                code = region.code,
+                name = region.name,
+                score = region.score,
+                onCardClick = {
+                    onRegionSelect(region)
+                    showDropdown = !showDropdown
+                }
+            )
+            if (region.subregions.isNotEmpty()) {
+                val rotateValue by remember { derivedStateOf { if (showDropdown) 0f else -90f } }
+                val rotateValueAnimate by animateFloatAsState(rotateValue)
+                Icon(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .graphicsLayer { rotationZ = rotateValueAnimate },
+                    imageVector = Icons.Default.ArrowDropDown,
+                    contentDescription = null,
+                    tint = AppTheme.colors.pink100
+                )
+            }
+        }
+        if (showDropdown) content(region)
     }
 }
 
@@ -407,6 +696,46 @@ private fun SenseCard(
             else AppTheme.colors.textSecondary,
             maxLines = 1,
             textAlign = TextAlign.End
+        )
+    }
+}
+
+@Composable
+private fun RegionCard(
+    code: String,
+    name: String,
+    score: Int,
+    onCardClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(AppTheme.colors.backgroundSecondary)
+            .clickableRipple(onCardClick)
+            .padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = code,
+                style = AppTheme.typography.titleLarge,
+                color = AppTheme.colors.pink100,
+                maxLines = 1
+            )
+            Text(
+                text = name,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.textPrimary,
+                maxLines = 1
+            )
+        }
+        Text(
+            text = score.toString(),
+            style = AppTheme.typography.titleMedium,
+            color = AppTheme.colors.textPrimary,
+            maxLines = 1
         )
     }
 }

@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
+import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.ui.theme.AppTheme
 
@@ -241,6 +242,7 @@ fun CommonTopBar(
     textTitle: String = "",
     textStyle: TextStyle = AppTheme.typography.titleSmall,
     textAlign: TextAlign = TextAlign.Start,
+    onTextClick: (() -> Unit)? = null,
     leftContent: (@Composable () -> Unit)? = null,
     rightContent: (@Composable () -> Unit)? = null,
     contentColor: Color = AppTheme.colors.textPrimary,
@@ -258,7 +260,9 @@ fun CommonTopBar(
         leftContent?.invoke()
 
         Text(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .then(if (onTextClick == null) Modifier else Modifier.clickableNoRipple(onTextClick)),
             textAlign = textAlign,
             color = contentColor,
             style = textStyle,

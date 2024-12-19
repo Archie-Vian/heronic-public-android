@@ -226,6 +226,9 @@
     <string name="senses_screen_sense">Ценность</string>
     <string name="senses_screen_score">Рейтинг</string>
     <string name="senses_screen_dynamic">Динамика</string>
+    <string name="senses_screen_all_regions">Все регионы</string>
+    <string name="regions_screen_all_regions">Все регионы</string>
+    <string name="regions_screen_not_found">Регионы не найдены</string>
 
 
     <!-- Common TODO (for example: done, save, search, etc...) -->

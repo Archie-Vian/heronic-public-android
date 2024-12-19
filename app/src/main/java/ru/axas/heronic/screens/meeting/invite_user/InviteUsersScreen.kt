@@ -172,7 +172,7 @@ private fun UserCard(
                 .clip(CircleShape)
                 .clickableNoRipple { added = !added },
             painter = painterResource(
-                if (added) R.drawable.ic_add_in_invite_users
+                if (added) R.drawable.ic_add
                 else R.drawable.ic_delete_in_invite_users
             ),
             tint = if (added) AppTheme.colors.pink100
