@@ -29,6 +29,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -36,6 +37,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,6 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.IconButton
@@ -61,6 +64,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.slideInTransition
 import ru.axas.heronic.base.extensions.slideOutTransition
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.sense.MarketSense
@@ -210,6 +214,7 @@ fun ContactsScreenContent(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SensesScreenContent(
     viewModel: CommunityViewModel,
@@ -221,6 +226,8 @@ fun SensesScreenContent(
     selectedRegionInSenses: RegionHierarchy?
 ) {
     var showRegionsBottomSheet by rememberState { false }
+    val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -232,6 +239,20 @@ fun SensesScreenContent(
                         ?: R.string.senses_screen_all_regions.asString(),
                     textStyle = AppTheme.typography.titleSmall,
                     onTextClick = { showRegionsBottomSheet = true },
+                    nearTextContent = {
+                        val rotateValue by remember {
+                            derivedStateOf { if (showRegionsBottomSheet) 0f else -90f }
+                        }
+                        val rotateValueAnimate by animateFloatAsState(rotateValue)
+                        Icon(
+                            modifier = Modifier
+                                .size(24.dp)
+                                .graphicsLayer { rotationZ = rotateValueAnimate },
+                            imageVector = Icons.Default.ArrowDropDown,
+                            contentDescription = null,
+                            tint = AppTheme.colors.textPrimary
+                        )
+                    },
                     leftContent = {
                         IconButton(
                             modifier = Modifier.rotate(180f),
@@ -338,7 +359,13 @@ fun SensesScreenContent(
         search = TextFieldValue(),
         onSearchChange = {},
         show = showRegionsBottomSheet,
-        onDismiss = { showRegionsBottomSheet = false }
+        onDismiss = {
+            scope.launch {
+                bottomSheetState.hide()
+                showRegionsBottomSheet = false
+            }
+        },
+        bottomSheetState = bottomSheetState
     )
 }
 
@@ -351,14 +378,13 @@ fun RegionsBottomSheet(
     search: TextFieldValue,
     onSearchChange: (TextFieldValue) -> Unit,
     show: Boolean,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    bottomSheetState: SheetState
 ) {
     if (!show) return
 
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
     ModalBottomSheet(
-        sheetState = state,
+        sheetState = bottomSheetState,
         onDismissRequest = onDismiss,
         containerColor = AppTheme.colors.backgroundPrimary,
         contentColor = Color.Unspecified,
@@ -383,7 +409,10 @@ fun RegionsBottomSheet(
                                 backgroundColor = AppTheme.colors.topIconBackground,
                                 hasRipple = true,
                                 contentPadding = PaddingValues(8.dp),
-                                onClick = { onDismiss() }
+                                onClick = {
+                                    onDismiss()
+                                    viewModel.selectRegionInRegions()
+                                }
                             )
                         },
                         rightContent = {
