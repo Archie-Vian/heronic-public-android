@@ -31,8 +31,7 @@ data class CommunityScreenState(
     val senses: List<MarketSense> = emptyList(),
     val ideologs: List<User> = emptyList(),
     val regions: List<RegionHierarchy> = emptyList(),
-    val selectedRegionInRegions: RegionHierarchy? = null,
-    val selectedRegionInSenses: RegionHierarchy? = null
+    val savedRegion: RegionHierarchy? = null
 )
 
 @HiltViewModel
@@ -129,12 +128,8 @@ class CommunityViewModel @Inject constructor(
         _viewState.update { it.copy(nextDirection = NextDirection.LEFT) }
     }
 
-    fun selectRegionInRegions(value: RegionHierarchy) {
-        _viewState.update { it.copy(selectedRegionInRegions = value) }
-    }
-
-    fun selectRegionInSenses(value: RegionHierarchy?) {
-        _viewState.update { it.copy(selectedRegionInSenses = value) }
+    fun saveRegion(value: RegionHierarchy?) {
+        _viewState.update { it.copy(savedRegion = value) }
     }
 
     fun goToProfile(userId: String, navController: NavHostController) {

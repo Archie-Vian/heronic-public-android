@@ -64,7 +64,6 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.slideInTransition
 import ru.axas.heronic.base.extensions.slideOutTransition
-import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.sense.MarketSense
@@ -114,8 +113,7 @@ class CommunityScreen(
                 search = TextFieldValue(),
                 onSearchChange = {}, // TODO
                 regions = viewState.regions,
-                selectedRegionInRegions = viewState.selectedRegionInRegions,
-                selectedRegionInSenses = viewState.selectedRegionInSenses
+                savedRegion = viewState.savedRegion
             )
         }
 
@@ -222,8 +220,7 @@ fun SensesScreenContent(
     search: TextFieldValue,
     onSearchChange: (TextFieldValue) -> Unit,
     regions: List<RegionHierarchy>,
-    selectedRegionInRegions: RegionHierarchy?,
-    selectedRegionInSenses: RegionHierarchy?
+    savedRegion: RegionHierarchy?
 ) {
     var showRegionsBottomSheet by rememberState { false }
     val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -235,7 +232,7 @@ fun SensesScreenContent(
         topBar = {
             Column {
                 CommonTopBar(
-                    textTitle = selectedRegionInSenses?.code
+                    textTitle = savedRegion?.code
                         ?: R.string.senses_screen_all_regions.asString(),
                     textStyle = AppTheme.typography.titleSmall,
                     onTextClick = { showRegionsBottomSheet = true },
@@ -355,7 +352,7 @@ fun SensesScreenContent(
     RegionsBottomSheet(
         viewModel = viewModel,
         regions = regions,
-        selectedRegion = selectedRegionInRegions,
+        savedRegion = savedRegion,
         search = TextFieldValue(),
         onSearchChange = {},
         show = showRegionsBottomSheet,
@@ -374,7 +371,7 @@ fun SensesScreenContent(
 fun RegionsBottomSheet(
     viewModel: CommunityViewModel,
     regions: List<RegionHierarchy>,
-    selectedRegion: RegionHierarchy?,
+    savedRegion: RegionHierarchy?,
     search: TextFieldValue,
     onSearchChange: (TextFieldValue) -> Unit,
     show: Boolean,
@@ -383,9 +380,13 @@ fun RegionsBottomSheet(
 ) {
     if (!show) return
 
+    var selectedRegion by rememberState { savedRegion }
+
     ModalBottomSheet(
         sheetState = bottomSheetState,
-        onDismissRequest = onDismiss,
+        onDismissRequest = {
+            onDismiss()
+        },
         containerColor = AppTheme.colors.backgroundPrimary,
         contentColor = Color.Unspecified,
         scrimColor = Color.Transparent,
@@ -411,7 +412,6 @@ fun RegionsBottomSheet(
                                 contentPadding = PaddingValues(8.dp),
                                 onClick = {
                                     onDismiss()
-                                    viewModel.selectRegionInRegions()
                                 }
                             )
                         },
@@ -424,7 +424,7 @@ fun RegionsBottomSheet(
                                 contentPadding = PaddingValues(8.dp),
                                 onClick = {
                                     onDismiss()
-                                    viewModel.selectRegionInSenses(selectedRegion)
+                                    viewModel.saveRegion(selectedRegion)
                                 }
                             )
                         }
@@ -463,7 +463,7 @@ fun RegionsBottomSheet(
                     regionsSection(
                         regions = regions,
                         selectedRegion = selectedRegion,
-                        onRegionSelect = viewModel::selectRegionInRegions
+                        onRegionSelect = { selectedRegion = it }
                     ) { region ->
                         if (region.subregions.isNotEmpty()) {
                             Column(
@@ -475,7 +475,7 @@ fun RegionsBottomSheet(
                                 RegionsSection(
                                     regions = region.subregions,
                                     selectedRegion = selectedRegion,
-                                    onRegionSelect = viewModel::selectRegionInRegions
+                                    onRegionSelect = { selectedRegion = it }
                                 ) { region ->
                                     if (region.subregions.isNotEmpty()) {
                                         Column(
@@ -487,7 +487,7 @@ fun RegionsBottomSheet(
                                             RegionsSection(
                                                 regions = region.subregions,
                                                 selectedRegion = selectedRegion,
-                                                onRegionSelect = viewModel::selectRegionInRegions
+                                                onRegionSelect = { selectedRegion = it }
                                             ) { region ->
                                                 if (region.subregions.isNotEmpty()) {
                                                     Column(
@@ -499,7 +499,7 @@ fun RegionsBottomSheet(
                                                         RegionsSection(
                                                             regions = region.subregions,
                                                             selectedRegion = selectedRegion,
-                                                            onRegionSelect = viewModel::selectRegionInRegions
+                                                            onRegionSelect = { selectedRegion = it }
                                                         ) { _ -> }
                                                     }
                                                 }
