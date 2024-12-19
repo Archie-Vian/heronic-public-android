@@ -32,7 +32,7 @@ data class CommunityScreenState(
     val ideologs: List<User> = emptyList(),
     val regions: List<RegionHierarchy> = emptyList(),
     val selectedRegionInRegions: RegionHierarchy? = null,
-    val selectedRegionInSenses: RegionHierarchy? = null,
+    val selectedRegionInSenses: RegionHierarchy? = null
 )
 
 @HiltViewModel

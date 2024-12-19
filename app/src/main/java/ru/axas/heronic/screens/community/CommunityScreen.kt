@@ -111,7 +111,7 @@ class CommunityScreen(
                 onSearchChange = {}, // TODO
                 regions = viewState.regions,
                 selectedRegionInRegions = viewState.selectedRegionInRegions,
-                selectedRegionInSenses = viewState.selectedRegionInSenses,
+                selectedRegionInSenses = viewState.selectedRegionInSenses
             )
         }
 
@@ -217,8 +217,8 @@ fun SensesScreenContent(
     search: TextFieldValue,
     onSearchChange: (TextFieldValue) -> Unit,
     regions: List<RegionHierarchy>,
-    selectedRegionInRegions: RegionHierarchy? = null,
-    selectedRegionInSenses: RegionHierarchy? = null
+    selectedRegionInRegions: RegionHierarchy?,
+    selectedRegionInSenses: RegionHierarchy?
 ) {
     var showRegionsBottomSheet by rememberState { false }
 
@@ -347,7 +347,7 @@ fun SensesScreenContent(
 fun RegionsBottomSheet(
     viewModel: CommunityViewModel,
     regions: List<RegionHierarchy>,
-    selectedRegion: RegionHierarchy? = null,
+    selectedRegion: RegionHierarchy?,
     search: TextFieldValue,
     onSearchChange: (TextFieldValue) -> Unit,
     show: Boolean,
@@ -506,7 +506,10 @@ private inline fun LazyListScope.regionsSection(
     crossinline content: @Composable LazyItemScope.(region: RegionHierarchy) -> Unit
 ) {
     items(regions) { region ->
-        var showDropdown by rememberState { false }
+        var showDropdown by rememberState {
+            region.code in (selectedRegion?.path?.split(":") ?: emptyList())
+        }
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -554,7 +557,10 @@ private fun RegionsSection(
     content: @Composable (region: RegionHierarchy) -> Unit
 ) {
     regions.forEach { region ->
-        var showDropdown by rememberState { false }
+        var showDropdown by rememberState {
+            region.code in (selectedRegion?.path?.split(":") ?: emptyList())
+        }
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
