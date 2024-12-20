@@ -51,7 +51,6 @@ class MeetingUseCase @Inject constructor(
         )
     }
 
-    // TODO - ещё нужен?
     suspend fun filterMeetings(
         filterBody: FilterMeetingBody,
         startFlow: () -> Unit,

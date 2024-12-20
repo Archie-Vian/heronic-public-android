@@ -72,6 +72,7 @@ fun LocalDate.dateToMillis(): Long =
     this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
 fun Long.toDateString(): String = SimpleDateFormat("dd.MM.yyyy", LocaleRu).format(this)
+fun Long.toTimeString(): String = SimpleDateFormat("HH:mm", LocaleRu).format(this)
 fun Long.unixToDateTimeString(): String =
     SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleRu).format(this)
 

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -72,10 +73,19 @@ private fun MainHomeContent(
     filtersViewModel: FiltersScreenViewModel,
     navController: NavHostController
 ) {
-    val viewState by mainViewModel.viewState.collectAsState()
-    val prevContentState = viewState.prevContentState
-    val currentContentState = viewState.currentContentState
+    val mainViewState by mainViewModel.viewState.collectAsState()
+    val prevContentState = mainViewState.prevContentState
+    val currentContentState = mainViewState.currentContentState
     val currentMeeting by mapViewModel.meetingShortInfo.collectAsState()
+    val filtersViewState by filtersViewModel.viewState.collectAsState()
+    val meetings = filtersViewState.meetings
+
+    LaunchedEffect(Unit) { filtersViewModel.filterMeetings { } }
+
+    LaunchedEffect(meetings) {
+        videoViewModel.updateMeetings(meetings)
+        mapViewModel.updateMeetings(meetings)
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         when (currentContentState) {
@@ -96,11 +106,22 @@ private fun MainHomeContent(
                 FiltersScreenContent(
                     viewModel = filtersViewModel,
                     onBackClick = {
+                        filtersViewModel.clearScreenState()
                         when (prevContentState) {
                             MainHomeContentState.VIDEO -> mainViewModel.goToVideo()
                             MainHomeContentState.MAP -> mainViewModel.goToMap()
                             MainHomeContentState.FILTERS -> mainViewModel.goToFilters()
                             null -> error("Unknown MainHomeContentState")
+                        }
+                    },
+                    onFiltersApply = {
+                        filtersViewModel.filterMeetings {
+                            when (prevContentState) {
+                                MainHomeContentState.VIDEO -> mainViewModel.goToVideo()
+                                MainHomeContentState.MAP -> mainViewModel.goToMap()
+                                MainHomeContentState.FILTERS -> mainViewModel.goToFilters()
+                                null -> error("Unknown MainHomeContentState")
+                            }
                         }
                     }
                 )

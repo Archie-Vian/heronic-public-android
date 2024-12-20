@@ -9,9 +9,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import ru.axas.heronic.base.extensions.toDateString
+import ru.axas.heronic.base.extensions.toTimeString
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
+import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.domain.use_case.RegionUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
+import ru.axas.heronic.models.api.FilterMeetingBody
+import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
@@ -50,7 +55,7 @@ data class FiltersScreenState(
     val contentState: FiltersContentState = FiltersContentState.init(),
     val searchSenseValue: TextFieldValue = TextFieldValue(),
     val regions: List<Region> = emptyList(),
-    val currentRegion: TextFieldValue = TextFieldValue(),
+    val currentRegion: Region? = null,
     val startDate: Long? = null,
     val startTime: Long? = null,
     val endDate: Long? = null,
@@ -59,13 +64,15 @@ data class FiltersScreenState(
     val endPrice: TextFieldValue = TextFieldValue(),
     val isMeetingsOpen: Boolean = false,
     val isMeetingsCheck: Boolean = false,
-    val senses: List<SenseTag> = emptyList()
+    val senses: List<SenseTag> = emptyList(),
+    val meetings: List<Meeting> = emptyList()
 )
 
 @HiltViewModel
 class FiltersScreenViewModel @Inject constructor(
     private val regionUseCase: RegionUseCase,
-    private val senseUseCase: SenseUseCase
+    private val senseUseCase: SenseUseCase,
+    private val meetingUseCase: MeetingUseCase
 ) : BaseViewModel() {
 
     private var _viewState = MutableStateFlow(FiltersScreenState())
@@ -113,7 +120,7 @@ class FiltersScreenViewModel @Inject constructor(
     fun clearScreenState() {
         _viewState.update {
             it.copy(
-                currentRegion = TextFieldValue(),
+                currentRegion = null,
                 startDate = null,
                 startTime = null,
                 endDate = null,
@@ -127,8 +134,8 @@ class FiltersScreenViewModel @Inject constructor(
         }
     }
 
-    fun updateCurrentRegion(newValue: String) {
-        _viewState.update { it.copy(currentRegion = TextFieldValue(newValue)) }
+    fun updateCurrentRegion(newValue: Region) {
+        _viewState.update { it.copy(currentRegion = newValue) }
     }
 
     fun updateStartDate(newValue: Long) {
@@ -202,18 +209,32 @@ class FiltersScreenViewModel @Inject constructor(
         super.onCleared()
     }
 
-//    fun filterMeetings(filterBody: FilterMeetingBody) {
-//        viewModelScope.launch {
-//            meetingUseCase.filterMeetings(
-//                filterBody = filterBody,
-//                startFlow = ::gDLoaderStart,
-//                messageFlow = ::message,
-//                errorFlow = ::gDLoaderStop,
-//                successFlow = {
-//                    // закрыть экран и установить значение в датастор
-//                    // value -> datastore.save(value)
-//                }
-//            )
-//        }
-//    }
+    fun filterMeetings(onSuccess: () -> Unit) {
+        val state = viewState.value
+        viewModelScope.launch {
+            meetingUseCase.filterMeetings(
+                filterBody = FilterMeetingBody(
+                    regionCode = state.currentRegion?.code,
+                    minDate = state.startDate?.toDateString(),
+                    maxDate = state.endDate?.toDateString(),
+                    minTime = state.startTime?.toTimeString(),
+                    maxTime = state.endTime?.toTimeString(),
+                    minFee = if (state.startPrice.text.isEmpty()) null else state.startPrice.text.toInt(),
+                    maxFee = if (state.endPrice.text.isEmpty()) null else state.endPrice.text.toInt(),
+                    validated = state.isMeetingsCheck,
+                    restricted = state.isMeetingsOpen,
+                    senseTagCodes = state.senses.filter { it.selected }.map { it.code }
+                ),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { meetings ->
+                    _viewState.update { it.copy(meetings = meetings) }
+                    onSuccess()
+                    // закрыть экран и установить значение в датастор
+                    // value -> datastore.save(value)
+                }
+            )
+        }
+    }
 }

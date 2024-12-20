@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.community
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
@@ -235,6 +236,11 @@ private fun SensesScreenContent(
     var showRegionsBottomSheet by rememberState { false }
     val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
+
+    BackHandler {
+        viewModel.setNextDirectionLeft()
+        viewModel.setContentStateContacts()
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -517,6 +523,11 @@ private fun IdeologsScreenContent(
 ) {
     LaunchedEffect(Unit) {
         viewModel.getIdeologs()
+    }
+
+    BackHandler {
+        viewModel.setNextDirectionLeft()
+        viewModel.setContentStateSenses()
     }
 
     Scaffold(

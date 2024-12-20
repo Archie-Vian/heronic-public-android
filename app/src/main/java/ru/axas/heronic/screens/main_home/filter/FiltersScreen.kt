@@ -56,7 +56,8 @@ import ru.axas.heronic.ui.theme.AppTheme
 @Composable
 fun FiltersScreenContent(
     viewModel: FiltersScreenViewModel,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onFiltersApply: () -> Unit
 ) {
     val viewState by viewModel.viewState.collectAsState()
 
@@ -65,7 +66,8 @@ fun FiltersScreenContent(
             FiltersScreenLocal(
                 viewModel = viewModel,
                 viewState = viewState,
-                onBackClick = onBackClick
+                onBackClick = onBackClick,
+                onFiltersApply = onFiltersApply
             )
         }
 
@@ -82,7 +84,8 @@ fun FiltersScreenContent(
 private fun FiltersScreenLocal(
     viewModel: FiltersScreenViewModel,
     viewState: FiltersScreenState,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onFiltersApply: () -> Unit
 ) {
     val imeHelp = LocalFocusManager.current
 
@@ -105,7 +108,7 @@ private fun FiltersScreenLocal(
                     .fillMaxWidth()
                     .padding(16.dp),
                 text = R.string.filters_screen_apply.asString(),
-                onClick = onBackClick,
+                onClick = onFiltersApply,
                 backgroundColor = AppTheme.colors.pink100,
                 contentColor = AppTheme.colors.onPink100
             )
@@ -134,11 +137,11 @@ private fun FiltersScreenLocal(
 
                 // Регионы
                 TextDropMenu(
-                    items = viewState.regions.map { it.name },
+                    items = viewState.regions,
                     fieldHolder = { _, _ ->
                         OutlinedTextFieldApp(
                             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
-                            value = viewState.currentRegion,
+                            value = TextFieldValue(viewState.currentRegion?.name ?: ""),
                             onValueChange = {},
                             readOnly = true,
                             minLinesForeHeight = 1,
@@ -168,7 +171,7 @@ private fun FiltersScreenLocal(
                             softWrap = false,
                             style = AppTheme.typography.bodyLarge,
                             color = AppTheme.colors.textPrimary,
-                            text = it
+                            text = it.name
                         )
                     },
                     backgroundColor = AppTheme.colors.backgroundTertiary

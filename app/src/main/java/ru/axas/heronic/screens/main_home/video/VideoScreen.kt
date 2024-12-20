@@ -16,9 +16,12 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -45,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -60,16 +64,21 @@ import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
+import coil.compose.AsyncImage
+import coil.compose.rememberAsyncImagePainter
+import coil.request.ImageRequest
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.findActivity
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.log.logE
+import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
@@ -99,12 +108,13 @@ fun VideoScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun VideoPager(
     state: VideoScreenState,
     viewModel: VideoViewModel
 ) {
-    val pagerState = rememberPagerState(pageCount = { state.videos.size })
+    val pagerState = rememberPagerState(pageCount = { state.meetings.size })
 
     val fling = PagerDefaults.flingBehavior(
         state = pagerState,
@@ -114,13 +124,16 @@ private fun VideoPager(
         )
     )
 
+    val context = LocalContext.current
+
     VerticalPager(
         state = pagerState,
         horizontalAlignment = Alignment.CenterHorizontally,
-        key = { state.videos[it].id },
+        key = { state.meetings[it].id },
         beyondViewportPageCount = 1,
         flingBehavior = fling,
     ) { index ->
+        val meeting = state.meetings[index]
         Box(
             modifier = Modifier
                 .systemBarsPadding()
@@ -130,7 +143,7 @@ private fun VideoPager(
                 state.playMediaAt(index)
                 VideoCard(
                     player = state.player,
-                    video = state.videos[index],
+                    meeting = meeting,
                     viewModel = viewModel
                 )
             } else {
@@ -141,21 +154,20 @@ private fun VideoPager(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .padding(dimensionResource(R.dimen.default_padding))
+                    .padding(dimensionResource(R.dimen.default_padding)),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.Start)
-                        .fillMaxWidth(.6f)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(AppTheme.shape.smallAll)
-                            .background(AppTheme.colors.backgroundSecondary.copy(0.4f))
-                    ) {
+                    meeting.senseTags.forEach { sense ->
                         Text(
-                            modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding)),
-                            text = "Комментарий к видео №$index",
+                            modifier = Modifier
+                                .clip(AppTheme.shape.smallAll)
+                                .background(AppTheme.colors.backgroundSecondary.copy(0.4f))
+                                .padding(dimensionResource(R.dimen.small_def_padding)),
+                            text = sense.name,
                             color = Color.White,
                             textAlign = TextAlign.Start
                         )
@@ -163,36 +175,62 @@ private fun VideoPager(
                 }
 
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .height(dimensionResource(R.dimen.button_details_height))
+                        .fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(modifier = Modifier.fillMaxWidth(.6f)) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(.6f)
+                            .fillMaxHeight()
+                    ) {
                         Row(
                             modifier = Modifier
+                                .fillMaxHeight()
                                 .clip(AppTheme.shape.largeAll)
                                 .background(AppTheme.colors.backgroundSecondary.copy(0.4f))
                                 .padding(4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            // Потом заменить на аватарку
+                            // TODO - Потом заменить на аватарку
                             Box(
                                 modifier = Modifier
                                     .size(20.dp)
                                     .clip(CircleShape)
-                                    .clickableRipple { logE("press on avatar") }
+                                    .background(AppTheme.colors.pink100)
+                                    .clickableRipple { } // TODO
                             ) {
-                                Icon(
-                                    modifier = Modifier.align(Alignment.Center),
-                                    painter = painterResource(R.drawable.ic_heronic_logo),
-                                    contentDescription = "Аватар",
-                                    tint = AppTheme.colors.pink100
+                                AsyncImage(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .clip(CircleShape),
+                                    model = ImageRequest.Builder(context).apply {
+                                        addHeader(
+                                            "Authorization",
+//                                            "Bearer ${state.value.token ?: ""}"
+                                            "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJEYXJmMTEiLCJleHAiOjk2NDAxNTc3NjAwfQ.nEu-CmHzMvbSrm6OtwefW-q6N8mXH48RuLti3xwrju-mSL3AiSETN8OMOMFRb_f2kIxBzisHjT9eOiHD8ur7BQ"
+                                        )
+//                                        data(meeting.author.avatarId)
+                                        data("http://api.heronic.io/api/file/2c9811c2-c83f-4550-919f-b69c995e353e")
+                                    }.build(),
+                                    placeholder = R.drawable.ic_avatar.asPainter(),
+                                    error = R.drawable.ic_avatar.asPainter(),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.FillBounds
                                 )
+//                                Icon(
+//                                    modifier = Modifier.align(Alignment.Center),
+//                                    painter = painterResource(R.drawable.ic_heronic_logo),
+//                                    contentDescription = "Аватар",
+//                                    tint = AppTheme.colors.pink100
+//                                )
                             }
 
                             Text(
-                                text = "@никнейм автора",
+                                text = "@${meeting.author.nickname}",
                                 color = AppTheme.colors.pink100,
                                 style = AppTheme.typography.caption2
                             )
@@ -200,7 +238,7 @@ private fun VideoPager(
                     }
 
                     ButtonApp(
-                        modifier = Modifier.height(dimensionResource(R.dimen.button_details_height)),
+                        modifier = Modifier.fillMaxHeight(),
                         text = R.string.video_screen_more_details.asString(),
                         contentColor = AppTheme.colors.onPink100,
                         shape = RoundedCornerShape(dimensionResource(R.dimen.button_details_shape)),
@@ -221,7 +259,7 @@ private fun VideoPager(
 @Composable
 private fun VideoCard(
     player: Player?,
-    video: MeetingPromo,
+    meeting: Meeting,
     viewModel: VideoViewModel
 ) {
     val context = LocalContext.current

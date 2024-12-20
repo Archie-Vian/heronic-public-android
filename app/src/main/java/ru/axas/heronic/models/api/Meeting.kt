@@ -22,6 +22,8 @@ data class Meeting(
     val senseTags: List<Sense>,
     val author: Author,
     val startDate: String,
+    val isValidated: Boolean,
+    val isContribution: Boolean,
     val maxParticipants: Int,
     val currentParticipants: Int,
     val contactParticipants: Int,

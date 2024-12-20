@@ -1,19 +1,20 @@
 package ru.axas.heronic.models.api
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class FilterMeetingBody(
-    @SerializedName("region")
+    @SerialName("region")
     val regionCode: String? = null,
-    val minDate: String,
-    val maxDate: String,
+    val minDate: String? = null,
+    val maxDate: String? = null,
     val minTime: String? = null,
     val maxTime: String? = null,
     val minFee: Int? = null,
     val maxFee: Int? = null,
     val validated: Boolean? = null,
+    val restricted: Boolean? = null,
     val senseTagCodes: List<String>? = null
 ) {
     companion object {

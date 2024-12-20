@@ -29,8 +29,8 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.media3.common.MediaItem
 import androidx.navigation.NavHostController
-import ru.axas.heronic.R
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
+import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.models.ui.NextDirection
 import ru.axas.heronic.screens.profile.detail.ProfileViewModel
@@ -115,7 +115,8 @@ fun getExtensionFromUri(context: Context, uri: Uri): String? {
 //    }
 //}
 
-fun List<MeetingPromo>.toMediaItems(): List<MediaItem> = map { MediaItem.fromUri(it.videoUrl) }
+//fun List<MeetingPromo>.toMediaItems(): List<MediaItem> = map { MediaItem.fromUri(it.videoUrl) }
+fun List<Meeting>.toMediaItems(): List<MediaItem> = map { MediaItem.fromUri(it.promoUrl) }
 
 fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this

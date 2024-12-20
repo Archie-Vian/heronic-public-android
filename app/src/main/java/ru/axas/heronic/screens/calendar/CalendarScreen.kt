@@ -455,6 +455,8 @@ private fun Week(
                         contactParticipants = 0,
                         latitude = currentMeeting.latitude,
                         longitude = currentMeeting.longitude,
+                        isValidated = false,
+                        isContribution = false,
                         coverId = currentMeeting.coverUrl.split('/').last(),
                         promoUrl = ""
                     )

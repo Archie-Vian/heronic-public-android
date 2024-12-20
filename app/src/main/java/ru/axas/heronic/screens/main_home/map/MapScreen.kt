@@ -41,7 +41,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import coil.compose.rememberAsyncImagePainter
@@ -66,9 +65,7 @@ import ru.axas.heronic.base.extensions.dateToMillis
 import ru.axas.heronic.base.extensions.dateToMillisForMeetingCard
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.subtractMillis
-import ru.axas.heronic.models.api.Author
 import ru.axas.heronic.models.api.Meeting
-import ru.axas.heronic.models.api.sense.Sense
 import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo
@@ -77,7 +74,8 @@ import java.time.LocalDate
 
 @Composable
 fun MapScreen(
-    meetingsList: List<Meeting> = tempMeetings,
+//    meetingsList: List<Meeting> = tempMeetings,
+    meetingsList: List<Meeting> = emptyList(),
     currentMeeting: Meeting? = null,
     setNewInfo: (Meeting) -> Unit = {},
     releaseInfo: () -> Unit = {},
@@ -181,11 +179,12 @@ fun MapScreen(
 // TODO убрать как отдельный компонент
 // TODO - костыль, заменить параметр meeting на карточке на конкретные данные
 @OptIn(ExperimentalLayoutApi::class)
-@Preview
+//@Preview
 @Composable
 fun MeetingShortInfo(
     modifier: Modifier = Modifier,
-    meeting: Meeting = tempMeetings.first(),
+    meeting: Meeting,
+//    meeting: Meeting = tempMeetings.first(),
     isMy: Boolean = false,
     isGo: Boolean = false,
     onGoClick: () -> Unit = {}
@@ -438,73 +437,73 @@ fun MeetingShortInfo(
     }
 }
 
-val tempMeetings: List<Meeting> = listOf(
-    Meeting(
-        id = "1",
-        name = "Всем приветик",
-        description = "Описание",
-        author = Author(
-            id = "1",
-            fullName = "Alex",
-            status = "Gooool",
-            nickname = "Alex228",
-            avatarId = ""
-        ),
-        latitude = 60.064258,
-        longitude = 30.467577,
-        currentParticipants = 3,
-        maxParticipants = 25,
-        contactParticipants = 0,
-        senseTags = listOf(
-            Sense(
-                code = "qwe",
-                name = "всем",
-            ),
-            Sense(
-                code = "wer",
-                name = "привет",
-            ),
-            Sense(
-                code = "ert",
-                name = "ранетки",
-            )
-        ),
-        startDate = "23.09.2024",
-        coverId = "",
-        promoUrl = ""
-    ),
-    Meeting(
-        id = "2",
-        name = "Катаем в дотку",
-        description = "Описание",
-        author = Author(
-            id = "1",
-            fullName = "Alex",
-            status = "Gooool",
-            nickname = "SteLeNa",
-            avatarId = ""
-        ),
-        latitude = 60.064258,
-        longitude = 30.465577,
-        currentParticipants = 3,
-        maxParticipants = 25,
-        contactParticipants = 0,
-        senseTags = listOf(
-            Sense(
-                code = "qwe",
-                name = "dota",
-            ),
-            Sense(
-                code = "wer",
-                name = "game",
-            ),
-            Sense(
-                code = "ert",
-                name = "FreeDurov",
-            )
-        ),
-        startDate = "26.09.2024",
-        coverId = "",
-        promoUrl = ""
-    )
-)
+//val tempMeetings: List<Meeting> = listOf(
+//    Meeting(
+//        id = "1",
+//        name = "Всем приветик",
+//        description = "Описание",
+//        author = Author(
+//            id = "1",
+//            fullName = "Alex",
+//            status = "Gooool",
+//            nickname = "Alex228",
+//            avatarId = ""
+//        ),
+//        latitude = 60.064258,
+//        longitude = 30.467577,
+//        currentParticipants = 3,
+//        maxParticipants = 25,
+//        contactParticipants = 0,
+//        senseTags = listOf(
+//            Sense(
+//                code = "qwe",
+//                name = "всем",
+//            ),
+//            Sense(
+//                code = "wer",
+//                name = "привет",
+//            ),
+//            Sense(
+//                code = "ert",
+//                name = "ранетки",
+//            )
+//        ),
+//        startDate = "23.09.2024",
+//        coverId = "",
+//        promoUrl = ""
+//    ),
+//    Meeting(
+//        id = "2",
+//        name = "Катаем в дотку",
+//        description = "Описание",
+//        author = Author(
+//            id = "1",
+//            fullName = "Alex",
+//            status = "Gooool",
+//            nickname = "SteLeNa",
+//            avatarId = ""
+//        ),
+//        latitude = 60.064258,
+//        longitude = 30.465577,
+//        currentParticipants = 3,
+//        maxParticipants = 25,
+//        contactParticipants = 0,
+//        senseTags = listOf(
+//            Sense(
+//                code = "qwe",
+//                name = "dota",
+//            ),
+//            Sense(
+//                code = "wer",
+//                name = "game",
+//            ),
+//            Sense(
+//                code = "ert",
+//                name = "FreeDurov",
+//            )
+//        ),
+//        startDate = "26.09.2024",
+//        coverId = "",
+//        promoUrl = ""
+//    )
+//)
