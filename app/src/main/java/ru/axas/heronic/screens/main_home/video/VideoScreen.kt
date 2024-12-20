@@ -195,7 +195,6 @@ private fun VideoPager(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            // TODO - Потом заменить на аватарку
                             Box(
                                 modifier = Modifier
                                     .size(20.dp)
@@ -210,11 +209,9 @@ private fun VideoPager(
                                     model = ImageRequest.Builder(context).apply {
                                         addHeader(
                                             "Authorization",
-//                                            "Bearer ${state.value.token ?: ""}"
-                                            "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJEYXJmMTEiLCJleHAiOjk2NDAxNTc3NjAwfQ.nEu-CmHzMvbSrm6OtwefW-q6N8mXH48RuLti3xwrju-mSL3AiSETN8OMOMFRb_f2kIxBzisHjT9eOiHD8ur7BQ"
+                                            "Bearer ${state.token}"
                                         )
-//                                        data(meeting.author.avatarId)
-                                        data("http://api.heronic.io/api/file/2c9811c2-c83f-4550-919f-b69c995e353e")
+                                        data("http://api.heronic.io/api/file/${meeting.author.avatarId}")
                                     }.build(),
                                     placeholder = R.drawable.ic_avatar.asPainter(),
                                     error = R.drawable.ic_avatar.asPainter(),

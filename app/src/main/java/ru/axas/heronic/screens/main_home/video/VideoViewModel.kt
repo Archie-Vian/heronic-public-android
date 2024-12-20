@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
+import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.ui.effect.AnimationEffect
@@ -27,7 +28,8 @@ import javax.inject.Inject
 
 data class VideoScreenState(
     val player: Player? = null,
-    val meetings: List<Meeting> = emptyList()
+    val meetings: List<Meeting> = emptyList(),
+    val token: String = ""
 ) {
     fun playMediaAt(position: Int) {
         player?.let { player ->
@@ -42,9 +44,15 @@ data class VideoScreenState(
 
 @HiltViewModel
 class VideoViewModel @Inject constructor(
-    private val meetingUseCase: MeetingUseCase
+    private val meetingUseCase: MeetingUseCase,
+    prefs: DataStorePrefs
 ) : BaseViewModel() {
-    private val _viewState = MutableStateFlow(VideoScreenState())
+
+    private val _viewState = MutableStateFlow(
+        VideoScreenState(
+            token = prefs.TokenData().getToken() ?: ""
+        )
+    )
     val viewState = _viewState.asStateFlow()
 
     private val _effect = MutableSharedFlow<VideoEffect>()
