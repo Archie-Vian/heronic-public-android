@@ -11,6 +11,7 @@ import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.domain.use_case.ProfileUseCase
 import ru.axas.heronic.domain.use_case.RegionUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
+import ru.axas.heronic.models.api.sense.Ideolog
 import ru.axas.heronic.models.api.sense.MarketSense
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
@@ -29,9 +30,11 @@ data class CommunityScreenState(
     val nextDirection: NextDirection = NextDirection.RIGHT,
     val contacts: List<User> = emptyList(),
     val senses: List<MarketSense> = emptyList(),
-    val ideologs: List<User> = emptyList(),
+    val ideologs: List<Ideolog> = emptyList(),
     val regions: List<RegionHierarchy> = emptyList(),
-    val savedRegion: RegionHierarchy? = null
+    val savedRegion: RegionHierarchy? = null,
+    val ideologsRegionPath: String? = null,
+    val ideologsSenseCode: String? = null
 )
 
 @HiltViewModel
@@ -103,6 +106,31 @@ class CommunityViewModel @Inject constructor(
                         )
                     }
                     state.copy(regions = RegionHierarchy.build(flatRegions))
+                }
+            }
+        )
+    }
+
+    fun updateDataForContentStateIdeologs(regionPath: String, senseCode: String) {
+        _viewState.update {
+            it.copy(
+                ideologsRegionPath = regionPath,
+                ideologsSenseCode = senseCode
+            )
+        }
+    }
+
+    suspend fun getIdeologs() {
+        val state = viewState.value
+        senseUseCase.getIdeologs(
+            region = state.ideologsRegionPath ?: "",
+            code = state.ideologsSenseCode ?: "",
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { value ->
+                _viewState.update {
+                    it.copy(ideologs = value)
                 }
             }
         )

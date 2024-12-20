@@ -229,6 +229,8 @@
     <string name="senses_screen_all_regions">Все регионы</string>
     <string name="regions_screen_all_regions">Все регионы</string>
     <string name="regions_screen_not_found">Регионы не найдены</string>
+    <string name="ideologs_screen_all_regions">Все регионы</string>
+    <string name="ideologs_screen_not_found">Идеологи не найдены</string>
 
 
     <!-- Common TODO (for example: done, save, search, etc...) -->

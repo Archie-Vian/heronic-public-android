@@ -36,7 +36,7 @@ interface SenseApi {
      * code=DNSRS
      */
     @GET("sense/market/rating?page=0")
-    suspend fun getRatingIdeologs(
+    suspend fun getIdeologs(
         @Query("region") region: String,
         @Query("code") code: String
     ): Response<RudApi<List<Ideolog>>>

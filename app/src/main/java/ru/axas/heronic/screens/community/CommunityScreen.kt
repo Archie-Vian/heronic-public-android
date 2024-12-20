@@ -32,6 +32,7 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -48,6 +49,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -65,6 +67,7 @@ import ru.axas.heronic.base.extensions.slideInTransition
 import ru.axas.heronic.base.extensions.slideOutTransition
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
+import ru.axas.heronic.models.api.sense.Ideolog
 import ru.axas.heronic.models.api.sense.MarketSense
 import ru.axas.heronic.screens.community.model.RegionHierarchy
 import ru.axas.heronic.screens.community.model.User
@@ -121,13 +124,21 @@ class CommunityScreen(
             enter = enterTransition,
             exit = exitTransition,
         ) {
-            // TODO
+            IdeologsScreenContent(
+                viewModel = viewModel,
+                ideologs = viewState.ideologs,
+                ideologsRegionPath = viewState.ideologsRegionPath,
+                ideologsSenseCode = viewState.ideologsSenseCode,
+                search = TextFieldValue(),
+                onSearchChange = {}, // TODO
+                navController = navController
+            )
         }
     }
 }
 
 @Composable
-fun ContactsScreenContent(
+private fun ContactsScreenContent(
     viewModel: CommunityViewModel,
     users: List<User>,
     search: TextFieldValue,
@@ -213,7 +224,7 @@ fun ContactsScreenContent(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SensesScreenContent(
+private fun SensesScreenContent(
     viewModel: CommunityViewModel,
     senses: List<MarketSense>,
     search: TextFieldValue,
@@ -329,7 +340,14 @@ fun SensesScreenContent(
                         name = sense.name,
                         rating = sense.rating,
                         dynamic = sense.dynamic,
-                        onCardClick = {} // TODO
+                        onCardClick = {
+                            viewModel.updateDataForContentStateIdeologs(
+                                savedRegion?.let { "${it.code}:${it.path}" } ?: "",
+                                sense.code
+                            )
+                            viewModel.setNextDirectionRight()
+                            viewModel.setContentStateIdeologs()
+                        }
                     )
                 }
             } else {
@@ -367,7 +385,7 @@ fun SensesScreenContent(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RegionsBottomSheet(
+private fun RegionsBottomSheet(
     viewModel: CommunityViewModel,
     regions: List<RegionHierarchy>,
     savedRegion: RegionHierarchy?,
@@ -488,6 +506,100 @@ fun RegionsBottomSheet(
 }
 
 @Composable
+private fun IdeologsScreenContent(
+    viewModel: CommunityViewModel,
+    ideologs: List<Ideolog>,
+    ideologsRegionPath: String?,
+    ideologsSenseCode: String?,
+    search: TextFieldValue,
+    onSearchChange: (TextFieldValue) -> Unit,
+    navController: NavHostController
+) {
+    LaunchedEffect(Unit) {
+        viewModel.getIdeologs()
+    }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = AppTheme.colors.backgroundPrimary,
+        topBar = {
+            Column {
+                CommonTopBar(
+                    textTitle = if (ideologsRegionPath.isNullOrEmpty()) R.string.ideologs_screen_all_regions.asString()
+                    else ideologsRegionPath.split(":").first(),
+                    textStyle = AppTheme.typography.titleSmall,
+                    leftContent = {
+                        IconButton(
+                            modifier = Modifier.rotate(180f),
+                            imageVector = R.drawable.ic_arrow.asVector(),
+                            tint = AppTheme.colors.topIconTint,
+                            backgroundColor = AppTheme.colors.topIconBackground,
+                            hasRipple = true,
+                            contentPadding = PaddingValues(8.dp),
+                            onClick = {
+                                viewModel.setNextDirectionLeft()
+                                viewModel.setContentStateSenses()
+                            }
+                        )
+                    },
+                )
+                InputTextField(
+                    modifier = Modifier.padding(16.dp),
+                    value = search,
+                    onValueChange = onSearchChange,
+                    placeholder = R.string.common_search.asString(),
+                    textStyle = AppTheme.typography.bodyLarge,
+                    containerColor = AppTheme.colors.backgroundSecondary,
+                    leadingIcon = {
+                        Icon(
+                            modifier = Modifier.size(24.dp),
+                            imageVector = Icons.Default.Search,
+                            contentDescription = null,
+                            tint = AppTheme.colors.textSecondary
+                        )
+                    }
+                )
+            }
+        }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    top = innerPadding.calculateTopPadding(),
+                    bottom = innerPadding.calculateBottomPadding()
+                ),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(16.dp)
+        ) {
+            if (ideologs.isNotEmpty()) {
+                items(ideologs) { user ->
+                    UserCard(
+                        fullName = user.name,
+                        status = user.status,
+                        nickname = user.nickname,
+                        rating = user.rating,
+                        onCardClick = { viewModel.goToProfile(user.id, navController) }
+                    )
+                }
+            } else {
+                item {
+                    Text(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(dimensionResource(R.dimen.default_padding)),
+                        text = R.string.ideologs_screen_not_found.asString(),
+                        textAlign = TextAlign.Center,
+                        color = AppTheme.colors.textSecondary,
+                        style = AppTheme.typography.bodyLarge
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun RegionItem(
     region: RegionHierarchy,
     selectedRegion: RegionHierarchy?,
@@ -585,6 +697,7 @@ private fun UserCard(
     status: String,
     fullName: String,
     nickname: String,
+    rating: Int? = null,
     onCardClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -608,18 +721,33 @@ private fun UserCard(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(
-                text = fullName,
-                style = AppTheme.typography.titleSmall,
-                color = AppTheme.colors.textPrimary,
-                maxLines = 1
-            )
+            Row {
+                Text(
+                    modifier = Modifier.weight(8f),
+                    text = fullName,
+                    style = AppTheme.typography.titleSmall,
+                    color = AppTheme.colors.textPrimary,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis
+                )
+                rating?.let {
+                    Text(
+                        modifier = Modifier.weight(2f),
+                        text = rating.toString(),
+                        style = AppTheme.typography.titleSmall,
+                        color = AppTheme.colors.pink100,
+                        maxLines = 1,
+                        textAlign = TextAlign.End
+                    )
+                }
+            }
             if (status.isNotBlank()) {
                 Text(
                     text = status,
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.textSecondary,
-                    maxLines = 3
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
             Text(
