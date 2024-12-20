@@ -1,7 +1,6 @@
 package ru.axas.heronic.screens.community
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -463,57 +462,12 @@ fun RegionsBottomSheet(
                         regions = regions,
                         selectedRegion = selectedRegion,
                         onRegionSelect = { selectedRegion = it }
-                    ) { region, showDropDown ->
-                        if (region.subregions.isNotEmpty()) {
-                            AnimatedVisibility(showDropDown) {
-                                Column(
-                                    modifier = Modifier.padding(start = 16.dp, top = 8.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    RegionsSection(
-                                        regions = region.subregions,
-                                        selectedRegion = selectedRegion,
-                                        onRegionSelect = { selectedRegion = it }
-                                    ) { region, showDropDown ->
-                                        if (region.subregions.isNotEmpty()) {
-                                            AnimatedVisibility(showDropDown) {
-                                                Column(
-                                                    modifier = Modifier.padding(start = 16.dp),
-                                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                                ) {
-                                                    RegionsSection(
-                                                        regions = region.subregions,
-                                                        selectedRegion = selectedRegion,
-                                                        onRegionSelect = { selectedRegion = it }
-                                                    ) { region, showDropDown ->
-                                                        if (region.subregions.isNotEmpty()) {
-                                                            AnimatedVisibility(showDropDown) {
-                                                                Column(
-                                                                    modifier = Modifier.padding(
-                                                                        start = 16.dp
-                                                                    ),
-                                                                    verticalArrangement = Arrangement.spacedBy(
-                                                                        8.dp
-                                                                    )
-                                                                ) {
-                                                                    RegionsSection(
-                                                                        regions = region.subregions,
-                                                                        selectedRegion = selectedRegion,
-                                                                        onRegionSelect = {
-                                                                            selectedRegion = it
-                                                                        }
-                                                                    ) { _, _ -> }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                    ) { region, showDropdown ->
+                        RegionsSection(
+                            regions = region.subregions,
+                            selectedRegion = selectedRegion,
+                            onRegionSelect = { selectedRegion = it }
+                        )
                     }
                 } else {
                     item {
@@ -533,104 +487,96 @@ fun RegionsBottomSheet(
     }
 }
 
-private inline fun LazyListScope.regionsSection(
-    regions: List<RegionHierarchy>,
+@Composable
+private fun RegionItem(
+    region: RegionHierarchy,
     selectedRegion: RegionHierarchy?,
-    crossinline onRegionSelect: (RegionHierarchy) -> Unit,
-    crossinline content: @Composable LazyItemScope.(region: RegionHierarchy, showDropDown: Boolean) -> Unit
+    onRegionSelect: (RegionHierarchy) -> Unit,
+    underContent: @Composable (showDropdown: Boolean) -> Unit
 ) {
-    items(regions) { region ->
-        var showDropdown by rememberState {
-            region.code in (selectedRegion?.path?.split(":") ?: emptyList())
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            RegionCard(
-                modifier = Modifier
-                    .weight(1f)
-                    .then(
-                        if (selectedRegion?.id == region.id) Modifier.border(
-                            width = 1.dp,
-                            color = AppTheme.colors.pink100,
-                            shape = RoundedCornerShape(8.dp)
-                        ) else Modifier
-                    ),
-                code = region.code,
-                name = region.name,
-                score = region.score,
-                onCardClick = {
-                    onRegionSelect(region)
-                    showDropdown = !showDropdown
-                }
-            )
-            if (region.subregions.isNotEmpty()) {
-                val rotateValue by remember { derivedStateOf { if (showDropdown) 0f else -90f } }
-                val rotateValueAnimate by animateFloatAsState(rotateValue)
-                Icon(
-                    modifier = Modifier
-                        .size(24.dp)
-                        .graphicsLayer { rotationZ = rotateValueAnimate },
-                    imageVector = Icons.Default.ArrowDropDown,
-                    contentDescription = null,
-                    tint = AppTheme.colors.pink100
-                )
-            }
-        }
-        content(this, region, showDropdown)
+    var showDropdown by rememberState {
+        region.code in (selectedRegion?.path?.split(":") ?: emptyList())
     }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RegionCard(
+            modifier = Modifier
+                .weight(1f)
+                .then(
+                    if (selectedRegion?.id == region.id) Modifier.border(
+                        width = 1.dp,
+                        color = AppTheme.colors.pink100,
+                        shape = RoundedCornerShape(8.dp)
+                    ) else Modifier
+                ),
+            code = region.code,
+            name = region.name,
+            score = region.score,
+            onCardClick = {
+                onRegionSelect(region)
+                showDropdown = !showDropdown
+            }
+        )
+        if (region.subregions.isNotEmpty()) {
+            val rotateValue by remember { derivedStateOf { if (showDropdown) 0f else -90f } }
+            val rotateValueAnimate by animateFloatAsState(rotateValue)
+            Icon(
+                modifier = Modifier
+                    .size(24.dp)
+                    .graphicsLayer { rotationZ = rotateValueAnimate },
+                imageVector = Icons.Default.ArrowDropDown,
+                contentDescription = null,
+                tint = AppTheme.colors.pink100
+            )
+        }
+    }
+    underContent(showDropdown)
 }
 
 @Composable
 private fun RegionsSection(
     regions: List<RegionHierarchy>,
     selectedRegion: RegionHierarchy?,
-    onRegionSelect: (RegionHierarchy) -> Unit,
-    content: @Composable (region: RegionHierarchy, showDropDown: Boolean) -> Unit
+    onRegionSelect: (RegionHierarchy) -> Unit
 ) {
     regions.forEach { region ->
-        var showDropdown by rememberState {
-            region.code in (selectedRegion?.path?.split(":") ?: emptyList())
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            RegionCard(
-                modifier = Modifier
-                    .weight(1f)
-                    .then(
-                        if (selectedRegion?.id == region.id) Modifier.border(
-                            width = 1.dp,
-                            color = AppTheme.colors.pink100,
-                            shape = RoundedCornerShape(8.dp)
-                        ) else Modifier
-                    ),
-                code = region.code,
-                name = region.name,
-                score = region.score,
-                onCardClick = {
-                    onRegionSelect(region)
-                    showDropdown = !showDropdown
-                }
-            )
+        RegionItem(region, selectedRegion, onRegionSelect) { showDropdown ->
             if (region.subregions.isNotEmpty()) {
-                val rotateValue by remember { derivedStateOf { if (showDropdown) 0f else -90f } }
-                val rotateValueAnimate by animateFloatAsState(rotateValue)
-                Icon(
-                    modifier = Modifier
-                        .size(24.dp)
-                        .graphicsLayer { rotationZ = rotateValueAnimate },
-                    imageVector = Icons.Default.ArrowDropDown,
-                    contentDescription = null,
-                    tint = AppTheme.colors.pink100
-                )
+                AnimatedVisibility(showDropdown) {
+                    Column(
+                        modifier = Modifier.padding(start = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        RegionsSection(region.subregions, selectedRegion, onRegionSelect)
+                    }
+                }
             }
         }
-        content(region, showDropdown)
+    }
+}
+
+private fun LazyListScope.regionsSection(
+    regions: List<RegionHierarchy>,
+    selectedRegion: RegionHierarchy?,
+    onRegionSelect: (RegionHierarchy) -> Unit,
+    content: @Composable LazyItemScope.(region: RegionHierarchy, showDropDown: Boolean) -> Unit
+) {
+    items(regions) { region ->
+        RegionItem(region, selectedRegion, onRegionSelect) { showDropdown ->
+            if (region.subregions.isNotEmpty()) {
+                AnimatedVisibility(showDropdown) {
+                    Column(
+                        modifier = Modifier.padding(start = 16.dp, top = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        content(this@items, region, showDropdown)
+                    }
+                }
+            }
+        }
     }
 }
 

@@ -1,8 +1,11 @@
 package ru.axas.heronic.screens.main_home.video
 
 import android.content.Context
+import android.media.MediaCodec.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
+import androidx.annotation.OptIn
 import androidx.lifecycle.viewModelScope
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -61,12 +64,14 @@ class VideoViewModel @Inject constructor(
 //        }
     }
 
+    @OptIn(UnstableApi::class)
     fun createPlayer(context: Context) {
         _viewState.update { state ->
             if (state.player == null) {
                 state.copy(
                     player = ExoPlayer.Builder(context).build().apply {
                         repeatMode = Player.REPEAT_MODE_ONE
+//                        videoScalingMode = VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
                         setMediaItems(state.videos.toMediaItems())
                         prepare()
                     }
@@ -134,7 +139,7 @@ class VideoViewModel @Inject constructor(
 //                add("https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4")
 //            }
             val videosMPD = buildList {
-                add("http://api.heronic.io/api/video/0b4becc1-22a7-48c3-9341-95ed80e02517/playlist.m3u8") // моё 3 (вертикал)
+                add("http://api.heronic.io/api/video/432ea999-1123-4b76-833c-c00f3b9469b7/playlist.m3u8") // моё 3 (вертикал)
                 add("http://api.heronic.io/api/video/397e88ac-1705-44fe-b381-7851c02fb284/manifest.mpd") // моё 2
                 add("http://api.heronic.io/api/video/67469d7f-07f6-46de-8e22-332a67f4bbff/manifest.mpd")
                 add("https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd")

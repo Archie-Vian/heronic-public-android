@@ -156,7 +156,7 @@ private fun VideoPager(
                         Text(
                             modifier = Modifier.padding(dimensionResource(R.dimen.small_def_padding)),
                             text = "Комментарий к видео №$index",
-                            color = Color.White, // TODO какой цвет?
+                            color = Color.White,
                             textAlign = TextAlign.Start
                         )
                     }
@@ -303,15 +303,11 @@ private fun Player(
     modifier: Modifier = Modifier,
     aspectRatio: Float = 1f,
 ) {
-    var animatedIconDrawable by remember {
-        mutableStateOf(0)
-    }
+    var animatedIconDrawable by rememberState { 0 }
     val iconVisibleState = remember {
         MutableTransitionState(false)
     }
-    var animationJob: Job? by remember {
-        mutableStateOf(null)
-    }
+    var animationJob by rememberState<Job?> { null }
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -325,7 +321,7 @@ private fun Player(
         contentAlignment = Alignment.Center
     ) {
         AndroidView(
-            modifier = Modifier.aspectRatio(aspectRatio),
+//            modifier = Modifier.aspectRatio(aspectRatio),
             factory = { playerView },
         )
 
@@ -380,7 +376,7 @@ private fun rememberPlayerView(player: Player): PlayerView {
         PlayerView(context).apply {
             layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
             useController = false
-            resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+            resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
             setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
             this.player = player
         }
