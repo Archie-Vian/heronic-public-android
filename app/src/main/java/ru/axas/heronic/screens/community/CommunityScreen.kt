@@ -3,7 +3,6 @@ package ru.axas.heronic.screens.community
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -46,19 +45,23 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.IconButton
 import ru.axas.heronic.base.compose_items.InputTextField
+import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.asVector
 import ru.axas.heronic.base.extensions.clickableRipple
@@ -101,7 +104,8 @@ class CommunityScreen(
                 users = viewState.contacts,
                 search = TextFieldValue(),
                 onSearchChange = {}, // TODO
-                navController = navController
+                navController = navController,
+                token = viewState.token
             )
         }
 
@@ -132,7 +136,8 @@ class CommunityScreen(
                 ideologsSenseCode = viewState.ideologsSenseCode,
                 search = TextFieldValue(),
                 onSearchChange = {}, // TODO
-                navController = navController
+                navController = navController,
+                token = viewState.token
             )
         }
     }
@@ -144,7 +149,8 @@ private fun ContactsScreenContent(
     users: List<User>,
     search: TextFieldValue,
     onSearchChange: (TextFieldValue) -> Unit,
-    navController: NavHostController
+    navController: NavHostController,
+    token: String
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -203,6 +209,8 @@ private fun ContactsScreenContent(
                         fullName = user.fullName,
                         status = user.status,
                         nickname = user.nickname,
+                        avatarId = user.avatarId,
+                        token = token,
                         onCardClick = { viewModel.goToProfile(user.id, navController) }
                     )
                 }
@@ -519,7 +527,8 @@ private fun IdeologsScreenContent(
     ideologsSenseCode: String?,
     search: TextFieldValue,
     onSearchChange: (TextFieldValue) -> Unit,
-    navController: NavHostController
+    navController: NavHostController,
+    token: String
 ) {
     LaunchedEffect(Unit) {
         viewModel.getIdeologs()
@@ -590,6 +599,8 @@ private fun IdeologsScreenContent(
                         status = user.status,
                         nickname = user.nickname,
                         rating = user.rating,
+                        avatarId = user.avatarId,
+                        token = token,
                         onCardClick = { viewModel.goToProfile(user.id, navController) }
                     )
                 }
@@ -708,10 +719,14 @@ private fun UserCard(
     status: String,
     fullName: String,
     nickname: String,
-    rating: Int? = null,
+    avatarId: String,
+    token: String,
     onCardClick: () -> Unit,
     modifier: Modifier = Modifier,
+    rating: Int? = null,
 ) {
+    val context = LocalContext.current
+
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
@@ -721,12 +736,22 @@ private fun UserCard(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Image(
+        AsyncImage(
             modifier = Modifier
                 .size(100.dp)
                 .clip(CircleShape),
-            painter = painterResource(R.drawable.ic_avatar),
-            contentDescription = null
+            model = ImageRequest.Builder(context).apply {
+                crossfade(true)
+                addHeader(
+                    "Authorization",
+                    "Bearer $token"
+                )
+                data(R.string.api_file.asString(avatarId))
+            }.build(),
+            placeholder = R.drawable.ic_avatar.asPainter(),
+            error = R.drawable.ic_avatar.asPainter(),
+            contentDescription = null,
+            contentScale = ContentScale.Crop
         )
         Column(
             modifier = Modifier.weight(1f),

@@ -75,6 +75,7 @@ class CalendarViewModel @Inject constructor(
         // либо удалять локально + Launched effect на список
     }
 
+    // TODO - потом убрать к хуям, поменяют на беке
     fun getMeetingDetails(meetingId: String) {
         viewModelScope.launch {
             meetingUseCase.getMeetingDetails(
@@ -82,8 +83,10 @@ class CalendarViewModel @Inject constructor(
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
-                successFlow = { newValue ->
-                    _viewState.update { it.copy(currentMeeting = newValue) }
+                successFlow = { meeting ->
+                    _viewState.update {
+                        it.copy(currentMeeting = meeting)
+                    }
                 }
             )
         }

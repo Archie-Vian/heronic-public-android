@@ -1,6 +1,7 @@
 package ru.axas.heronic.models.api
 
 import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import ru.axas.heronic.models.api.sense.Sense
 
@@ -10,6 +11,13 @@ data class CalendarMeeting(
     val name: String,
     val description: String,
     val currentParticipants: Int,
+    val maxParticipants: Int,
+    val contactParticipants: Int,
+    val isValidated: Boolean,
+    val isContribution: Boolean,
+    val coverUrl: String,
+    @SerialName("promoUrlHLS")
+    val promoUrl: String,
     val startDate: String,
     val endDate: String
 )

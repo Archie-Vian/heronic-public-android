@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
+import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.ProfileUseCase
 import ru.axas.heronic.domain.use_case.RegionUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
@@ -34,17 +35,23 @@ data class CommunityScreenState(
     val regions: List<RegionHierarchy> = emptyList(),
     val savedRegion: RegionHierarchy? = null,
     val ideologsRegionPath: String? = null,
-    val ideologsSenseCode: String? = null
+    val ideologsSenseCode: String? = null,
+    val token: String = ""
 )
 
 @HiltViewModel
 class CommunityViewModel @Inject constructor(
     private val profileUseCase: ProfileUseCase,
     private val senseUseCase: SenseUseCase,
-    private val regionUseCase: RegionUseCase
+    private val regionUseCase: RegionUseCase,
+    prefs: DataStorePrefs
 ) : BaseViewModel() {
 
-    private var _viewState = MutableStateFlow(CommunityScreenState())
+    private var _viewState = MutableStateFlow(
+        CommunityScreenState(
+            token = prefs.TokenData().getToken() ?: ""
+        )
+    )
     val viewState = _viewState.asStateFlow()
 
     init {
