@@ -1,6 +1,7 @@
 package ru.axas.heronic.main
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -33,6 +34,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.BottomNavBar
+import ru.axas.heronic.base.compose_items.IconButton
+import ru.axas.heronic.base.extensions.asVector
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.navigation.NavigationActionsBar
@@ -122,7 +125,10 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                     .imePadding(),
                 hostState = snackBarHost
             ) { snackbarData ->
-                CustomSnackBar(snackbarData.visuals.message)
+                CustomSnackBar(
+                    message = snackbarData.visuals.message,
+                    onDismiss = { snackbarData.dismiss() }
+                )
             }
         }
     ) { innerPadding ->
@@ -163,12 +169,22 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
 @Composable
 fun CustomSnackBar(
     message: String,
+    onDismiss: () -> Unit,
     containerColor: Color = AppTheme.colors.pink50,
-    contentColor: Color = AppTheme.colors.textPrimary
+    contentColor: Color = AppTheme.colors.textPrimary,
 ) {
     Snackbar(
         containerColor = containerColor,
         contentColor = contentColor,
+        dismissAction = {
+            IconButton(
+                imageVector = R.drawable.ic_cross.asVector(),
+                tint = AppTheme.colors.onPink100,
+                hasRipple = true,
+                contentPadding = PaddingValues(8.dp),
+                onClick = onDismiss
+            )
+        }
     ) {
         Text(text = message)
     }

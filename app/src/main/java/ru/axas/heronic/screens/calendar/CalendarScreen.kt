@@ -68,10 +68,12 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.DialogYesOrNo
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
+import ru.axas.heronic.base.extensions.dateToMillis
 import ru.axas.heronic.base.extensions.getMinutesFromDateTime
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.transformToRu
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.Author
@@ -103,7 +105,8 @@ class CalendarScreen(
             onDelete = viewModel::leaveMeeting,
             goToNew = { viewModel.goToNewMeeting(navController) },
             onMeetingClick = viewModel::getMeetingDetails,
-            onMeetingClose = viewModel::closeMeetingDetails
+            onMeetingClose = viewModel::closeMeetingDetails,
+            token = viewState.token
         )
 
         LaunchedEffect(Unit) {
@@ -119,7 +122,8 @@ private fun CalendarContent(
     onDelete: (String) -> Unit,
     goToNew: () -> Unit,
     onMeetingClick: (String) -> Unit,
-    onMeetingClose: () -> Unit
+    onMeetingClose: () -> Unit,
+    token: String
 ) {
     Week(
         meetings = meetings,
@@ -127,7 +131,8 @@ private fun CalendarContent(
         onDelete = onDelete,
         goToNew = goToNew,
         onMeetingClick = onMeetingClick,
-        onMeetingClose = onMeetingClose
+        onMeetingClose = onMeetingClose,
+        token = token
     )
 }
 
@@ -139,7 +144,8 @@ private fun Week(
     onDelete: (String) -> Unit,
     goToNew: () -> Unit,
     onMeetingClick: (String) -> Unit,
-    onMeetingClose: () -> Unit
+    onMeetingClose: () -> Unit,
+    token: String
 ) {
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
@@ -154,7 +160,6 @@ private fun Week(
         firstDayOfWeek = firstDayOfWeek
     )
 
-    val scope = rememberCoroutineScope()
     var isDragStart by rememberState { false }
     var meetingIdForDelete by rememberState<String?> { null }
     var currentTab by rememberState { 3 }
@@ -210,22 +215,22 @@ private fun Week(
                     modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        modifier = Modifier
-                            .size(18.dp)
-                            .clickable {
-                                scope.launch {
-                                    state.animateScrollToWeek(
-                                        state.firstVisibleWeek.days.first().date.minusWeeks(
-                                            1
-                                        )
-                                    )
-                                }
-                            },
-                        painter = painterResource(R.drawable.ic_arrow_long),
-                        contentDescription = "",
-                        tint = AppTheme.colors.purple
-                    )
+//                    Icon(
+//                        modifier = Modifier
+//                            .size(18.dp)
+//                            .clickable {
+//                                scope.launch {
+//                                    state.animateScrollToWeek(
+//                                        state.firstVisibleWeek.days.first().date.minusWeeks(
+//                                            1
+//                                        )
+//                                    )
+//                                }
+//                            },
+//                        painter = painterResource(R.drawable.ic_arrow_long),
+//                        contentDescription = "",
+//                        tint = AppTheme.colors.purple
+//                    )
 
                     Text(
                         modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.default_padding)),
@@ -234,23 +239,23 @@ private fun Week(
                         style = AppTheme.typography.titleSmall2
                     )
 
-                    Icon(
-                        modifier = Modifier
-                            .rotate(180f)
-                            .size(18.dp)
-                            .clickable {
-                                scope.launch {
-                                    state.animateScrollToWeek(
-                                        state.firstVisibleWeek.days.first().date.plusWeeks(
-                                            1
-                                        )
-                                    )
-                                }
-                            },
-                        painter = painterResource(R.drawable.ic_arrow_long),
-                        contentDescription = "",
-                        tint = AppTheme.colors.purple
-                    )
+//                    Icon(
+//                        modifier = Modifier
+//                            .rotate(180f)
+//                            .size(18.dp)
+//                            .clickable {
+//                                scope.launch {
+//                                    state.animateScrollToWeek(
+//                                        state.firstVisibleWeek.days.first().date.plusWeeks(
+//                                            1
+//                                        )
+//                                    )
+//                                }
+//                            },
+//                        painter = painterResource(R.drawable.ic_arrow_long),
+//                        contentDescription = "",
+//                        tint = AppTheme.colors.purple
+//                    )
                 }
 
                 Row(
@@ -349,7 +354,8 @@ private fun Week(
                         onMeetingClick = onMeetingClick
                     )
                 },
-                userScrollEnabled = false
+
+//                userScrollEnabled = false
             )
         }
     }
@@ -459,7 +465,8 @@ private fun Week(
                         isContribution = false,
                         coverId = currentMeeting.coverUrl.split('/').last(),
                         promoUrl = ""
-                    )
+                    ),
+                    token = token
                 )
             }
         }

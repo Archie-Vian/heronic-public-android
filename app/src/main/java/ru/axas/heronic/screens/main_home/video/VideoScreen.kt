@@ -190,42 +190,33 @@ private fun VideoPager(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .clip(AppTheme.shape.largeAll)
-                                .background(AppTheme.colors.backgroundSecondary.copy(0.4f))
+                                .background(
+                                    AppTheme.colors.backgroundSecondary.copy(0.4f),
+                                    AppTheme.shape.largeAll
+                                )
+                                .clickableRipple { } // TODO
                                 .padding(4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Box(
+                            AsyncImage(
                                 modifier = Modifier
                                     .size(20.dp)
                                     .clip(CircleShape)
-                                    .background(AppTheme.colors.pink100)
-                                    .clickableRipple { } // TODO
-                            ) {
-                                AsyncImage(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .clip(CircleShape),
-                                    model = ImageRequest.Builder(context).apply {
-                                        addHeader(
-                                            "Authorization",
-                                            "Bearer ${state.token}"
-                                        )
-                                        data("http://api.heronic.io/api/file/${meeting.author.avatarId}")
-                                    }.build(),
-                                    placeholder = R.drawable.ic_avatar.asPainter(),
-                                    error = R.drawable.ic_avatar.asPainter(),
-                                    contentDescription = null,
-                                    contentScale = ContentScale.FillBounds
-                                )
-//                                Icon(
-//                                    modifier = Modifier.align(Alignment.Center),
-//                                    painter = painterResource(R.drawable.ic_heronic_logo),
-//                                    contentDescription = "Аватар",
-//                                    tint = AppTheme.colors.pink100
-//                                )
-                            }
-
+                                    .background(AppTheme.colors.pink100),
+                                model = ImageRequest.Builder(context).apply {
+                                    crossfade(true)
+                                    addHeader(
+                                        "Authorization",
+                                        "Bearer ${state.token}"
+                                    )
+                                    data("http://api.heronic.io/api/file/${meeting.author.avatarId}")
+                                }.build(),
+                                placeholder = R.drawable.ic_avatar.asPainter(),
+                                error = R.drawable.ic_avatar.asPainter(),
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop
+                            )
                             Text(
                                 text = "@${meeting.author.nickname}",
                                 color = AppTheme.colors.pink100,

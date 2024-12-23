@@ -95,6 +95,7 @@ private fun MainHomeContent(
 
             MainHomeContentState.MAP -> {
                 MapScreen(
+                    meetings = meetings,
                     currentMeeting = currentMeeting,
                     setNewInfo = mapViewModel::setNewMeetingInfo,
                     releaseInfo = mapViewModel::releaseMeetingInfo,

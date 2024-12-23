@@ -387,6 +387,11 @@ class NewMeetingViewModel @Inject constructor(
                 false
             }
 
+            state.senseTags.all { !it.selected } -> {
+                showMessage = { message("Выберите хотя бы 1 ценность") }
+                false
+            }
+
             else -> {
                 showMessage = { message("Встреча создана") }
                 true

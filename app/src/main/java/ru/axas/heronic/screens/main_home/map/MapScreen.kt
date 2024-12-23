@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -43,6 +44,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import coil.compose.AsyncImage
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import com.google.android.gms.maps.model.CameraPosition
@@ -58,6 +60,7 @@ import ru.axas.heronic.base.compose_items.DropMenuDeleteActivity
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.compose_items.utils.bitmapDescriptorFromVector
 import ru.axas.heronic.base.compose_items.utils.getLocationDevice
+import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asPlural
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
@@ -65,6 +68,7 @@ import ru.axas.heronic.base.extensions.dateToMillis
 import ru.axas.heronic.base.extensions.dateToMillisForMeetingCard
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.subtractMillis
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.gDCurrentPosition
@@ -74,8 +78,7 @@ import java.time.LocalDate
 
 @Composable
 fun MapScreen(
-//    meetingsList: List<Meeting> = tempMeetings,
-    meetingsList: List<Meeting> = emptyList(),
+    meetings: List<Meeting> = emptyList(),
     currentMeeting: Meeting? = null,
     setNewInfo: (Meeting) -> Unit = {},
     releaseInfo: () -> Unit = {},
@@ -96,23 +99,21 @@ fun MapScreen(
         )
     }
 
-    var isChoosed by rememberState { false }
+    var choosen by rememberState { false }
 
     var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
     val cameraPositionState = rememberCameraPositionState()
 
-    LaunchedEffect(key1 = Unit) {
+    LaunchedEffect(Unit) {
         GlobalDada.value?.currentPosition?.let { coordinates = it }
         cameraPositionState.position = CameraPosition.fromLatLngZoom(coordinates, 16f)
     }
 
-    val uiSettings by remember {
-        mutableStateOf(
-            MapUiSettings(
-                zoomControlsEnabled = false,
-                mapToolbarEnabled = false,
-                myLocationButtonEnabled = false,
-            )
+    val uiSettings by rememberState {
+        MapUiSettings(
+            zoomControlsEnabled = false,
+            mapToolbarEnabled = false,
+            myLocationButtonEnabled = false,
         )
     }
 
@@ -121,7 +122,7 @@ fun MapScreen(
             cameraPositionState = cameraPositionState,
             uiSettings = uiSettings
         ) {
-            meetingsList.forEach { meeting ->
+            meetings.forEach { meeting ->
                 val markerState = rememberMarkerState(
                     key = null,
                     position = LatLng(meeting.latitude, meeting.longitude)
@@ -152,11 +153,11 @@ fun MapScreen(
                         }
                     },
                     onClick = {
-                        if (isChoosed) {
-                            isChoosed = false
+                        if (choosen) {
+                            choosen = false
                             releaseInfo()
                         } else {
-                            isChoosed = true
+                            choosen = true
                             setNewInfo(meeting)
                         }
                         false
@@ -170,7 +171,8 @@ fun MapScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(dimensionResource(R.dimen.default_padding)),
-                meeting = currentMeeting
+                meeting = currentMeeting,
+                token = "" // TODO
             )
         }
     }
@@ -187,15 +189,9 @@ fun MeetingShortInfo(
 //    meeting: Meeting = tempMeetings.first(),
     isMy: Boolean = false,
     isGo: Boolean = false,
-    onGoClick: () -> Unit = {}
+    onGoClick: () -> Unit = {},
+    token: String
 ) {
-    val avatarPainter = rememberAsyncImagePainter(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(meeting.author.avatarId)
-            .crossfade(true)
-            .build()
-    )
-
     var isExpandDropMenu by remember { mutableStateOf(false) }
     val meetingDays = remember {
         val currentDateMillis = LocalDate.now().dateToMillis()
@@ -205,6 +201,8 @@ fun MeetingShortInfo(
         return@remember days
     }
 
+    val context = LocalContext.current
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -212,16 +210,23 @@ fun MeetingShortInfo(
             .background(AppTheme.colors.backgroundSecondary)
     ) {
         Column {
-            Box(
+            AsyncImage(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(128.dp)
-                    .paint(
-                        painter = painterResource(R.drawable.dota_temp),
-                        contentScale = ContentScale.Crop
+                    .height(128.dp),
+                model = ImageRequest.Builder(context).apply {
+                    crossfade(true)
+                    addHeader(
+                        "Authorization",
+                        "Bearer $token"
                     )
+                    data(R.string.api_file.asString(meeting.coverId))
+                }.build(),
+                placeholder = R.drawable.placeholder.asPainter(),
+                error = R.drawable.placeholder.asPainter(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop
             )
-
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.SpaceBetween
@@ -233,6 +238,7 @@ fun MeetingShortInfo(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    // TODO - вот здесь разница между endDate и startDate
                     Text(
                         text = if (meetingDays > 1L) R.plurals.meeting_short_info_days_count.asPlural(
                             meetingDays.toInt()
@@ -245,20 +251,23 @@ fun MeetingShortInfo(
 
                     Row(
                         modifier = Modifier.padding(end = dimensionResource(R.dimen.small_def_padding)),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(
-                            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
-                            painter = painterResource(R.drawable.ic_eye),
-                            contentDescription = "don't know",
-                            tint = AppTheme.colors.pink100
-                        )
-
-                        Icon(
-                            painter = painterResource(R.drawable.ic_cash_dollar),
-                            contentDescription = "cash",
-                            tint = AppTheme.colors.pink100
-                        )
+                        if (meeting.isValidated) {
+                            Icon(
+                                painter = R.drawable.ic_eye.asPainter(),
+                                contentDescription = "don't know",
+                                tint = AppTheme.colors.pink100
+                            )
+                        }
+                        if (meeting.isContribution) {
+                            Icon(
+                                painter = R.drawable.ic_cash_dollar.asPainter(),
+                                contentDescription = "cash",
+                                tint = AppTheme.colors.pink100
+                            )
+                        }
                     }
                 }
 
@@ -306,15 +315,24 @@ fun MeetingShortInfo(
                         .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // TODO - Заменить на аватарки участников
-                    Image(
+                    // TODO - добавить forEach для участников и аватарки
+                    AsyncImage(
                         modifier = Modifier
                             .zIndex(2f)
                             .size(24.dp)
                             .clip(CircleShape)
-                            .background(Color.Red)
+                            .background(AppTheme.colors.pink100)
                             .border(1.dp, AppTheme.colors.backgroundTertiary, CircleShape),
-                        painter = painterResource(R.drawable.ic_avatar),
+                        model = ImageRequest.Builder(context).apply {
+                            crossfade(true)
+                            addHeader(
+                                "Authorization",
+                                "Bearer $token"
+                            )
+                            data("http://api.heronic.io/api/file/${meeting.author.avatarId}")
+                        }.build(),
+                        placeholder = R.drawable.ic_avatar.asPainter(),
+                        error = R.drawable.ic_avatar.asPainter(),
                         contentDescription = null,
                         contentScale = ContentScale.Crop
                     )
@@ -382,28 +400,32 @@ fun MeetingShortInfo(
                 modifier = Modifier
                     .clip(AppTheme.shape.largeAll)
                     .background(AppTheme.colors.topIconBackground)
-                    .padding(vertical = 4.dp, horizontal = 8.dp),
+                    .clickableRipple { } // TODO
+                    .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Box(
+                AsyncImage(
                     modifier = Modifier
+                        .size(20.dp)
                         .clip(CircleShape)
                         .clickableRipple { }
-                        .background(color = AppTheme.colors.pink20)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(dimensionResource(R.dimen.meet_short_info_avatar_size))
-                            .paint(
-                                painter = avatarPainter,
-                                contentScale = ContentScale.Fit,
-                                colorFilter = ColorFilter.tint(AppTheme.colors.pink100)
-                            )
-                    )
-                }
+                        .background(color = AppTheme.colors.pink20),
+                    model = ImageRequest.Builder(context).apply {
+                        crossfade(true)
+                        addHeader(
+                            "Authorization",
+                            "Bearer $token"
+                        )
+                        data(R.string.api_file.asString(meeting.coverId))
+                    }.build(),
+                    placeholder = R.drawable.ic_avatar.asPainter(),
+                    error = R.drawable.ic_avatar.asPainter(),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop
+                )
                 Text(
-                    text = meeting.author.nickname,
+                    text = "@${meeting.author.nickname}",
                     color = AppTheme.colors.pink100,
                     style = AppTheme.typography.caption
                 )

@@ -636,7 +636,8 @@ private fun LazyListScope.activitySectionMeetings(meetings: List<Meeting>, isMy:
                         shape = AppTheme.shape.mediumAll
                     ),
                 meeting = meeting,
-                isMy = isMy
+                isMy = isMy,
+                token = ""
             )
         }
     } else {

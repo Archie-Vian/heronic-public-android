@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
+import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.MeetingDetails
@@ -18,14 +19,21 @@ import javax.inject.Inject
 
 data class CalendarScreenState(
     val meetings: List<CalendarMeeting> = emptyList(),
-    val currentMeeting: MeetingDetails? = null
+    val currentMeeting: MeetingDetails? = null,
+    val token: String = ""
 )
 
 @HiltViewModel
 class CalendarViewModel @Inject constructor(
-    private val meetingUseCase: MeetingUseCase
+    private val meetingUseCase: MeetingUseCase,
+    prefs: DataStorePrefs
 ) : BaseViewModel() {
-    private var _viewState = MutableStateFlow(CalendarScreenState())
+
+    private val _viewState = MutableStateFlow(
+        CalendarScreenState(
+            token = prefs.TokenData().getToken() ?: ""
+        )
+    )
     val viewState = _viewState.asStateFlow()
 
     fun getMeetings() {
@@ -35,7 +43,7 @@ class CalendarViewModel @Inject constructor(
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
                 successFlow = { value ->
-                    _viewState.update { CalendarScreenState(value) }
+                    _viewState.update { it.copy(meetings = value) }
                 }
             )
         }
@@ -58,9 +66,7 @@ class CalendarViewModel @Inject constructor(
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
                 successFlow = { newValue ->
-                    _viewState.update { state ->
-                        CalendarScreenState(meetings = newValue)
-                    }
+                    _viewState.update { it.copy(meetings = newValue) }
                 }
             )
         }

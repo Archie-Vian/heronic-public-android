@@ -6,8 +6,8 @@ import ru.axas.heronic.models.local.LevelDestinationBar
 
 class NavigationActionsBar(private val navController: NavHostController) {
     fun navigateTo(destination: LevelDestinationBar) {
-        destination.route?.let {
-            navController.navigate(it) {
+        if (destination.route != null && navController.currentDestination?.route != destination.route) {
+            navController.navigate(destination.route) {
                 // Pop up to the start destination of the graph to
                 // avoid building up a large stack of destinations
                 // on the back stack as users select items
