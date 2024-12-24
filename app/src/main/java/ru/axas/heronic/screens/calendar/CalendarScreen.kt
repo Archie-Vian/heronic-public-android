@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -37,7 +38,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,7 +48,6 @@ import androidx.compose.ui.draganddrop.mimeTypes
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -63,20 +62,17 @@ import com.kizitonwose.calendar.compose.weekcalendar.rememberWeekCalendarState
 import com.kizitonwose.calendar.core.WeekDay
 import com.kizitonwose.calendar.core.atStartOfMonth
 import com.kizitonwose.calendar.core.firstDayOfWeekFromLocale
-import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.DialogYesOrNo
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
-import ru.axas.heronic.base.extensions.dateToMillis
 import ru.axas.heronic.base.extensions.getMinutesFromDateTime
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.transformToRu
-import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
-import ru.axas.heronic.models.api.Author
+import ru.axas.heronic.models.api.Participant
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.MeetingDetails
@@ -187,6 +183,7 @@ private fun Week(
 
     Column(
         modifier = Modifier
+            .statusBarsPadding()
             .fillMaxWidth()
             .background(AppTheme.colors.backgroundPrimary),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -370,6 +367,7 @@ private fun Week(
     ) {
         Row(
             modifier = Modifier
+                .statusBarsPadding()
                 .padding(horizontal = dimensionResource(R.dimen.small_def_padding))
                 .padding(top = dimensionResource(R.dimen.default_padding))
                 .height(50.dp)
@@ -454,7 +452,7 @@ private fun Week(
                         name = currentMeeting.name,
                         description = currentMeeting.description,
                         senseTags = currentMeeting.senseTags,
-                        author = Author("", "", "", "", ""),
+                        author = Participant("", "", "", "", ""),
                         startDate = currentMeeting.startDate.transformToRu(),
                         maxParticipants = 0,
                         currentParticipants = 0,

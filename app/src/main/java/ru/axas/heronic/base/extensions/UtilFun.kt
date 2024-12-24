@@ -33,6 +33,7 @@ import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.models.ui.NextDirection
+import ru.axas.heronic.screens.meeting.detail.MeetingViewModel
 import ru.axas.heronic.screens.profile.detail.ProfileViewModel
 import java.io.File
 import java.io.FileOutputStream
@@ -65,6 +66,16 @@ fun hiltViewModelProfile(
     },
 ) = hiltViewModel<ProfileViewModel, ProfileViewModel.Factory>(owner) { factory ->
     factory.create(userId)
+}
+
+@Composable
+fun hiltViewModelMeeting(
+    meetingId: String,
+    owner: ViewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current) {
+        "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+    },
+) = hiltViewModel<MeetingViewModel, MeetingViewModel.Factory>(owner) { factory ->
+    factory.create(meetingId)
 }
 
 fun Context.getFileRealPatch(documentUri: Uri): File {

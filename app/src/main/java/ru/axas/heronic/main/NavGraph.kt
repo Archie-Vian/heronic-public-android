@@ -1,10 +1,15 @@
 package ru.axas.heronic.main
 
+import android.app.Activity
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
@@ -23,7 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -50,6 +57,7 @@ import ru.axas.heronic.screens.community.CommunityScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.main_home.notification.NotificationScreen
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreen
+import ru.axas.heronic.screens.meeting.detail.MeetingScreen
 import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import ru.axas.heronic.screens.profile.edit.EditProfileScreen
 import ru.axas.heronic.screens.profile.settings.SettingsScreen
@@ -113,8 +121,8 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
 
     Scaffold(
         modifier = Modifier
-            .background(AppTheme.colors.backgroundPrimary)
-            .systemBarsPadding()
+//            .background(AppTheme.colors.backgroundPrimary)
+//            .systemBarsPadding()
             .fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
         bottomBar = { BottomNavigationBar(navController) },
@@ -161,6 +169,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 VerificationScreen(this, navController).addScreen()
                 NewMeetingScreen(this, navController).addScreen()
                 CommunityScreen(this, navController).addScreen()
+                MeetingScreen(this, navController).addScreen()
             }
         }
     }

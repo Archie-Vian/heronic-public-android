@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
@@ -60,6 +61,7 @@ import ru.axas.heronic.base.compose_items.DropMenuDeleteActivity
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.compose_items.utils.bitmapDescriptorFromVector
 import ru.axas.heronic.base.compose_items.utils.getLocationDevice
+import ru.axas.heronic.base.extensions.addSystemBars
 import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asPlural
 import ru.axas.heronic.base.extensions.asString
@@ -179,17 +181,15 @@ fun MapScreen(
 }
 
 // TODO убрать как отдельный компонент
-// TODO - костыль, заменить параметр meeting на карточке на конкретные данные
 @OptIn(ExperimentalLayoutApi::class)
-//@Preview
 @Composable
 fun MeetingShortInfo(
     modifier: Modifier = Modifier,
     meeting: Meeting,
-//    meeting: Meeting = tempMeetings.first(),
     isMy: Boolean = false,
     isGo: Boolean = false,
     onGoClick: () -> Unit = {},
+    onCardClick: () -> Unit = {},
     token: String
 ) {
     var isExpandDropMenu by remember { mutableStateOf(false) }
@@ -208,6 +208,7 @@ fun MeetingShortInfo(
             .fillMaxWidth()
             .clip(AppTheme.shape.mediumAll)
             .background(AppTheme.colors.backgroundSecondary)
+            .clickableRipple(onCardClick)
     ) {
         Column {
             AsyncImage(
@@ -409,7 +410,6 @@ fun MeetingShortInfo(
                     modifier = Modifier
                         .size(20.dp)
                         .clip(CircleShape)
-                        .clickableRipple { }
                         .background(color = AppTheme.colors.pink20),
                     model = ImageRequest.Builder(context).apply {
                         crossfade(true)

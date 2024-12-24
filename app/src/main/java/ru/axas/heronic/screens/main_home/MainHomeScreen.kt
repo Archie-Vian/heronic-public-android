@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -90,7 +91,10 @@ private fun MainHomeContent(
     Box(modifier = Modifier.fillMaxSize()) {
         when (currentContentState) {
             MainHomeContentState.VIDEO -> {
-                VideoScreen(viewModel = videoViewModel)
+                VideoScreen(
+                    viewModel = videoViewModel,
+                    navController = navController
+                )
             }
 
             MainHomeContentState.MAP -> {
@@ -151,6 +155,7 @@ private fun MainScreenControls(
 ) {
     Row(
         modifier = Modifier
+            .statusBarsPadding()
             .fillMaxWidth()
             .padding(dimensionResource(R.dimen.default_padding)),
         horizontalArrangement = Arrangement.SpaceBetween,

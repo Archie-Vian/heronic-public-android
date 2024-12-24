@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -20,6 +21,7 @@ import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.screens.meeting.detail.MeetingScreen
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
@@ -163,5 +165,9 @@ class VideoViewModel @Inject constructor(
         _viewState.update {
             it.copy(meetings = meetings)
         }
+    }
+
+    fun goMeetingScreen(navController: NavHostController, meetingId: String) {
+        MeetingScreen.route(navController, meetingId)
     }
 }

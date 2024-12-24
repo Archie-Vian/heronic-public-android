@@ -24,7 +24,7 @@ sealed class Notification {
         override val id: String,
         @SerializedName("name")
         override val eventName: String,
-        val author: Author,
+        val author: Participant,
         @SerializedName("startDate")
         val date: String,
     ) : Notification() {

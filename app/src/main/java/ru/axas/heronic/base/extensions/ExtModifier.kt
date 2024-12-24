@@ -1,12 +1,20 @@
 package ru.axas.heronic.base.extensions
 
+import android.annotation.SuppressLint
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.ripple
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
@@ -20,6 +28,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
+import ru.axas.heronic.ui.theme.AppTheme
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -48,8 +57,30 @@ fun Modifier.ignoreHorizontalParentPadding(horizontal: Dp): Modifier =
         }
     }
 
+fun Modifier.ignoreParentPaddingValues(paddingValues: PaddingValues) = composed {
+    val direction = LocalLayoutDirection.current
+    layout { measurable, constraints ->
+        val overridenWidth = constraints.maxWidth +
+                paddingValues.calculateStartPadding(direction).roundToPx() +
+                paddingValues.calculateEndPadding(direction).roundToPx()
+        val overridenHeight = constraints.maxHeight +
+                paddingValues.calculateTopPadding().roundToPx() +
+                paddingValues.calculateBottomPadding().roundToPx()
+        val placeable = measurable.measure(
+            constraints.copy(
+                maxWidth = overridenWidth,
+                maxHeight = overridenHeight
+            )
+        )
+        layout(placeable.width, placeable.height) {
+            placeable.place(0, 0)
+        }
+    }
+}
+
 internal const val DefaultWidthCharCount = 5
 internal val EmptyTextReplacement = "H".repeat(DefaultWidthCharCount)
+
 fun Modifier.minLinesHeight(
     minLines: Int,
     textStyle: TextStyle
@@ -102,3 +133,9 @@ fun computeSizeForDefaultText(
 }
 
 internal fun Float.ceilToIntPx(): Int = ceil(this).roundToInt()
+
+@SuppressLint("ModifierFactoryUnreferencedReceiver")
+@Composable
+fun Modifier.addSystemBars(color: Color = AppTheme.colors.backgroundPrimary) = this
+    .background(color)
+    .systemBarsPadding()

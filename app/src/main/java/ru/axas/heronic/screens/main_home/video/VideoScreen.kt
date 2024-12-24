@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.VerticalPager
@@ -64,6 +65,7 @@ import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
+import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
@@ -72,6 +74,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.extensions.addSystemBars
 import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
@@ -87,18 +90,18 @@ import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
 fun VideoScreen(
-    modifier: Modifier = Modifier,
-    viewModel: VideoViewModel
+    viewModel: VideoViewModel,
+    navController: NavHostController
 ) {
     Box(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(Color.Black),
         contentAlignment = Alignment.Center
     ) {
         val state by viewModel.viewState.collectAsState()
 
-        VideoPager(state, viewModel)
+        VideoPager(state, viewModel, navController)
     }
 
     DisposableEffect(Unit) {
@@ -112,7 +115,8 @@ fun VideoScreen(
 @Composable
 private fun VideoPager(
     state: VideoScreenState,
-    viewModel: VideoViewModel
+    viewModel: VideoViewModel,
+    navController: NavHostController
 ) {
     val pagerState = rememberPagerState(pageCount = { state.meetings.size })
 
@@ -134,11 +138,7 @@ private fun VideoPager(
         flingBehavior = fling,
     ) { index ->
         val meeting = state.meetings[index]
-        Box(
-            modifier = Modifier
-                .systemBarsPadding()
-                .fillMaxSize()
-        ) {
+        Box(modifier = Modifier.fillMaxSize()) {
             if (index == pagerState.settledPage) {
                 state.playMediaAt(index)
                 VideoCard(
@@ -235,7 +235,12 @@ private fun VideoPager(
                             vertical = dimensionResource(R.dimen.small_def_padding) / 2,
                             horizontal = dimensionResource(R.dimen.default_padding)
                         ),
-                        onClick = { /*TODO*/ }
+                        onClick = {
+                            viewModel.goMeetingScreen(
+                                navController,
+                                state.meetings[index].id
+                            )
+                        }
                     )
                 }
             }

@@ -11,11 +11,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -43,25 +46,30 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.CircleIndicator
 import ru.axas.heronic.base.compose_items.CommonTopBar
+import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
-import ru.axas.heronic.base.extensions.hiltViewModelApp
+import ru.axas.heronic.base.extensions.hiltViewModelMeeting
 import ru.axas.heronic.base.extensions.ignoreHorizontalParentPadding
+import ru.axas.heronic.base.extensions.ignoreParentPaddingValues
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.base.utils.navigation.addArgs
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
-import ru.axas.heronic.models.ui.SenseTag
-import ru.axas.heronic.screens.meeting.detail.model.Member
+import ru.axas.heronic.models.api.MeetingDetails
+import ru.axas.heronic.models.api.Participant
+import ru.axas.heronic.models.api.sense.Sense
 import ru.axas.heronic.screens.profile.detail.AnimateExpandableFlowRow
 import ru.axas.heronic.ui.theme.AppTheme
 import kotlin.math.min
@@ -71,35 +79,57 @@ class MeetingScreen(
     navController: NavHostController
 ) : BaseScreen(navBuilder, navController) {
 
-    companion object: ScreenCompanionRouter() {
-        override fun route(host: NavHostController?) = host?.navigate(route)
+    companion object : ScreenCompanionRouter() {
+        private const val MEETING_ID_KEY = "userId"
+        override val route = keyName.addArgs(MEETING_ID_KEY)
+        fun route(host: NavHostController?, meetingId: String) {
+            val routeArg = keyName.addArgs(MEETING_ID_KEY to meetingId)
+            host?.navigate(routeArg)
+        }
     }
 
     fun addScreen() = addScreenWithAnimation(route) { entry ->
-        val viewModel = hiltViewModelApp<MeetingViewModel>()
+        val meetingId = entry.arguments?.getString(MEETING_ID_KEY)
+        val viewModel = hiltViewModelMeeting(meetingId ?: "")
+        val viewState by viewModel.viewState.collectAsStateWithLifecycle()
+        val meeting = viewState.meeting
 
-//        MeetingContent(
-//            viewModel = viewModel,
-//            onCloseClick = {},
-//            onShareClick = {},
-//            onDeclineMeetingClick = {},
-//            onAcceptMeetingClick = {},
-//            onBuyClick = {}
-//        )
+        if (meeting == null) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircleIndicator()
+            }
+        } else {
+            MeetingContent(
+                viewModel = viewModel,
+                viewState = viewState,
+                meeting = meeting,
+                isMy = viewModel.isMe(),
+                onCloseClick = {},
+                onShareClick = {},
+                onDeclineMeetingClick = {},
+                onAcceptMeetingClick = {},
+                onBuyClick = {}
+            )
+        }
     }
 }
 
-@Preview
-@Composable
-private fun MeetingContentPreview() {
-    AppTheme {
-        MeetingContent(isMy = true)
-    }
-}
+//@Preview
+//@Composable
+//private fun MeetingContentPreview() {
+//    AppTheme {
+//        MeetingContent(isMy = true)
+//    }
+//}
 
 @Composable
 private fun MeetingContent(
-//    viewModel: MeetingViewModel,
+    viewModel: MeetingViewModel,
+    viewState: MeetingScreenState,
+    meeting: MeetingDetails,
     isMy: Boolean,
     onCloseClick: () -> Unit = {},
     onShareClick: () -> Unit = {},
@@ -120,14 +150,15 @@ private fun MeetingContent(
 //    else
 //        Color.White.copy(0.59f)
 
-    val tempState by remember { mutableStateOf(MeetingScreenState.mockState) }
-
     var isDescriptionHide by remember { mutableStateOf(true) }
     val maxDescriptionLines = 3
     var currentDescriptionLines by remember { mutableIntStateOf(0) }
+    val systemBarsTopPadding = WindowInsets.systemBars.asPaddingValues().calculateTopPadding()
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .ignoreParentPaddingValues(PaddingValues(top = systemBarsTopPadding)),
         containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             CommonTopBar(
@@ -192,7 +223,7 @@ private fun MeetingContent(
                     .ignoreHorizontalParentPadding(dimensionResource(R.dimen.default_padding))
                     .height(headerImageDp)
                     .fillMaxWidth(),
-                painter = painterResource(R.drawable.meeting_header),
+                painter = R.drawable.meeting_header.asPainter(),
                 contentDescription = "Meeting header",
                 contentScale = ContentScale.Crop
             )
@@ -204,12 +235,12 @@ private fun MeetingContent(
             ) {
                 Text(
                     modifier = Modifier.weight(1f),
-                    text = tempState.title,
+                    text = meeting.name,
                     style = AppTheme.typography.titleMedium,
                     color = AppTheme.colors.textPrimary
                 )
                 ButtonApp(
-                    text = tempState.price.toString(),
+                    text = meeting.fee.toString(),
                     enabled = false,
                     onClick = onBuyClick,
                     shape = CircleShape,
@@ -224,7 +255,7 @@ private fun MeetingContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .animateContentSize(),
-                text = tempState.description,
+                text = meeting.description,
                 style = AppTheme.typography.bodyLarge,
                 maxLines = if (isDescriptionHide) maxDescriptionLines else Int.MAX_VALUE,
                 onTextLayout = { result -> currentDescriptionLines = result.lineCount },
@@ -245,16 +276,17 @@ private fun MeetingContent(
                 style = AppTheme.typography.button
             )
 
-            SensesSection(senses = tempState.senses)
+            SensesSection(senses = meeting.senseTags)
 
             Spacer(Modifier.height(16.dp))
 
-            DateAndLocationSection(
-                date = tempState.date,
-                time = tempState.run { "$startTime-$endTime" },
-                locationAddress = tempState.locationAddress,
-                locationName = tempState.locationName
-            )
+            // TODO
+//            DateAndLocationSection(
+//                date = meeting.startDate,
+//                time = meeting.run { "$startTime-$endTime" },
+//                locationAddress = viewState.meeting?.locationAddress,
+//                locationName = meeting.place
+//            )
 
             Spacer(Modifier.height(16.dp))
 
@@ -269,18 +301,18 @@ private fun MeetingContent(
             }
 
             MembersSection(
-                sectionTitle = R.string.meeting_screen_members.asString(tempState.members.size + 1),
-                organizer = tempState.organizer,
+                sectionTitle = R.string.meeting_screen_members.asString(meeting.participants.size + 1),
+                organizer = meeting.author,
                 isMy = isMy,
-                members = tempState.members
+                members = meeting.participants
             )
 
             if (isMy) {
                 MembersSection(
-                    sectionTitle = R.string.meeting_screen_expect_members.asString(tempState.expectMembers.size),
+                    sectionTitle = R.string.meeting_screen_expect_members.asString(meeting.invited.size),
                     isExpect = true,
                     isMy = isMy,
-                    members = tempState.expectMembers
+                    members = meeting.invited
                 )
             }
 
@@ -290,7 +322,7 @@ private fun MeetingContent(
 }
 
 @Composable
-private fun SensesSection(senses: List<SenseTag>) {
+private fun SensesSection(senses: List<Sense>) {
     var isSensesExpanded by remember { mutableStateOf(true) }
 
     Text(
@@ -362,7 +394,7 @@ private fun DateAndLocationSection(
                     .clip(CircleShape)
                     .background(AppTheme.colors.pink20)
                     .padding(8.dp),
-                painter = painterResource(iconResId),
+                painter = iconResId.asPainter(),
                 contentDescription = null,
                 tint = AppTheme.colors.pink100
             )
@@ -408,8 +440,8 @@ private fun DateAndLocationSection(
 private fun MembersSection(
     isMy: Boolean,
     sectionTitle: String,
-    members: List<Member>,
-    organizer: Member? = null,
+    members: List<Participant>,
+    organizer: Participant? = null,
     isExpect: Boolean = false,
 ) {
     Text(
@@ -427,8 +459,8 @@ private fun MembersSection(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         organizer?.let {
             InfoRow(
-                fullName = organizer.run { "$lastName $firstName" },
-                about = organizer.about,
+                fullName = organizer.fullName,
+                about = organizer.status,
                 nickname = organizer.nickname,
                 isOrganizer = true,
                 isMy = isMy,
@@ -437,8 +469,8 @@ private fun MembersSection(
         }
         members.forEach { member ->
             InfoRow(
-                fullName = member.run { "$lastName $firstName" },
-                about = member.about,
+                fullName = member.fullName,
+                about = member.status,
                 nickname = member.nickname,
                 isExpect = isExpect,
                 isMy = isMy,
@@ -546,7 +578,7 @@ private fun InfoRow(
                     ) {
                         Icon(
                             modifier = Modifier.size(22.dp),
-                            painter = painterResource(R.drawable.ic_horiz),
+                            painter = R.drawable.ic_horiz.asPainter(),
                             contentDescription = ""
                         )
                     }
