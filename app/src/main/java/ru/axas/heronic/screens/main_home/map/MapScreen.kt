@@ -114,99 +114,63 @@ fun MapScreen(
         )
     }
 
-    if (meetings.isEmpty()) {
-        Box(
-            modifier = Modifier
-                .background(AppTheme.colors.backgroundPrimary)
-                .statusBarsPadding()
-                .fillMaxSize(),
-            contentAlignment = Alignment.Center
+    Box(modifier = Modifier.fillMaxSize()) {
+        GoogleMap(
+            cameraPositionState = cameraPositionState,
+            uiSettings = uiSettings
         ) {
-            Column(
-                modifier = Modifier.fillMaxWidth(0.8f),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                AsyncImage(
-                    modifier = Modifier.fillMaxWidth(),
-                    model = R.drawable.heronic_not_found,
-                    contentDescription = null,
-                    contentScale = ContentScale.FillWidth
+            meetings.forEach { meeting ->
+                val markerState = rememberMarkerState(
+                    key = null,
+                    position = LatLng(meeting.latitude, meeting.longitude)
                 )
-                Text(
-                    modifier = Modifier.fillMaxWidth(),
-                    text = R.string.video_screen_meetings_not_found_1.asString(),
-                    color = AppTheme.colors.textSecondary,
-                    style = AppTheme.typography.bodyLarge,
-                    textAlign = TextAlign.Center
-                )
-                Text(
-                    modifier = Modifier.fillMaxWidth(),
-                    text = R.string.video_screen_meetings_not_found_2.asString(),
-                    color = AppTheme.colors.textSecondary,
-                    style = AppTheme.typography.bodyLarge,
-                    textAlign = TextAlign.Center
+                MarkerInfoWindow(
+                    state = markerState,
+                    icon = if (currentMeeting == meeting)
+                        bitmapDescriptorFromVector(context, R.drawable.ic_marker, 1.5)
+                    else
+                        bitmapDescriptorFromVector(context, R.drawable.ic_marker),
+                    infoWindowAnchor = Offset(0.5f, 1.5f),
+                    content = {
+                        Column(
+                            modifier = Modifier.background(Color.Transparent),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = ("@" + meeting.author.nickname),
+                                color = AppTheme.colors.backgroundPrimary,
+                                style = AppTheme.typography.caption2
+                            )
+                            Text(
+                                text = meeting.description,
+                                color = AppTheme.colors.backgroundPrimary,
+                                style = AppTheme.typography.caption2
+                            )
+                        }
+                    },
+                    onClick = {
+                        if (choosen) {
+                            choosen = false
+                            releaseInfo()
+                        } else {
+                            choosen = true
+                            setNewInfo(meeting)
+                        }
+                        false
+                    }
                 )
             }
         }
-    } else {
-        Box(modifier = Modifier.fillMaxSize()) {
-            GoogleMap(
-                cameraPositionState = cameraPositionState,
-                uiSettings = uiSettings
-            ) {
-                meetings.forEach { meeting ->
-                    val markerState = rememberMarkerState(
-                        key = null,
-                        position = LatLng(meeting.latitude, meeting.longitude)
-                    )
-                    MarkerInfoWindow(
-                        state = markerState,
-                        icon = if (currentMeeting == meeting)
-                            bitmapDescriptorFromVector(context, R.drawable.ic_marker, 1.5)
-                        else
-                            bitmapDescriptorFromVector(context, R.drawable.ic_marker),
-                        infoWindowAnchor = Offset(0.5f, 1.5f),
-                        content = {
-                            Column(
-                                modifier = Modifier.background(Color.Transparent),
-                                verticalArrangement = Arrangement.Center,
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text(
-                                    text = ("@" + meeting.author.nickname),
-                                    color = AppTheme.colors.backgroundPrimary,
-                                    style = AppTheme.typography.caption2
-                                )
-                                Text(
-                                    text = meeting.description,
-                                    color = AppTheme.colors.backgroundPrimary,
-                                    style = AppTheme.typography.caption2
-                                )
-                            }
-                        },
-                        onClick = {
-                            if (choosen) {
-                                choosen = false
-                                releaseInfo()
-                            } else {
-                                choosen = true
-                                setNewInfo(meeting)
-                            }
-                            false
-                        }
-                    )
-                }
-            }
 
-            if (currentMeeting != null) {
-                MeetingShortInfo(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(dimensionResource(R.dimen.default_padding)),
-                    meeting = currentMeeting,
-                    token = "" // TODO
-                )
-            }
+        if (currentMeeting != null) {
+            MeetingShortInfo(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(dimensionResource(R.dimen.default_padding)),
+                meeting = currentMeeting,
+                token = "" // TODO
+            )
         }
     }
 }

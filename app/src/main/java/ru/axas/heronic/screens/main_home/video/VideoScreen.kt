@@ -98,43 +98,7 @@ fun VideoScreen(
     ) {
         val state by viewModel.viewState.collectAsState()
 
-        if (state.meetings.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .background(AppTheme.colors.backgroundPrimary)
-                    .statusBarsPadding()
-                    .fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth(0.8f),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    AsyncImage(
-                        modifier = Modifier.fillMaxWidth(),
-                        model = R.drawable.heronic_not_found,
-                        contentDescription = null,
-                        contentScale = ContentScale.FillWidth
-                    )
-                    Text(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = R.string.video_screen_meetings_not_found_1.asString(),
-                        color = AppTheme.colors.textSecondary,
-                        style = AppTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center
-                    )
-                    Text(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = R.string.video_screen_meetings_not_found_2.asString(),
-                        color = AppTheme.colors.textSecondary,
-                        style = AppTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-        } else {
-            VideoPager(state, viewModel, navController)
-        }
+        VideoPager(state, viewModel, navController)
     }
 
     DisposableEffect(Unit) {
