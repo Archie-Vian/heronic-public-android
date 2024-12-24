@@ -135,9 +135,9 @@ class ProfileScreen(
             }
         }
 
-        LaunchedEffect(Unit) {
-            logE("userId = $userId")
-        }
+//        LaunchedEffect(Unit) {
+//            logE("userId = $userId")
+//        }
     }
 }
 

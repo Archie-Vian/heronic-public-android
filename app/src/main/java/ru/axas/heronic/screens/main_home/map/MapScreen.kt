@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,19 +33,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.paint
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import coil.compose.AsyncImage
-import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
@@ -61,7 +58,6 @@ import ru.axas.heronic.base.compose_items.DropMenuDeleteActivity
 import ru.axas.heronic.base.compose_items.utils.PermissionsModule
 import ru.axas.heronic.base.compose_items.utils.bitmapDescriptorFromVector
 import ru.axas.heronic.base.compose_items.utils.getLocationDevice
-import ru.axas.heronic.base.extensions.addSystemBars
 import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asPlural
 import ru.axas.heronic.base.extensions.asString
@@ -70,7 +66,6 @@ import ru.axas.heronic.base.extensions.dateToMillis
 import ru.axas.heronic.base.extensions.dateToMillisForMeetingCard
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.subtractMillis
-import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.gDCurrentPosition
@@ -119,63 +114,99 @@ fun MapScreen(
         )
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        GoogleMap(
-            cameraPositionState = cameraPositionState,
-            uiSettings = uiSettings
+    if (meetings.isEmpty()) {
+        Box(
+            modifier = Modifier
+                .background(AppTheme.colors.backgroundPrimary)
+                .statusBarsPadding()
+                .fillMaxSize(),
+            contentAlignment = Alignment.Center
         ) {
-            meetings.forEach { meeting ->
-                val markerState = rememberMarkerState(
-                    key = null,
-                    position = LatLng(meeting.latitude, meeting.longitude)
+            Column(
+                modifier = Modifier.fillMaxWidth(0.8f),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                AsyncImage(
+                    modifier = Modifier.fillMaxWidth(),
+                    model = R.drawable.heronic_not_found,
+                    contentDescription = null,
+                    contentScale = ContentScale.FillWidth
                 )
-                MarkerInfoWindow(
-                    state = markerState,
-                    icon = if (currentMeeting == meeting)
-                        bitmapDescriptorFromVector(context, R.drawable.ic_marker, 1.5)
-                    else
-                        bitmapDescriptorFromVector(context, R.drawable.ic_marker),
-                    infoWindowAnchor = Offset(0.5f, 1.5f),
-                    content = {
-                        Column(
-                            modifier = Modifier.background(Color.Transparent),
-                            verticalArrangement = Arrangement.Center,
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(
-                                text = ("@" + meeting.author.nickname),
-                                color = AppTheme.colors.backgroundPrimary,
-                                style = AppTheme.typography.caption2
-                            )
-                            Text(
-                                text = meeting.description,
-                                color = AppTheme.colors.backgroundPrimary,
-                                style = AppTheme.typography.caption2
-                            )
-                        }
-                    },
-                    onClick = {
-                        if (choosen) {
-                            choosen = false
-                            releaseInfo()
-                        } else {
-                            choosen = true
-                            setNewInfo(meeting)
-                        }
-                        false
-                    }
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = R.string.video_screen_meetings_not_found_1.asString(),
+                    color = AppTheme.colors.textSecondary,
+                    style = AppTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = R.string.video_screen_meetings_not_found_2.asString(),
+                    color = AppTheme.colors.textSecondary,
+                    style = AppTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center
                 )
             }
         }
+    } else {
+        Box(modifier = Modifier.fillMaxSize()) {
+            GoogleMap(
+                cameraPositionState = cameraPositionState,
+                uiSettings = uiSettings
+            ) {
+                meetings.forEach { meeting ->
+                    val markerState = rememberMarkerState(
+                        key = null,
+                        position = LatLng(meeting.latitude, meeting.longitude)
+                    )
+                    MarkerInfoWindow(
+                        state = markerState,
+                        icon = if (currentMeeting == meeting)
+                            bitmapDescriptorFromVector(context, R.drawable.ic_marker, 1.5)
+                        else
+                            bitmapDescriptorFromVector(context, R.drawable.ic_marker),
+                        infoWindowAnchor = Offset(0.5f, 1.5f),
+                        content = {
+                            Column(
+                                modifier = Modifier.background(Color.Transparent),
+                                verticalArrangement = Arrangement.Center,
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text(
+                                    text = ("@" + meeting.author.nickname),
+                                    color = AppTheme.colors.backgroundPrimary,
+                                    style = AppTheme.typography.caption2
+                                )
+                                Text(
+                                    text = meeting.description,
+                                    color = AppTheme.colors.backgroundPrimary,
+                                    style = AppTheme.typography.caption2
+                                )
+                            }
+                        },
+                        onClick = {
+                            if (choosen) {
+                                choosen = false
+                                releaseInfo()
+                            } else {
+                                choosen = true
+                                setNewInfo(meeting)
+                            }
+                            false
+                        }
+                    )
+                }
+            }
 
-        if (currentMeeting != null) {
-            MeetingShortInfo(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(dimensionResource(R.dimen.default_padding)),
-                meeting = currentMeeting,
-                token = "" // TODO
-            )
+            if (currentMeeting != null) {
+                MeetingShortInfo(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(dimensionResource(R.dimen.default_padding)),
+                    meeting = currentMeeting,
+                    token = "" // TODO
+                )
+            }
         }
     }
 }

@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -67,14 +66,12 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
-import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
-import ru.axas.heronic.base.extensions.addSystemBars
 import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
@@ -101,7 +98,43 @@ fun VideoScreen(
     ) {
         val state by viewModel.viewState.collectAsState()
 
-        VideoPager(state, viewModel, navController)
+        if (state.meetings.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .background(AppTheme.colors.backgroundPrimary)
+                    .statusBarsPadding()
+                    .fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(0.8f),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    AsyncImage(
+                        modifier = Modifier.fillMaxWidth(),
+                        model = R.drawable.heronic_not_found,
+                        contentDescription = null,
+                        contentScale = ContentScale.FillWidth
+                    )
+                    Text(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = R.string.video_screen_meetings_not_found_1.asString(),
+                        color = AppTheme.colors.textSecondary,
+                        style = AppTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = R.string.video_screen_meetings_not_found_2.asString(),
+                        color = AppTheme.colors.textSecondary,
+                        style = AppTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+        } else {
+            VideoPager(state, viewModel, navController)
+        }
     }
 
     DisposableEffect(Unit) {

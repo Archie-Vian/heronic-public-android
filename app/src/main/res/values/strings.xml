@@ -135,6 +135,9 @@
 
     <!-- VideoScreen -->
     <string name="video_screen_more_details">Подробнее</string>
+    <string name="video_screen_go_filter">К фильтру</string>
+    <string name="video_screen_meetings_not_found_1">События оказались где-то в другом таймлайне!</string>
+    <string name="video_screen_meetings_not_found_2">Попробуем другой фильтр?</string>
 
     <!-- NotificationScreen -->
     <string name="notification_screen_title">Уведомления</string>
