@@ -11,14 +11,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,9 +37,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,14 +52,13 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
-import ru.axas.heronic.base.compose_items.CircleIndicator
+import ru.axas.heronic.base.compose_items.CircleIndicatorForeground
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.hiltViewModelMeeting
 import ru.axas.heronic.base.extensions.ignoreHorizontalParentPadding
-import ru.axas.heronic.base.extensions.ignoreParentPaddingValues
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.navigation.addArgs
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
@@ -72,7 +68,6 @@ import ru.axas.heronic.models.api.Participant
 import ru.axas.heronic.models.api.sense.Sense
 import ru.axas.heronic.screens.profile.detail.AnimateExpandableFlowRow
 import ru.axas.heronic.ui.theme.AppTheme
-import kotlin.math.min
 
 class MeetingScreen(
     navBuilder: NavGraphBuilder,
@@ -95,19 +90,14 @@ class MeetingScreen(
         val meeting = viewState.meeting
 
         if (meeting == null) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircleIndicator()
-            }
+            CircleIndicatorForeground()
         } else {
             MeetingContent(
                 viewModel = viewModel,
                 viewState = viewState,
                 meeting = meeting,
                 isMy = viewModel.isMe(),
-                onCloseClick = {},
+                onBackClick = {},
                 onShareClick = {},
                 onDeclineMeetingClick = {},
                 onAcceptMeetingClick = {},
@@ -131,44 +121,36 @@ private fun MeetingContent(
     viewState: MeetingScreenState,
     meeting: MeetingDetails,
     isMy: Boolean,
-    onCloseClick: () -> Unit = {},
+    onBackClick: () -> Unit = {},
     onShareClick: () -> Unit = {},
     onDeclineMeetingClick: () -> Unit = {},
     onAcceptMeetingClick: () -> Unit = {},
     onBuyClick: () -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
-    val density = LocalDensity.current
+//    val density = LocalDensity.current
     val headerImageDp = 250.dp
-    val topBarHeightDp = dimensionResource(R.dimen.top_panel_height)
-    val headerImageHeightPx = with(density) { headerImageDp.toPx() }
-    val topBarHeightPx = with(density) { topBarHeightDp.toPx() }
-    val scrollOffset = min(1f, (scrollState.value / (headerImageHeightPx - topBarHeightPx)))
-    val topBarContainerColor = AppTheme.colors.backgroundPrimary.copy(alpha = scrollOffset)
-//    val topBarIconBackground = if (scrollOffset == 1f)
-//        ThemeHeronic.colors.topIconBackground
-//    else
-//        Color.White.copy(0.59f)
-
+//    val topBarHeightDp = dimensionResource(R.dimen.top_panel_height)
+//    val headerImageHeightPx = with(density) { headerImageDp.toPx() }
+//    val topBarHeightPx = with(density) { topBarHeightDp.toPx() }
+//    val scrollOffset = min(1f, (scrollState.value / (headerImageHeightPx - topBarHeightPx)))
+//    val topBarContainerColor = AppTheme.colors.backgroundPrimary.copy(alpha = scrollOffset)
+//
     var isDescriptionHide by remember { mutableStateOf(true) }
     val maxDescriptionLines = 3
     var currentDescriptionLines by remember { mutableIntStateOf(0) }
-    val systemBarsTopPadding = WindowInsets.systemBars.asPaddingValues().calculateTopPadding()
 
     Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .ignoreParentPaddingValues(PaddingValues(top = systemBarsTopPadding)),
+        modifier = Modifier.fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
             CommonTopBar(
-                leftIconId = R.drawable.ic_cross,
+                leftIconId = R.drawable.ic_arrow,
                 rightIconId = R.drawable.ic_share,
-                onLeftClick = onCloseClick,
+                onLeftClick = onBackClick,
                 onRightClick = onShareClick,
-                containerColor = topBarContainerColor,
-//                leftIconBackground = topBarIconBackground,
-//                rightIconBackground = topBarIconBackground,
+                containerColor = Color.Transparent,
+                leftIconModifier = Modifier.rotate(180f)
             )
         },
         bottomBar = {
@@ -192,7 +174,7 @@ private fun MeetingContent(
                         ButtonApp(
                             modifier = Modifier.weight(1f),
                             text = R.string.meeting_screen_here.asString(),
-                            onClick = { /* TODO */ },
+                            onClick = { }, // TODO
                             backgroundColor = AppTheme.colors.pink100,
                             contentColor = AppTheme.colors.onPink100
                         )

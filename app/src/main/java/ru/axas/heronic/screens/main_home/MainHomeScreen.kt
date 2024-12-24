@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -48,7 +49,8 @@ import ru.axas.heronic.ui.theme.AppTheme
 
 class MainHomeScreen(
     navBuilder: NavGraphBuilder,
-    navController: NavHostController
+    navController: NavHostController,
+    private val externalScaffoldPadding: PaddingValues
 ) : BaseScreen(navBuilder, navController) {
 
     companion object : ScreenCompanionRouter() {
@@ -70,7 +72,8 @@ class MainHomeScreen(
             videoViewModel = videoViewModel,
             mapViewModel = mapViewModel,
             filtersViewModel = filtersViewModel,
-            navController = navController
+            navController = navController,
+            externalScaffoldPadding = externalScaffoldPadding
         )
     }
 }
@@ -81,7 +84,8 @@ private fun MainHomeContent(
     videoViewModel: VideoViewModel,
     mapViewModel: MapScreenViewModel,
     filtersViewModel: FiltersScreenViewModel,
-    navController: NavHostController
+    navController: NavHostController,
+    externalScaffoldPadding: PaddingValues
 ) {
     val mainViewState by mainViewModel.viewState.collectAsState()
     val prevContentState = mainViewState.prevContentState
@@ -97,7 +101,11 @@ private fun MainHomeContent(
         mapViewModel.updateMeetings(meetings)
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(bottom = externalScaffoldPadding.calculateBottomPadding())
+    ) {
         when (currentContentState) {
             MainHomeContentState.VIDEO -> {
                 if (meetings.isEmpty()) {

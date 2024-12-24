@@ -1,16 +1,10 @@
 package ru.axas.heronic.main
 
-import android.app.Activity
-import androidx.activity.ComponentActivity
-import androidx.compose.foundation.background
+import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
@@ -28,9 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowInsetsControllerCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -75,10 +67,10 @@ enum class AppGraph {
 fun NavGraph(navController: NavHostController = rememberNavController()) {
     val snackBarHost = remember { SnackbarHostState() }
     val context = LocalContext.current.applicationContext
-    val des = LocalDensity.current
     val scope = rememberCoroutineScope()
     var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
     val snackbarText by rememberState { MutableSharedFlow<String?>() }
+    var startDestination by rememberState { SplashScreen.route }
 
     GlobalDataObserver {
         globalData = it
@@ -119,6 +111,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
         }
     }
 
+
     Scaffold(
         modifier = Modifier
 //            .background(AppTheme.colors.backgroundPrimary)
@@ -141,9 +134,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
         }
     ) { innerPadding ->
         NavHost(
-            modifier = Modifier
-                .padding(bottom = innerPadding.calculateBottomPadding())
-                .fillMaxSize(),
+            modifier = Modifier.fillMaxSize(),
             navController = navController,
             startDestination = SplashScreen.route,
             route = AppGraph.ROOT_GRAPH.name
@@ -156,7 +147,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 startDestination = MainHomeScreen.route,
                 route = AppGraph.MAIN_GRAPH.name
             ) {
-                MainHomeScreen(this, navController).addScreen()
+                MainHomeScreen(this, navController, innerPadding).addScreen()
                 ProfileScreen(this, navController).addScreen()
                 EditProfileScreen(this, navController).addScreen()
                 AboutDeveloperScreen(this, navController).addScreen()
@@ -205,7 +196,7 @@ fun BottomNavigationBar(navController: NavHostController) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val selectedDestination = navBackStackEntry?.destination?.route ?: return
 
-    if (selectedDestination == SplashScreen.route) return
+//    if (selectedDestination == SplashScreen.route) return
 
     val isCheck = LIST_BAR.any { it.route?.split(".")?.get(4) == selectedDestination.split(".")[4] }
     var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }

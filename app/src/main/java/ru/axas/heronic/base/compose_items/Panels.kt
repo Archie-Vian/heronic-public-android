@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -191,6 +192,8 @@ fun CommonTopBar(
     rightIconBackground: Color = AppTheme.colors.topIconBackground,
     leftIconTint: Color = AppTheme.colors.topIconTint,
     rightIconTint: Color = AppTheme.colors.topIconTint,
+    leftIconModifier: Modifier = Modifier,
+    rightIconModifier: Modifier = Modifier,
     contentColor: Color = AppTheme.colors.textPrimary,
     containerColor: Color = AppTheme.colors.backgroundPrimary,
 ) {
@@ -206,11 +209,12 @@ fun CommonTopBar(
     ) {
         leftIconId?.let {
             Icon(
-                modifier = Modifier
+                modifier = leftIconModifier
                     .clip(shape = CircleShape)
                     .background(color = leftIconBackground)
                     .clickableRipple(onClick = onLeftClick)
-                    .padding(8.dp),
+                    .padding(8.dp)
+                    .size(24.dp),
                 painter = painterResource(it),
                 contentDescription = "Left icon click",
                 tint = leftIconTint
@@ -227,11 +231,12 @@ fun CommonTopBar(
 
         rightIconId?.let {
             Icon(
-                modifier = Modifier
+                modifier = rightIconModifier
                     .clip(shape = CircleShape)
                     .background(color = rightIconBackground)
                     .clickableRipple(onClick = onRightClick)
-                    .padding(8.dp),
+                    .padding(8.dp)
+                    .size(24.dp),
                 painter = painterResource(it),
                 contentDescription = "Right icon click",
                 tint = rightIconTint

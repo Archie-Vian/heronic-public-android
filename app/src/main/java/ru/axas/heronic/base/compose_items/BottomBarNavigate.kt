@@ -68,7 +68,7 @@ fun BottomNavBar(
     onClick: (LevelDestinationBar) -> Unit = {}
 ) {
     AnimatedVisibility(
-        visible = visible,
+        visible = true, // TODO - visible = visible
         enter = slideInVertically(
             initialOffsetY = { it },
             animationSpec = tween(durationMillis = durationNav, easing = LinearEasing)

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +38,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.CircleIndicatorForeground
 import ru.axas.heronic.base.compose_items.CropCamera
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
@@ -65,12 +65,7 @@ class EditProfileScreen(
 
         when (val state = viewState) {
             EditProfileScreenState.Init -> {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
+                CircleIndicatorForeground()
             }
 
             is EditProfileScreenState.Success -> {
@@ -143,30 +138,27 @@ private fun EditProfileContent(
     ) { innerPadding ->
         Column(
             modifier = Modifier
-                .padding(
-                    top = innerPadding.calculateTopPadding(),
-                    bottom = innerPadding.calculateBottomPadding()
-                )
+                .padding(top = innerPadding.calculateTopPadding())
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(dimensionResource(R.dimen.default_padding)),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(32.dp)
         ) {
-            //Аватар
+            // Аватар
             AvatarSection(
                 onClick = { isCameraOpen = true },
                 bitmap = bitmap,
             )
 
-            //Ник
+            // Ник
             NicknameSection(
                 nickname = nickNameValue,
                 onNicknameChange = { nickNameValue = it },
                 onSaveClick = { updateNickname(nickNameValue.text) }
             )
 
-            //Личные данные
+            // Личные данные
             FioSection(
                 firstName = firstNameValue,
                 lastName = lastNameValue,
@@ -183,7 +175,7 @@ private fun EditProfileContent(
                 }
             )
 
-            //Смена пароля
+            // Смена пароля
             PasswordSection(
                 login = loginValue,
                 password = passwordValue,

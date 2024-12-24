@@ -30,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -38,6 +39,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,8 +61,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.CircleIndicatorForeground
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.DropMenuProfileMy
 import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
@@ -108,12 +112,7 @@ class ProfileScreen(
 
         when (val state = viewState) {
             ProfileScreenState.Init -> {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
+                CircleIndicatorForeground()
             }
 
             is ProfileScreenState.Success -> {
@@ -141,6 +140,7 @@ class ProfileScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ProfileContent(
     isMy: Boolean,
@@ -158,9 +158,11 @@ private fun ProfileContent(
     myMeetings: List<Meeting>,
 ) {
     var selectedActivityType by rememberState { ActivitiesType.FAVORITE }
-    var isExpandDropMenu by remember { mutableStateOf(false) }
-    var showBottomSheet by remember { mutableStateOf(false) }
+    var isExpandDropMenu by rememberState { false }
+    var showBottomSheet by rememberState { false }
     val context = LocalContext.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -240,23 +242,13 @@ private fun ProfileContent(
                     }
                 )
             }
-        },
-        bottomBar = {
-            BottomSheet(
-                show = showBottomSheet,
-                onDismiss = { showBottomSheet = false },
-                saveNewStatus = saveNewStatus,
-                currentStatus = user.status
-            )
         }
     ) { innerPadding ->
-        var isValuesExpanded by remember { mutableStateOf(true) }
+        var isValuesExpanded by rememberState { true }
+
         LazyColumn(
             modifier = Modifier
-                .padding(
-                    top = innerPadding.calculateTopPadding(),
-                    bottom = innerPadding.calculateBottomPadding()
-                )
+                .padding(top = innerPadding.calculateTopPadding())
                 .fillMaxWidth()
                 .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -282,6 +274,19 @@ private fun ProfileContent(
             )
         }
     }
+
+    BottomSheet(
+        show = showBottomSheet,
+        sheetState = sheetState,
+        onDismiss = {
+            scope.launch {
+                sheetState.hide()
+                showBottomSheet = false
+            }
+        },
+        saveNewStatus = saveNewStatus,
+        currentStatus = user.status
+    )
 }
 
 private fun LazyListScope.avatarSection(bitmap: ImageBitmap?) {
@@ -657,6 +662,7 @@ private fun LazyListScope.activitySectionMeetings(meetings: List<Meeting>, isMy:
 @Composable
 private fun BottomSheet(
     modifier: Modifier = Modifier,
+    sheetState: SheetState,
     currentStatus: String,
     show: Boolean,
     onDismiss: () -> Unit,
@@ -664,7 +670,6 @@ private fun BottomSheet(
 ) {
     if (!show) return
 
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var newStatus by remember { mutableStateOf(TextFieldValue(currentStatus)) }
 
     ModalBottomSheet(
