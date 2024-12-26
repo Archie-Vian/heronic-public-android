@@ -49,8 +49,7 @@ import ru.axas.heronic.ui.theme.AppTheme
 
 class MainHomeScreen(
     navBuilder: NavGraphBuilder,
-    navController: NavHostController,
-    private val externalScaffoldPadding: PaddingValues
+    navController: NavHostController
 ) : BaseScreen(navBuilder, navController) {
 
     companion object : ScreenCompanionRouter() {
@@ -72,8 +71,7 @@ class MainHomeScreen(
             videoViewModel = videoViewModel,
             mapViewModel = mapViewModel,
             filtersViewModel = filtersViewModel,
-            navController = navController,
-            externalScaffoldPadding = externalScaffoldPadding
+            navController = navController
         )
     }
 }
@@ -84,8 +82,7 @@ private fun MainHomeContent(
     videoViewModel: VideoViewModel,
     mapViewModel: MapScreenViewModel,
     filtersViewModel: FiltersScreenViewModel,
-    navController: NavHostController,
-    externalScaffoldPadding: PaddingValues
+    navController: NavHostController
 ) {
     val mainViewState by mainViewModel.viewState.collectAsState()
     val prevContentState = mainViewState.prevContentState
@@ -93,6 +90,7 @@ private fun MainHomeContent(
     val currentMeeting by mapViewModel.meetingShortInfo.collectAsState()
     val filtersViewState by filtersViewModel.viewState.collectAsState()
     val meetings = filtersViewState.meetings
+    val token = mainViewState.token
 
     LaunchedEffect(Unit) { filtersViewModel.filterMeetings { } }
 
@@ -101,11 +99,7 @@ private fun MainHomeContent(
         mapViewModel.updateMeetings(meetings)
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(bottom = externalScaffoldPadding.calculateBottomPadding())
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         when (currentContentState) {
             MainHomeContentState.VIDEO -> {
                 if (meetings.isEmpty()) {
@@ -127,7 +121,8 @@ private fun MainHomeContent(
                         currentMeeting = currentMeeting,
                         setNewInfo = mapViewModel::setNewMeetingInfo,
                         releaseInfo = mapViewModel::releaseMeetingInfo,
-                        onBackClick = mainViewModel::goToVideo
+                        onBackClick = mainViewModel::goToVideo,
+                        token = token
                     )
                 }
             }

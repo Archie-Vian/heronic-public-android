@@ -1,6 +1,7 @@
 package ru.axas.heronic.screens.main_home.notification
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -31,14 +33,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import coil.compose.AsyncImage
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.TopPanelBack
+import ru.axas.heronic.base.extensions.asPainter
+import ru.axas.heronic.base.extensions.asPlural
 import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.base.extensions.daysUntilNextDate
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
@@ -66,7 +73,8 @@ class NotificationScreen(
             notifications = buildList {
                 addAll(viewState.notifications)
                 addAll(viewState.invites)
-            }
+            },
+            token = viewState.token
         )
 
         LaunchedEffect(Unit) { viewModel.getNotifications() }
@@ -77,7 +85,8 @@ class NotificationScreen(
 private fun NotificationContent(
     viewModel: NotificationViewModel,
     notifications: List<Notification>,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    token: String
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -93,25 +102,19 @@ private fun NotificationContent(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(
-                        top = innerPadding.calculateTopPadding(),
-                        bottom = innerPadding.calculateBottomPadding()
-                    ),
+                    .padding(top = innerPadding.calculateTopPadding()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(vertical = 12.dp)
             ) {
                 items(notifications, key = { item -> item.id }) { item ->
-                    NotificationItem(viewModel = viewModel, notification = item)
+                    NotificationItem(viewModel, item, token)
                 }
             }
         } else {
             Text(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(
-                        top = innerPadding.calculateTopPadding(),
-                        bottom = innerPadding.calculateBottomPadding()
-                    )
+                    .padding(top = innerPadding.calculateTopPadding())
                     .padding(top = 12.dp),
                 text = R.string.notification_screen_empty.asString(),
                 textAlign = TextAlign.Center,
@@ -125,14 +128,10 @@ private fun NotificationContent(
 @Composable
 private fun NotificationItem(
     viewModel: NotificationViewModel,
-    notification: Notification
+    notification: Notification,
+    token: String
 ) {
-    val avatarPainter = rememberAsyncImagePainter(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(R.drawable.ic_avatar)
-            .crossfade(true)
-            .build()
-    )
+    val context = LocalContext.current
 
     Row(
         modifier = Modifier
@@ -143,20 +142,25 @@ private fun NotificationItem(
             )
             .padding(dimensionResource(R.dimen.default_padding))
     ) {
-        Box(
-            modifier = Modifier
-                .size(dimensionResource(R.dimen.notification_avatar_size))
-                .clip(CircleShape)
-                .background(AppTheme.colors.pink100)
-        ) {
-            Box(
+        if (notification is Notification.Invite) {
+            AsyncImage(
                 modifier = Modifier
-                    .align(Alignment.Center)
-                    .paint(
-                        painter = avatarPainter,
-                        alignment = Alignment.Center,
-                        contentScale = ContentScale.Fit
+                    .size(52.dp)
+                    .clip(CircleShape)
+                    .background(AppTheme.colors.pink100)
+                    .border(1.dp, AppTheme.colors.backgroundTertiary, CircleShape),
+                model = ImageRequest.Builder(context).apply {
+                    crossfade(true)
+                    addHeader(
+                        "Authorization",
+                        "Bearer $token"
                     )
+                    data(R.string.api_file.asString(notification.author.avatarId))
+                }.build(),
+                placeholder = R.drawable.ic_avatar.asPainter(),
+                error = R.drawable.ic_avatar.asPainter(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop
             )
         }
 
@@ -167,13 +171,12 @@ private fun NotificationItem(
         ) {
             when (notification) {
                 is Notification.Invite -> {
-                    var isGo by rememberState { false }
                     // Заголовок
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = notification.author.nickname,
+                        text = "@${notification.author.nickname}",
                         color = AppTheme.colors.pink100,
                         style = AppTheme.typography.titleSmall2
                     )
@@ -182,7 +185,7 @@ private fun NotificationItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = Notification.Invite.message,
+                        text = R.string.notification_screen_message_invite.asString(),
                         color = AppTheme.colors.textSecondary,
                         style = AppTheme.typography.span
                     )
@@ -200,7 +203,7 @@ private fun NotificationItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = "через ${notification.date} дней", // TODO - заменить на timestamp
+                        text = R.plurals.common_days_count.asPlural(notification.startDate.daysUntilNextDate()),
                         color = AppTheme.colors.textSecondary,
                         style = AppTheme.typography.span
                     )
@@ -324,7 +327,7 @@ private fun NotificationItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = Notification.Info.message,
+                        text = R.string.notification_screen_message_notification.asString(),
                         color = AppTheme.colors.textPrimary,
                         style = AppTheme.typography.span
                     )
@@ -333,69 +336,3 @@ private fun NotificationItem(
         }
     }
 }
-
-//val tempNotificationList: List<Notification> = listOf(
-//    Notification(
-//        id = 1,
-//        user_avatar = R.drawable.ic_avatar,
-//        user_name = "@TheRealSlimShady",
-//        event_name = "Собираю команду на турнир по DOTA2",
-//        event_id = 2,
-//        message = "приглашает вас посетить мероприятие",
-//        timeStamp = 300,
-//        notification_type = NotificationType.INVITE
-//    ),
-//    Notification(
-//        id = 12,
-//        user_avatar = R.drawable.ic_avatar,
-//        user_name = "@ItIsNotEnd",
-//        event_name = "Дегустация вин",
-//        event_id = 3,
-//        message = "приглашает вас стать модератором мероприятия",
-//        timeStamp = 300,
-//        notification_type = NotificationType.MODERATION
-//    ),
-//    Notification(
-//        id = 122,
-//        user_avatar = R.drawable.ic_avatar,
-//        user_name = "@ItIsNotEnd",
-//        event_name = "Дегустация вин",
-//        event_id = 3,
-//        message = "приглашает вас стать модератором мероприятия",
-//        timeStamp = 300,
-//        notification_type = NotificationType.MODERATION
-//    ),
-//    Notification(
-//        id = 123,
-//        user_avatar = R.drawable.ic_avatar,
-//        user_name = "@ItIsNotEnd",
-//        event_name = "Дегустация вин",
-//        event_id = 3,
-//        message = "приглашает вас стать модератором мероприятия",
-//        timeStamp = 300,
-//        notification_type = NotificationType.MODERATION
-//    ),
-//    Notification(
-//        id = 124,
-//        user_avatar = R.drawable.ic_avatar,
-//        user_name = "@ItIsNotEnd",
-//        event_name = "Дегустация вин",
-//        event_id = 3,
-//        message = "приглашает вас стать модератором мероприятия",
-//        timeStamp = 300,
-//        notification_type = NotificationType.MODERATION
-//    ),
-//    Notification(
-//        id = 22,
-//        event_name = "Дегустация вин",
-//        event_id = 3,
-//        message = "Вы больше не являетесь участником встречи",
-//        notification_type = NotificationType.INFO
-//    ),
-//    Notification(
-//        id = 21,
-//        user_name = "Обновление приложения",
-//        message = "Версия 1.0.12 доступа для загрузки в GooglePlay и AppStore",
-//        notification_type = NotificationType.INFO
-//    )
-//)

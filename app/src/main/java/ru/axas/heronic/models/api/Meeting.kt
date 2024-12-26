@@ -9,16 +9,20 @@ data class CalendarMeeting(
     val id: String,
     val name: String,
     val description: String,
+    val author: Participant,
     val currentParticipants: Int,
     val maxParticipants: Int,
     val contactParticipants: Int,
     val isValidated: Boolean,
     val isContribution: Boolean,
+    val senseTags: List<Sense>,
     val coverUrl: String,
     @SerializedName("promoUrlHLS")
     val promoUrl: String,
     val startDate: String,
-    val endDate: String
+    val endDate: String,
+    @SerializedName("avatarPreviews")
+    val avatarPreviewUrls: List<String>
 )
 
 @Serializable
@@ -36,8 +40,11 @@ data class Meeting(
     val contactParticipants: Int,
     val latitude: Double,
     val longitude: Double,
-    val coverId: String,
-    val promoUrl: String
+    val coverUrl: String,
+    @SerializedName("promoUrlHLS")
+    val promoUrl: String,
+    @SerializedName("avatarPreviews")
+    val avatarPreviewUrls: List<String>
 )
 
 @Serializable

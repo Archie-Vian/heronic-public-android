@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
+import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.NotificationUseCase
 import ru.axas.heronic.models.api.Notification.Info
 import ru.axas.heronic.models.api.Notification.Invite
@@ -16,14 +17,20 @@ import javax.inject.Inject
 
 data class NotificationScreenState(
     val notifications: List<Info> = emptyList(),
-    val invites: List<Invite> = emptyList()
+    val invites: List<Invite> = emptyList(),
+    val token: String = ""
 )
 
 @HiltViewModel
 class NotificationViewModel @Inject constructor(
-    private val notificationUseCase: NotificationUseCase
+    private val notificationUseCase: NotificationUseCase,
+    prefs: DataStorePrefs
 ) : BaseViewModel() {
-    private var _viewState = MutableStateFlow(NotificationScreenState())
+    private var _viewState = MutableStateFlow(
+        NotificationScreenState(
+            token = prefs.TokenData().getToken() ?: ""
+        )
+    )
     val viewState = _viewState.asStateFlow()
 
     suspend fun getNotifications() {

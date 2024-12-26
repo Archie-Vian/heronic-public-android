@@ -72,11 +72,10 @@ import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.transformToRu
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
-import ru.axas.heronic.models.api.Participant
 import ru.axas.heronic.models.api.CalendarMeeting
-import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.MeetingDetails
 import ru.axas.heronic.models.local.MyDayOfWeek
+import ru.axas.heronic.models.ui.MeetingModelUi
 import ru.axas.heronic.screens.main_home.map.MeetingShortInfo
 import ru.axas.heronic.ui.theme.AppTheme
 import java.time.LocalDate
@@ -114,7 +113,7 @@ class CalendarScreen(
 @Composable
 private fun CalendarContent(
     meetings: List<CalendarMeeting>,
-    currentMeeting: MeetingDetails?,
+    currentMeeting: CalendarMeeting?,
     onDelete: (String) -> Unit,
     goToNew: () -> Unit,
     onMeetingClick: (String) -> Unit,
@@ -136,7 +135,7 @@ private fun CalendarContent(
 @Composable
 private fun Week(
     meetings: List<CalendarMeeting>,
-    currentMeeting: MeetingDetails?,
+    currentMeeting: CalendarMeeting?,
     onDelete: (String) -> Unit,
     goToNew: () -> Unit,
     onMeetingClick: (String) -> Unit,
@@ -447,22 +446,21 @@ private fun Week(
                         .padding(dimensionResource(R.dimen.default_padding))
                         .align(Alignment.BottomCenter)
                         .clickable(null, null) {},
-                    meeting = Meeting(
+                    meeting = MeetingModelUi(
                         id = currentMeeting.id,
                         name = currentMeeting.name,
                         description = currentMeeting.description,
                         senseTags = currentMeeting.senseTags,
-                        author = Participant("", "", "", "", ""),
-                        startDate = currentMeeting.startDate.transformToRu(),
-                        maxParticipants = 0,
-                        currentParticipants = 0,
-                        contactParticipants = 0,
-                        latitude = currentMeeting.latitude,
-                        longitude = currentMeeting.longitude,
-                        isValidated = false,
-                        isContribution = false,
-                        coverId = currentMeeting.coverUrl.split('/').last(),
-                        promoUrl = ""
+                        author = currentMeeting.author,
+                        startDate = currentMeeting.startDate.split(" ").first().transformToRu(),
+                        maxParticipants = currentMeeting.maxParticipants,
+                        currentParticipants = currentMeeting.currentParticipants,
+                        contactParticipants = currentMeeting.contactParticipants,
+                        isValidated = currentMeeting.isValidated,
+                        isContribution = currentMeeting.isContribution,
+                        coverUrl = currentMeeting.coverUrl,
+                        promoUrl = currentMeeting.promoUrl,
+                        avatarPreviewUrls = currentMeeting.avatarPreviewUrls
                     ),
                     token = token
                 )

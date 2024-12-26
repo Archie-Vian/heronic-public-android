@@ -74,6 +74,7 @@ import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.hiltViewModelProfile
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.shareData
+import ru.axas.heronic.base.extensions.transformToRu
 import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.navigation.addArgs
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
@@ -82,6 +83,7 @@ import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.api.UserSenseTag
 import ru.axas.heronic.models.local.ActivitiesType
+import ru.axas.heronic.models.ui.MeetingModelUi
 import ru.axas.heronic.screens.main_home.map.MeetingShortInfo
 import ru.axas.heronic.ui.theme.AppTheme
 import kotlin.math.max
@@ -640,7 +642,22 @@ private fun LazyListScope.activitySectionMeetings(meetings: List<Meeting>, isMy:
                         elevation = 3.dp,
                         shape = AppTheme.shape.mediumAll
                     ),
-                meeting = meeting,
+                meeting = MeetingModelUi(
+                    id = meeting.id,
+                    name = meeting.name,
+                    description = meeting.description,
+                    senseTags = meeting.senseTags,
+                    author = meeting.author,
+                    startDate = meeting.startDate.transformToRu(),
+                    maxParticipants = meeting.maxParticipants,
+                    currentParticipants = meeting.currentParticipants,
+                    contactParticipants = meeting.contactParticipants,
+                    isValidated = meeting.isValidated,
+                    isContribution = meeting.isContribution,
+                    coverUrl = meeting.coverUrl,
+                    promoUrl = meeting.promoUrl,
+                    avatarPreviewUrls = meeting.avatarPreviewUrls
+                ),
                 isMy = isMy,
                 token = ""
             )

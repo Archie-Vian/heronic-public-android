@@ -145,8 +145,9 @@
     <string name="notification_screen_not_go">Я не пойду</string>
     <string name="notification_screen_accept">Принять</string>
     <string name="notification_screen_refuse">Отказаться</string>
-    <string name="notification_screen_time">Через %1$s дней</string>
     <string name="notification_screen_empty">Пока нет уведомлений</string>
+    <string name="notification_screen_message_notification">Скоро начнется</string>
+    <string name="notification_screen_message_invite">Приглашает вас посетить мероприятие</string>
 
     <!-- FiltersScreen -->
     <string name="filters_screen_title">Фильтры</string>
@@ -253,6 +254,12 @@
     <string name="common_show">Показать</string>
     <string name="common_text_exit">Хотите выйти из приложения?</string>
     <string name="common_yes">Да</string>
+    <plurals name="common_days_count">
+        <item quantity="one">Через %d день</item>      <!-- Для 1 день -->
+        <item quantity="few">Через %d дня</item>       <!-- Для 2-4 дней -->
+        <item quantity="many">Через %d дней</item>     <!-- Для 5 и более дней -->
+        <item quantity="other">Через %d дней</item>    <!-- Резервное значение -->
+    </plurals>
 
     <string name="api_file">http://api.heronic.io/api/file/%1$s</string>
 

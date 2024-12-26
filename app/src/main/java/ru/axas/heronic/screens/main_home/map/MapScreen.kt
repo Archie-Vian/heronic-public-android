@@ -66,10 +66,12 @@ import ru.axas.heronic.base.extensions.dateToMillis
 import ru.axas.heronic.base.extensions.dateToMillisForMeetingCard
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.subtractMillis
+import ru.axas.heronic.base.extensions.transformToRu
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.local.GlobalDada
 import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo
+import ru.axas.heronic.models.ui.MeetingModelUi
 import ru.axas.heronic.ui.theme.AppTheme
 import java.time.LocalDate
 
@@ -79,7 +81,8 @@ fun MapScreen(
     currentMeeting: Meeting? = null,
     setNewInfo: (Meeting) -> Unit = {},
     releaseInfo: () -> Unit = {},
-    onBackClick: () -> Unit = {}
+    onBackClick: () -> Unit = {},
+    token: String
 ) {
     val context = LocalContext.current
 
@@ -168,8 +171,23 @@ fun MapScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(dimensionResource(R.dimen.default_padding)),
-                meeting = currentMeeting,
-                token = "" // TODO
+                meeting = MeetingModelUi(
+                    id = currentMeeting.id,
+                    name = currentMeeting.name,
+                    description = currentMeeting.description,
+                    senseTags = currentMeeting.senseTags,
+                    author = currentMeeting.author,
+                    startDate = currentMeeting.startDate.transformToRu(),
+                    maxParticipants = currentMeeting.maxParticipants,
+                    currentParticipants = currentMeeting.currentParticipants,
+                    contactParticipants = currentMeeting.contactParticipants,
+                    isValidated = currentMeeting.isValidated,
+                    isContribution = currentMeeting.isContribution,
+                    coverUrl = currentMeeting.coverUrl,
+                    promoUrl = currentMeeting.promoUrl,
+                    avatarPreviewUrls = currentMeeting.avatarPreviewUrls
+                ),
+                token = token
             )
         }
     }
@@ -180,7 +198,7 @@ fun MapScreen(
 @Composable
 fun MeetingShortInfo(
     modifier: Modifier = Modifier,
-    meeting: Meeting,
+    meeting: MeetingModelUi,
     isMy: Boolean = false,
     isGo: Boolean = false,
     onGoClick: () -> Unit = {},
@@ -216,7 +234,7 @@ fun MeetingShortInfo(
                         "Authorization",
                         "Bearer $token"
                     )
-                    data(R.string.api_file.asString(meeting.coverId))
+                    data(meeting.coverUrl)
                 }.build(),
                 placeholder = R.drawable.placeholder.asPainter(),
                 error = R.drawable.placeholder.asPainter(),
@@ -311,54 +329,32 @@ fun MeetingShortInfo(
                         .padding(vertical = dimensionResource(R.dimen.small_def_padding)),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // TODO - добавить forEach для участников и аватарки
-                    AsyncImage(
-                        modifier = Modifier
-                            .zIndex(2f)
-                            .size(24.dp)
-                            .clip(CircleShape)
-                            .background(AppTheme.colors.pink100)
-                            .border(1.dp, AppTheme.colors.backgroundTertiary, CircleShape),
-                        model = ImageRequest.Builder(context).apply {
-                            crossfade(true)
-                            addHeader(
-                                "Authorization",
-                                "Bearer $token"
-                            )
-                            data("http://api.heronic.io/api/file/${meeting.author.avatarId}")
-                        }.build(),
-                        placeholder = R.drawable.ic_avatar.asPainter(),
-                        error = R.drawable.ic_avatar.asPainter(),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop
-                    )
-                    Image(
-                        modifier = Modifier
-                            .zIndex(1f)
-                            .offset((-8).dp)
-                            .size(24.dp)
-                            .clip(CircleShape)
-                            .background(Color.Green)
-                            .border(1.dp, AppTheme.colors.backgroundTertiary, CircleShape),
-                        painter = painterResource(R.drawable.ic_photo),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop
-                    )
-                    Image(
-                        modifier = Modifier
-                            .zIndex(0f)
-                            .offset((-16).dp)
-                            .size(24.dp)
-                            .clip(CircleShape)
-                            .background(Color.Blue)
-                            .border(1.dp, AppTheme.colors.backgroundTertiary, CircleShape),
-                        painter = painterResource(R.drawable.ic_settings),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop
-                    )
+                    meeting.avatarPreviewUrls.forEachIndexed { index, avatarPreviewUrl ->
+                        AsyncImage(
+                            modifier = Modifier
+                                .zIndex(index.toFloat())
+                                .offset((-8 * index).dp)
+                                .size(24.dp)
+                                .clip(CircleShape)
+                                .background(AppTheme.colors.pink100)
+                                .border(1.dp, AppTheme.colors.backgroundTertiary, CircleShape),
+                            model = ImageRequest.Builder(context).apply {
+                                crossfade(true)
+                                addHeader(
+                                    "Authorization",
+                                    "Bearer $token"
+                                )
+                                data(avatarPreviewUrl)
+                            }.build(),
+                            placeholder = R.drawable.ic_avatar.asPainter(),
+                            error = R.drawable.ic_avatar.asPainter(),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop
+                        )
+                    }
                     // TODO - друзей и человек
                     Text(
-                        modifier = Modifier.offset((-8).dp),
+                        modifier = Modifier.offset((-8 * (meeting.avatarPreviewUrls.size - 2)).dp),
                         text = R.string.meeting_short_info_members.asString(
                             meeting.currentParticipants,
                             meeting.maxParticipants
@@ -399,7 +395,7 @@ fun MeetingShortInfo(
                     .clickableRipple { } // TODO
                     .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 AsyncImage(
                     modifier = Modifier
@@ -412,7 +408,7 @@ fun MeetingShortInfo(
                             "Authorization",
                             "Bearer $token"
                         )
-                        data(R.string.api_file.asString(meeting.coverId))
+                        data(R.string.api_file.asString(meeting.author.avatarId))
                     }.build(),
                     placeholder = R.drawable.ic_avatar.asPainter(),
                     error = R.drawable.ic_avatar.asPainter(),
@@ -443,7 +439,7 @@ fun MeetingShortInfo(
                         ) {
                             Icon(
                                 modifier = Modifier.size(dimensionResource(R.dimen.profile_plus_size)),
-                                painter = painterResource(R.drawable.ic_horiz),
+                                painter = R.drawable.ic_horiz.asPainter(),
                                 contentDescription = ""
                             )
                         }

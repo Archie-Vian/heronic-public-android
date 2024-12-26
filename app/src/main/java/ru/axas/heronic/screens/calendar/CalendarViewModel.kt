@@ -11,7 +11,6 @@ import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.models.api.CalendarMeeting
-import ru.axas.heronic.models.api.MeetingDetails
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreen
@@ -19,7 +18,7 @@ import javax.inject.Inject
 
 data class CalendarScreenState(
     val meetings: List<CalendarMeeting> = emptyList(),
-    val currentMeeting: MeetingDetails? = null,
+    val currentMeeting: CalendarMeeting? = null,
     val token: String = ""
 )
 
@@ -77,19 +76,22 @@ class CalendarViewModel @Inject constructor(
 
     // TODO - потом убрать к хуям, поменяют на беке
     fun getMeetingDetails(meetingId: String) {
-        viewModelScope.launch {
-            meetingUseCase.getMeetingDetails(
-                meetingId = meetingId,
-                startFlow = ::gDLoaderStart,
-                messageFlow = ::message,
-                errorFlow = ::gDLoaderStop,
-                successFlow = { meeting ->
-                    _viewState.update {
-                        it.copy(currentMeeting = meeting)
-                    }
-                }
-            )
+        _viewState.update { state ->
+            state.copy(currentMeeting = state.meetings.find { it.id == meetingId })
         }
+//        viewModelScope.launch {
+//            meetingUseCase.getMeetingDetails(
+//                meetingId = meetingId,
+//                startFlow = ::gDLoaderStart,
+//                messageFlow = ::message,
+//                errorFlow = ::gDLoaderStop,
+//                successFlow = { meeting ->
+//                    _viewState.update {
+//                        it.copy(currentMeeting = meeting)
+//                    }
+//                }
+//            )
+//        }
     }
 
     fun closeMeetingDetails() {

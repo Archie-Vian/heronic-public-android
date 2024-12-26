@@ -7,6 +7,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.util.Date
 import java.util.Locale
 import kotlin.math.abs
@@ -99,11 +100,15 @@ fun Int.unixToDateDDMMMMString(): String =
 
 fun LocalDate.transformToRu(): String = this.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
 
-fun String.transformToRu(): String {
-    return LocalDate
-        .parse(this, DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX"))
-        .transformToRu()
-}
+fun String.transformToRu(): String = LocalDate
+    .parse(this, DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+    .transformToRu()
+
+//fun String.transformToRu(): String {
+//    return LocalDate
+//        .parse(this, DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX"))
+//        .transformToRu()
+//}
 
 /**
  * 0L - это значит, что не удалось преобразовать дату
@@ -138,4 +143,14 @@ fun String.getMinutesFromDateTime(): Int {
     val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss")
     val localDateTime = LocalDateTime.parse(this, formatter)
     return localDateTime.hour * 60 + localDateTime.minute
+}
+
+/**
+ * Количество дней до даты
+ */
+fun String.daysUntilNextDate(): Int {
+    val dateFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+    val currentMillis = LocalDate.now()
+    val nextMillis = LocalDate.parse(this, dateFormat)
+    return ChronoUnit.DAYS.between(currentMillis, nextMillis).toInt()
 }

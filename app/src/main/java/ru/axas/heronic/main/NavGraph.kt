@@ -1,6 +1,5 @@
 package ru.axas.heronic.main
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
@@ -21,7 +20,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -134,7 +132,9 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
         }
     ) { innerPadding ->
         NavHost(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = innerPadding.calculateBottomPadding()),
             navController = navController,
             startDestination = SplashScreen.route,
             route = AppGraph.ROOT_GRAPH.name
@@ -147,7 +147,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 startDestination = MainHomeScreen.route,
                 route = AppGraph.MAIN_GRAPH.name
             ) {
-                MainHomeScreen(this, navController, innerPadding).addScreen()
+                MainHomeScreen(this, navController).addScreen()
                 ProfileScreen(this, navController).addScreen()
                 EditProfileScreen(this, navController).addScreen()
                 AboutDeveloperScreen(this, navController).addScreen()
