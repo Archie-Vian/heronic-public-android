@@ -155,21 +155,16 @@ private fun MeetingContent(
     val scrollState = rememberScrollState()
     var lastScrollOffset by rememberState { 0 }
     var scrollDirection by rememberState { ScrollDirection.UP }
-//    val density = LocalDensity.current
     val headerImageDp = 250.dp
 //    val topBarHeightDp = dimensionResource(R.dimen.top_panel_height)
-//    val headerImageHeightPx = with(density) { headerImageDp.toPx() }
-//    val topBarHeightPx = with(density) { topBarHeightDp.toPx() }
+//    val headerImageHeightPx = with(LocalDensity.current) { headerImageDp.toPx() }
+//    val topBarHeightPx = with(LocalDensity.current) { topBarHeightDp.toPx() }
 //    val scrollOffset = min(1f, (scrollState.value / (headerImageHeightPx - topBarHeightPx)))
 //    val topBarContainerColor = AppTheme.colors.backgroundPrimary.copy(alpha = scrollOffset)
 
     var isDescriptionHide by rememberState { true }
     val maxDescriptionLines = 3
     var currentDescriptionLines by rememberState { 0 }
-    val statusBarHeightPx = with(LocalDensity.current) {
-        WindowInsets.statusBars.asPaddingValues().calculateTopPadding().toPx()
-    }
-    val topBarHeightPx = with(LocalDensity.current) { 56.dp.toPx() }
 
     LaunchedEffect(scrollState) {
         snapshotFlow { scrollState.value }

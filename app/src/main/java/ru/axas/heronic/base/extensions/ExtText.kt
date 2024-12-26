@@ -10,7 +10,6 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Date
 import java.util.Locale
-import kotlin.math.abs
 
 fun TextFieldValue.getFormattedNumberRu(): TextFieldValue {
     var answer = text.onlyDigit()
@@ -127,8 +126,7 @@ fun String.dateToMillisForMeetingCard(): Long {
  * -1L - это значит, что время истекло
  */
 fun Long.subtractMillis(other: Long): Long {
-    // TODO - убрать abs, он нужен пока временно
-    val differenceInMillis = abs(this - other)
+    val differenceInMillis = this - other
     if (differenceInMillis < 0L) return -1L
     val differenceInDays = differenceInMillis / (1000 * 60 * 60 * 24)
     return differenceInDays
@@ -146,11 +144,11 @@ fun String.getMinutesFromDateTime(): Int {
 }
 
 /**
- * Количество дней до даты
+ * Разница между сегодняшней и будущей датой (в днях)
  */
 fun String.daysUntilNextDate(): Int {
     val dateFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy")
-    val currentMillis = LocalDate.now()
-    val nextMillis = LocalDate.parse(this, dateFormat)
-    return ChronoUnit.DAYS.between(currentMillis, nextMillis).toInt()
+    val currentDate = LocalDate.now()
+    val nextDate = LocalDate.parse(this, dateFormat)
+    return ChronoUnit.DAYS.between(currentDate, nextDate).toInt()
 }

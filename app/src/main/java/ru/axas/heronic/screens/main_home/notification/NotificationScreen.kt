@@ -203,7 +203,16 @@ private fun NotificationItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = dimensionResource(R.dimen.small_def_padding)),
-                        text = R.plurals.common_days_count.asPlural(notification.startDate.daysUntilNextDate()),
+                        text = notification.startDate.daysUntilNextDate().let { days ->
+                            when {
+                                days < 0 -> R.string.common_meeting_past.asString()
+                                days == 0 -> R.string.common_meeting_today.asString()
+                                days == 1 -> R.string.common_meeting_tomorrow.asString()
+                                else -> R.plurals.common_meeting_days_count.asPlural(days)
+                            }
+                        }
+//                        R.plurals.common_days_count.asPlural(notification.startDate.daysUntilNextDate())
+                        ,
                         color = AppTheme.colors.textSecondary,
                         style = AppTheme.typography.span
                     )

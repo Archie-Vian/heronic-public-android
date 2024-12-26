@@ -1,7 +1,6 @@
 package ru.axas.heronic.screens.main_home.map
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
@@ -38,8 +36,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -62,10 +58,8 @@ import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asPlural
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
-import ru.axas.heronic.base.extensions.dateToMillis
-import ru.axas.heronic.base.extensions.dateToMillisForMeetingCard
+import ru.axas.heronic.base.extensions.daysUntilNextDate
 import ru.axas.heronic.base.extensions.rememberState
-import ru.axas.heronic.base.extensions.subtractMillis
 import ru.axas.heronic.base.extensions.transformToRu
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.local.GlobalDada
@@ -73,7 +67,6 @@ import ru.axas.heronic.models.local.gDCurrentPosition
 import ru.axas.heronic.models.local.gDSetGeo
 import ru.axas.heronic.models.ui.MeetingModelUi
 import ru.axas.heronic.ui.theme.AppTheme
-import java.time.LocalDate
 
 @Composable
 fun MapScreen(
@@ -142,12 +135,12 @@ fun MapScreen(
                         ) {
                             Text(
                                 text = ("@" + meeting.author.nickname),
-                                color = AppTheme.colors.backgroundPrimary,
+                                color = AppTheme.colors.pink100,
                                 style = AppTheme.typography.caption2
                             )
                             Text(
-                                text = meeting.description,
-                                color = AppTheme.colors.backgroundPrimary,
+                                text = R.string.map_screen_participants_count.asString(meeting.currentParticipants),
+                                color = AppTheme.colors.onPink100,
                                 style = AppTheme.typography.caption2
                             )
                         }
@@ -206,15 +199,14 @@ fun MeetingShortInfo(
     token: String
 ) {
     var isExpandDropMenu by remember { mutableStateOf(false) }
-    val meetingDays = remember {
-        val currentDateMillis = LocalDate.now().dateToMillis()
-        val meetingDateMillis = meeting.startDate.dateToMillisForMeetingCard()
-        val days = meetingDateMillis.subtractMillis(currentDateMillis)
-//        logE("Card days $days check recompose")
-        return@remember days
-    }
-
     val context = LocalContext.current
+//    val meetingDays = remember {
+//        val currentDateMillis = LocalDate.now().dateToMillis()
+//        val meetingDateMillis = meeting.startDate.dateToMillisForMeetingCard()
+//        val days = meetingDateMillis.subtractMillis(currentDateMillis)
+////        logE("Card days $days check recompose")
+//        return@remember days
+//    }
 
     Box(
         modifier = modifier
@@ -252,13 +244,20 @@ fun MeetingShortInfo(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // TODO - вот здесь разница между endDate и startDate
                     Text(
-                        text = if (meetingDays > 1L) R.plurals.meeting_short_info_days_count.asPlural(
-                            meetingDays.toInt()
-                        )
-                        else if (meetingDays > 0L) R.string.meeting_short_info_today.asString()
-                        else R.string.meeting_short_info_past.asString(),
+                        text = meeting.startDate.daysUntilNextDate().let { days ->
+                            when {
+                                days < 0 -> R.string.meeting_short_info_past.asString()
+                                days == 0 -> R.string.meeting_short_info_today.asString()
+                                days == 1 -> R.string.meeting_short_info_tomorrow.asString()
+                                else -> R.plurals.meeting_short_info_days_count.asPlural(days)
+                            }
+                        },
+//                        if (meetingDays > 1L) R.plurals.meeting_short_info_days_count.asPlural(
+//                            meetingDays.toInt()
+//                        )
+//                        else if (meetingDays > 0L) R.string.meeting_short_info_today.asString()
+//                        else R.string.meeting_short_info_past.asString(),
                         color = AppTheme.colors.pink100,
                         style = AppTheme.typography.caption
                     )
@@ -271,14 +270,14 @@ fun MeetingShortInfo(
                         if (meeting.isValidated) {
                             Icon(
                                 painter = R.drawable.ic_eye.asPainter(),
-                                contentDescription = "don't know",
+                                contentDescription = "is validated",
                                 tint = AppTheme.colors.pink100
                             )
                         }
                         if (meeting.isContribution) {
                             Icon(
                                 painter = R.drawable.ic_cash_dollar.asPainter(),
-                                contentDescription = "cash",
+                                contentDescription = "is contribution",
                                 tint = AppTheme.colors.pink100
                             )
                         }
@@ -352,11 +351,13 @@ fun MeetingShortInfo(
                             contentScale = ContentScale.Crop
                         )
                     }
-                    // TODO - друзей и человек
                     Text(
                         modifier = Modifier.offset((-8 * (meeting.avatarPreviewUrls.size - 2)).dp),
-                        text = R.string.meeting_short_info_members.asString(
-                            meeting.currentParticipants,
+                        text = R.plurals.meeting_short_info_contacts_participants_count.asPlural(
+                            meeting.contactParticipants
+                        ) + R.plurals.meeting_short_info_current_participants_count.asPlural(
+                            meeting.currentParticipants
+                        ) + R.string.meeting_short_info_max_participants_count.asString(
                             meeting.maxParticipants
                         ),
                         color = AppTheme.colors.textSecondary,
