@@ -1,9 +1,8 @@
 package ru.axas.heronic.screens.profile.detail
 
 import androidx.annotation.StringRes
-import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,7 +21,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
@@ -34,7 +32,6 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,14 +41,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -61,21 +54,24 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.AnimateExpandableFlowRow
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CircleIndicatorForeground
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.DropMenuProfileMy
 import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
+import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.hiltViewModelProfile
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.shareData
 import ru.axas.heronic.base.extensions.transformToRu
-import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.navigation.addArgs
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
@@ -86,7 +82,6 @@ import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.models.ui.MeetingModelUi
 import ru.axas.heronic.screens.main_home.map.MeetingShortInfo
 import ru.axas.heronic.ui.theme.AppTheme
-import kotlin.math.max
 
 class ProfileScreen(
     navBuilder: NavGraphBuilder,
@@ -96,7 +91,9 @@ class ProfileScreen(
     companion object : ScreenCompanionRouter() {
         private const val USER_ID_KEY = "userId"
 
-        // потому что иначе вместо userId = null придет userId = {userId}
+        /**
+         * Потому что иначе вместо userId = null придет userId = {userId}
+         */
         val defaultRoute = keyName
         override val route = keyName.addArgs(USER_ID_KEY)
         fun route(host: NavHostController?, userId: String) {
@@ -111,34 +108,27 @@ class ProfileScreen(
 
         val viewModel = hiltViewModelProfile(userId ?: "")
         val viewState by viewModel.viewState.collectAsState()
+        val user = viewState.userData
 
-        when (val state = viewState) {
-            ProfileScreenState.Init -> {
-                CircleIndicatorForeground()
-            }
-
-            is ProfileScreenState.Success -> {
-                ProfileContent(
-                    isMy = isMy,
-                    onBackClick = { viewModel.popBackStack(navController) },
-                    onProfileEdit = { viewModel.goToEditProfile(navController) },
-                    onSettings = { viewModel.goToSettings(navController) },
-                    onNotification = { viewModel.goToNotification(navController) },
-                    saveNewStatus = viewModel::updateStatus,
-                    addToContacts = viewModel::addOrRemoveContact,
-                    trackEvents = viewModel::watchOrNoContact,
-                    user = state.userData,
-                    bitmap = state.bitmap,
-                    favoriteMeetings = state.favoriteMeetings,
-                    recentMeetings = state.recentMeetings,
-                    myMeetings = state.myMeetings,
-                )
-            }
+        if (user == null) {
+            CircleIndicatorForeground()
+        } else {
+            ProfileContent(
+                isMy = isMy,
+                onBackClick = { viewModel.popBackStack(navController) },
+                onProfileEdit = { viewModel.goToEditProfile(navController) },
+                onSettings = { viewModel.goToSettings(navController) },
+                onNotification = { viewModel.goToNotification(navController) },
+                saveNewStatus = viewModel::updateStatus,
+                addToContacts = viewModel::addOrRemoveContact,
+                trackEvents = viewModel::watchOrNoContact,
+                user = user,
+                favoriteMeetings = viewState.favoriteMeetings,
+                recentMeetings = viewState.recentMeetings,
+                myMeetings = viewState.myMeetings,
+                token = viewState.token
+            )
         }
-
-//        LaunchedEffect(Unit) {
-//            logE("userId = $userId")
-//        }
     }
 }
 
@@ -154,10 +144,10 @@ private fun ProfileContent(
     addToContacts: () -> Unit,
     trackEvents: () -> Unit,
     user: UserData,
-    bitmap: ImageBitmap?,
     favoriteMeetings: List<Meeting>,
     recentMeetings: List<Meeting>,
     myMeetings: List<Meeting>,
+    token: String
 ) {
     var selectedActivityType by rememberState { ActivitiesType.FAVORITE }
     var isExpandDropMenu by rememberState { false }
@@ -247,6 +237,7 @@ private fun ProfileContent(
         }
     ) { innerPadding ->
         var isValuesExpanded by rememberState { true }
+        val avatarUrl = R.string.api_file.asString(user.avatarId)
 
         LazyColumn(
             modifier = Modifier
@@ -255,7 +246,10 @@ private fun ProfileContent(
                 .padding(horizontal = dimensionResource(R.dimen.default_padding)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            avatarSection(bitmap)
+            avatarSection(
+                avatarUrl = avatarUrl,
+                token = token
+            )
             infoSection(
                 nickname = user.username,
                 fullName = user.run { "$lastname $firstname $middlename" },
@@ -272,7 +266,8 @@ private fun ProfileContent(
                 onTabSelect = { selectedActivityType = it },
                 favoriteMeetings = favoriteMeetings,
                 recentMeetings = recentMeetings,
-                myMeetings = myMeetings
+                myMeetings = myMeetings,
+                token = token
             )
         }
     }
@@ -291,35 +286,31 @@ private fun ProfileContent(
     )
 }
 
-private fun LazyListScope.avatarSection(bitmap: ImageBitmap?) {
+private fun LazyListScope.avatarSection(
+    avatarUrl: String,
+    token: String
+) {
     item {
-        Box(
+        val context = LocalContext.current
+        AsyncImage(
             modifier = Modifier
-                .size(dimensionResource(R.dimen.profile_avatar_size))
+                .size(150.dp)
                 .clip(CircleShape)
-                .background(color = AppTheme.colors.pink20)
-        ) {
-            if (bitmap != null) {
-                Image(
-                    bitmap = bitmap,
-                    contentDescription = "Avatar image",
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop,
-                    alignment = Alignment.Center
+                .background(AppTheme.colors.pink100)
+                .border(1.dp, AppTheme.colors.backgroundTertiary, CircleShape),
+            model = ImageRequest.Builder(context).apply {
+                crossfade(true)
+                addHeader(
+                    "Authorization",
+                    "Bearer $token"
                 )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .paint(
-                            painter = painterResource(R.drawable.ic_avatar),
-                            sizeToIntrinsics = true,
-                            alignment = Alignment.Center,
-                            contentScale = ContentScale.Crop,
-                        )
-                )
-            }
-        }
+                data(avatarUrl)
+            }.build(),
+            placeholder = R.drawable.ic_avatar.asPainter(),
+            error = R.drawable.ic_avatar.asPainter(),
+            contentDescription = null,
+            contentScale = ContentScale.Crop
+        )
     }
 }
 
@@ -359,96 +350,6 @@ private fun LazyListScope.infoSection(
                 style = AppTheme.typography.titleSmall,
                 textAlign = TextAlign.Center
             )
-        }
-    }
-}
-
-// TODO - вынести как отдельный компонент
-@Composable
-fun AnimateExpandableFlowRow(
-    isSensesExpanded: Boolean,
-    content: @Composable () -> Unit
-) {
-    var firstRowHeight by remember { mutableStateOf(0) }
-    var totalHeight by remember { mutableStateOf(0) }
-
-    Layout(
-        modifier = Modifier.animateContentSize(),
-        content = { content() },
-    ) { measurables, constraints ->
-
-        val rowSpacing = 4.dp.roundToPx() // Отступ между строками
-        val itemSpacing = 4.dp.roundToPx() // Отступ между элементами
-
-        var rowWidth = 0
-        var rowHeight = 0
-        var totalHeightTmp = 0
-        var firstRowHeightTmp = 0
-        var currentRowHeight = 0
-        val placeables = mutableListOf<Placeable>()
-        val rowHeights = mutableListOf<Int>()
-
-        measurables.forEach { measurable ->
-            // Измеряем каждый элемент
-            val placeable = measurable.measure(constraints)
-            val itemWidth = placeable.width
-            val itemHeight = placeable.height
-
-            // Если текущий элемент не помещается в строке, переносим на следующую строку
-            if (rowWidth + itemWidth > constraints.maxWidth) {
-                // Завершаем текущую строку
-                totalHeightTmp += rowHeight + rowSpacing
-                rowHeights.add(rowHeight)
-
-                // Если это первая строка, запоминаем её высоту
-                if (firstRowHeightTmp == 0) {
-                    firstRowHeightTmp = rowHeight
-                }
-
-                // Начинаем новую строку
-                rowWidth = 0
-                rowHeight = 0
-            }
-
-            // Добавляем ширину текущего элемента к ширине строки
-            rowWidth += itemWidth + itemSpacing
-            // Обновляем высоту текущей строки
-            rowHeight = max(rowHeight, itemHeight)
-
-            // Добавляем элемент в список для размещения
-            placeables.add(placeable)
-        }
-
-        // Завершаем последнюю строку
-        totalHeightTmp += rowHeight
-        rowHeights.add(rowHeight)
-
-        // Сохраняем высоты
-        totalHeight = totalHeightTmp
-        firstRowHeight = firstRowHeightTmp
-
-        layout(
-            constraints.maxWidth,
-            if (isSensesExpanded) totalHeightTmp else firstRowHeightTmp
-        ) {
-            var xPosition = 0
-            var yPosition = 0
-
-            rowHeight = 0
-
-            // Размещаем каждый элемент на экране
-            placeables.forEachIndexed { index, placeable ->
-                if (xPosition + placeable.width > constraints.maxWidth) {
-                    // Если элемент не помещается, переносим его на новую строку
-                    xPosition = 0
-                    yPosition += rowHeights.removeFirst() + rowSpacing
-                }
-
-                // Размещаем элемент
-                placeable.placeRelative(x = xPosition, y = yPosition)
-                // Обновляем позицию для следующего элемента
-                xPosition += placeable.width + itemSpacing
-            }
         }
     }
 }
@@ -530,6 +431,7 @@ private fun LazyListScope.activitySection(
     favoriteMeetings: List<Meeting>,
     recentMeetings: List<Meeting>,
     myMeetings: List<Meeting>,
+    token: String
 ) {
     item {
         Text(
@@ -580,15 +482,15 @@ private fun LazyListScope.activitySection(
 
     when (selectedActivityType) {
         ActivitiesType.FAVORITE -> {
-            activitySectionMeetings(favoriteMeetings, isMy)
+            activitySectionMeetings(favoriteMeetings, isMy, token)
         }
 
         ActivitiesType.RECENT -> {
-            activitySectionMeetings(recentMeetings, isMy)
+            activitySectionMeetings(recentMeetings, isMy, token)
         }
 
         ActivitiesType.MY -> {
-            activitySectionMeetings(myMeetings, isMy)
+            activitySectionMeetings(myMeetings, isMy, token)
         }
     }
 }
@@ -632,7 +534,11 @@ private fun RowScope.ActivitySectionRowTab(
     }
 }
 
-private fun LazyListScope.activitySectionMeetings(meetings: List<Meeting>, isMy: Boolean) {
+private fun LazyListScope.activitySectionMeetings(
+    meetings: List<Meeting>,
+    isMy: Boolean,
+    token: String
+) {
     if (meetings.isNotEmpty()) {
         items(meetings, key = { item -> item.id }) { meeting ->
             MeetingShortInfo(
@@ -659,7 +565,7 @@ private fun LazyListScope.activitySectionMeetings(meetings: List<Meeting>, isMy:
                     avatarPreviewUrls = meeting.avatarPreviewUrls
                 ),
                 isMy = isMy,
-                token = ""
+                token = token
             )
         }
     } else {

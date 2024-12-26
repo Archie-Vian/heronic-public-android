@@ -408,11 +408,11 @@ fun getMarkerAddressDetails(
 ) {
     isLoading.invoke()
     try {
-        //Not a good practice to pass context in vm, instead inject this Geocoder
+        // Not a good practice to pass context in vm, instead inject this Geocoder
         val geocoder = Geocoder(context, Locale.getDefault())
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Pass LatLng and get address
             geocoder.getFromLocation(
-//Pass LatLng and get address
                 lat,
                 long,
                 1,//no. of addresses you want
@@ -420,13 +420,14 @@ fun getMarkerAddressDetails(
                 isSuccess.invoke(p0[0])
             }
         } else {
+            // This method is deprecated for >32
             val addresses = geocoder.getFromLocation(
-//This method is deprecated for >32
                 lat,
                 long,
                 1,
             )
-            if (!addresses.isNullOrEmpty()) {//The address can be null or empty
+            // The address can be null or empty
+            if (!addresses.isNullOrEmpty()) {
                 isSuccess.invoke(addresses[0])
             } else {
                 isError.invoke("Address is null")

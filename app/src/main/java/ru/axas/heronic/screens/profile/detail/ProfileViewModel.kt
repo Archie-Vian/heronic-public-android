@@ -26,16 +26,14 @@ import ru.axas.heronic.screens.main_home.notification.NotificationScreen
 import ru.axas.heronic.screens.profile.edit.EditProfileScreen
 import ru.axas.heronic.screens.profile.settings.SettingsScreen
 
-sealed class ProfileScreenState {
-    data object Init : ProfileScreenState()
-    data class Success(
-        val userData: UserData,
-        val bitmap: ImageBitmap? = null,
-        val favoriteMeetings: List<Meeting> = emptyList(),
-        val recentMeetings: List<Meeting> = emptyList(),
-        val myMeetings: List<Meeting> = emptyList()
-    ) : ProfileScreenState()
-}
+data class ProfileScreenState(
+    val userData: UserData? = null,
+//    val bitmap: ImageBitmap? = null,
+    val favoriteMeetings: List<Meeting> = emptyList(),
+    val recentMeetings: List<Meeting> = emptyList(),
+    val myMeetings: List<Meeting> = emptyList(),
+    val token: String = ""
+)
 
 @HiltViewModel(assistedFactory = ProfileViewModel.Factory::class)
 class ProfileViewModel @AssistedInject constructor(
@@ -46,7 +44,11 @@ class ProfileViewModel @AssistedInject constructor(
     private val meetingUseCase: MeetingUseCase
 ) : BaseViewModel() {
 
-    private var _viewState = MutableStateFlow<ProfileScreenState>(ProfileScreenState.Init)
+    private var _viewState = MutableStateFlow(
+        ProfileScreenState(
+            token = prefs.TokenData().getToken() ?: ""
+        )
+    )
     val viewState = _viewState.asStateFlow()
 
     init {
@@ -71,7 +73,7 @@ class ProfileViewModel @AssistedInject constructor(
         }
     }
 
-    suspend fun getUserData(userId: String) {
+    private suspend fun getUserData(userId: String) {
 //        if (userId.isNotBlank()) {
 //            profileUseCase.getUserData(
 //                userId = userId,
@@ -100,153 +102,130 @@ class ProfileViewModel @AssistedInject constructor(
             errorFlow = ::gDLoaderStop,
             successFlow = { value ->
                 _viewState.update { state ->
-                    when (state) {
-                        ProfileScreenState.Init -> ProfileScreenState.Success(value)
-                        is ProfileScreenState.Success -> state.copy(value)
-                    }
+                    state.copy(userData = value)
                 }
             }
         )
     }
 
-    suspend fun getAvatar() {
-        when (val state = viewState.value) {
-            ProfileScreenState.Init -> return
-            is ProfileScreenState.Success -> {
-//                logE("Avatar = ${state.userData.avatarId}")
-                mediaUseCase.getAvatar(
-                    avatarId = state.userData.avatarId,
-                    startFlow = ::gDLoaderStart,
-                    messageFlow = ::message,
-                    errorFlow = ::gDLoaderStop,
-                    successFlow = { body ->
-                        _viewState.update {
-                            state.copy(bitmap = body.toImageBitmap())
-                        }
+//    private suspend fun getAvatar() {
+//        viewState.value.userData?.let { user ->
+//            mediaUseCase.getAvatar(
+//                avatarId = user.avatarId,
+//                startFlow = ::gDLoaderStart,
+//                messageFlow = ::message,
+//                errorFlow = ::gDLoaderStop,
+//                successFlow = { body ->
+//                    _viewState.update { state ->
+//                        state.copy(bitmap = body.toImageBitmap())
+//                    }
+//                }
+//            )
+//        }
+//    }
+
+    private suspend fun getFavoriteMeetings() {
+        viewState.value.userData?.let { user ->
+            meetingUseCase.getFavoriteMeetings(
+                userId = user.id,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update { state ->
+                        state.copy(favoriteMeetings = newValue)
                     }
-                )
-            }
+                }
+            )
         }
     }
 
-    suspend fun getFavoriteMeetings() {
-        when (val state = viewState.value) {
-            ProfileScreenState.Init -> return
-            is ProfileScreenState.Success -> {
-                meetingUseCase.getFavoriteMeetings(
-                    userId = state.userData.id,
-                    startFlow = ::gDLoaderStart,
-                    messageFlow = ::message,
-                    errorFlow = ::gDLoaderStop,
-                    successFlow = { newValue ->
-                        _viewState.update {
-                            state.copy(favoriteMeetings = newValue)
-                        }
+    private suspend fun getRecentMeetings() {
+        viewState.value.userData?.let { user ->
+            meetingUseCase.getRecentMeetings(
+                userId = user.id,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update { state ->
+                        state.copy(recentMeetings = newValue)
                     }
-                )
-            }
+                }
+            )
         }
     }
 
-    suspend fun getRecentMeetings() {
-        when (val state = viewState.value) {
-            ProfileScreenState.Init -> return
-            is ProfileScreenState.Success -> {
-                meetingUseCase.getRecentMeetings(
-                    userId = state.userData.id,
-                    startFlow = ::gDLoaderStart,
-                    messageFlow = ::message,
-                    errorFlow = ::gDLoaderStop,
-                    successFlow = { newValue ->
-                        _viewState.update {
-                            state.copy(recentMeetings = newValue)
-                        }
-                    }
-                )
+    private suspend fun getMyMeetings() {
+        val state = viewState.value
+        meetingUseCase.getMyMeetings(
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { newValue ->
+                _viewState.update {
+                    state.copy(myMeetings = newValue)
+                }
             }
-        }
+        )
     }
 
-    suspend fun getMyMeetings() {
-        when (val state = viewState.value) {
-            ProfileScreenState.Init -> return
-            is ProfileScreenState.Success -> {
-                meetingUseCase.getMyMeetings(
-                    startFlow = ::gDLoaderStart,
-                    messageFlow = ::message,
-                    errorFlow = ::gDLoaderStop,
-                    successFlow = { newValue ->
-                        _viewState.update {
-                            state.copy(myMeetings = newValue)
-                        }
-                    }
-                )
-            }
-        }
-    }
-
-    suspend fun getScreenData(userId: String) {
+    private suspend fun getScreenData(userId: String) {
         getUserData(userId)
-        getAvatar()
+//        getAvatar()
         getFavoriteMeetings()
         getRecentMeetings()
         getMyMeetings()
     }
 
     fun addOrRemoveContact() {
-        when (val state = viewState.value) {
-            ProfileScreenState.Init -> return
-            is ProfileScreenState.Success -> {
-                viewModelScope.launch {
-                    profileUseCase.addOrRemoveContact(
-                        userId = state.userData.id,
-                        startFlow = ::gDLoaderStart,
-                        messageFlow = ::message,
-                        errorFlow = ::gDLoaderStop,
-                        successFlow = { newValue ->
-                            _viewState.update {
-                                state.copy(
-                                    userData = state.userData.copy(
-                                        inContacts = newValue
-                                    )
+        viewState.value.userData?.let { user ->
+            viewModelScope.launch {
+                profileUseCase.addOrRemoveContact(
+                    userId = user.id,
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = { newValue ->
+                        _viewState.update { state ->
+                            state.copy(
+                                userData = user.copy(
+                                    inContacts = newValue
                                 )
-                            }
-                            message(
-                                if (newValue) "Пользователь добавлен в контакты"
-                                else "Пользователь удалён из контактов"
                             )
                         }
-                    )
-                }
+                        message(
+                            if (newValue) "Пользователь добавлен в контакты"
+                            else "Пользователь удалён из контактов"
+                        )
+                    }
+                )
             }
         }
     }
 
     fun watchOrNoContact() {
-        when (val state = viewState.value) {
-            ProfileScreenState.Init -> return
-            is ProfileScreenState.Success -> {
-                viewModelScope.launch {
-                    profileUseCase.watchOrNoContact(
-                        userId = state.userData.id,
-                        startFlow = ::gDLoaderStart,
-                        messageFlow = ::message,
-                        errorFlow = ::gDLoaderStop,
-                        successFlow = { newValue ->
-                            _viewState.update {
-                                state.copy(
-                                    userData = state.userData.copy(
-                                        inWatchList = newValue
-                                    )
+        viewState.value.userData?.let { user ->
+            viewModelScope.launch {
+                profileUseCase.watchOrNoContact(
+                    userId = user.id,
+                    startFlow = ::gDLoaderStart,
+                    messageFlow = ::message,
+                    errorFlow = ::gDLoaderStop,
+                    successFlow = { newValue ->
+                        _viewState.update { state ->
+                            state.copy(
+                                userData = user.copy(
+                                    inWatchList = newValue
                                 )
-                            }
-                            message(
-                                if (newValue) "Вы подписались на события пользователя"
-                                else "Вы отписались от событий пользователя"
                             )
                         }
-                    )
-                }
+                        message(
+                            if (newValue) "Вы подписались на события пользователя"
+                            else "Вы отписались от событий пользователя"
+                        )
+                    }
+                )
             }
         }
     }
