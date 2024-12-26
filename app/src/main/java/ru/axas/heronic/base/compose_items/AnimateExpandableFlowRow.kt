@@ -2,12 +2,13 @@ package ru.axas.heronic.base.compose_items
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.unit.dp
+import ru.axas.heronic.base.extensions.rememberState
 import kotlin.math.max
 
 @Composable
@@ -15,8 +16,8 @@ fun AnimateExpandableFlowRow(
     isSensesExpanded: Boolean,
     content: @Composable () -> Unit
 ) {
-    var firstRowHeight by remember { mutableStateOf(0) }
-    var totalHeight by remember { mutableStateOf(0) }
+    var firstRowHeight by rememberState { 0 }
+    var totalHeight by rememberState { 0 }
 
     Layout(
         modifier = Modifier.animateContentSize(),

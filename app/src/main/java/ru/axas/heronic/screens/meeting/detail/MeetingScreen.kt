@@ -53,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import ru.axas.heronic.R
+import ru.axas.heronic.base.compose_items.AnimateExpandableFlowRow
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CircleIndicatorForeground
 import ru.axas.heronic.base.compose_items.CommonTopBar
@@ -68,7 +69,6 @@ import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.MeetingDetails
 import ru.axas.heronic.models.api.Participant
 import ru.axas.heronic.models.api.sense.Sense
-import ru.axas.heronic.base.compose_items.AnimateExpandableFlowRow
 import ru.axas.heronic.ui.theme.AppTheme
 import kotlin.math.abs
 

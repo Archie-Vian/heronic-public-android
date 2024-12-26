@@ -73,7 +73,6 @@ import ru.axas.heronic.base.extensions.transformToRu
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.CalendarMeeting
-import ru.axas.heronic.models.api.MeetingDetails
 import ru.axas.heronic.models.local.MyDayOfWeek
 import ru.axas.heronic.models.ui.MeetingModelUi
 import ru.axas.heronic.screens.main_home.map.MeetingShortInfo

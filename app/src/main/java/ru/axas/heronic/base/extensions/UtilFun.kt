@@ -31,7 +31,6 @@ import androidx.media3.common.MediaItem
 import androidx.navigation.NavHostController
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.models.api.Meeting
-import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.models.ui.NextDirection
 import ru.axas.heronic.screens.meeting.detail.MeetingViewModel
 import ru.axas.heronic.screens.profile.detail.ProfileViewModel

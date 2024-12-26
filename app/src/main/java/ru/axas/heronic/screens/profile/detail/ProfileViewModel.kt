@@ -1,6 +1,5 @@
 package ru.axas.heronic.screens.profile.detail
 
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
 import dagger.assisted.Assisted
@@ -11,7 +10,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import ru.axas.heronic.base.extensions.toImageBitmap
 import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
