@@ -1,6 +1,12 @@
 package ru.axas.heronic.screens.main_home.map
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -41,8 +47,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.MarkerInfoWindow
@@ -57,6 +65,7 @@ import ru.axas.heronic.base.compose_items.utils.getLocationDevice
 import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asPlural
 import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.daysUntilNextDate
 import ru.axas.heronic.base.extensions.rememberState
@@ -92,14 +101,21 @@ fun MapScreen(
         )
     }
 
-    var choosen by rememberState { false }
-
-    var coordinates by remember { mutableStateOf(LatLng(45.03, 38.98)) }
+    var chosen by rememberState { false }
     val cameraPositionState = rememberCameraPositionState()
+//    var coordinates by rememberState { LatLng(45.03, 38.98) }
 
-    LaunchedEffect(Unit) {
-        GlobalDada.value?.currentPosition?.let { coordinates = it }
-        cameraPositionState.position = CameraPosition.fromLatLngZoom(coordinates, 16f)
+//    LaunchedEffect(Unit) {
+//        GlobalDada.value?.currentPosition?.let { coordinates = it }
+//        cameraPositionState.position = CameraPosition.fromLatLngZoom(coordinates, 16f)
+//    }
+
+    LaunchedEffect(meetings) {
+        val boundsBuilder = LatLngBounds.builder()
+        val coordinates = meetings.map { LatLng(it.latitude, it.longitude) }
+        coordinates.forEach(boundsBuilder::include)
+        val bounds = boundsBuilder.build()
+        cameraPositionState.animate(update = CameraUpdateFactory.newLatLngBounds(bounds, 100))
     }
 
     val uiSettings by rememberState {
@@ -110,7 +126,7 @@ fun MapScreen(
         )
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize()) {
         GoogleMap(
             cameraPositionState = cameraPositionState,
             uiSettings = uiSettings
@@ -146,11 +162,11 @@ fun MapScreen(
                         }
                     },
                     onClick = {
-                        if (choosen) {
-                            choosen = false
+                        if (chosen) {
+                            chosen = false
                             releaseInfo()
                         } else {
-                            choosen = true
+                            chosen = true
                             setNewInfo(meeting)
                         }
                         false
@@ -159,29 +175,43 @@ fun MapScreen(
             }
         }
 
-        if (currentMeeting != null) {
-            MeetingShortInfo(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(dimensionResource(R.dimen.default_padding)),
-                meeting = MeetingModelUi(
-                    id = currentMeeting.id,
-                    name = currentMeeting.name,
-                    description = currentMeeting.description,
-                    senseTags = currentMeeting.senseTags,
-                    author = currentMeeting.author,
-                    startDate = currentMeeting.startDate.transformToRu(),
-                    maxParticipants = currentMeeting.maxParticipants,
-                    currentParticipants = currentMeeting.currentParticipants,
-                    contactParticipants = currentMeeting.contactParticipants,
-                    isValidated = currentMeeting.isValidated,
-                    isContribution = currentMeeting.isContribution,
-                    coverUrl = currentMeeting.coverUrl,
-                    promoUrl = currentMeeting.promoUrl,
-                    avatarPreviewUrls = currentMeeting.avatarPreviewUrls
-                ),
-                token = token
+        AnimatedVisibility(
+            visible = currentMeeting != null,
+            enter = fadeIn(animationSpec = tween(300)) + scaleIn(
+                initialScale = 0.8f,
+                animationSpec = tween(300)
+            ),
+            exit = fadeOut(animationSpec = tween(300)) + scaleOut(
+                targetScale = 0.8f,
+                animationSpec = tween(300)
             )
+        ) {
+            Box(Modifier.fillMaxSize()) {
+                currentMeeting?.let {
+                    MeetingShortInfo(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(dimensionResource(R.dimen.default_padding)),
+                        meeting = MeetingModelUi(
+                            id = currentMeeting.id,
+                            name = currentMeeting.name,
+                            description = currentMeeting.description,
+                            senseTags = currentMeeting.senseTags,
+                            author = currentMeeting.author,
+                            startDate = currentMeeting.startDate.transformToRu(),
+                            maxParticipants = currentMeeting.maxParticipants,
+                            currentParticipants = currentMeeting.currentParticipants,
+                            contactParticipants = currentMeeting.contactParticipants,
+                            isValidated = currentMeeting.isValidated,
+                            isContribution = currentMeeting.isContribution,
+                            coverUrl = currentMeeting.coverUrl,
+                            promoUrl = currentMeeting.promoUrl,
+                            avatarPreviewUrls = currentMeeting.avatarPreviewUrls
+                        ),
+                        token = token
+                    )
+                }
+            }
         }
     }
 }
