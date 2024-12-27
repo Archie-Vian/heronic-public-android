@@ -3,6 +3,7 @@ package ru.axas.heronic.screens.main_home.video
 import android.content.Context
 import androidx.annotation.OptIn
 import androidx.lifecycle.viewModelScope
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
@@ -17,6 +18,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.toMediaItems
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.MeetingUseCase
@@ -32,7 +34,8 @@ import javax.inject.Inject
 data class VideoScreenState(
     val player: Player? = null,
     val meetings: List<Meeting> = emptyList(),
-    val token: String = ""
+    val token: String = "",
+    val isBuffering: Boolean = false
 ) {
     fun playMediaAt(position: Int) {
         player?.let { player ->
@@ -75,17 +78,30 @@ class VideoViewModel @Inject constructor(
 
     @OptIn(UnstableApi::class)
     fun createPlayer(context: Context) {
-        _viewState.update { state ->
-            if (state.player == null) {
+//        _viewState.update { state ->
+//            if (state.player == null) {
+//                state.copy(
+//                    player = ExoPlayer.Builder(context).build().apply {
+//                        repeatMode = Player.REPEAT_MODE_ONE
+//                        setMediaItems(state.meetings.toMediaItems())
+//                        prepare()
+//                    }
+//                )
+//            } else {
+//                state
+//            }
+//        }
+
+        if (_viewState.value.player == null) {
+            _viewState.update { state ->
                 state.copy(
                     player = ExoPlayer.Builder(context).build().apply {
                         repeatMode = Player.REPEAT_MODE_ONE
+                        addListener(getPlayerListener())
                         setMediaItems(state.meetings.toMediaItems())
                         prepare()
                     }
                 )
-            } else {
-                state
             }
         }
     }
@@ -124,6 +140,32 @@ class VideoViewModel @Inject constructor(
                     R.drawable.play
                 }
                 _effect.emit(AnimationEffect(drawable))
+            }
+        }
+    }
+
+    private fun getPlayerListener() = object : Player.Listener {
+        override fun onRenderedFirstFrame() {
+
+            super.onRenderedFirstFrame()
+        }
+
+        override fun onPlayerError(error: PlaybackException) {
+
+            super.onPlayerError(error)
+        }
+
+        override fun onPlaybackStateChanged(playbackState: Int) {
+            _viewState.update {
+                it.copy(
+                    isBuffering = playbackState == Player.STATE_BUFFERING
+                )
+            }
+            when (playbackState) {
+                Player.STATE_BUFFERING -> logE("VIDEO buffering")
+                Player.STATE_READY -> logE("VIDEO ready")
+                Player.STATE_ENDED -> logE("VIDEO ended")
+                Player.STATE_IDLE -> logE("VIDEO idle")
             }
         }
     }

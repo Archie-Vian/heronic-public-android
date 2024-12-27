@@ -138,7 +138,8 @@ private fun VideoPager(
                 state.playMediaAt(index)
                 VideoCard(
                     player = state.player,
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    isBuffering = state.isBuffering
                 )
             } else {
 //                VideoThumbnail(video = state.videos[index])
@@ -251,7 +252,8 @@ private fun VideoPager(
 @Composable
 private fun VideoCard(
     player: Player?,
-    viewModel: VideoViewModel
+    viewModel: VideoViewModel,
+    isBuffering: Boolean
 ) {
     val context = LocalContext.current
     var aspectRatio by rememberState { 1f }
@@ -277,30 +279,29 @@ private fun VideoCard(
         contentAlignment = Alignment.Center
     ) {
         var showPlayer by rememberState { false }
-        var showIndicator by rememberState { false }
         if (player != null) {
-            PlayerListener(
-                player = player,
-                onEvent = { playerEvent ->
-                    when (playerEvent) {
-                        Player.EVENT_RENDERED_FIRST_FRAME -> {
-                            showPlayer = true
-                        }
-
-                        Player.EVENT_PLAYER_ERROR -> {
-                            viewModel.onPlayerError()
-                        }
-
-                        else -> {
-                        }
-                    }
-                },
-                onBuffering = {
-                    logE("FAKE = $it")
-//                    showIndicator = it
-                },
-                onAspectRatioChange = { aspectRatio = it }
-            )
+//            PlayerListener(
+//                player = player,
+//                onEvent = { playerEvent ->
+//                    when (playerEvent) {
+//                        Player.EVENT_RENDERED_FIRST_FRAME -> {
+//                            showPlayer = true
+//                        }
+//
+//                        Player.EVENT_PLAYER_ERROR -> {
+//                            viewModel.onPlayerError()
+//                        }
+//
+//                        else -> {
+//                        }
+//                    }
+//                },
+//                onBuffering = {
+//                    logE("FAKE = $it")
+////                    showIndicator = it
+//                },
+//                onAspectRatioChange = { aspectRatio = it }
+//            )
 
             val playerView = rememberPlayerView(player)
 
@@ -314,11 +315,9 @@ private fun VideoCard(
         // if (!showPlayer) {
         // VideoThumbnail(video = video)
         // }
-        if (showIndicator) {
+        if (isBuffering) {
             CircleIndicator()
         }
-
-        logE("INDICATOR = $showIndicator")
     }
 }
 
@@ -418,7 +417,7 @@ private fun rememberPlayerView(player: Player): PlayerView {
             useController = false
             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
             // Это буферизация. Если она установлена, то крутится встроенный индикатор.
-            setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
+            // setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
             this.player = player
         }
     }
@@ -482,16 +481,16 @@ private fun PlayerListener(
 
 @Composable
 private fun ComposableLifecycle(
-    lifeCycleOwner: LifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current,
+    lifecycleOwner: LifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current,
     onEvent: (LifecycleOwner, Lifecycle.Event) -> Unit
 ) {
-    DisposableEffect(lifeCycleOwner) {
+    DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { source, event ->
             onEvent(source, event)
         }
-        lifeCycleOwner.lifecycle.addObserver(observer)
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
-            lifeCycleOwner.lifecycle.removeObserver(observer)
+            lifecycleOwner.lifecycle.removeObserver(observer)
         }
     }
 }
