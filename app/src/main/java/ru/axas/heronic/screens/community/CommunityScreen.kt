@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,6 +70,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.extensions.slideInTransition
 import ru.axas.heronic.base.extensions.slideOutTransition
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.sense.Ideolog
@@ -409,9 +411,7 @@ private fun RegionsBottomSheet(
 
     ModalBottomSheet(
         sheetState = bottomSheetState,
-        onDismissRequest = {
-            onDismiss()
-        },
+        onDismissRequest = onDismiss,
         containerColor = AppTheme.colors.backgroundPrimary,
         contentColor = Color.Unspecified,
         scrimColor = Color.Transparent,

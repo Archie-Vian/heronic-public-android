@@ -39,7 +39,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -71,13 +70,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
+import ru.axas.heronic.base.compose_items.CircleIndicator
 import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.findActivity
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.log.logE
-import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
@@ -139,7 +138,6 @@ private fun VideoPager(
                 state.playMediaAt(index)
                 VideoCard(
                     player = state.player,
-                    meeting = meeting,
                     viewModel = viewModel
                 )
             } else {
@@ -190,7 +188,12 @@ private fun VideoPager(
                                     AppTheme.colors.backgroundSecondary.copy(0.4f),
                                     AppTheme.shape.largeAll
                                 )
-                                .clickableRipple { } // TODO
+                                .clickableRipple {
+                                    viewModel.goProfileScreen(
+                                        navController,
+                                        meeting.author.id
+                                    )
+                                }
                                 .padding(4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -206,7 +209,7 @@ private fun VideoPager(
                                         "Authorization",
                                         "Bearer ${state.token}"
                                     )
-                                    data("http://api.heronic.io/api/file/${meeting.author.avatarId}")
+                                    data(R.string.api_file.asString(meeting.author.avatarId))
                                 }.build(),
                                 placeholder = R.drawable.ic_avatar.asPainter(),
                                 error = R.drawable.ic_avatar.asPainter(),
@@ -248,7 +251,6 @@ private fun VideoPager(
 @Composable
 private fun VideoCard(
     player: Player?,
-    meeting: Meeting,
     viewModel: VideoViewModel
 ) {
     val context = LocalContext.current
@@ -274,7 +276,8 @@ private fun VideoCard(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        var showPlayer by remember { mutableStateOf(false) }
+        var showPlayer by rememberState { false }
+        var showIndicator by rememberState { false }
         if (player != null) {
             PlayerListener(
                 player = player,
@@ -292,6 +295,10 @@ private fun VideoCard(
                         }
                     }
                 },
+                onBuffering = {
+                    logE("FAKE = $it")
+//                    showIndicator = it
+                },
                 onAspectRatioChange = { aspectRatio = it }
             )
 
@@ -303,9 +310,15 @@ private fun VideoCard(
                 aspectRatio = aspectRatio
             )
         }
-        if (!showPlayer) { // TODO
-//            VideoThumbnail(video = video)
+        // TODO
+        // if (!showPlayer) {
+        // VideoThumbnail(video = video)
+        // }
+        if (showIndicator) {
+            CircleIndicator()
         }
+
+        logE("INDICATOR = $showIndicator")
     }
 }
 
@@ -404,6 +417,7 @@ private fun rememberPlayerView(player: Player): PlayerView {
             layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
             useController = false
             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+            // Это буферизация. Если она установлена, то крутится встроенный индикатор.
             setShowBuffering(PlayerView.SHOW_BUFFERING_ALWAYS)
             this.player = player
         }
@@ -415,6 +429,7 @@ private fun rememberPlayerView(player: Player): PlayerView {
 private fun PlayerListener(
     player: Player,
     onEvent: (Int) -> Unit,
+    onBuffering: (Boolean) -> Unit,
     onAspectRatioChange: (aspectRatio: Float) -> Unit
 ) {
     var aspectRatio by rememberState { 1f }
@@ -439,6 +454,23 @@ private fun PlayerListener(
                     1f
                 }
                 onAspectRatioChange(aspectRatio)
+            }
+
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                when (playbackState) {
+                    Player.STATE_BUFFERING -> {
+                        onBuffering(true)
+//                        logE("VIDEO buffering")
+                    }
+
+                    Player.STATE_READY -> {
+                        onBuffering(false)
+//                        logE("VIDEO ready")
+                    }
+
+//                    Player.STATE_ENDED -> logE("VIDEO ended")
+//                    Player.STATE_IDLE -> logE("VIDEO idle")
+                }
             }
         }
         player.addListener(listener)

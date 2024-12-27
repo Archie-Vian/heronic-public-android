@@ -22,6 +22,7 @@ import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.screens.meeting.detail.MeetingScreen
+import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
 import ru.axas.heronic.ui.effect.ResetAnimationEffect
@@ -169,5 +170,9 @@ class VideoViewModel @Inject constructor(
 
     fun goMeetingScreen(navController: NavHostController, meetingId: String) {
         MeetingScreen.route(navController, meetingId)
+    }
+
+    fun goProfileScreen(navController: NavHostController, userId: String) {
+        ProfileScreen.route(navController, userId)
     }
 }
