@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,12 +23,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.core.text.isDigitsOnly
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.AnnotatedClickableTextAgree
@@ -102,6 +106,22 @@ fun InterPhoneScreen(
                 contentDescription = "heronic logo",
                 tint = AppTheme.colors.onPink100
             )
+            FilledTonalIconButton(
+                modifier = Modifier
+                    .padding(end = 32.dp, top = 48.dp)
+                    .align(Alignment.TopEnd),
+                colors = IconButtonDefaults.iconButtonColors(
+                    containerColor = AppTheme.colors.transparentTopIconBackground,
+                    contentColor = AppTheme.colors.transparentTopIconTint
+                ),
+                onClick = {} //TODO: выбор языка
+            ) {
+                Icon(
+                    modifier = Modifier,
+                    painter = painterResource(R.drawable.ic_globe),
+                    contentDescription = "Language select"
+                )
+            }
         }
         Box(
             modifier = Modifier

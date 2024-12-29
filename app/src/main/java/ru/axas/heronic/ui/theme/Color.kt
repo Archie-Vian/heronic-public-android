@@ -88,8 +88,8 @@ val topIconTintDark = Color(0xFFFFFFFF)
 val transparentTopIconBackgroundLight = Color(0xFFFFFFFF).copy(0.59f)
 val transparentTopIconBackgroundDark = Color(0xFFFFFFFF).copy(0.59f)
 
-val transparentTopIconTintLight = Color(0xFF000000)
-val transparentTopIconTintDark = Color(0xFF000000)
+val transparentTopIconTintLight = Color(0xFF000000).copy(0.7f)
+val transparentTopIconTintDark = Color(0xFF000000).copy(0.7f)
 
 val deleteIconBackgroundLight = Color(0xFFF0F0F0)
 val deleteIconBackgroundDark = Color(0xFF373F45)
