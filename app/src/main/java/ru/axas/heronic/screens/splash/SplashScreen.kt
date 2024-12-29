@@ -44,7 +44,7 @@ private fun SplashScreen() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppTheme.colors.backgroundPrimary)
+            .background(AppTheme.colors.pink100)
             .statusBarsPadding()
     ) {
         Box(
@@ -55,7 +55,7 @@ private fun SplashScreen() {
             Icon(
                 painter = painterResource(R.drawable.ic_heronic_logo),
                 contentDescription = null,
-                tint = AppTheme.colors.pink100
+                tint = AppTheme.colors.onPink100
             )
         }
     }

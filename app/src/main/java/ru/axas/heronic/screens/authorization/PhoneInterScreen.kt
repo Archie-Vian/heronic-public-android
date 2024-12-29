@@ -100,7 +100,7 @@ fun InterPhoneScreen(
                     .size(dimensionResource(R.dimen.reg_logo_size)),
                 painter = painterResource(R.drawable.ic_heronic_logo),
                 contentDescription = "heronic logo",
-                tint = AppTheme.colors.backgroundPrimary
+                tint = AppTheme.colors.onPink100
             )
         }
         Box(
