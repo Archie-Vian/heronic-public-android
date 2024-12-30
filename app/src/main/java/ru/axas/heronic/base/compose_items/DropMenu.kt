@@ -26,6 +26,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
@@ -37,6 +38,7 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.main.MainActivity
 import ru.axas.heronic.ui.theme.AppTheme
 
 //@Composable
@@ -415,6 +417,71 @@ fun DropMenuDeleteActivity(
                 onClick = {
                     onDelete.invoke()
                     onDismiss.invoke()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+        }
+    }
+}
+
+@Composable
+fun DropMenuLangSelect(
+    modifier: Modifier = Modifier,
+    expanded: Boolean,
+    onDismiss: () -> Unit,
+    onSelect: () -> Unit,
+    content: @Composable() (BoxScope.() -> Unit),
+) {
+    val context = LocalContext.current
+    val activity = context as? MainActivity
+    Box(modifier = modifier) {
+        content.invoke(this)
+        DropdownMenu(
+            modifier = Modifier
+                .background(AppTheme.colors.backgroundPrimary)
+                .clip(AppTheme.shape.smallAll),
+            expanded = expanded,
+            onDismissRequest = onDismiss,
+            properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
+            offset = DpOffset(x = (-16).dp, y = 0.dp)
+        ) {
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            modifier = Modifier.fillMaxWidth()
+                                .padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = "English",
+                            color = AppTheme.colors.textPrimary
+                        )
+                    }
+                },
+                onClick = {
+                    activity?.changeLanguage("en")
+                    onSelect()
+                },
+                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+            )
+            DropdownMenuItem(
+                text = {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            modifier = Modifier.fillMaxWidth()
+                                .padding(start = dimensionResource(R.dimen.default_padding)),
+                            text = "Русский",
+                            color = AppTheme.colors.textPrimary
+                        )
+                    }
+                },
+                onClick = {
+                    activity?.changeLanguage("ru")
+                    onSelect()
                 },
                 contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
             )
