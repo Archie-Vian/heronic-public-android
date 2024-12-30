@@ -24,8 +24,8 @@ import androidx.compose.ui.graphics.Color
 //val MemberNameColor = Color(0xFF453D55)
 //val MemberDescriptionColor = Color(0xFF8077A6)
 
-val pinkLight100 = Color(0xFFEF3779)
-val pinkDark100 = Color(0xFFEF3779)
+val pinkLight100 = Color(0xFF8A1E49)
+val pinkDark100 = Color(0xFF8A1E49)
 //val pinkDark100 = Color(0xFFCE3C6D)
 
 val pinkLight20 = pinkLight100.copy(0.2f)
@@ -42,20 +42,20 @@ val purpleDark = Color(0xFFA57DE7)
 val green = Color(0xFF32EAAA)
 
 val textPrimaryLight = Color(0xFF000000)
-val textPrimaryDark = Color(0xFFFFFFFF)
+val textPrimaryDark = Color(0xFFDAF5FF)
 //val textPrimaryDark = Color(0xFFD4EAFF)
 
 val textSecondaryLight = Color(0xFF707070)
-val textSecondaryDark = Color(0xFF9BAEB4)
+val textSecondaryDark = Color(0xFF758C93)
 
 val textFieldLight = Color(0xFFF6F6F6)
 val textFieldDark = Color(0xFF40495F)
 
 val backgroundPrimaryLight = Color(0xFFFFFFFF)
-val backgroundPrimaryDark = Color(0xFF1F1F1F)
+val backgroundPrimaryDark = Color(0xFF2F343C)
 
 val backgroundSecondaryLight = Color(0xFFF7F7F7)
-val backgroundSecondaryDark = Color(0xFF282828)
+val backgroundSecondaryDark = Color(0xFF26272F)
 
 val backgroundTertiaryLight =
     Color(0xFFEBEBEB) // TODO потом попробовать заменить этим цветом topBackgroundIcon
@@ -86,10 +86,10 @@ val topIconTintDark = Color(0xFFFFFFFF)
 //val topIconTintDark = Color(0xFFD4EAFF)
 
 val transparentTopIconBackgroundLight = Color(0xFFFFFFFF).copy(0.59f)
-val transparentTopIconBackgroundDark = Color(0xFFFFFFFF).copy(0.59f)
+val transparentTopIconBackgroundDark = Color(0xFF2F343C).copy(0.59f)
 
-val transparentTopIconTintLight = Color(0xFF000000).copy(0.7f)
-val transparentTopIconTintDark = Color(0xFF000000).copy(0.7f)
+val transparentTopIconTintLight = Color(0xFF000000).copy(0.8f)
+val transparentTopIconTintDark = Color(0xFFFFFFFF).copy(0.8f)
 
 val deleteIconBackgroundLight = Color(0xFFF0F0F0)
 val deleteIconBackgroundDark = Color(0xFF373F45)
