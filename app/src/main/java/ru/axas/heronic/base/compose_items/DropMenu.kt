@@ -460,8 +460,9 @@ fun DropMenuLangSelect(
                     }
                 },
                 onClick = {
+                    onDismiss.invoke()
+                    onSelect.invoke()
                     activity?.changeLanguage("en")
-                    onSelect()
                 },
                 contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
             )
@@ -480,8 +481,9 @@ fun DropMenuLangSelect(
                     }
                 },
                 onClick = {
+                    onDismiss.invoke()
+                    onSelect.invoke()
                     activity?.changeLanguage("ru")
-                    onSelect()
                 },
                 contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
             )
