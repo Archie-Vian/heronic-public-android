@@ -24,8 +24,8 @@ import androidx.compose.ui.graphics.Color
 //val MemberNameColor = Color(0xFF453D55)
 //val MemberDescriptionColor = Color(0xFF8077A6)
 
-val pinkLight100 = Color(0xFF8A1E49)
-val pinkDark100 = Color(0xFF8A1E49)
+val pinkLight100 = Color(0xFF9F44E1)
+val pinkDark100 = Color(0xFF9F44E1)
 //val pinkDark100 = Color(0xFFCE3C6D)
 
 val pinkLight20 = pinkLight100.copy(0.2f)
@@ -36,8 +36,8 @@ val pinkLight50 = pinkLight100.copy(0.5f)
 val pinkDark50 = pinkDark100.copy(0.5f)
 //val pinkDark50 = pinkDark100.copy(0.5f)
 
-val purpleLight = Color(0xFFA57DE7)
-val purpleDark = Color(0xFFA57DE7)
+val purpleLight = Color(0xFF9F44E1)
+val purpleDark = Color(0xFF9F44E1)
 
 val green = Color(0xFF32EAAA)
 
