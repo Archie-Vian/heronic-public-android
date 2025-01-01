@@ -5,6 +5,14 @@ import android.content.res.Configuration
 import java.util.Locale
 
 object LocaleHelper {
+
+    val languages = listOf(
+        "English" to "en",
+        "Русский" to "ru",
+        "Deutsch" to "de",
+        "中文" to "zh"
+    )
+
     fun Context.setAppLocale(language: String): Context {
         val locale = Locale(language)
         Locale.setDefault(locale)

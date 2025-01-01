@@ -429,8 +429,9 @@ fun DropMenuLangSelect(
     modifier: Modifier = Modifier,
     expanded: Boolean,
     onDismiss: () -> Unit,
-    onSelect: () -> Unit,
-    content: @Composable() (BoxScope.() -> Unit),
+    onSelect: (String) -> Unit,
+    languages: List<Pair<String, String>>, // Pair of language name and language code
+    content: @Composable BoxScope.() -> Unit,
 ) {
     val context = LocalContext.current
     val activity = context as? MainActivity
@@ -445,48 +446,30 @@ fun DropMenuLangSelect(
             properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
             offset = DpOffset(x = (-16).dp, y = 0.dp)
         ) {
-            DropdownMenuItem(
-                text = {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            modifier = Modifier.fillMaxWidth()
-                                .padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = "English",
-                            color = AppTheme.colors.textPrimary
-                        )
-                    }
-                },
-                onClick = {
-                    onDismiss.invoke()
-                    onSelect.invoke()
-                    activity?.changeLanguage("en")
-                },
-                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
-            )
-            DropdownMenuItem(
-                text = {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            modifier = Modifier.fillMaxWidth()
-                                .padding(start = dimensionResource(R.dimen.default_padding)),
-                            text = "Русский",
-                            color = AppTheme.colors.textPrimary
-                        )
-                    }
-                },
-                onClick = {
-                    onDismiss.invoke()
-                    onSelect.invoke()
-                    activity?.changeLanguage("ru")
-                },
-                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
-            )
+            languages.forEach { (name, code) ->
+                DropdownMenuItem(
+                    text = {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = dimensionResource(R.dimen.default_padding)),
+                                text = name,
+                                color = AppTheme.colors.textPrimary
+                            )
+                        }
+                    },
+                    onClick = {
+                        onDismiss.invoke()
+                        onSelect.invoke(code)
+                        activity?.changeLanguage(code)
+                    },
+                    contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+                )
+            }
         }
     }
 }

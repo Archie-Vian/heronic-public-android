@@ -45,6 +45,7 @@ import ru.axas.heronic.base.compose_items.PhoneTextField
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.onlyDigit
 import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.main.LocaleHelper
 import ru.axas.heronic.ui.theme.AppTheme
 
 @Preview
@@ -124,6 +125,7 @@ fun InterPhoneScreen(
                         onSelect = {
                             onChangeLanguage.invoke()
                         },
+                        languages = LocaleHelper.languages,
                         content = {
                             FilledTonalIconButton(
                                 modifier = Modifier.clip(AppTheme.shape.mediumAll),
