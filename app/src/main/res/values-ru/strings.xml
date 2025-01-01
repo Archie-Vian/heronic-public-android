@@ -39,9 +39,23 @@
     </plurals>
     <string name="meeting_short_info_past">Мероприятие уже прошло</string>
     <string name="meeting_short_info_today">Мероприятие сегодня</string>
+    <string name="meeting_short_info_tomorrow">Мероприятие завтра</string>
     <string name="meeting_short_info_members">%1$s человек из %2$s</string>
     <string name="meeting_short_info_go">Я пойду</string>
     <string name="meeting_short_info_not_go">Я не пойду</string>
+    <plurals name="meeting_short_info_contacts_participants_count">
+        <item quantity="one">"%d друг и "</item>
+        <item quantity="few">"%d друга и "</item>
+        <item quantity="many">"%d друзей и "</item>
+        <item quantity="other">"%d друзей и "</item>
+    </plurals>
+    <plurals name="meeting_short_info_current_participants_count">
+        <item quantity="one">%d человек</item>
+        <item quantity="few">%d человека</item>
+        <item quantity="many">%d человек</item>
+        <item quantity="other">%d человек</item>
+    </plurals>
+    <string name="meeting_short_info_max_participants_count">" из %d"</string>
 
     <!-- EditProfileScreen -->
     <string name="edit_profile_screen_title">Редактирование профиля</string>
@@ -137,6 +151,9 @@
 
     <!-- VideoScreen -->
     <string name="video_screen_more_details">Подробнее</string>
+    <string name="video_screen_go_filter">К фильтру</string>
+    <string name="video_screen_meetings_not_found_1">События оказались где-то в другом таймлайне!</string>
+    <string name="video_screen_meetings_not_found_2">Попробуем другой фильтр?</string>
 
     <!-- NotificationScreen -->
     <string name="notification_screen_title">Уведомления</string>
@@ -146,6 +163,11 @@
     <string name="notification_screen_refuse">Отказаться</string>
     <string name="notification_screen_time">Через %1$s дней</string>
     <string name="notification_screen_empty">Пока нет уведомлений</string>
+    <string name="notification_screen_message_notification">Скоро начнется</string>
+    <string name="notification_screen_message_invite">Приглашает вас посетить мероприятие</string>
+
+    <!-- MapScreen -->
+    <string name="map_screen_participants_count">Участников: %d</string>
 
     <!-- FiltersScreen -->
     <string name="filters_screen_title">Фильтры</string>
@@ -221,29 +243,47 @@
     <string name="calendar_screen_tab_3">7Д</string>
     <string name="calendar_screen_dialog">Вы уверены, что хотите удалить мероприятие из календаря?</string>
 
-    <!-- ContactsScreen -->
+    <!-- CommunityScreen (Contacts, Senses, Ideologs) -->
     <string name="contacts_screen_title">Контакты</string>
     <string name="contacts_screen_search">Поиск</string>
     <string name="contacts_screen_not_found">Пользователи не найдены</string>
-
+    <string name="senses_screen_title">Ценности</string>
+    <string name="senses_screen_not_found">Ценности не найдены</string>
+    <string name="senses_screen_sense">Ценность</string>
+    <string name="senses_screen_score">Рейтинг</string>
+    <string name="senses_screen_dynamic">Динамика</string>
+    <string name="senses_screen_all_regions">Все регионы</string>
+    <string name="regions_screen_all_regions">Все регионы</string>
+    <string name="regions_screen_not_found">Регионы не найдены</string>
+    <string name="ideologs_screen_all_regions">Все регионы</string>
+    <string name="ideologs_screen_not_found">Идеологи не найдены</string>
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
-    <!-- TODO - выстроить в алфавитном порядке (a-z) -->
+    <string name="common_cancel">Отмена</string>
     <string name="common_collapse">Свернуть</string>
+    <string name="common_continue">Продолжить</string>
+    <string name="common_delete">Удалить</string>
+    <string name="common_done">Готово</string>
     <string name="common_expand">Развернуть</string>
     <string name="common_hide">Скрыть</string>
-    <string name="common_show">Показать</string>
-    <string name="common_done">Готово</string>
-    <string name="common_delete">Удалить</string>
-    <string name="common_cancel">Отмена</string>
     <string name="common_login">Логин</string>
-    <string name="common_password">Пароль</string>
-    <string name="common_continue">Продолжить</string>
-    <string name="common_reset">Сбросить</string>
+    <string name="common_meeting_past">Мероприятие уже прошло</string>
+    <string name="common_meeting_today">Мероприятие сегодня</string>
+    <string name="common_meeting_tomorrow">Мероприятие завтра</string>
+    <plurals name="common_meeting_days_count">
+        <item quantity="one">Через %d день</item>      <!-- Для 1 день -->
+        <item quantity="few">Через %d дня</item>       <!-- Для 2-4 дней -->
+        <item quantity="many">Через %d дней</item>     <!-- Для 5 и более дней -->
+        <item quantity="other">Через %d дней</item>    <!-- Резервное значение -->
+    </plurals>
     <string name="common_no">Нет</string>
+    <string name="common_password">Пароль</string>
+    <string name="common_reset">Сбросить</string>
+    <string name="common_search">Поиск</string>
+    <string name="common_show">Показать</string>
+    <string name="common_text_exit">Хотите выйти из приложения?</string>
     <string name="common_yes">Да</string>
-
 
     <string name="pas_vis_toggle">Переключение видимости пароля</string>
     <string name="text_exit_app">Хотите выйти из приложения?</string>

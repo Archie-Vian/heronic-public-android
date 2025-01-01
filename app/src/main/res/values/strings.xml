@@ -46,6 +46,7 @@
     <plurals name="meeting_short_info_contacts_participants_count">
         <item quantity="one">"%d друг и "</item>
         <item quantity="few">"%d друга и "</item>
+        <item quantity="many">"%d друзей и "</item>
         <item quantity="other">"%d друзей и "</item>
     </plurals>
     <plurals name="meeting_short_info_current_participants_count">
@@ -119,6 +120,7 @@
     <string name="new_meeting_screen_add_sense">Добавить ценность</string>
     <string name="new_meeting_screen_save">Сохранить</string>
     <string name="new_meeting_screen_done">Готово</string>
+    <string name="new_meeting_screen_search_senses">Поиск</string>
     <string name="new_meeting_screen_senses_not_found">Ценности не найдены</string>
 
     <!-- MeetingScreen -->
@@ -142,6 +144,7 @@
 
     <!-- InviteUsersScreen -->
     <string name="invite_users_screen_title">Приглашение на мероприятие</string>
+    <string name="invite_users_screen_search">Поиск</string>
     <string name="invite_users_screen_not_found">Пользователи не найдены</string>
 
     <!-- VideoScreen -->
@@ -159,6 +162,7 @@
     <string name="notification_screen_not_go">Я не пойду</string>
     <string name="notification_screen_accept">Принять</string>
     <string name="notification_screen_refuse">Отказаться</string>
+    <string name="notification_screen_time">Через %1$s дней</string>
     <string name="notification_screen_empty">Пока нет уведомлений</string>
     <string name="notification_screen_message_notification">Скоро начнется</string>
     <string name="notification_screen_message_invite">Приглашает вас посетить мероприятие</string>
@@ -180,6 +184,7 @@
     <string name="filters_screen_empty_senses">Выберите список ценностей, если хотите получить более подходящий результат</string>
     <string name="filters_screen_add_sense">Добавить ценность</string>
     <string name="filters_screen_apply">Применить</string>
+    <string name="filters_screen_search_senses">Поиск</string>
     <string name="filters_screen_senses_not_found">Ценности не найдены</string>
     <string name="filters_screen_save">Сохранить</string>
 
@@ -238,6 +243,7 @@
 
     <!-- CommunityScreen (Contacts, Senses, Ideologs) -->
     <string name="contacts_screen_title">Контакты</string>
+    <string name="contacts_screen_search">Поиск</string>
     <string name="contacts_screen_not_found">Пользователи не найдены</string>
     <string name="senses_screen_title">Ценности</string>
     <string name="senses_screen_not_found">Ценности не найдены</string>
@@ -278,10 +284,11 @@
     <string name="common_meeting_today">Мероприятие сегодня</string>
     <string name="common_meeting_tomorrow">Мероприятие завтра</string>
 
-    <string name="api_file">http://api.heronic.io/api/file/%1$s</string>
+    <string name="api_file" translatable="false">http://api.heronic.io/api/file/%1$s</string>
 
 
     <string name="pas_vis_toggle">Переключение видимости пароля</string>
+    <string name="text_exit_app">Хотите выйти из приложения?</string>
     <string name="text_something_wrong">Что-то пошло не так</string>
     <string name="text_missing_permission">Отсутствуют необходимые разрешения</string>
     <string name="button_open_camera">Открыть камеру</string>
