@@ -106,12 +106,14 @@ class FiltersScreenViewModel @Inject constructor(
             errorFlow = ::gDLoaderStop,
             successFlow = { newValue ->
                 _viewState.update { state ->
-                    state.copy(senses = newValue.map {
-                        SenseTag(
-                            it.code,
-                            it.name,
-                        )
-                    })
+                    val selectedSenses = state.senses.filter { it.selected }.toMutableList()
+                    val selectedSensesCodes = selectedSenses.map { it.code }
+                    selectedSenses.addAll(
+                        newValue
+                            .filter { !selectedSensesCodes.contains(it.code) }
+                            .map { SenseTag(it.code, it.name) }
+                    )
+                    state.copy(senses = selectedSenses)
                 }
             }
         )
