@@ -195,15 +195,29 @@ private fun Week(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Icon(
-                modifier = Modifier
-                    .padding(bottom = dimensionResource(R.dimen.default_padding))
-                    .size(25.dp)
-                    .clickable(onClick = goToNew),
-                painter = painterResource(R.drawable.ic_new_meeting),
-                contentDescription = "",
-                tint = AppTheme.colors.pink100
-            )
+            Row(
+                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.default_padding)),
+                horizontalArrangement = Arrangement.spacedBy(24.dp)
+            ) {
+                Icon(
+                    modifier = Modifier
+                        .size(25.dp)
+                        .clickable(onClick = goToNew),
+                    painter = painterResource(R.drawable.ic_new_meeting),
+                    contentDescription = "",
+                    tint = AppTheme.colors.pink100
+                )
+                Icon(
+                    modifier = Modifier
+                        .size(25.dp)
+                        .clickable(onClick = {
+//                            TODO: Создание Идеи
+                        }),
+                    painter = painterResource(R.drawable.ic_new_idea),
+                    contentDescription = "",
+                    tint = AppTheme.colors.pink100
+                )
+            }
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(
