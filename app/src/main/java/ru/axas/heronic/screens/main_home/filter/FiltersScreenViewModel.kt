@@ -3,10 +3,14 @@ package ru.axas.heronic.screens.main_home.filter
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.extensions.toDateString
@@ -67,9 +71,41 @@ data class FiltersScreenState(
     val isMeetingsCheck: Boolean = false,
     val senses: List<SenseTag> = emptyList(),
     val isSensesSearchResultEmpty: Boolean = false,
-    val meetings: List<Meeting> = emptyList()
+    val meetings: List<Meeting> = emptyList(),
+    val meetingCount: Int? = null
 )
 
+private data class MeetingCountingKey(
+    val regions: List<Region>,
+    val currentRegion: Region?,
+    val startDate: Long?,
+    val startTime: Long?,
+    val endDate: Long?,
+    val endTime: Long?,
+    val startPrice: TextFieldValue,
+    val endPrice: TextFieldValue,
+    val isMeetingsOpen: Boolean,
+    val isMeetingsCheck: Boolean,
+    val senses: List<SenseTag>
+)
+
+private fun FiltersScreenState.toMeetingCountingKey(): MeetingCountingKey {
+    return MeetingCountingKey(
+        regions = regions,
+        currentRegion = currentRegion,
+        startDate = startDate,
+        startTime = startTime,
+        endDate = endDate,
+        endTime = endTime,
+        startPrice = startPrice,
+        endPrice = endPrice,
+        isMeetingsOpen = isMeetingsOpen,
+        isMeetingsCheck = isMeetingsCheck,
+        senses = senses
+    )
+}
+
+@OptIn(FlowPreview::class)
 @HiltViewModel
 class FiltersScreenViewModel @Inject constructor(
     private val regionUseCase: RegionUseCase,
@@ -84,6 +120,17 @@ class FiltersScreenViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            viewState
+                .debounce(300L)
+                .map { it.toMeetingCountingKey() }
+                .distinctUntilChanged()
+                .collect {
+                    countMeetings()
+                }
+        }
+
+        viewModelScope.launch {
+            countMeetings()
             getRegions()
             getSenses("")
         }
@@ -260,6 +307,41 @@ class FiltersScreenViewModel @Inject constructor(
                     // value -> datastore.save(value)
                 }
             )
+        }
+    }
+
+    fun countMeetings() {
+        val state = viewState.value
+        viewModelScope.launch {
+            meetingUseCase.countMeetings(
+                filterBody = FilterMeetingBody(
+                    regionCode = state.currentRegion?.code,
+                    minDate = state.startDate?.toDateString(),
+                    maxDate = state.endDate?.toDateString(),
+                    minTime = state.startTime?.toTimeString(),
+                    maxTime = state.endTime?.toTimeString(),
+                    minFee = if (state.startPrice.text.isEmpty()) null else state.startPrice.text.toInt(),
+                    maxFee = if (state.endPrice.text.isEmpty()) null else state.endPrice.text.toInt(),
+                    validated = state.isMeetingsCheck,
+                    restricted = state.isMeetingsOpen,
+                    senseTagCodes = state.senses.filter { it.selected }.map { it.code }
+                ),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { result ->
+                    _viewState.update { it.copy(meetingCount = result.count) }
+                }
+            )
+        }
+    }
+
+    fun clearSenseScreenState() {
+        val emptyTextFieldValue = TextFieldValue()
+        jobSearch?.cancel()
+        jobSearch = viewModelScope.launch {
+            _viewState.update { it.copy(searchSenseValue = emptyTextFieldValue, senses = emptyList()) }
+            getSenses(emptyTextFieldValue.text)
         }
     }
 }

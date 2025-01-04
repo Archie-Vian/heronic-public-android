@@ -183,7 +183,7 @@
     <string name="filters_screen_add_sense">Wert hinzufügen</string>
     <string name="filters_screen_apply">Anwenden</string>
     <string name="filters_screen_search_senses">Suche</string>
-    <string name="filters_screen_senses_not_found_line1">Dieser Ort scheint auf deine Idee zu warten.</string>
+    <string name="filters_screen_senses_not_found_line1">Dieser Ort scheint auf deine Idee zu warten…</string>
     <string name="filters_screen_senses_not_found_line2">Erschaffe einen Wert, der andere inspiriert!</string>
     <string name="filters_screen_save">Speichern</string>
     <string name="filters_screen_create_sense">Einen Wert erschaffen</string>

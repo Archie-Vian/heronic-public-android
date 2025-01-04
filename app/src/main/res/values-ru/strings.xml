@@ -188,7 +188,7 @@
     <string name="filters_screen_add_sense">Добавить ценность</string>
     <string name="filters_screen_apply">Применить</string>
     <string name="filters_screen_search_senses">Поиск</string>
-    <string name="filters_screen_senses_not_found_line1">Кажется, это место ждёт твоей идеи.</string>
+    <string name="filters_screen_senses_not_found_line1">Кажется, это место ждёт твоей идеи…</string>
     <string name="filters_screen_senses_not_found_line2">Создай ценность, которая вдохновит других!</string>
     <string name="filters_screen_save">Сохранить</string>
     <string name="filters_screen_create_sense">Создать ценность</string>

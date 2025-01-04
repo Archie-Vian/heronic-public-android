@@ -77,3 +77,6 @@ data class Participant(
     @SerializedName("avatarImageId")
     val avatarId: String
 )
+
+@Serializable
+data class MeetingCount(val count: Int)

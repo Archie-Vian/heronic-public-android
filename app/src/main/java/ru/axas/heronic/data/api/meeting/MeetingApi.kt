@@ -9,6 +9,7 @@ import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.CreateMeetingBody
 import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.Meeting
+import ru.axas.heronic.models.api.MeetingCount
 import ru.axas.heronic.models.api.MeetingDetails
 import ru.axas.heronic.models.api.RudApi
 
@@ -24,6 +25,10 @@ interface MeetingApi {
     // Отфильтрованные встречи
     @POST("meeting")
     suspend fun filterMeetings(@Body body: FilterMeetingBody): Response<RudApi<List<Meeting>>>
+
+    // Подсчет встреч
+    @POST("meeting/count")
+    suspend fun countMeetings(@Body body: FilterMeetingBody): Response<RudApi<MeetingCount>>
 
     // Создать встречу
     @POST("meeting/create")

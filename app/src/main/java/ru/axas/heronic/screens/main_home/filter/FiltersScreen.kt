@@ -43,7 +43,6 @@ import ru.axas.heronic.base.compose_items.ItemForeInterTime
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TextDropMenu
-import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TopPanelBackWithReset
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
@@ -106,7 +105,7 @@ private fun FiltersScreenLocal(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
-                text = R.string.filters_screen_apply.asString(),
+                text = "${R.string.filters_screen_apply.asString()} (${viewState.meetingCount})",
                 onClick = onFiltersApply,
                 backgroundColor = AppTheme.colors.pink100,
                 contentColor = AppTheme.colors.onPink100
@@ -411,9 +410,11 @@ private fun SensesScreen(
         modifier = Modifier.fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
         topBar = {
-            TopPanelBack(
-                modifier = Modifier,
-                text = R.string.filters_screen_senses.asString(),
+            TopPanelBackWithReset(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                titleText = R.string.filters_screen_senses.asString(),
+                resetText = R.string.common_reset.asString(),
+                onResetClick = {viewModel.clearSenseScreenState()},
                 textStyle = AppTheme.typography.titleSmall,
                 onBackClick = viewModel::prevState
             )
@@ -426,7 +427,7 @@ private fun SensesScreen(
                 text = if (isAddMode)
                     R.string.filters_screen_create_sense.asString()
                 else
-                    R.string.filters_screen_save.asString(),
+                    "${R.string.filters_screen_save.asString()} ${viewState.meetingCount?.let { "($it)" } ?: ""}",
                 onClick = {
                     if (isAddMode)
                         viewModel.createSense(viewState.searchSenseValue.text)
