@@ -145,12 +145,9 @@ private fun NewMeetingContent(
 
         NewMeetingContentState.SENSES -> {
             NewMeetingSensesScreen(
-                senseTags = viewState.senseTags,
-                onDeleteSenseTag = viewModel::selectSenseTag,
-                onBackClick = viewModel::prevState,
-                onSaveClick = viewModel::prevState,
-                searchSenseTag = viewState.searchSenseTagValue,
-                onSearchSenseTagChange = viewModel::updateSearchValue
+                viewModel = viewModel,
+                viewState = viewState,
+                onSelectSenseTag = viewModel::selectSenseTag
             )
         }
     }

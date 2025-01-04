@@ -115,6 +115,7 @@
     <string name="new_meeting_screen_done">完成</string>
     <string name="new_meeting_screen_search_senses">搜索</string>
     <string name="new_meeting_screen_senses_not_found">未找到价值观</string>
+    <string name="new_meeting_screen_create_sense">创建价值</string>
 
     <!-- MeetingScreen -->
     <string name="meeting_screen_expand_description">展开</string>
@@ -178,8 +179,10 @@
     <string name="filters_screen_add_sense">添加价值观</string>
     <string name="filters_screen_apply">应用</string>
     <string name="filters_screen_search_senses">搜索</string>
-    <string name="filters_screen_senses_not_found">未找到价值观</string>
+    <string name="filters_screen_senses_not_found_line1">这里似乎在等待你的想法。</string>
+    <string name="filters_screen_senses_not_found_line2">创造一个能够激励他人的价值！</string>
     <string name="filters_screen_save">保存</string>
+    <string name="filters_screen_create_sense">创建价值</string>
 
     <!-- RegistrationScreen -->
     <string name="registration_screen_title">注册</string>

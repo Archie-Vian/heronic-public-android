@@ -1,12 +1,9 @@
 package ru.axas.heronic.screens.main_home.filter
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,8 +46,9 @@ import ru.axas.heronic.base.compose_items.TextDropMenu
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TopPanelBackWithReset
 import ru.axas.heronic.base.extensions.asString
-import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
+import ru.axas.heronic.screens.common.sense.EmptySenseListPlaceholder
+import ru.axas.heronic.screens.common.sense.SensesFlowRow
 import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
@@ -74,7 +72,8 @@ fun FiltersScreenContent(
         FiltersContentState.SENSES -> {
             SensesScreen(
                 viewModel = viewModel,
-                viewState = viewState
+                viewState = viewState,
+                onSelectSenseTag = viewModel::selectSense
             )
         }
     }
@@ -389,16 +388,25 @@ private fun FiltersScreenLocal(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+/*
+TODO:
+    Объедини с
+    ru.axas.heronic.screens.meeting.create.content.NewMeetingSensesScreenKt.NewMeetingSensesScreen,
+    используя общий интерфейс, камон
+    В релизе этот экран существет как минимум трижды
+    Текстовки для каждого клона этого иэкрана излишни
+    ru.axas.heronic.screens.common.sense ждет этот код
+*/
 @Composable
 private fun SensesScreen(
     viewModel: FiltersScreenViewModel,
-    viewState: FiltersScreenState
+    viewState: FiltersScreenState,
+    onSelectSenseTag: (code: String) -> Unit,
 ) {
-    val senses by rememberUpdatedState(viewState.senses)
-
     BackHandler(onBack = viewModel::prevState)
-
+    val senseTags by rememberUpdatedState(viewState.senses)
+    val isAddMode =
+        viewState.searchSenseValue.text.isNotEmpty() && viewState.isSensesSearchResultEmpty
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
@@ -415,8 +423,16 @@ private fun SensesScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = R.string.filters_screen_save.asString(),
-                onClick = viewModel::prevState,
+                text = if (isAddMode)
+                    R.string.filters_screen_create_sense.asString()
+                else
+                    R.string.filters_screen_save.asString(),
+                onClick = {
+                    if (isAddMode)
+                        viewModel.createSense(viewState.searchSenseValue.text)
+                    else
+                        viewModel.prevState()
+                },
                 backgroundColor = AppTheme.colors.pink100,
                 contentColor = AppTheme.colors.onPink100
             )
@@ -449,41 +465,10 @@ private fun SensesScreen(
                     )
                 }
             )
-            if (senses.isNotEmpty()) {
-                FlowRow(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding))
-                        .fillMaxWidth()
-                        .animateContentSize(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    senses.forEach { sense ->
-                        Text(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(
-                                    if (sense.selected) AppTheme.colors.pink100
-                                    else AppTheme.colors.pink20
-                                )
-                                .padding(horizontal = 14.dp, vertical = 8.dp)
-                                .clickableNoRipple { viewModel.selectSense(sense.code) },
-                            text = sense.name,
-                            color = if (sense.selected) AppTheme.colors.onPink100
-                            else AppTheme.colors.onPink20
-                        )
-                    }
-                }
+            if (viewState.isSensesSearchResultEmpty.not()) {
+                SensesFlowRow(senseTags, onSelectSenseTag)
             } else {
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.default_padding)),
-                    text = R.string.filters_screen_senses_not_found.asString(),
-                    textAlign = TextAlign.Center,
-                    color = AppTheme.colors.textSecondary,
-                    style = AppTheme.typography.bodyLarge
-                )
+                EmptySenseListPlaceholder()
             }
         }
     }

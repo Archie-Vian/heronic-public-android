@@ -22,7 +22,7 @@ interface SenseApi {
     @POST("sense")
     suspend fun createSense(
         @Body body: CreateSenseBody
-    )
+    ) : Response<RudApi<Sense>>
 
     // Рынок ценностей
     @GET("sense/market/snapshot?page=0")

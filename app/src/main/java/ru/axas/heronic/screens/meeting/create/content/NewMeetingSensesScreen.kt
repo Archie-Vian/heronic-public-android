@@ -1,52 +1,53 @@
 package ru.axas.heronic.screens.meeting.create.content
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.asString
-import ru.axas.heronic.base.extensions.clickableNoRipple
-import ru.axas.heronic.models.ui.SenseTag
+import ru.axas.heronic.screens.common.sense.EmptySenseListPlaceholder
+import ru.axas.heronic.screens.common.sense.SensesFlowRow
+import ru.axas.heronic.screens.meeting.create.NewMeetingScreenState
+import ru.axas.heronic.screens.meeting.create.NewMeetingViewModel
 import ru.axas.heronic.ui.theme.AppTheme
 
-@OptIn(ExperimentalLayoutApi::class)
+/*
+TODO:
+    Объедини с
+    ru.axas.heronic.screens.main_home.filter.FiltersScreenKt.SensesScreen,
+    используя общий интерфейс, камон
+    В релизе этот экран существет как минимум трижды
+    Текстовки для каждого клона этого иэкрана излишни
+    ru.axas.heronic.screens.common.sense Ждет этот код
+*/
 @Composable
 fun NewMeetingSensesScreen(
-    senseTags: List<SenseTag>,
-    onDeleteSenseTag: (code: String) -> Unit,
-    onBackClick: () -> Unit,
-    onSaveClick: () -> Unit,
-    searchSenseTag: TextFieldValue,
-    onSearchSenseTagChange: (TextFieldValue) -> Unit
+    viewModel: NewMeetingViewModel,
+    viewState: NewMeetingScreenState,
+    onSelectSenseTag: (code: String) -> Unit
 ) {
-    BackHandler(onBack = onBackClick)
-
+    BackHandler(onBack = viewModel::prevState)
+    val senseTags by rememberUpdatedState(viewState.senseTags)
+    val isAddMode =
+        viewState.searchSenseTagValue.text.isNotEmpty() && viewState.isSensesSearchResultEmpty
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
@@ -55,7 +56,7 @@ fun NewMeetingSensesScreen(
                 modifier = Modifier,
                 text = R.string.new_meeting_screen_senses.asString(),
                 textStyle = AppTheme.typography.titleSmall,
-                onBackClick = onBackClick
+                onBackClick = viewModel::prevState
             )
         },
         bottomBar = {
@@ -63,8 +64,16 @@ fun NewMeetingSensesScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = R.string.new_meeting_screen_save.asString(),
-                onClick = onSaveClick,
+                text = if (isAddMode)
+                    R.string.new_meeting_screen_create_sense.asString()
+                else
+                    R.string.new_meeting_screen_save.asString(),
+                onClick = {
+                    if (isAddMode)
+                        viewModel.createSense(viewState.searchSenseTagValue.text)
+                    else
+                        viewModel.prevState()
+                },
                 backgroundColor = AppTheme.colors.pink100,
                 contentColor = AppTheme.colors.onPink100
             )
@@ -82,10 +91,11 @@ fun NewMeetingSensesScreen(
         ) {
             InputTextField(
                 modifier = Modifier.padding(top = 16.dp),
-                value = searchSenseTag,
-                onValueChange = onSearchSenseTagChange,
+                value = viewState.searchSenseTagValue,
+                onValueChange = viewModel::updateSearchValue,
                 placeholder = R.string.common_search.asString(),
                 textStyle = AppTheme.typography.bodyLarge,
+                textColor = AppTheme.colors.textPrimary,
                 containerColor = AppTheme.colors.backgroundSecondary,
                 leadingIcon = {
                     Icon(
@@ -96,41 +106,10 @@ fun NewMeetingSensesScreen(
                     )
                 }
             )
-            if (senseTags.isNotEmpty()) {
-                FlowRow(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding))
-                        .fillMaxWidth()
-                        .animateContentSize(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    senseTags.forEach { value ->
-                        Text(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(
-                                    if (value.selected) AppTheme.colors.pink100
-                                    else AppTheme.colors.pink20
-                                )
-                                .padding(horizontal = 14.dp, vertical = 8.dp)
-                                .clickableNoRipple { onDeleteSenseTag(value.code) },
-                            text = value.name,
-                            color = if (value.selected) AppTheme.colors.onPink100
-                            else AppTheme.colors.onPink20
-                        )
-                    }
-                }
+            if (viewState.isSensesSearchResultEmpty.not()) {
+                SensesFlowRow(senseTags, onSelectSenseTag)
             } else {
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.default_padding)),
-                    text = R.string.new_meeting_screen_senses_not_found.asString(),
-                    textAlign = TextAlign.Center,
-                    color = AppTheme.colors.textSecondary,
-                    style = AppTheme.typography.bodyLarge
-                )
+                EmptySenseListPlaceholder()
             }
         }
     }

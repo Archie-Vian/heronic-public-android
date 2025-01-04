@@ -18,6 +18,7 @@ import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.Region
+import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
@@ -65,6 +66,7 @@ data class FiltersScreenState(
     val isMeetingsOpen: Boolean = false,
     val isMeetingsCheck: Boolean = false,
     val senses: List<SenseTag> = emptyList(),
+    val isSensesSearchResultEmpty: Boolean = false,
     val meetings: List<Meeting> = emptyList()
 )
 
@@ -113,7 +115,10 @@ class FiltersScreenViewModel @Inject constructor(
                             .filter { !selectedSensesCodes.contains(it.code) }
                             .map { SenseTag(it.code, it.name) }
                     )
-                    state.copy(senses = selectedSenses)
+                    state.copy(
+                        senses = selectedSenses,
+                        isSensesSearchResultEmpty = newValue.isEmpty()
+                    )
                 }
             }
         )
@@ -184,6 +189,24 @@ class FiltersScreenViewModel @Inject constructor(
             state.copy(senses = senses)
         }
     }
+
+    fun createSense(name: String) {
+        val senses = viewState.value.senses.toMutableList()
+        viewModelScope.launch {
+            senseUseCase.createSense(
+                CreateSenseBody(name),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update {
+                        senses.add(SenseTag(newValue.code, newValue.name))
+                        it.copy(senses = senses, isSensesSearchResultEmpty = false)
+                    }
+                })
+        }
+    }
+
 
     fun nextState() {
         _viewState.update {

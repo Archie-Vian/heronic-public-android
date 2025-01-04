@@ -119,6 +119,7 @@
     <string name="new_meeting_screen_done">Fertig</string>
     <string name="new_meeting_screen_search_senses">Suche</string>
     <string name="new_meeting_screen_senses_not_found">Werte nicht gefunden</string>
+    <string name="new_meeting_screen_create_sense">Einen Wert erschaffen</string>
 
     <!-- MeetingScreen -->
     <string name="meeting_screen_expand_description">Erweitern</string>
@@ -182,8 +183,10 @@
     <string name="filters_screen_add_sense">Wert hinzufügen</string>
     <string name="filters_screen_apply">Anwenden</string>
     <string name="filters_screen_search_senses">Suche</string>
-    <string name="filters_screen_senses_not_found">Werte nicht gefunden</string>
+    <string name="filters_screen_senses_not_found_line1">Dieser Ort scheint auf deine Idee zu warten.</string>
+    <string name="filters_screen_senses_not_found_line2">Erschaffe einen Wert, der andere inspiriert!</string>
     <string name="filters_screen_save">Speichern</string>
+    <string name="filters_screen_create_sense">Einen Wert erschaffen</string>
 
     <!-- RegistrationScreen -->
     <string name="registration_screen_title">Registrierung</string>

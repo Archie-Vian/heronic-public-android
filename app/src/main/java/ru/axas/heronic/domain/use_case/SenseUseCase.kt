@@ -3,6 +3,7 @@ package ru.axas.heronic.domain.use_case
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import ru.axas.heronic.data.api.sense.SenseApi
+import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.api.sense.Ideolog
 import ru.axas.heronic.models.api.sense.MarketSense
 import ru.axas.heronic.models.api.sense.Sense
@@ -25,6 +26,25 @@ class SenseUseCase @Inject constructor(
             tag = TAG,
             context = context,
             result = { api.getSenses(name) },
+            startFlow = startFlow,
+            messageFlow = messageFlow,
+            errorFlow = errorFlow,
+            successFlow = successFlow
+        )
+    }
+
+
+    suspend fun createSense(
+        body: CreateSenseBody,
+        startFlow: () -> Unit,
+        messageFlow: (String) -> Unit,
+        errorFlow: () -> Unit,
+        successFlow: (Sense) -> Unit
+    ) {
+        postRequest(
+            tag = TAG,
+            context = context,
+            result = { api.createSense(body) },
             startFlow = startFlow,
             messageFlow = messageFlow,
             errorFlow = errorFlow,

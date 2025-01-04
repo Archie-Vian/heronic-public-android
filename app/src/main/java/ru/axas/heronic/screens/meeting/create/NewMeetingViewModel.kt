@@ -26,6 +26,7 @@ import ru.axas.heronic.domain.use_case.MediaUseCase
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.CreateMeetingBody
+import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
@@ -84,6 +85,7 @@ data class NewMeetingScreenState(
     val fee: TextFieldValue = TextFieldValue(),
     val maxParticipants: TextFieldValue = TextFieldValue(),
     val senseTags: List<SenseTag> = emptyList(),
+    val isSensesSearchResultEmpty: Boolean = false,
     val invitations: List<String> = emptyList(),
     val coverOriginalPath: String = "",
     val promoOriginalPath: String = "",
@@ -222,15 +224,37 @@ class NewMeetingViewModel @Inject constructor(
             errorFlow = ::gDLoaderStop,
             successFlow = { newValue ->
                 _viewState.update { state ->
-                    state.copy(senseTags = newValue.map {
-                        SenseTag(
-                            it.code,
-                            it.name,
-                        )
-                    })
+                    val selectedSenses = state.senseTags.filter { it.selected }.toMutableList()
+                    val selectedSensesCodes = selectedSenses.map { it.code }
+                    selectedSenses.addAll(
+                        newValue
+                            .filter { !selectedSensesCodes.contains(it.code) }
+                            .map { SenseTag(it.code, it.name) }
+                    )
+                    state.copy(
+                        senseTags = selectedSenses,
+                        isSensesSearchResultEmpty = newValue.isEmpty()
+                    )
                 }
             }
         )
+    }
+
+    fun createSense(name: String) {
+        val senses = viewState.value.senseTags.toMutableList()
+        viewModelScope.launch {
+            senseUseCase.createSense(
+                CreateSenseBody(name),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update {
+                        senses.add(SenseTag(newValue.code, newValue.name))
+                        it.copy(senseTags = senses, isSensesSearchResultEmpty = false)
+                    }
+                })
+        }
     }
 
     fun makeMessage(message: String) {
