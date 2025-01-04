@@ -12,6 +12,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +34,7 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.BottomNavBar
 import ru.axas.heronic.base.compose_items.IconButton
 import ru.axas.heronic.base.extensions.asVector
+import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.navigation.NavigationActionsBar
@@ -43,6 +45,7 @@ import ru.axas.heronic.models.local.LevelDestinationBar
 import ru.axas.heronic.screens.about_dev.AboutDeveloperScreen
 import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.calendar.CalendarScreen
+import ru.axas.heronic.screens.common.AuthTokenViewModel
 import ru.axas.heronic.screens.community.CommunityScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.main_home.notification.NotificationScreen
@@ -69,7 +72,8 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
     var globalData by remember { mutableStateOf(GlobalDada.value ?: DataSingleLive()) }
     val snackbarText by rememberState { MutableSharedFlow<String?>() }
     var startDestination by rememberState { SplashScreen.route }
-
+    val authTokenViewModel = hiltViewModelApp<AuthTokenViewModel>()
+    val authTokenViewState by authTokenViewModel.viewState.collectAsState()
     GlobalDataObserver {
         globalData = it
     }
@@ -116,7 +120,11 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
 //            .systemBarsPadding()
             .fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
-        bottomBar = { BottomNavigationBar(navController) },
+        bottomBar = {
+            if (authTokenViewState.token.isNullOrBlank().not()) {
+                BottomNavigationBar(navController)
+            }
+        },
         snackbarHost = {
             SnackbarHost(
                 modifier = Modifier
