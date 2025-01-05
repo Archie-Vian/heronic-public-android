@@ -203,6 +203,7 @@ private fun ProfileContent(
                     rightContent = {
                         DropMenuProfileMy(
                             modifier = Modifier.clip(AppTheme.shape.mediumAll),
+                            balance = user.balance,
                             expanded = isExpandDropMenu,
                             onDismiss = { isExpandDropMenu = false },
                             onNotification = onNotification,
@@ -346,7 +347,7 @@ private fun LazyListScope.infoSection(
             Text(
                 modifier = Modifier.padding(bottom = dimensionResource(R.dimen.small_def_padding)),
                 text = status,
-                color = AppTheme.colors.textSecondary,
+                color = AppTheme.colors.textPrimary,
                 style = AppTheme.typography.titleSmall,
                 textAlign = TextAlign.Center
             )
@@ -366,7 +367,7 @@ private fun LazyListScope.sensesSection(
                 .fillMaxWidth(),
             text = R.string.profile_screen_senses.asString(),
             style = AppTheme.typography.titleMedium,
-            color = AppTheme.colors.textPrimary
+            color = AppTheme.colors.pink100
         )
     }
 
@@ -394,7 +395,7 @@ private fun LazyListScope.sensesSection(
                         .fillMaxWidth()
                         .clickableNoRipple(onClick = onButtonClick),
                     text = R.string.profile_screen_see_all_senses.asString(),
-                    color = AppTheme.colors.pink50,
+                    color = AppTheme.colors.textSecondary,
                     style = AppTheme.typography.button
                 )
             }
@@ -406,7 +407,7 @@ private fun LazyListScope.sensesSection(
                         .fillMaxWidth()
                         .clickableNoRipple(onClick = onButtonClick),
                     text = R.string.profile_screen_hide_senses.asString(),
-                    color = AppTheme.colors.pink50,
+                    color = AppTheme.colors.textSecondary,
                     style = AppTheme.typography.button
                 )
             }

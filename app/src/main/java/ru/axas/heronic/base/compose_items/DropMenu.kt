@@ -5,9 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.DropdownMenu
@@ -208,6 +210,7 @@ fun DropMenuProfileNotMy(
 @Composable
 fun DropMenuProfileMy(
     modifier: Modifier = Modifier,
+    balance: Long?,
     expanded: Boolean,
     onDismiss: () -> Unit,
     onNotification: () -> Unit,
@@ -216,9 +219,28 @@ fun DropMenuProfileMy(
     onStatusEdit: () -> Unit,
     onSettings: () -> Unit,
     onShare: () -> Unit,
-    content: @Composable() (BoxScope.() -> Unit),
+    content: @Composable (RowScope.() -> Unit),
 ) {
-    Box(modifier = Modifier.then(modifier)) {
+    Row(modifier = Modifier.then(modifier)) {
+        Text(
+            modifier = Modifier
+                .align(Alignment.CenterVertically),
+            color = AppTheme.colors.textPrimary,
+            style = AppTheme.typography.titleMedium,
+            text = balance?.toString() ?: "0"
+        )
+        Icon(
+            modifier = Modifier
+                .align(Alignment.CenterVertically)
+                .padding(
+                    start = dimensionResource(R.dimen.small_def_padding) / 2,
+                    end = dimensionResource(R.dimen.default_padding)
+                )
+                .size(24.dp),
+            painter = painterResource(R.drawable.ic_heronic_logo),
+            contentDescription = "",
+            tint = AppTheme.colors.pink100
+        )
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
