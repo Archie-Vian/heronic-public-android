@@ -58,7 +58,7 @@ fun NewIdeaDescriptionScreen(
         topBar = {
             TopPanelBack(
                 modifier = Modifier,
-                text = R.string.new_meeting_screen_title.asString(),
+                text = R.string.new_idea_screen_title.asString(),
                 textStyle = AppTheme.typography.titleSmall,
                 onBackClick = onBackClick
             )
@@ -68,7 +68,7 @@ fun NewIdeaDescriptionScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = R.string.new_meeting_screen_record_promo.asString(),
+                text = R.string.new_idea_screen_to_details.asString(),
                 onClick = onNextClick,
                 backgroundColor = AppTheme.colors.pink100,
                 contentColor = AppTheme.colors.onPink100
@@ -91,7 +91,7 @@ fun NewIdeaDescriptionScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = dimensionResource(R.dimen.default_padding)),
-                text = R.string.new_meeting_screen_think.asString(),
+                text = R.string.new_idea_screen_think.asString(),
                 textAlign = TextAlign.Center,
                 style = AppTheme.typography.titleMedium,
                 color = AppTheme.colors.textPrimary
@@ -100,7 +100,7 @@ fun NewIdeaDescriptionScreen(
             InputTextField(
                 value = viewState.title,
                 onValueChange = viewModel::updateTitle,
-                placeholder = R.string.new_meeting_screen_meeting_title.asString(),
+                placeholder = R.string.new_idea_screen_idea_title.asString(),
                 containerColor = AppTheme.colors.backgroundSecondary,
                 textStyle = AppTheme.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
@@ -116,7 +116,7 @@ fun NewIdeaDescriptionScreen(
                 },
                 singleLine = false,
                 supportingText = "${viewState.description.text.length}/$descriptionLimiter",
-                placeholder = R.string.new_meeting_screen_meeting_description.asString(),
+                placeholder = R.string.new_idea_screen_idea_description.asString(),
                 containerColor = AppTheme.colors.backgroundSecondary,
                 textStyle = AppTheme.typography.bodyLarge.copy(fontWeight = FontWeight.W400)
             )
@@ -190,7 +190,7 @@ private fun SensesSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.default_padding)),
-                text = R.string.new_meeting_screen_empty_senses.asString(),
+                text = R.string.new_idea_screen_empty_senses.asString(),
                 textAlign = TextAlign.Center,
                 color = AppTheme.colors.textSecondary,
                 style = AppTheme.typography.bodyLarge

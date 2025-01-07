@@ -3,13 +3,11 @@ package ru.axas.heronic.screens.profile.detail
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -19,23 +17,16 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,8 +39,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
@@ -59,12 +48,10 @@ import coil.request.ImageRequest
 import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.AnimateExpandableFlowRow
-import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CircleIndicatorForeground
 import ru.axas.heronic.base.compose_items.CommonTopBar
 import ru.axas.heronic.base.compose_items.DropMenuProfileMy
 import ru.axas.heronic.base.compose_items.DropMenuProfileNotMy
-import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableNoRipple
@@ -80,6 +67,7 @@ import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.api.UserSenseTag
 import ru.axas.heronic.models.local.ActivitiesType
 import ru.axas.heronic.models.ui.MeetingModelUi
+import ru.axas.heronic.screens.common.BottomSheet
 import ru.axas.heronic.screens.main_home.map.MeetingShortInfo
 import ru.axas.heronic.ui.theme.AppTheme
 
@@ -276,14 +264,17 @@ private fun ProfileContent(
     BottomSheet(
         show = showBottomSheet,
         sheetState = sheetState,
+        headerText = R.string.profile_screen_edit_status.asString(),
+        placeholderText = R.string.profile_screen_input_new_status.asString(),
+        doneButtonText = R.string.profile_screen_done_status.asString(),
         onDismiss = {
             scope.launch {
                 sheetState.hide()
                 showBottomSheet = false
             }
         },
-        saveNewStatus = saveNewStatus,
-        currentStatus = user.status
+        onSave = saveNewStatus,
+        currentContent = user.status
     )
 }
 
@@ -577,119 +568,6 @@ private fun LazyListScope.activitySectionMeetings(
                 textAlign = TextAlign.Center,
                 color = AppTheme.colors.textSecondary,
                 style = AppTheme.typography.bodyLarge
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun BottomSheet(
-    modifier: Modifier = Modifier,
-    sheetState: SheetState,
-    currentStatus: String,
-    show: Boolean,
-    onDismiss: () -> Unit,
-    saveNewStatus: (String) -> Unit
-) {
-    if (!show) return
-
-    var newStatus by remember { mutableStateOf(TextFieldValue(currentStatus)) }
-
-    ModalBottomSheet(
-        modifier = modifier,
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = AppTheme.colors.backgroundPrimary
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(0.5f)
-                .padding(horizontal = dimensionResource(R.dimen.default_padding))
-                .background(AppTheme.colors.backgroundPrimary),
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = dimensionResource(R.dimen.default_padding)),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = R.string.profile_screen_edit_status.asString(),
-                    style = AppTheme.typography.titleLarge,
-                    textAlign = TextAlign.Center,
-                    color = AppTheme.colors.textPrimary
-                )
-
-                Icon(
-                    modifier = Modifier.clickable {
-                        onDismiss()
-                        newStatus = TextFieldValue()
-                    },
-                    painter = painterResource(R.drawable.ic_cross),
-                    contentDescription = "",
-                    tint = AppTheme.colors.textPrimary
-                )
-            }
-
-            HorizontalDivider(
-                modifier = Modifier.padding(top = 8.dp),
-                color = AppTheme.colors.backgroundSecondary
-            )
-
-            OutlinedTextFieldApp(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                value = newStatus,
-                isEnabledBorder = false,
-                onValueChange = { newStatus = it },
-                alignmentText = Alignment.Top,
-                alignmentTrailingIcon = Alignment.TopEnd,
-                containerColor = AppTheme.colors.backgroundPrimary,
-                isPlaceholderCollapse = false,
-                paddingHorizontalForeText = 0.dp,
-                placeholder = {
-                    Text(
-                        text = R.string.profile_screen_input_new_status.asString(),
-                        color = AppTheme.colors.textSecondary
-                    )
-                },
-                trailingIcon = {
-//                    if (newStatus.text.isNotBlank()) {
-//                        Box(modifier = Modifier
-//                            .clip(CircleShape)
-//                            .size(dimensionResource(R.dimen.icon_standard_size))
-//                            .paint(
-//                                painter = rememberVectorPainter(Icons.Filled.Clear),
-//                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.textSecondary)
-//                            )
-//                            .clickable(
-//                                interactionSource = remember { MutableInteractionSource() },
-//                                indication = ripple(),
-//                                onClick = { newStatus = TextFieldValue() }
-//                            )
-//                        )
-//                    }
-                },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
-                keyboardActions = KeyboardActions.Default
-            )
-
-            ButtonApp(
-                text = R.string.profile_screen_done_status.asString(),
-                onClick = {
-                    saveNewStatus(newStatus.text)
-                    onDismiss()
-                },
-                contentColor = AppTheme.colors.onPink100,
-                backgroundColor = AppTheme.colors.pink100,
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .fillMaxWidth()
             )
         }
     }

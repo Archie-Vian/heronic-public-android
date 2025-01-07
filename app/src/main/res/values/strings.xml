@@ -93,6 +93,23 @@
     <string name="about_developer_privacy_policy">Политика конфиденциальности</string>
     <string name="about_developer_terms_of_use">Условия использования</string>
 
+    <!-- NewIdeaScreen -->
+    <string name="new_idea_screen_title">Новая идея</string>
+    <string name="new_idea_screen_think">О чем будет эта идея?</string>
+    <string name="new_idea_screen_idea_title">Имя идеи</string>
+    <string name="new_idea_screen_idea_description">Суть</string>
+    <string name="new_idea_screen_to_details">Создать</string>
+    <string name="new_idea_screen_empty_senses">Здесь будут ценности, которые реализует твоя идея</string>
+    <string name="idea_screen_principles_section">Принципы</string>
+    <string name="idea_screen_resources_section">Ресурсы</string>
+    <string name="idea_screen_contacts_section">Контакты</string>
+    <string name="idea_screen_empty_principles">Пока нет принципов</string>
+    <string name="idea_screen_empty_resources">Пока нет ресурсов</string>
+    <string name="idea_screen_empty_contacts">Пока нет контактов</string>
+    <string name="new_meeting_screen_add_principle">Добавить принцип</string>
+    <string name="new_meeting_screen_add_resource">Добавить ресурс</string>
+    <string name="new_meeting_screen_add_contact">Добавить контакт</string>
+
     <!-- NewMeetingScreen -->
     <string name="new_meeting_screen_title">Новое мероприятие</string>
     <string name="new_meeting_screen_think">Придумайте заголовок\nи описание мероприятия</string>

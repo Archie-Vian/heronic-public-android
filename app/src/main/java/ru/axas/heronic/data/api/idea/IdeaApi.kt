@@ -7,33 +7,33 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Query
-import ru.axas.heronic.models.api.idea.Idea
 import ru.axas.heronic.models.api.RudApi
-import ru.axas.heronic.models.api.idea.IdeaRequestBody
-import ru.axas.heronic.models.api.idea.IdeaContactRequestBody
-import ru.axas.heronic.models.api.idea.IdeaPrincipleRequestBody
-import ru.axas.heronic.models.api.idea.IdeaResourceRequestBody
+import ru.axas.heronic.models.api.idea.Idea
 import ru.axas.heronic.models.api.idea.IdeaContact
+import ru.axas.heronic.models.api.idea.IdeaContactRequestBody
 import ru.axas.heronic.models.api.idea.IdeaPrinciple
+import ru.axas.heronic.models.api.idea.IdeaPrincipleRequestBody
+import ru.axas.heronic.models.api.idea.IdeaRequestBody
 import ru.axas.heronic.models.api.idea.IdeaResource
+import ru.axas.heronic.models.api.idea.IdeaResourceRequestBody
 import java.util.UUID
 
 interface IdeaApi {
 
     // Идея
-    @GET("idea/{id}")
+    @GET("sense/idea/{id}")
     suspend fun getIdea(
         @Query("id") name: String
     ): Response<RudApi<Idea>>
 
     // Создать идею
-    @POST("idea")
+    @POST("sense/idea")
     suspend fun createIdea(
         @Body body: IdeaRequestBody
     ): Response<RudApi<Idea>>
 
     // Обновить основую информацию идеи
-    @POST("idea/{id}")
+    @POST("sense/idea/{id}")
     suspend fun updateIdea(
         @Query("id") id: String,
         @Body body: IdeaRequestBody
@@ -44,14 +44,14 @@ interface IdeaApi {
     // ===============================
 
     // Добавить принцип идеи
-    @POST("idea/{id}/principles")
+    @POST("sense/idea/{id}/principles")
     suspend fun addPrinciple(
         @Query("id") id: String,
         @Body body: IdeaPrincipleRequestBody
     ): Response<RudApi<IdeaPrinciple>>
 
     // Обновить принцип идеи
-    @PUT("idea/{id}/principles/{principleId}")
+    @PUT("sense/idea/{id}/principles/{principleId}")
     suspend fun updatePrinciple(
         @Query("id") id: String,
         @Query("principleId") principleId: UUID,
@@ -59,7 +59,7 @@ interface IdeaApi {
     ): Response<RudApi<IdeaPrinciple>>
 
     // Удалить принцип идеи
-    @DELETE("idea/{id}/principles/{principleId}")
+    @DELETE("sense/idea/{id}/principles/{principleId}")
     suspend fun removePrinciple(
         @Query("id") id: String,
         @Query("principleId") principleId: UUID
@@ -70,14 +70,14 @@ interface IdeaApi {
     // ===============================
 
     // Добавить связанный ресурс
-    @POST("idea/{id}/resources")
+    @POST("sense/idea/{id}/resources")
     suspend fun addResource(
         @Query("id") id: String,
         @Body body: IdeaResourceRequestBody
     ): Response<RudApi<IdeaResource>>
 
     // Обновить связанный ресурс
-    @PUT("idea/{id}/resources/{resourceId}")
+    @PUT("sense/idea/{id}/resources/{resourceId}")
     suspend fun updateResource(
         @Query("id") id: String,
         @Query("resourceId") resourceId: UUID,
@@ -85,7 +85,7 @@ interface IdeaApi {
     ): Response<RudApi<IdeaResource>>
 
     // Удалить связанный ресурс
-    @DELETE("idea/{id}/resources/{resourceId}")
+    @DELETE("sense/idea/{id}/resources/{resourceId}")
     suspend fun removeResource(
         @Query("id") id: String,
         @Query("resourceId") resourceId: UUID
@@ -96,14 +96,14 @@ interface IdeaApi {
     // ===============================
 
     // Добавить контактное лицо
-    @POST("idea/{id}/contacts")
+    @POST("sense/idea/{id}/contacts")
     suspend fun addContact(
         @Query("id") id: String,
         @Body body: IdeaContactRequestBody
     ): Response<RudApi<IdeaContact>>
 
     // Обновить контактное лицо
-    @PUT("idea/{id}/contacts/{contactId}")
+    @PUT("sense/idea/{id}/contacts/{contactId}")
     suspend fun updateContact(
         @Query("id") id: String,
         @Query("contactId") contactId: UUID,
@@ -111,7 +111,7 @@ interface IdeaApi {
     ): Response<RudApi<IdeaContact>>
 
     // Удалить контактное лицо
-    @DELETE("idea/{id}/contacts/{contactId}")
+    @DELETE("sense/idea/{id}/contacts/{contactId}")
     suspend fun removeContact(
         @Query("id") id: String,
         @Query("contactId") contactId: UUID

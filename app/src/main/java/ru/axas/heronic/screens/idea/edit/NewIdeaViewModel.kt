@@ -19,6 +19,7 @@ import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
+import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.IdeaUseCase
 import ru.axas.heronic.domain.use_case.MediaUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
@@ -32,7 +33,9 @@ import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
 import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleState
 import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleViewModel
+import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import java.io.File
+import java.util.stream.Stream
 import javax.inject.Inject
 
 enum class NewIdeaContentState {
@@ -74,7 +77,8 @@ data class NewIdeaScreenState(
     val contacts: List<IdeaContact> = emptyList(),
     override val isSensesSearchResultEmpty: Boolean = false,
     val coverOriginalPath: String = "",
-    val coverId: String = ""
+    val coverId: String = "",
+    val token: String
 ) : SenseScreenCompatibleState
 
 @HiltViewModel
@@ -82,9 +86,15 @@ class NewIdeaViewModel @Inject constructor(
     private val ideaUseCase: IdeaUseCase,
     private val senseUseCase: SenseUseCase,
     private val mediaUseCase: MediaUseCase,
+    prefs: DataStorePrefs
 ) : BaseViewModel(), SenseScreenCompatibleViewModel {
 
-    private val _viewState = MutableStateFlow(NewIdeaScreenState())
+    private val _viewState = MutableStateFlow(
+        NewIdeaScreenState(
+            token = prefs.TokenData().getToken() ?: ""
+        )
+    )
+
     val viewState = _viewState.asStateFlow()
 
     private var jobSearch: Job? = null
@@ -95,13 +105,13 @@ class NewIdeaViewModel @Inject constructor(
         }
     }
 
-    fun createIdea(context: Context, navController: NavHostController) {
+    fun createIdea() {
         val showMessage: () -> Unit
         val state = viewState.value
         val isSuccess = when {
             else -> {
                 //TODO: String resource
-                showMessage = { message("Встреча создана") }
+                showMessage = { message("Идея создана") }
                 true
             }
         }
@@ -119,7 +129,9 @@ class NewIdeaViewModel @Inject constructor(
                     errorFlow = ::gDLoaderStop,
                     successFlow = {
                         showMessage()
-                        goToDetails()
+                        _viewState.update {
+                            it.copy(contentState = NewIdeaContentState.DETAILS)
+                        }
                     }
                 )
             }
@@ -248,7 +260,7 @@ class NewIdeaViewModel @Inject constructor(
         }
 
         if (isSuccess) {
-            nextState()
+            createIdea()
         } else {
             showMessage()
         }
@@ -285,6 +297,26 @@ class NewIdeaViewModel @Inject constructor(
             }
         )
         return coverId
+    }
+
+    fun goToProfile(userId: String, navController: NavHostController) {
+        ProfileScreen.route(navController, userId)
+    }
+
+    fun addPrinciple() {
+        _viewState.update { state ->
+            state.copy(
+                principles = Stream.concat(
+                    state.principles.stream(), Stream.of(
+                        IdeaPrinciple(
+                            name = "Принцип ${state.principles.size + 1}",
+                            description = "",
+                            position = state.principles.size + 1
+                        )
+                    )
+                ).toList()
+            )
+        }
     }
 
 }

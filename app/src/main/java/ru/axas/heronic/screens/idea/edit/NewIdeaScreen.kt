@@ -3,7 +3,6 @@ package ru.axas.heronic.screens.idea.edit
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import ru.axas.heronic.base.extensions.hiltViewModelApp
@@ -44,13 +43,12 @@ private fun NewIdeaContent(
 ) {
     when (viewState.contentState) {
         NewIdeaContentState.DESCRIPTION -> {
-            val context = LocalContext.current
             NewIdeaDescriptionScreen(
                 viewModel = viewModel,
                 viewState = viewState,
                 makeMessage = makeMessage,
                 onBackClick = { viewModel.backToCalendar(navController) },
-                onNextClick = { viewModel.createIdea(context, navController) }
+                onNextClick = { viewModel.goToDetails() }
             )
         }
 
@@ -58,10 +56,11 @@ private fun NewIdeaContent(
             NewIdeaDetailsScreen(
                 viewModel = viewModel,
                 viewState = viewState,
+                navController = navController,
                 makeMessage = makeMessage,
                 onBackClick = viewModel::prevState,
                 onNextClick = {
-                    // TODO: переход к карточке
+                    //TODO: Переход к карточке
                 }
             )
         }
