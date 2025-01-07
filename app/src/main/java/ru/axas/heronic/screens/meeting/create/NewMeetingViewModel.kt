@@ -137,6 +137,7 @@ class NewMeetingViewModel @Inject constructor(
             messageFlow = ::message,
             errorFlow = ::gDLoaderStop,
             successFlow = { (newValue) ->
+                //TODO: String resource
                 message("Фото загружено (${compressedImageFile.length() / 1024} KB)\nID = $coverId")
                 _viewState.update { state -> state.copy(coverId = newValue) }
                 coverId = newValue
@@ -158,20 +159,24 @@ class NewMeetingViewModel @Inject constructor(
                 ) {
                     if (status == VideoCompression.SUCCESS && fileOutputPath != null) {
                         val fileSize = VideoUtils.getFileSizeInMb(fileOutputPath)
+                        //TODO: String resource
                         message("Компрессия завершена (${fileSize / 1024} KB)\nЗагрузка видео на сервер...")
                         continuation.resume(fileOutputPath)
                     } else {
+                        //TODO: String resource
                         message("Компрессия провалена, status: $status, outputPath: $fileOutputPath")
                         continuation.resumeWithException(Exception("Компрессия провалена, status: $status, outputPath: $fileOutputPath"))
                     }
                 }
 
                 override fun onFailure(message: String?) {
+                    //TODO: String resource
                     message("Компрессия провалена\n$message")
                     continuation.resumeWithException(Exception("Компрессия провалена, message: $message"))
                 }
 
                 override fun onProgress(progress: Int) {
+                    //TODO: String resource
                     message("Компрессия... $progress%")
                 }
             }
@@ -202,6 +207,7 @@ class NewMeetingViewModel @Inject constructor(
             messageFlow = ::message,
             errorFlow = ::gDLoaderStop,
             successFlow = { (newValue) ->
+                //TODO: String resource
                 message("Видео загружено (${videoFile.length() / 1024} KB)\nID = $newValue")
                 _viewState.update { state -> state.copy(promoId = newValue) }
                 promoId = newValue
@@ -337,11 +343,13 @@ class NewMeetingViewModel @Inject constructor(
         val value = viewState.value
         val isSuccess = when {
             value.title.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите заголовок") }
                 false
             }
 
             value.description.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите описание") }
                 false
             }
@@ -364,61 +372,73 @@ class NewMeetingViewModel @Inject constructor(
         val state = viewState.value
         val isSuccess = when {
             state.startDateMillis == null -> {
+                //TODO: String resource
                 showMessage = { message("Укажите дату начала") }
                 false
             }
 
             state.startTimeMillis == null -> {
+                //TODO: String resource
                 showMessage = { message("Укажите время начала") }
                 false
             }
 
             state.endDateMillis == null -> {
+                //TODO: String resource
                 showMessage = { message("Укажите дату окончания") }
                 false
             }
 
             state.endTimeMillis == null -> {
+                //TODO: String resource
                 showMessage = { message("Укажите время окончания") }
                 false
             }
 
             state.markerPlace.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Укажите адрес") }
                 false
             }
 
             state.customPlace.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите место") }
                 false
             }
 
             state.maxParticipants.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите максимальное количество участников") }
                 false
             }
 
             !state.maxParticipants.text.isDigitsOnly() -> {
+                //TODO: String resource
                 showMessage = { message("Для участников используйте только цифры") }
                 false
             }
 
             state.hasFee && state.fee.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите сумму") }
                 false
             }
 
             !state.fee.text.isDigitsOnly() -> {
+                //TODO: String resource
                 showMessage = { message("Для суммы используйте только цифры") }
                 false
             }
 
             state.senseTags.all { !it.selected } -> {
+                //TODO: String resource
                 showMessage = { message("Выберите хотя бы 1 ценность") }
                 false
             }
 
             else -> {
+                //TODO: String resource
                 showMessage = { message("Встреча создана") }
                 true
             }

@@ -47,6 +47,7 @@ import ru.axas.heronic.screens.authorization.AuthorizationScreen
 import ru.axas.heronic.screens.calendar.CalendarScreen
 import ru.axas.heronic.screens.common.AuthTokenViewModel
 import ru.axas.heronic.screens.community.CommunityScreen
+import ru.axas.heronic.screens.idea.edit.NewIdeaScreen
 import ru.axas.heronic.screens.main_home.MainHomeScreen
 import ru.axas.heronic.screens.main_home.notification.NotificationScreen
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreen
@@ -167,6 +168,7 @@ fun NavGraph(navController: NavHostController = rememberNavController()) {
                 CalendarScreen(this, navController).addScreen()
                 VerificationScreen(this, navController).addScreen()
                 NewMeetingScreen(this, navController).addScreen()
+                NewIdeaScreen(this, navController).addScreen()
                 CommunityScreen(this, navController).addScreen()
                 MeetingScreen(this, navController).addScreen()
             }

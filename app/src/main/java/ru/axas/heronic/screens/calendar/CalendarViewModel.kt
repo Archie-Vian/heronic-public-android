@@ -13,6 +13,7 @@ import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
+import ru.axas.heronic.screens.idea.edit.NewIdeaScreen
 import ru.axas.heronic.screens.meeting.create.NewMeetingScreen
 import javax.inject.Inject
 
@@ -75,6 +76,7 @@ class CalendarViewModel @Inject constructor(
     }
 
     // TODO - потом убрать к хуям, поменяют на беке
+    //     ( ͡° ͜ʖ ͡°)
     fun getMeetingDetails(meetingId: String) {
         _viewState.update { state ->
             state.copy(currentMeeting = state.meetings.find { it.id == meetingId })
@@ -100,5 +102,9 @@ class CalendarViewModel @Inject constructor(
 
     fun goToNewMeeting(navController: NavHostController) {
         NewMeetingScreen.route(navController)
+    }
+
+    fun goToNewIdea(navController: NavHostController) {
+        NewIdeaScreen.route(navController)
     }
 }

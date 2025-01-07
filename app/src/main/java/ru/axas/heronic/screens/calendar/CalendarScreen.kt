@@ -97,7 +97,8 @@ class CalendarScreen(
             meetings = viewState.meetings,
             currentMeeting = viewState.currentMeeting,
             onDelete = viewModel::leaveMeeting,
-            goToNew = { viewModel.goToNewMeeting(navController) },
+            goToNewMeeting = { viewModel.goToNewMeeting(navController) },
+            goToNewIdea = { viewModel.goToNewIdea(navController) },
             onMeetingClick = viewModel::getMeetingDetails,
             onMeetingClose = viewModel::closeMeetingDetails,
             token = viewState.token
@@ -114,7 +115,8 @@ private fun CalendarContent(
     meetings: List<CalendarMeeting>,
     currentMeeting: CalendarMeeting?,
     onDelete: (String) -> Unit,
-    goToNew: () -> Unit,
+    goToNewMeeting: () -> Unit,
+    goToNewIdea: () -> Unit,
     onMeetingClick: (String) -> Unit,
     onMeetingClose: () -> Unit,
     token: String
@@ -123,7 +125,8 @@ private fun CalendarContent(
         meetings = meetings,
         currentMeeting = currentMeeting,
         onDelete = onDelete,
-        goToNew = goToNew,
+        goToNewMeeting = goToNewMeeting,
+        goToNewIdea = goToNewIdea,
         onMeetingClick = onMeetingClick,
         onMeetingClose = onMeetingClose,
         token = token
@@ -136,10 +139,11 @@ private fun Week(
     meetings: List<CalendarMeeting>,
     currentMeeting: CalendarMeeting?,
     onDelete: (String) -> Unit,
-    goToNew: () -> Unit,
+    goToNewMeeting: () -> Unit,
+    goToNewIdea: () -> Unit,
     onMeetingClick: (String) -> Unit,
     onMeetingClose: () -> Unit,
-    token: String
+    token: String,
 ) {
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
@@ -202,7 +206,7 @@ private fun Week(
                 Icon(
                     modifier = Modifier
                         .size(25.dp)
-                        .clickable(onClick = goToNew),
+                        .clickable(onClick = goToNewMeeting),
                     painter = painterResource(R.drawable.ic_new_meeting),
                     contentDescription = "",
                     tint = AppTheme.colors.pink100
@@ -210,9 +214,7 @@ private fun Week(
                 Icon(
                     modifier = Modifier
                         .size(25.dp)
-                        .clickable(onClick = {
-//                            TODO: Создание Идеи
-                        }),
+                        .clickable(onClick = goToNewIdea),
                     painter = painterResource(R.drawable.ic_new_idea),
                     contentDescription = "",
                     tint = AppTheme.colors.pink100
