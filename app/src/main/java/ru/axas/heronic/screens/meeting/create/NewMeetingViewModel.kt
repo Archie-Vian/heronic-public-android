@@ -30,6 +30,8 @@ import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
+import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleState
+import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleViewModel
 import ru.axas.video_compressor.VideoCompression
 import ru.axas.video_compressor.VideoUtils
 import java.io.File
@@ -68,7 +70,7 @@ enum class NewMeetingContentState {
 
 data class NewMeetingScreenState(
     val contentState: NewMeetingContentState = NewMeetingContentState.DESCRIPTION,
-    val searchSenseTagValue: TextFieldValue = TextFieldValue(),
+    override val searchSenseTagValue: TextFieldValue = TextFieldValue(),
     val title: TextFieldValue = TextFieldValue(),
     val description: TextFieldValue = TextFieldValue(),
     val startDateMillis: Long? = null,
@@ -84,21 +86,21 @@ data class NewMeetingScreenState(
     val hasFee: Boolean = false,
     val fee: TextFieldValue = TextFieldValue(),
     val maxParticipants: TextFieldValue = TextFieldValue(),
-    val senseTags: List<SenseTag> = emptyList(),
-    val isSensesSearchResultEmpty: Boolean = false,
+    override val senseTags: List<SenseTag> = emptyList(),
+    override val isSensesSearchResultEmpty: Boolean = false,
     val invitations: List<String> = emptyList(),
     val coverOriginalPath: String = "",
     val promoOriginalPath: String = "",
     val coverId: String = "",
     val promoId: String = ""
-)
+) : SenseScreenCompatibleState
 
 @HiltViewModel
 class NewMeetingViewModel @Inject constructor(
     private val meetingUseCase: MeetingUseCase,
     private val senseUseCase: SenseUseCase,
     private val mediaUseCase: MediaUseCase,
-) : BaseViewModel() {
+) : BaseViewModel(), SenseScreenCompatibleViewModel {
 
     private val _viewState = MutableStateFlow(NewMeetingScreenState())
     val viewState = _viewState.asStateFlow()
@@ -240,7 +242,7 @@ class NewMeetingViewModel @Inject constructor(
         )
     }
 
-    fun createSense(name: String) {
+    override fun createSense(name: String) {
         val senses = viewState.value.senseTags.toMutableList()
         viewModelScope.launch {
             senseUseCase.createSense(
@@ -491,7 +493,7 @@ class NewMeetingViewModel @Inject constructor(
         }
     }
 
-    fun prevState() {
+    override fun prevState() {
         _viewState.update {
             it.copy(contentState = NewMeetingContentState.prev())
         }
@@ -501,7 +503,7 @@ class NewMeetingViewModel @Inject constructor(
         popBackStack(navController)
     }
 
-    fun updateSearchValue(newValue: TextFieldValue) {
+    override fun updateSearchSenseValue(newValue: TextFieldValue) {
         jobSearch?.cancel()
         jobSearch = viewModelScope.launch {
             _viewState.update { it.copy(searchSenseTagValue = newValue) }

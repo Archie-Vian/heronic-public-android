@@ -10,10 +10,10 @@ import androidx.navigation.NavHostController
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
+import ru.axas.heronic.screens.common.sense.screen.SensesScreen
 import ru.axas.heronic.screens.meeting.create.content.NewMeetingDescriptionScreen
 import ru.axas.heronic.screens.meeting.create.content.NewMeetingDetailsScreen
 import ru.axas.heronic.screens.meeting.create.content.NewMeetingPromoScreen
-import ru.axas.heronic.screens.meeting.create.content.NewMeetingSensesScreen
 
 class NewMeetingScreen(
     navBuilder: NavGraphBuilder,
@@ -144,7 +144,7 @@ private fun NewMeetingContent(
         }
 
         NewMeetingContentState.SENSES -> {
-            NewMeetingSensesScreen(
+            SensesScreen (
                 viewModel = viewModel,
                 viewState = viewState,
                 onSelectSenseTag = viewModel::selectSenseTag

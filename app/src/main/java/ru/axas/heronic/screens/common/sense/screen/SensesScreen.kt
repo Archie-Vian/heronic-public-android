@@ -1,4 +1,4 @@
-package ru.axas.heronic.screens.meeting.create.content
+package ru.axas.heronic.screens.common.sense.screen
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
@@ -25,23 +25,12 @@ import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.screens.common.sense.EmptySenseListPlaceholder
 import ru.axas.heronic.screens.common.sense.SensesFlowRow
-import ru.axas.heronic.screens.meeting.create.NewMeetingScreenState
-import ru.axas.heronic.screens.meeting.create.NewMeetingViewModel
 import ru.axas.heronic.ui.theme.AppTheme
 
-/*
-TODO:
-    Объедини с
-    ru.axas.heronic.screens.main_home.filter.FiltersScreenKt.SensesScreen,
-    используя общий интерфейс, камон
-    В релизе этот экран существет как минимум трижды
-    Текстовки для каждого клона этого иэкрана излишни
-    ru.axas.heronic.screens.common.sense Ждет этот код
-*/
 @Composable
-fun NewMeetingSensesScreen(
-    viewModel: NewMeetingViewModel,
-    viewState: NewMeetingScreenState,
+fun SensesScreen(
+    viewModel: SenseScreenCompatibleViewModel,
+    viewState: SenseScreenCompatibleState,
     onSelectSenseTag: (code: String) -> Unit
 ) {
     BackHandler(onBack = viewModel::prevState)
@@ -92,7 +81,7 @@ fun NewMeetingSensesScreen(
             InputTextField(
                 modifier = Modifier.padding(top = 16.dp),
                 value = viewState.searchSenseTagValue,
-                onValueChange = viewModel::updateSearchValue,
+                onValueChange = viewModel::updateSearchSenseValue,
                 placeholder = R.string.common_search.asString(),
                 textStyle = AppTheme.typography.bodyLarge,
                 textColor = AppTheme.colors.textPrimary,

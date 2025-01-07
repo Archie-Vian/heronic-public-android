@@ -15,8 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -37,7 +35,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
-import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
@@ -46,8 +43,7 @@ import ru.axas.heronic.base.compose_items.TextDropMenu
 import ru.axas.heronic.base.compose_items.TopPanelBackWithReset
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.clickableRipple
-import ru.axas.heronic.screens.common.sense.EmptySenseListPlaceholder
-import ru.axas.heronic.screens.common.sense.SensesFlowRow
+import ru.axas.heronic.screens.common.sense.screen.SensesScreen
 import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
@@ -314,7 +310,7 @@ private fun FiltersScreenLocal(
                         style = AppTheme.typography.titleMedium
                     )
 
-                    val senses by rememberUpdatedState(viewState.senses.filter { it.selected })
+                    val senses by rememberUpdatedState(viewState.senseTags.filter { it.selected })
 
                     if (senses.isNotEmpty()) {
                         senses.forEach { sense ->
@@ -382,94 +378,6 @@ private fun FiltersScreenLocal(
                         )
                     }
                 }
-            }
-        }
-    }
-}
-
-/*
-TODO:
-    Объедини с
-    ru.axas.heronic.screens.meeting.create.content.NewMeetingSensesScreenKt.NewMeetingSensesScreen,
-    используя общий интерфейс, камон
-    В релизе этот экран существет как минимум трижды
-    Текстовки для каждого клона этого иэкрана излишни
-    ru.axas.heronic.screens.common.sense ждет этот код
-*/
-@Composable
-private fun SensesScreen(
-    viewModel: FiltersScreenViewModel,
-    viewState: FiltersScreenState,
-    onSelectSenseTag: (code: String) -> Unit,
-) {
-    BackHandler(onBack = viewModel::prevState)
-    val senseTags by rememberUpdatedState(viewState.senses)
-    val isAddMode =
-        viewState.searchSenseValue.text.isNotEmpty() && viewState.isSensesSearchResultEmpty
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = AppTheme.colors.backgroundPrimary,
-        topBar = {
-            TopPanelBackWithReset(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                titleText = R.string.filters_screen_senses.asString(),
-                resetText = R.string.common_reset.asString(),
-                onResetClick = {viewModel.clearSenseScreenState()},
-                textStyle = AppTheme.typography.titleSmall,
-                onBackClick = viewModel::prevState
-            )
-        },
-        bottomBar = {
-            ButtonApp(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.default_padding)),
-                text = if (isAddMode)
-                    R.string.filters_screen_create_sense.asString()
-                else
-                    "${R.string.filters_screen_save.asString()} ${viewState.meetingCount?.let { "($it)" } ?: ""}",
-                onClick = {
-                    if (isAddMode)
-                        viewModel.createSense(viewState.searchSenseValue.text)
-                    else
-                        viewModel.prevState()
-                },
-                backgroundColor = AppTheme.colors.pink100,
-                contentColor = AppTheme.colors.onPink100
-            )
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(
-                    top = innerPadding.calculateTopPadding(),
-                    bottom = innerPadding.calculateBottomPadding()
-                )
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = dimensionResource(R.dimen.default_padding))
-        ) {
-            InputTextField(
-                modifier = Modifier.padding(top = 16.dp),
-                value = viewState.searchSenseValue,
-                onValueChange = viewModel::updateSearchSenseValue,
-                placeholder = R.string.common_search.asString(),
-                textStyle = AppTheme.typography.bodyLarge,
-                textColor = AppTheme.colors.textPrimary,
-                containerColor = AppTheme.colors.backgroundSecondary,
-                leadingIcon = {
-                    Icon(
-                        modifier = Modifier.size(24.dp),
-                        imageVector = Icons.Default.Search,
-                        contentDescription = null,
-                        tint = AppTheme.colors.textSecondary
-                    )
-                }
-            )
-            if (viewState.isSensesSearchResultEmpty.not()) {
-                SensesFlowRow(senseTags, onSelectSenseTag)
-            } else {
-                EmptySenseListPlaceholder()
             }
         }
     }
