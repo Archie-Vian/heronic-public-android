@@ -25,6 +25,7 @@ import ru.axas.heronic.domain.use_case.MediaUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.idea.IdeaContact
 import ru.axas.heronic.models.api.idea.IdeaPrinciple
+import ru.axas.heronic.models.api.idea.IdeaPrincipleRequestBody
 import ru.axas.heronic.models.api.idea.IdeaRequestBody
 import ru.axas.heronic.models.api.idea.IdeaResource
 import ru.axas.heronic.models.api.sense.CreateSenseBody
@@ -35,6 +36,7 @@ import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleState
 import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleViewModel
 import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import java.io.File
+import java.util.stream.Collectors
 import java.util.stream.Stream
 import javax.inject.Inject
 
@@ -69,6 +71,7 @@ enum class NewIdeaContentState {
 data class NewIdeaScreenState(
     val contentState: NewIdeaContentState = NewIdeaContentState.DESCRIPTION,
     override val searchSenseTagValue: TextFieldValue = TextFieldValue(),
+    val code: String? = null,
     val title: TextFieldValue = TextFieldValue(),
     val description: TextFieldValue = TextFieldValue(),
     override val senseTags: List<SenseTag> = emptyList(),
@@ -127,11 +130,13 @@ class NewIdeaViewModel @Inject constructor(
                     startFlow = ::gDLoaderStart,
                     messageFlow = ::message,
                     errorFlow = ::gDLoaderStop,
-                    successFlow = {
+                    successFlow = { idea ->
                         showMessage()
                         _viewState.update {
-                            it.copy(contentState = NewIdeaContentState.DETAILS)
+                            it.copy(code = idea.code)
                         }
+                        nextState()
+                        nextState()
                     }
                 )
             }
@@ -304,19 +309,64 @@ class NewIdeaViewModel @Inject constructor(
     }
 
     fun addPrinciple() {
-        _viewState.update { state ->
-            state.copy(
-                principles = Stream.concat(
-                    state.principles.stream(), Stream.of(
-                        IdeaPrinciple(
-                            name = "Принцип ${state.principles.size + 1}",
-                            description = "",
-                            position = state.principles.size + 1
+        val state = viewState.value
+        viewModelScope.launch {
+            ideaUseCase.addPrinciple(ideaId = state.code!!,
+                IdeaPrincipleRequestBody(
+                    name = "Принцип ${state.principles.size + 1}",
+                    description = "Текст принципа",
+                    position = state.principles.size + 1
+                ),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update { state ->
+                        state.copy(
+                            principles = Stream.concat(
+                                state.principles.stream(), Stream.of(
+                                    IdeaPrinciple(
+                                        id = newValue.id,
+                                        name = newValue.name,
+                                        description = newValue.description,
+                                        position = newValue.position
+                                    )
+                                )
+                            ).collect(Collectors.toList())
                         )
-                    )
-                ).toList()
+                    }
+                }
             )
         }
+    }
+
+    fun updatePrinciple(updatedItem: IdeaPrinciple) {
+        val state = viewState.value
+        viewModelScope.launch {
+            ideaUseCase.updatePrinciple(ideaId = state.code!!,
+                updatedItem.id, IdeaPrincipleRequestBody(
+                    name = updatedItem.name,
+                    description = updatedItem.description,
+                    position = updatedItem.position
+                ),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { updatedValue ->
+                    _viewState.update { state ->
+                        val updatedPrinciples = state.principles.map { principle ->
+                            if (principle.id == updatedItem.id) {
+                                updatedValue
+                            } else {
+                                principle
+                            }
+                        }
+                        state.copy(principles = updatedPrinciples)
+                    }
+                }
+            )
+        }
+
     }
 
 }

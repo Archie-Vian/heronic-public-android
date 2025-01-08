@@ -6,7 +6,7 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
-import retrofit2.http.Query
+import retrofit2.http.Path
 import ru.axas.heronic.models.api.RudApi
 import ru.axas.heronic.models.api.idea.Idea
 import ru.axas.heronic.models.api.idea.IdeaContact
@@ -23,7 +23,7 @@ interface IdeaApi {
     // Идея
     @GET("sense/idea/{id}")
     suspend fun getIdea(
-        @Query("id") name: String
+        @Path("id") name: String
     ): Response<RudApi<Idea>>
 
     // Создать идею
@@ -35,7 +35,7 @@ interface IdeaApi {
     // Обновить основую информацию идеи
     @POST("sense/idea/{id}")
     suspend fun updateIdea(
-        @Query("id") id: String,
+        @Path("id") id: String,
         @Body body: IdeaRequestBody
     ): Response<RudApi<Idea>>
 
@@ -46,23 +46,23 @@ interface IdeaApi {
     // Добавить принцип идеи
     @POST("sense/idea/{id}/principles")
     suspend fun addPrinciple(
-        @Query("id") id: String,
+        @Path("id") id: String,
         @Body body: IdeaPrincipleRequestBody
     ): Response<RudApi<IdeaPrinciple>>
 
     // Обновить принцип идеи
     @PUT("sense/idea/{id}/principles/{principleId}")
     suspend fun updatePrinciple(
-        @Query("id") id: String,
-        @Query("principleId") principleId: UUID,
+        @Path("id") id: String,
+        @Path("principleId") principleId: UUID,
         @Body body: IdeaPrincipleRequestBody
     ): Response<RudApi<IdeaPrinciple>>
 
     // Удалить принцип идеи
     @DELETE("sense/idea/{id}/principles/{principleId}")
     suspend fun removePrinciple(
-        @Query("id") id: String,
-        @Query("principleId") principleId: UUID
+        @Path("id") id: String,
+        @Path("principleId") principleId: UUID
     ): Response<RudApi<Unit>>
 
     // ===============================
@@ -72,23 +72,23 @@ interface IdeaApi {
     // Добавить связанный ресурс
     @POST("sense/idea/{id}/resources")
     suspend fun addResource(
-        @Query("id") id: String,
+        @Path("id") id: String,
         @Body body: IdeaResourceRequestBody
     ): Response<RudApi<IdeaResource>>
 
     // Обновить связанный ресурс
     @PUT("sense/idea/{id}/resources/{resourceId}")
     suspend fun updateResource(
-        @Query("id") id: String,
-        @Query("resourceId") resourceId: UUID,
+        @Path("id") id: String,
+        @Path("resourceId") resourceId: UUID,
         @Body body: IdeaResourceRequestBody
     ): Response<RudApi<IdeaResource>>
 
     // Удалить связанный ресурс
     @DELETE("sense/idea/{id}/resources/{resourceId}")
     suspend fun removeResource(
-        @Query("id") id: String,
-        @Query("resourceId") resourceId: UUID
+        @Path("id") id: String,
+        @Path("resourceId") resourceId: UUID
     ): Response<RudApi<Unit>>
 
     // ===============================
@@ -98,23 +98,23 @@ interface IdeaApi {
     // Добавить контактное лицо
     @POST("sense/idea/{id}/contacts")
     suspend fun addContact(
-        @Query("id") id: String,
+        @Path("id") id: String,
         @Body body: IdeaContactRequestBody
     ): Response<RudApi<IdeaContact>>
 
     // Обновить контактное лицо
     @PUT("sense/idea/{id}/contacts/{contactId}")
     suspend fun updateContact(
-        @Query("id") id: String,
-        @Query("contactId") contactId: UUID,
+        @Path("id") id: String,
+        @Path("contactId") contactId: UUID,
         @Body body: IdeaContactRequestBody
     ): Response<RudApi<IdeaContact>>
 
     // Удалить контактное лицо
     @DELETE("sense/idea/{id}/contacts/{contactId}")
     suspend fun removeContact(
-        @Query("id") id: String,
-        @Query("contactId") contactId: UUID
+        @Path("id") id: String,
+        @Path("contactId") contactId: UUID
     ): Response<RudApi<Unit>>
 
 }

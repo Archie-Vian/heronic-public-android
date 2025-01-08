@@ -82,7 +82,6 @@ fun BottomSheet(
                 Icon(
                     modifier = Modifier.clickable {
                         onDismiss()
-                        newStatus = TextFieldValue()
                     },
                     painter = painterResource(R.drawable.ic_cross),
                     contentDescription = "",
@@ -113,23 +112,6 @@ fun BottomSheet(
                         color = AppTheme.colors.textSecondary
                     )
                 },
-                trailingIcon = {
-//                    if (newStatus.text.isNotBlank()) {
-//                        Box(modifier = Modifier
-//                            .clip(CircleShape)
-//                            .size(dimensionResource(R.dimen.icon_standard_size))
-//                            .paint(
-//                                painter = rememberVectorPainter(Icons.Filled.Clear),
-//                                colorFilter = ColorFilter.tint(ThemeHeronic.colors.textSecondary)
-//                            )
-//                            .clickable(
-//                                interactionSource = remember { MutableInteractionSource() },
-//                                indication = ripple(),
-//                                onClick = { newStatus = TextFieldValue() }
-//                            )
-//                        )
-//                    }
-                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 keyboardActions = KeyboardActions.Default
             )
@@ -138,6 +120,131 @@ fun BottomSheet(
                 text = doneButtonText,
                 onClick = {
                     onSave(newStatus.text)
+                    onDismiss()
+                },
+                contentColor = AppTheme.colors.onPink100,
+                backgroundColor = AppTheme.colors.pink100,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .fillMaxWidth()
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TwoFieldBottomSheet(
+    modifier: Modifier = Modifier,
+    sheetState: SheetState,
+    headerText: String,
+    placeholderTextFirst: String,
+    placeholderTextSecond: String,
+    doneButtonText: String,
+    currentContentFirst: String,
+    currentContentSecond: String,
+    show: Boolean,
+    onDismiss: () -> Unit,
+    onSave: (String, String) -> Unit
+) {
+    if (!show) return
+
+    var newFirstValue by remember { mutableStateOf(TextFieldValue(currentContentFirst)) }
+    var newSecondValue by remember { mutableStateOf(TextFieldValue(currentContentSecond)) }
+
+    ModalBottomSheet(
+        modifier = modifier,
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = AppTheme.colors.backgroundPrimary
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.5f)
+                .padding(horizontal = dimensionResource(R.dimen.default_padding))
+                .background(AppTheme.colors.backgroundPrimary),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = dimensionResource(R.dimen.default_padding)),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = headerText,
+                    style = AppTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center,
+                    color = AppTheme.colors.textPrimary
+                )
+
+                Icon(
+                    modifier = Modifier.clickable {
+                        onDismiss()
+                    },
+                    painter = painterResource(R.drawable.ic_cross),
+                    contentDescription = "",
+                    tint = AppTheme.colors.textPrimary
+                )
+            }
+
+            HorizontalDivider(
+                modifier = Modifier.padding(top = 8.dp),
+                color = AppTheme.colors.backgroundSecondary
+            )
+
+            OutlinedTextFieldApp(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                value = newFirstValue,
+                isEnabledBorder = false,
+                onValueChange = { newFirstValue = it },
+                alignmentText = Alignment.Top,
+                alignmentTrailingIcon = Alignment.TopEnd,
+                singleLine = true,
+                containerColor = AppTheme.colors.backgroundPrimary,
+                textStyle = AppTheme.typography.titleMedium,
+                isPlaceholderCollapse = false,
+                paddingHorizontalForeText = 0.dp,
+                placeholder = {
+                    Text(
+                        text = placeholderTextFirst,
+                        color = AppTheme.colors.textSecondary
+                    )
+                },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                keyboardActions = KeyboardActions.Default
+            )
+
+            OutlinedTextFieldApp(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(5f),
+                value = newSecondValue,
+                isEnabledBorder = false,
+                onValueChange = { newSecondValue = it },
+                alignmentText = Alignment.Top,
+                alignmentTrailingIcon = Alignment.TopEnd,
+                containerColor = AppTheme.colors.backgroundPrimary,
+                isPlaceholderCollapse = false,
+                paddingHorizontalForeText = 0.dp,
+                placeholder = {
+                    Text(
+                        text = placeholderTextSecond,
+                        color = AppTheme.colors.textSecondary
+                    )
+                },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                keyboardActions = KeyboardActions.Default
+            )
+
+            ButtonApp(
+                text = doneButtonText,
+                onClick = {
+                    onSave(newFirstValue.text, newSecondValue.text)
                     onDismiss()
                 },
                 contentColor = AppTheme.colors.onPink100,

@@ -16,7 +16,7 @@ data class Idea(
 )
 
 data class IdeaPrinciple(
-    val id: UUID? = null,
+    val id: UUID,
     val name: String,
     val description: String,
     val position: Int

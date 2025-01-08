@@ -109,6 +109,7 @@
     <string name="new_meeting_screen_add_principle">Добавить принцип</string>
     <string name="new_meeting_screen_add_resource">Добавить ресурс</string>
     <string name="new_meeting_screen_add_contact">Добавить контакт</string>
+    <string name="new_meeting_screen_edit_principle">Редактировать принцип</string>
 
     <!-- NewMeetingScreen -->
     <string name="new_meeting_screen_title">Новое мероприятие</string>

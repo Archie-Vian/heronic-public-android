@@ -35,6 +35,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import kotlinx.coroutines.launch
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.asString
@@ -98,20 +99,37 @@ fun NewIdeaDetailsScreen(
                     textResId = R.string.idea_screen_principles_section,
                     detailsType = IdeaDetailsType.PRINCIPLES,
                     selectedDetailsType = selectedDetailsType,
-                    onTabSelect = { selectedDetailsType = it }
-
+                    onTabSelect = {
+                        selectedDetailsType = it
+                        scope.launch {
+                            sheetState.hide()
+                            showBottomSheet = false
+                        }
+                    }
                 )
                 DetailSectionRowTab(
                     textResId = R.string.idea_screen_resources_section,
                     detailsType = IdeaDetailsType.RESOURCES,
                     selectedDetailsType = selectedDetailsType,
-                    onTabSelect = { selectedDetailsType = it }
+                    onTabSelect = {
+                        selectedDetailsType = it
+                        scope.launch {
+                            sheetState.hide()
+                            showBottomSheet = false
+                        }
+                    }
                 )
                 DetailSectionRowTab(
                     textResId = R.string.idea_screen_contacts_section,
                     detailsType = IdeaDetailsType.CONTACTS,
                     selectedDetailsType = selectedDetailsType,
-                    onTabSelect = { selectedDetailsType = it }
+                    onTabSelect = {
+                        selectedDetailsType = it
+                        scope.launch {
+                            sheetState.hide()
+                            showBottomSheet = false
+                        }
+                    }
                 )
             }
             LazyColumn(
@@ -127,28 +145,23 @@ fun NewIdeaDetailsScreen(
                     contacts = viewState.contacts,
                     navController = navController,
                     viewModel = viewModel,
-                    token = viewState.token
+                    token = viewState.token,
+                    onItemEdit = {
+                        scope.launch {
+                            sheetState.show()
+                            showBottomSheet = true
+                        }
+                    },
+                    onItemSave = {
+                        scope.launch {
+                            sheetState.hide()
+                            showBottomSheet = false
+                        }
+                    }
                 )
             }
         }
     }
-
-    //TODO: Редактирование деталей
-//    BottomSheet(
-//        show = showBottomSheet,
-//        sheetState = sheetState,
-//        headerText = R.string.profile_screen_edit_status.asString(),
-//        placeholderText = R.string.profile_screen_input_new_status.asString(),
-//        doneButtonText = R.string.profile_screen_done_status.asString(),
-//        onDismiss = {
-//            scope.launch {
-//                sheetState.hide()
-//                showBottomSheet = false
-//            }
-//        },
-//        onSave = saveNewStatus,
-//        currentContent = user.status
-//    )
 }
 
 private fun LazyListScope.detailsSection(
@@ -158,7 +171,9 @@ private fun LazyListScope.detailsSection(
     contacts: List<IdeaContact>,
     navController: NavHostController,
     viewModel: NewIdeaViewModel,
-    token: String
+    token: String,
+    onItemEdit: () -> Unit,
+    onItemSave: () -> Unit
 ) {
     when (selectedActivityType) {
         IdeaDetailsType.PRINCIPLES -> {
@@ -216,11 +231,15 @@ private fun RowScope.DetailSectionRowTab(
 
 private fun LazyListScope.ideaSectionPrinciples(
     viewModel: NewIdeaViewModel,
-    principles: List<IdeaPrinciple>,
+    principles: List<IdeaPrinciple>
 ) {
     if (principles.isNotEmpty()) {
         items(principles) { principle ->
-            IdeaPrincipleItem(principle)
+            IdeaPrincipleItem(principle) { name, description ->
+                viewModel.updatePrinciple(
+                    principle.copy(name = name, description = description)
+                )
+            }
         }
     } else {
         item {

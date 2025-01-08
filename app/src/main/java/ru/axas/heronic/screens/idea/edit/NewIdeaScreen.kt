@@ -48,19 +48,8 @@ private fun NewIdeaContent(
                 viewState = viewState,
                 makeMessage = makeMessage,
                 onBackClick = { viewModel.backToCalendar(navController) },
-                onNextClick = { viewModel.goToDetails() }
-            )
-        }
-
-        NewIdeaContentState.DETAILS -> {
-            NewIdeaDetailsScreen(
-                viewModel = viewModel,
-                viewState = viewState,
-                navController = navController,
-                makeMessage = makeMessage,
-                onBackClick = viewModel::prevState,
                 onNextClick = {
-                    //TODO: Переход к карточке
+                    viewModel.goToDetails()
                 }
             )
         }
@@ -72,5 +61,22 @@ private fun NewIdeaContent(
                 onSelectSenseTag = viewModel::selectSenseTag
             )
         }
+
+        NewIdeaContentState.DETAILS -> {
+            NewIdeaDetailsScreen(
+                viewModel = viewModel,
+                viewState = viewState,
+                navController = navController,
+                makeMessage = makeMessage,
+                onBackClick = {
+                    viewModel.prevState()
+                    viewModel.prevState()
+                },
+                onNextClick = {
+                    //TODO: Переход к карточке
+                }
+            )
+        }
+
     }
 }
