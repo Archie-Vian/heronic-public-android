@@ -16,7 +16,6 @@ import ru.axas.heronic.models.api.idea.IdeaPrincipleRequestBody
 import ru.axas.heronic.models.api.idea.IdeaRequestBody
 import ru.axas.heronic.models.api.idea.IdeaResource
 import ru.axas.heronic.models.api.idea.IdeaResourceRequestBody
-import java.util.UUID
 
 interface IdeaApi {
 
@@ -54,7 +53,7 @@ interface IdeaApi {
     @PUT("sense/idea/{id}/principles/{principleId}")
     suspend fun updatePrinciple(
         @Path("id") id: String,
-        @Path("principleId") principleId: UUID,
+        @Path("principleId") principleId: String,
         @Body body: IdeaPrincipleRequestBody
     ): Response<RudApi<IdeaPrinciple>>
 
@@ -62,7 +61,7 @@ interface IdeaApi {
     @DELETE("sense/idea/{id}/principles/{principleId}")
     suspend fun removePrinciple(
         @Path("id") id: String,
-        @Path("principleId") principleId: UUID
+        @Path("principleId") principleId: String
     ): Response<RudApi<Unit>>
 
     // ===============================
@@ -80,7 +79,7 @@ interface IdeaApi {
     @PUT("sense/idea/{id}/resources/{resourceId}")
     suspend fun updateResource(
         @Path("id") id: String,
-        @Path("resourceId") resourceId: UUID,
+        @Path("resourceId") resourceId: String,
         @Body body: IdeaResourceRequestBody
     ): Response<RudApi<IdeaResource>>
 
@@ -88,7 +87,7 @@ interface IdeaApi {
     @DELETE("sense/idea/{id}/resources/{resourceId}")
     suspend fun removeResource(
         @Path("id") id: String,
-        @Path("resourceId") resourceId: UUID
+        @Path("resourceId") resourceId: String
     ): Response<RudApi<Unit>>
 
     // ===============================
@@ -106,7 +105,7 @@ interface IdeaApi {
     @PUT("sense/idea/{id}/contacts/{contactId}")
     suspend fun updateContact(
         @Path("id") id: String,
-        @Path("contactId") contactId: UUID,
+        @Path("contactId") contactId: String,
         @Body body: IdeaContactRequestBody
     ): Response<RudApi<IdeaContact>>
 
@@ -114,7 +113,7 @@ interface IdeaApi {
     @DELETE("sense/idea/{id}/contacts/{contactId}")
     suspend fun removeContact(
         @Path("id") id: String,
-        @Path("contactId") contactId: UUID
+        @Path("contactId") contactId: String
     ): Response<RudApi<Unit>>
 
 }

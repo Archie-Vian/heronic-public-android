@@ -30,7 +30,7 @@ import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
-import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleState
+import ru.axas.heronic.screens.common.sense.screen.SensePickerCompatibleState
 import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleViewModel
 import ru.axas.video_compressor.VideoCompression
 import ru.axas.video_compressor.VideoUtils
@@ -93,7 +93,7 @@ data class NewMeetingScreenState(
     val promoOriginalPath: String = "",
     val coverId: String = "",
     val promoId: String = ""
-) : SenseScreenCompatibleState
+) : SensePickerCompatibleState
 
 @HiltViewModel
 class NewMeetingViewModel @Inject constructor(
@@ -494,7 +494,7 @@ class NewMeetingViewModel @Inject constructor(
         }
     }
 
-    fun selectSenseTag(code: String) {
+    override fun selectSenseTag(code: String) {
         _viewState.update { state ->
             val senseTags = state.senseTags.map { value ->
                 if (value.code == code) {

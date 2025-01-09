@@ -8,6 +8,8 @@ interface SenseScreenCompatibleViewModel {
 
     fun updateSearchSenseValue(newValue: TextFieldValue)
 
+    fun selectSenseTag(code: String)
+
     fun createSense(name: String)
 
 }

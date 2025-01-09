@@ -30,8 +30,7 @@ import ru.axas.heronic.ui.theme.AppTheme
 @Composable
 fun SensesScreen(
     viewModel: SenseScreenCompatibleViewModel,
-    viewState: SenseScreenCompatibleState,
-    onSelectSenseTag: (code: String) -> Unit
+    viewState: SensePickerCompatibleState
 ) {
     BackHandler(onBack = viewModel::prevState)
     val senseTags by rememberUpdatedState(viewState.senseTags)
@@ -96,7 +95,7 @@ fun SensesScreen(
                 }
             )
             if (viewState.isSensesSearchResultEmpty.not()) {
-                SensesFlowRow(senseTags, onSelectSenseTag)
+                SensesFlowRow(senseTags) { name -> viewModel.selectSenseTag(name) }
             } else {
                 EmptySenseListPlaceholder()
             }

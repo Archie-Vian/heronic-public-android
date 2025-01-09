@@ -22,8 +22,10 @@ import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.IdeaUseCase
 import ru.axas.heronic.domain.use_case.MediaUseCase
+import ru.axas.heronic.domain.use_case.ProfileUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.idea.IdeaContact
+import ru.axas.heronic.models.api.idea.IdeaContactRequestBody
 import ru.axas.heronic.models.api.idea.IdeaPrinciple
 import ru.axas.heronic.models.api.idea.IdeaPrincipleRequestBody
 import ru.axas.heronic.models.api.idea.IdeaRequestBody
@@ -32,8 +34,11 @@ import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
-import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleState
+import ru.axas.heronic.models.ui.User
+import ru.axas.heronic.screens.common.sense.screen.SensePickerCompatibleState
 import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleViewModel
+import ru.axas.heronic.screens.common.user.UserPickerCompatibleState
+import ru.axas.heronic.screens.common.user.UserScreenCompatibleViewModel
 import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import java.io.File
 import java.util.stream.Collectors
@@ -41,7 +46,7 @@ import java.util.stream.Stream
 import javax.inject.Inject
 
 enum class NewIdeaContentState {
-    DESCRIPTION, SENSES, DETAILS;
+    DESCRIPTION, SENSES, DETAILS, CONTACTS;
 
     companion object {
         private var currentIndex = 0
@@ -69,28 +74,31 @@ enum class NewIdeaContentState {
 }
 
 data class NewIdeaScreenState(
-    val contentState: NewIdeaContentState = NewIdeaContentState.DESCRIPTION,
+    val contentState: NewIdeaContentState = NewIdeaContentState.DETAILS,
     override val searchSenseTagValue: TextFieldValue = TextFieldValue(),
-    val code: String? = null,
+    override val searchUserValue: TextFieldValue = TextFieldValue(),
+    val code: String? = "OCHMT",
     val title: TextFieldValue = TextFieldValue(),
     val description: TextFieldValue = TextFieldValue(),
     override val senseTags: List<SenseTag> = emptyList(),
+    override val users: List<User> = emptyList(),
     val principles: List<IdeaPrinciple> = emptyList(),
     val resources: List<IdeaResource> = emptyList(),
     val contacts: List<IdeaContact> = emptyList(),
     override val isSensesSearchResultEmpty: Boolean = false,
     val coverOriginalPath: String = "",
     val coverId: String = "",
-    val token: String
-) : SenseScreenCompatibleState
+    override val token: String
+) : SensePickerCompatibleState, UserPickerCompatibleState
 
 @HiltViewModel
 class NewIdeaViewModel @Inject constructor(
     private val ideaUseCase: IdeaUseCase,
     private val senseUseCase: SenseUseCase,
     private val mediaUseCase: MediaUseCase,
+    private val profileUseCase: ProfileUseCase,
     prefs: DataStorePrefs
-) : BaseViewModel(), SenseScreenCompatibleViewModel {
+) : BaseViewModel(), SenseScreenCompatibleViewModel, UserScreenCompatibleViewModel {
 
     private val _viewState = MutableStateFlow(
         NewIdeaScreenState(
@@ -105,6 +113,7 @@ class NewIdeaViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             getSenses("")
+            getContacts("")
         }
     }
 
@@ -145,7 +154,7 @@ class NewIdeaViewModel @Inject constructor(
         }
     }
 
-    suspend fun getSenses(name: String) {
+    private suspend fun getSenses(name: String) {
         senseUseCase.getSenses(
             name = name,
             startFlow = ::gDLoaderStart,
@@ -168,6 +177,29 @@ class NewIdeaViewModel @Inject constructor(
             }
         )
     }
+
+    private suspend fun getContacts(name: String) {
+        profileUseCase.getContacts(
+            name = name,
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { value ->
+                _viewState.update { state ->
+                    state.copy(users = value.map { user ->
+                        User(
+                            id = user.id,
+                            fullName = user.fullName,
+                            status = user.status,
+                            nickname = user.nickname,
+                            avatarId = user.avatarId
+                        )
+                    })
+                }
+            }
+        )
+    }
+
 
     override fun createSense(name: String) {
         val senses = viewState.value.senseTags.toMutableList()
@@ -198,7 +230,7 @@ class NewIdeaViewModel @Inject constructor(
         _viewState.update { it.copy(description = newValue) }
     }
 
-    fun selectSenseTag(code: String) {
+    override fun selectSenseTag(code: String) {
         _viewState.update { state ->
             val senseTags = state.senseTags.map { value ->
                 if (value.code == code) {
@@ -234,6 +266,81 @@ class NewIdeaViewModel @Inject constructor(
             delay(500L)
             getSenses(newValue.text)
         }
+    }
+
+    override fun updateSearchUserValue(newValue: TextFieldValue) {
+        jobSearch?.cancel()
+        jobSearch = viewModelScope.launch {
+            _viewState.update { it.copy(searchUserValue = newValue) }
+            delay(500L)
+            getContacts(newValue.text)
+        }
+    }
+
+    override fun selectUser(id: String) {
+        _viewState.update { state ->
+            val users = state.users.map { value ->
+                if (value.id == id) {
+                    if (value.selected) {
+                        viewModelScope.launch {
+                            removeContact(value.id)
+                        }
+                    } else {
+                        viewModelScope.launch {
+                            addContact(value.id)
+                        }
+                    }
+                    value.copy(selected = !value.selected)
+                } else {
+                    value
+                }
+            }
+            state.copy(users = users)
+        }
+    }
+
+    private suspend fun addContact(id: String) {
+        val value = viewState.value
+
+        ideaUseCase.addContact(ideaId = value.code!!,
+            body = IdeaContactRequestBody(
+                userId = id,
+                title = "",
+                position = value.contacts.size + 1
+            ),
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = { contact ->
+                _viewState.update { state ->
+                    state.copy(
+                        contacts = Stream.concat(value.contacts.stream(), Stream.of(contact))
+                            .collect(Collectors.toList())
+                    )
+                }
+            })
+    }
+
+    private suspend fun removeContact(id: String) {
+        val value = viewState.value
+
+        ideaUseCase.deleteContact(ideaId = value.code!!,
+            userId = id,
+            startFlow = ::gDLoaderStart,
+            messageFlow = ::message,
+            errorFlow = ::gDLoaderStop,
+            successFlow = {
+                _viewState.update { state ->
+                    state.copy(contacts = value.contacts.filter {
+                        it.user.id != id
+                    })
+                }
+            }
+        )
+    }
+
+    override fun lookupUser(navController: NavHostController, userId: String) {
+        ProfileScreen.route(navController, userId)
     }
 
     fun goToDetails() {

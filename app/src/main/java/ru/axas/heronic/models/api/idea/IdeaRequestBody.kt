@@ -1,7 +1,5 @@
 package ru.axas.heronic.models.api.idea
 
-import java.util.UUID
-
 data class IdeaRequestBody (
     val name: String,
     val description: String,
@@ -22,7 +20,7 @@ data class IdeaResourceRequestBody(
 )
 
 data class IdeaContactRequestBody(
-    val userId: UUID,
+    val userId: String,
     val title: String,
     val position: Int
 )

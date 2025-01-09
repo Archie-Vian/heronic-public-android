@@ -66,9 +66,9 @@ import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.api.sense.Ideolog
 import ru.axas.heronic.models.api.sense.MarketSense
+import ru.axas.heronic.models.ui.User
 import ru.axas.heronic.screens.common.user.UserCard
 import ru.axas.heronic.screens.community.model.RegionHierarchy
-import ru.axas.heronic.screens.community.model.User
 import ru.axas.heronic.ui.theme.AppTheme
 
 class CommunityScreen(
@@ -96,8 +96,8 @@ class CommunityScreen(
             ContactsScreenContent(
                 viewModel = viewModel,
                 users = viewState.contacts,
-                search = TextFieldValue(),
-                onSearchChange = {}, // TODO
+                search = viewState.searchUserValue,
+                onSearchChange = viewModel::updateSearchUserValue,
                 navController = navController,
                 token = viewState.token
             )
@@ -111,8 +111,8 @@ class CommunityScreen(
             SensesScreenContent(
                 viewModel = viewModel,
                 senses = viewState.senses,
-                search = TextFieldValue(),
-                onSearchChange = {}, // TODO
+                search = viewState.searchSenseValue,
+                onSearchChange = viewModel::updateSearchSenseValue,
                 regions = viewState.regions,
                 savedRegion = viewState.savedRegion
             )
@@ -228,7 +228,7 @@ private fun SensesScreenContent(
     viewModel: CommunityViewModel,
     senses: List<MarketSense>,
     search: TextFieldValue,
-    onSearchChange: (TextFieldValue) -> Unit,
+    onSearchChange: (TextFieldValue, String) -> Unit,
     regions: List<RegionHierarchy>,
     savedRegion: RegionHierarchy?
 ) {
@@ -283,7 +283,8 @@ private fun SensesScreenContent(
                 InputTextField(
                     modifier = Modifier.padding(16.dp),
                     value = search,
-                    onValueChange = onSearchChange,
+                    onValueChange = {value -> onSearchChange(value, savedRegion?.code
+                        ?: "ALL")},
                     placeholder = R.string.common_search.asString(),
                     textStyle = AppTheme.typography.bodyLarge,
                     containerColor = AppTheme.colors.backgroundSecondary,
@@ -502,6 +503,7 @@ private fun RegionsBottomSheet(
     }
 }
 
+//TODO: Ideologists, лол
 @Composable
 private fun IdeologsScreenContent(
     viewModel: CommunityViewModel,

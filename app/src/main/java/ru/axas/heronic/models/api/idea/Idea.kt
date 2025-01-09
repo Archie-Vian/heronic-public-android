@@ -2,7 +2,6 @@ package ru.axas.heronic.models.api.idea
 
 import ru.axas.heronic.models.api.ContactUser
 import ru.axas.heronic.models.ui.SenseTag
-import java.util.UUID
 
 data class Idea(
     val code: String,
@@ -16,14 +15,14 @@ data class Idea(
 )
 
 data class IdeaPrinciple(
-    val id: UUID,
+    val id: String,
     val name: String,
     val description: String,
     val position: Int
 )
 
 data class IdeaResource(
-    val id: UUID,
+    val id: String,
     val name: String,
     val link: String,
     val mimeType: String,

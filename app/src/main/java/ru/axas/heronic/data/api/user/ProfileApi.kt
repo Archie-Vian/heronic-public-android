@@ -6,6 +6,7 @@ import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.PUT
 import retrofit2.http.Path
+import retrofit2.http.Query
 import ru.axas.heronic.models.api.AddOrRemoveContactResult
 import ru.axas.heronic.models.api.ContactUser
 import ru.axas.heronic.models.api.NewAvatar
@@ -68,5 +69,7 @@ interface ProfileApi {
 
     // Контакты (пагинация)
     @GET("user/contacts")
-    suspend fun getContacts(): Response<RudApi<List<ContactUser>>>
+    suspend fun getContacts(
+        @Query("name") name: String
+    ): Response<RudApi<List<ContactUser>>>
 }

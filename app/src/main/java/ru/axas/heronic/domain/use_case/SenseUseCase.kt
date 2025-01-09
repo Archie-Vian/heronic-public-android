@@ -53,7 +53,8 @@ class SenseUseCase @Inject constructor(
     }
 
     suspend fun getMarketSenses(
-        // name: String, TODO - пока нет в запросе
+        name: String,
+        regionCode: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
@@ -62,7 +63,7 @@ class SenseUseCase @Inject constructor(
         getRequest(
             tag = TAG,
             context = context,
-            result = { api.getMarketSenses() },
+            result = { api.getMarketSenses(name, regionCode) },
             startFlow = startFlow,
             messageFlow = messageFlow,
             errorFlow = errorFlow,

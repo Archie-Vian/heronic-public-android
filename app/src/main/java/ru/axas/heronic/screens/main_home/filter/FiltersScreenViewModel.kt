@@ -26,7 +26,7 @@ import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
-import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleState
+import ru.axas.heronic.screens.common.sense.screen.SensePickerCompatibleState
 import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleViewModel
 import javax.inject.Inject
 
@@ -75,7 +75,7 @@ data class FiltersScreenState(
     override val isSensesSearchResultEmpty: Boolean = false,
     val meetings: List<Meeting> = emptyList(),
     val meetingCount: Int? = null
-) : SenseScreenCompatibleState
+) : SensePickerCompatibleState
 
 private data class MeetingCountingKey(
     val regions: List<Region>,
@@ -226,7 +226,7 @@ class FiltersScreenViewModel @Inject constructor(
         _viewState.update { it.copy(isMeetingsCheck = newValue) }
     }
 
-    fun selectSense(code: String) {
+    override fun selectSenseTag(code: String) {
         _viewState.update { state ->
             val senses = state.senseTags.map { sense ->
                 if (sense.code == code) {

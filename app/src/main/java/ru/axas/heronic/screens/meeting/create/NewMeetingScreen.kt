@@ -146,8 +146,7 @@ private fun NewMeetingContent(
         NewMeetingContentState.SENSES -> {
             SensesScreen (
                 viewModel = viewModel,
-                viewState = viewState,
-                onSelectSenseTag = viewModel::selectSenseTag
+                viewState = viewState
             )
         }
     }

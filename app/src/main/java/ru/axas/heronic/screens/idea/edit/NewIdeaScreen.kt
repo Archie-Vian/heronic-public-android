@@ -5,12 +5,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import ru.axas.heronic.R
+import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.screens.common.sense.screen.SensesScreen
 import ru.axas.heronic.screens.idea.edit.content.NewIdeaDescriptionScreen
 import ru.axas.heronic.screens.idea.edit.content.NewIdeaDetailsScreen
+import ru.axas.heronic.screens.meeting.invite_user.UserPickerScreen
 
 class NewIdeaScreen(
     navBuilder: NavGraphBuilder,
@@ -57,8 +60,7 @@ private fun NewIdeaContent(
         NewIdeaContentState.SENSES -> {
             SensesScreen(
                 viewModel = viewModel,
-                viewState = viewState,
-                onSelectSenseTag = viewModel::selectSenseTag
+                viewState = viewState
             )
         }
 
@@ -78,5 +80,13 @@ private fun NewIdeaContent(
             )
         }
 
+        NewIdeaContentState.CONTACTS -> {
+            UserPickerScreen(
+                headerText = R.string.profile_screen_edit_status.asString(),
+                viewModel = viewModel,
+                viewState = viewState,
+                onLookupUser = { userId -> viewModel.lookupUser(navController, userId) }
+            )
+        }
     }
 }

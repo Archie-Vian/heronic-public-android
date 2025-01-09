@@ -260,8 +260,7 @@ private fun LazyListScope.ideaSectionPrinciples(
                 .clip(RoundedCornerShape(8.dp))
                 .clickableRipple(onClick = {
                     viewModel.addPrinciple()
-                })
-                .padding(vertical = 12.dp, horizontal = 16.dp),
+                }),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -366,7 +365,7 @@ private fun LazyListScope.ideaSectionContacts(
                 .padding(top = dimensionResource(R.dimen.default_padding))
                 .clip(RoundedCornerShape(8.dp))
                 .clickableRipple(onClick = {
-//                    TODO: Добавление контакта
+                    viewModel.nextState()
                 })
                 .padding(vertical = 12.dp, horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically

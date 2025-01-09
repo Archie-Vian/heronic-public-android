@@ -67,8 +67,7 @@ fun FiltersScreenContent(
         FiltersContentState.SENSES -> {
             SensesScreen(
                 viewModel = viewModel,
-                viewState = viewState,
-                onSelectSenseTag = viewModel::selectSense
+                viewState = viewState
             )
         }
     }
@@ -330,7 +329,7 @@ private fun FiltersScreenLocal(
                                                 shape = CircleShape
                                             )
                                             .clip(CircleShape)
-                                            .clickableRipple { viewModel.selectSense(sense.code) }
+                                            .clickableRipple { viewModel.selectSenseTag(sense.code) }
                                             .padding(8.dp)
                                             .size(16.dp),
                                         painter = painterResource(R.drawable.ic_cross),

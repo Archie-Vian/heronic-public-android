@@ -11,7 +11,6 @@ import ru.axas.heronic.models.api.idea.IdeaPrincipleRequestBody
 import ru.axas.heronic.models.api.idea.IdeaRequestBody
 import ru.axas.heronic.models.api.idea.IdeaResource
 import ru.axas.heronic.models.api.idea.IdeaResourceRequestBody
-import java.util.UUID
 import javax.inject.Inject
 
 class IdeaUseCase @Inject constructor(
@@ -101,7 +100,7 @@ class IdeaUseCase @Inject constructor(
 
     suspend fun updatePrinciple(
         ideaId: String,
-        principleId: UUID,
+        principleId: String,
         body: IdeaPrincipleRequestBody,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
@@ -121,7 +120,7 @@ class IdeaUseCase @Inject constructor(
 
     suspend fun deletePrinciple(
         ideaId: String,
-        principleId: UUID,
+        principleId: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
@@ -163,7 +162,7 @@ class IdeaUseCase @Inject constructor(
 
     suspend fun updateResource(
         ideaId: String,
-        resourceId: UUID,
+        resourceId: String,
         body: IdeaResourceRequestBody,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
@@ -183,7 +182,7 @@ class IdeaUseCase @Inject constructor(
 
     suspend fun deleteResource(
         ideaId: String,
-        resourceId: UUID,
+        resourceId: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
@@ -225,7 +224,7 @@ class IdeaUseCase @Inject constructor(
 
     suspend fun updateContact(
         ideaId: String,
-        userId: UUID,
+        userId: String,
         body: IdeaContactRequestBody,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
@@ -245,7 +244,7 @@ class IdeaUseCase @Inject constructor(
 
     suspend fun deleteContact(
         ideaId: String,
-        userId: UUID,
+        userId: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
