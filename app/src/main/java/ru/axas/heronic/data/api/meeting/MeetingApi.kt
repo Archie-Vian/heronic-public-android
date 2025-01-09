@@ -5,6 +5,7 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.CreateMeetingBody
 import ru.axas.heronic.models.api.FilterMeetingBody
@@ -23,7 +24,10 @@ interface MeetingApi {
 
     // Отфильтрованные встречи
     @POST("meeting")
-    suspend fun filterMeetings(@Body body: FilterMeetingBody): Response<RudApi<List<Meeting>>>
+    suspend fun filterMeetings(
+        @Body body: FilterMeetingBody,
+        @Query("page") page: Int
+    ): Response<RudApi<List<Meeting>>>
 
     // Создать встречу
     @POST("meeting/create")

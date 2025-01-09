@@ -76,24 +76,10 @@ class VideoViewModel @Inject constructor(
 //        }
     }
 
-    @OptIn(UnstableApi::class)
+    //    @OptIn(UnstableApi::class)
     fun createPlayer(context: Context) {
-//        _viewState.update { state ->
-//            if (state.player == null) {
-//                state.copy(
-//                    player = ExoPlayer.Builder(context).build().apply {
-//                        repeatMode = Player.REPEAT_MODE_ONE
-//                        setMediaItems(state.meetings.toMediaItems())
-//                        prepare()
-//                    }
-//                )
-//            } else {
-//                state
-//            }
-//        }
-
-        if (_viewState.value.player == null) {
-            _viewState.update { state ->
+        _viewState.update { state ->
+            if (state.player == null) {
                 state.copy(
                     player = ExoPlayer.Builder(context).build().apply {
                         repeatMode = Player.REPEAT_MODE_ONE
@@ -102,8 +88,23 @@ class VideoViewModel @Inject constructor(
                         prepare()
                     }
                 )
+            } else {
+                state
             }
         }
+
+//        if (_viewState.value.player == null) {
+//            _viewState.update { state ->
+//                state.copy(
+//                    player = ExoPlayer.Builder(context).build().apply {
+//                        repeatMode = Player.REPEAT_MODE_ONE
+//                        addListener(getPlayerListener())
+//                        setMediaItems(state.meetings.toMediaItems())
+//                        prepare()
+//                    }
+//                )
+//            }
+//        }
     }
 
     fun releasePlayer(isChangingConfigurations: Boolean) {
@@ -205,6 +206,8 @@ class VideoViewModel @Inject constructor(
 //    }
 
     fun updateMeetings(meetings: List<Meeting>) {
+        // костылёчек для фикса бага, когда при применении фильтра видос на плеере не менялся
+        releasePlayer(false)
         _viewState.update {
             it.copy(meetings = meetings)
         }

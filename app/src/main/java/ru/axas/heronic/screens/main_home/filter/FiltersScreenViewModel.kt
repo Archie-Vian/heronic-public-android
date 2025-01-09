@@ -209,6 +209,21 @@ class FiltersScreenViewModel @Inject constructor(
         super.onCleared()
     }
 
+    fun getFilterBody() = viewState.value.run {
+        FilterMeetingBody(
+            regionCode = currentRegion?.code,
+            minDate = startDate?.toDateString(),
+            maxDate = endDate?.toDateString(),
+            minTime = startTime?.toTimeString(),
+            maxTime = endTime?.toTimeString(),
+            minFee = if (startPrice.text.isEmpty()) null else startPrice.text.toInt(),
+            maxFee = if (endPrice.text.isEmpty()) null else endPrice.text.toInt(),
+            validated = isMeetingsCheck,
+            restricted = isMeetingsOpen,
+            senseTagCodes = senses.filter { it.selected }.map { it.code }
+        )
+    }
+
     fun filterMeetings(onSuccess: () -> Unit) {
         val state = viewState.value
         viewModelScope.launch {
@@ -225,6 +240,7 @@ class FiltersScreenViewModel @Inject constructor(
                     restricted = state.isMeetingsOpen,
                     senseTagCodes = state.senses.filter { it.selected }.map { it.code }
                 ),
+                page = 0,
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,

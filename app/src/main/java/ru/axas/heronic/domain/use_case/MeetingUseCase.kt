@@ -53,6 +53,7 @@ class MeetingUseCase @Inject constructor(
 
     suspend fun filterMeetings(
         filterBody: FilterMeetingBody,
+        page: Int,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
@@ -61,7 +62,7 @@ class MeetingUseCase @Inject constructor(
         postRequest(
             tag = TAG,
             context = context,
-            result = { api.filterMeetings(filterBody) },
+            result = { api.filterMeetings(filterBody, page) },
             startFlow = startFlow,
             messageFlow = messageFlow,
             errorFlow = errorFlow,

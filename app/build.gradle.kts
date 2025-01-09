@@ -119,6 +119,9 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
 
+    // Pagin3
+    implementation(libs.paging.compose)
+
     // Retrofit
     implementation(libs.retrofit)
     implementation(libs.converter.scalars)
