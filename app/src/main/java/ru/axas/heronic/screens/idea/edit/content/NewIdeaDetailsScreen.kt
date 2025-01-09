@@ -85,6 +85,7 @@ fun NewIdeaDetailsScreen(
             Modifier
                 .padding(top = innerPadding.calculateTopPadding())
                 .padding(dimensionResource(R.dimen.default_padding)),
+            verticalArrangement = Arrangement.spacedBy(32.dp)
         ) {
             Row(
                 modifier = Modifier
@@ -133,10 +134,9 @@ fun NewIdeaDetailsScreen(
                 )
             }
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(R.dimen.default_padding)),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.default_padding))
             ) {
                 detailsSection(
                     selectedActivityType = selectedDetailsType,
@@ -260,7 +260,8 @@ private fun LazyListScope.ideaSectionPrinciples(
                 .clip(RoundedCornerShape(8.dp))
                 .clickableRipple(onClick = {
                     viewModel.addPrinciple()
-                }),
+                })
+                .padding(vertical = 12.dp, horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(

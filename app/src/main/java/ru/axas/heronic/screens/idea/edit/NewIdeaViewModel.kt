@@ -74,10 +74,10 @@ enum class NewIdeaContentState {
 }
 
 data class NewIdeaScreenState(
-    val contentState: NewIdeaContentState = NewIdeaContentState.DETAILS,
+    val contentState: NewIdeaContentState = NewIdeaContentState.DESCRIPTION,
     override val searchSenseTagValue: TextFieldValue = TextFieldValue(),
     override val searchUserValue: TextFieldValue = TextFieldValue(),
-    val code: String? = "OCHMT",
+    val code: String? = null,
     val title: TextFieldValue = TextFieldValue(),
     val description: TextFieldValue = TextFieldValue(),
     override val senseTags: List<SenseTag> = emptyList(),

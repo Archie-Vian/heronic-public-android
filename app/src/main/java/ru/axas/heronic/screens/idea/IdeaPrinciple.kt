@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -57,7 +56,6 @@ fun IdeaPrincipleItem(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = dimensionResource(R.dimen.default_padding))
             .clip(RoundedCornerShape(8.dp))
             .background(AppTheme.colors.backgroundSecondary)
             // Важно: combinedClickable позволяет обрабатывать и короткие, и длинные нажатия
