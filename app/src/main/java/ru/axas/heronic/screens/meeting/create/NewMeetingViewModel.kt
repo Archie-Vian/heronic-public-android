@@ -26,9 +26,12 @@ import ru.axas.heronic.domain.use_case.MediaUseCase
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.CreateMeetingBody
+import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
+import ru.axas.heronic.screens.common.sense.screen.SensePickerCompatibleState
+import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleViewModel
 import ru.axas.video_compressor.VideoCompression
 import ru.axas.video_compressor.VideoUtils
 import java.io.File
@@ -67,7 +70,7 @@ enum class NewMeetingContentState {
 
 data class NewMeetingScreenState(
     val contentState: NewMeetingContentState = NewMeetingContentState.DESCRIPTION,
-    val searchSenseTagValue: TextFieldValue = TextFieldValue(),
+    override val searchSenseTagValue: TextFieldValue = TextFieldValue(),
     val title: TextFieldValue = TextFieldValue(),
     val description: TextFieldValue = TextFieldValue(),
     val startDateMillis: Long? = null,
@@ -83,20 +86,21 @@ data class NewMeetingScreenState(
     val hasFee: Boolean = false,
     val fee: TextFieldValue = TextFieldValue(),
     val maxParticipants: TextFieldValue = TextFieldValue(),
-    val senseTags: List<SenseTag> = emptyList(),
+    override val senseTags: List<SenseTag> = emptyList(),
+    override val isSensesSearchResultEmpty: Boolean = false,
     val invitations: List<String> = emptyList(),
     val coverOriginalPath: String = "",
     val promoOriginalPath: String = "",
     val coverId: String = "",
     val promoId: String = ""
-)
+) : SensePickerCompatibleState
 
 @HiltViewModel
 class NewMeetingViewModel @Inject constructor(
     private val meetingUseCase: MeetingUseCase,
     private val senseUseCase: SenseUseCase,
     private val mediaUseCase: MediaUseCase,
-) : BaseViewModel() {
+) : BaseViewModel(), SenseScreenCompatibleViewModel {
 
     private val _viewState = MutableStateFlow(NewMeetingScreenState())
     val viewState = _viewState.asStateFlow()
@@ -133,6 +137,7 @@ class NewMeetingViewModel @Inject constructor(
             messageFlow = ::message,
             errorFlow = ::gDLoaderStop,
             successFlow = { (newValue) ->
+                //TODO: String resource
                 message("Фото загружено (${compressedImageFile.length() / 1024} KB)\nID = $coverId")
                 _viewState.update { state -> state.copy(coverId = newValue) }
                 coverId = newValue
@@ -154,20 +159,24 @@ class NewMeetingViewModel @Inject constructor(
                 ) {
                     if (status == VideoCompression.SUCCESS && fileOutputPath != null) {
                         val fileSize = VideoUtils.getFileSizeInMb(fileOutputPath)
+                        //TODO: String resource
                         message("Компрессия завершена (${fileSize / 1024} KB)\nЗагрузка видео на сервер...")
                         continuation.resume(fileOutputPath)
                     } else {
+                        //TODO: String resource
                         message("Компрессия провалена, status: $status, outputPath: $fileOutputPath")
                         continuation.resumeWithException(Exception("Компрессия провалена, status: $status, outputPath: $fileOutputPath"))
                     }
                 }
 
                 override fun onFailure(message: String?) {
+                    //TODO: String resource
                     message("Компрессия провалена\n$message")
                     continuation.resumeWithException(Exception("Компрессия провалена, message: $message"))
                 }
 
                 override fun onProgress(progress: Int) {
+                    //TODO: String resource
                     message("Компрессия... $progress%")
                 }
             }
@@ -198,6 +207,7 @@ class NewMeetingViewModel @Inject constructor(
             messageFlow = ::message,
             errorFlow = ::gDLoaderStop,
             successFlow = { (newValue) ->
+                //TODO: String resource
                 message("Видео загружено (${videoFile.length() / 1024} KB)\nID = $newValue")
                 _viewState.update { state -> state.copy(promoId = newValue) }
                 promoId = newValue
@@ -222,15 +232,37 @@ class NewMeetingViewModel @Inject constructor(
             errorFlow = ::gDLoaderStop,
             successFlow = { newValue ->
                 _viewState.update { state ->
-                    state.copy(senseTags = newValue.map {
-                        SenseTag(
-                            it.code,
-                            it.name,
-                        )
-                    })
+                    val selectedSenses = state.senseTags.filter { it.selected }.toMutableList()
+                    val selectedSensesCodes = selectedSenses.map { it.code }
+                    selectedSenses.addAll(
+                        newValue
+                            .filter { !selectedSensesCodes.contains(it.code) }
+                            .map { SenseTag(it.code, it.name) }
+                    )
+                    state.copy(
+                        senseTags = selectedSenses,
+                        isSensesSearchResultEmpty = newValue.isEmpty()
+                    )
                 }
             }
         )
+    }
+
+    override fun createSense(name: String) {
+        val senses = viewState.value.senseTags.toMutableList()
+        viewModelScope.launch {
+            senseUseCase.createSense(
+                CreateSenseBody(name),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update {
+                        senses.add(SenseTag(newValue.code, newValue.name))
+                        it.copy(senseTags = senses, isSensesSearchResultEmpty = false)
+                    }
+                })
+        }
     }
 
     fun makeMessage(message: String) {
@@ -311,11 +343,13 @@ class NewMeetingViewModel @Inject constructor(
         val value = viewState.value
         val isSuccess = when {
             value.title.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите заголовок") }
                 false
             }
 
             value.description.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите описание") }
                 false
             }
@@ -338,61 +372,73 @@ class NewMeetingViewModel @Inject constructor(
         val state = viewState.value
         val isSuccess = when {
             state.startDateMillis == null -> {
+                //TODO: String resource
                 showMessage = { message("Укажите дату начала") }
                 false
             }
 
             state.startTimeMillis == null -> {
+                //TODO: String resource
                 showMessage = { message("Укажите время начала") }
                 false
             }
 
             state.endDateMillis == null -> {
+                //TODO: String resource
                 showMessage = { message("Укажите дату окончания") }
                 false
             }
 
             state.endTimeMillis == null -> {
+                //TODO: String resource
                 showMessage = { message("Укажите время окончания") }
                 false
             }
 
             state.markerPlace.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Укажите адрес") }
                 false
             }
 
             state.customPlace.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите место") }
                 false
             }
 
             state.maxParticipants.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите максимальное количество участников") }
                 false
             }
 
             !state.maxParticipants.text.isDigitsOnly() -> {
+                //TODO: String resource
                 showMessage = { message("Для участников используйте только цифры") }
                 false
             }
 
             state.hasFee && state.fee.text.isBlank() -> {
+                //TODO: String resource
                 showMessage = { message("Введите сумму") }
                 false
             }
 
             !state.fee.text.isDigitsOnly() -> {
+                //TODO: String resource
                 showMessage = { message("Для суммы используйте только цифры") }
                 false
             }
 
             state.senseTags.all { !it.selected } -> {
+                //TODO: String resource
                 showMessage = { message("Выберите хотя бы 1 ценность") }
                 false
             }
 
             else -> {
+                //TODO: String resource
                 showMessage = { message("Встреча создана") }
                 true
             }
@@ -448,7 +494,7 @@ class NewMeetingViewModel @Inject constructor(
         }
     }
 
-    fun selectSenseTag(code: String) {
+    override fun selectSenseTag(code: String) {
         _viewState.update { state ->
             val senseTags = state.senseTags.map { value ->
                 if (value.code == code) {
@@ -467,7 +513,7 @@ class NewMeetingViewModel @Inject constructor(
         }
     }
 
-    fun prevState() {
+    override fun prevState() {
         _viewState.update {
             it.copy(contentState = NewMeetingContentState.prev())
         }
@@ -477,7 +523,7 @@ class NewMeetingViewModel @Inject constructor(
         popBackStack(navController)
     }
 
-    fun updateSearchValue(newValue: TextFieldValue) {
+    override fun updateSearchSenseValue(newValue: TextFieldValue) {
         jobSearch?.cancel()
         jobSearch = viewModelScope.launch {
             _viewState.update { it.copy(searchSenseTagValue = newValue) }

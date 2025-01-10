@@ -5,9 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.DropdownMenu
@@ -26,6 +28,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
@@ -37,6 +40,7 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import ru.axas.heronic.R
 import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.main.MainActivity
 import ru.axas.heronic.ui.theme.AppTheme
 
 //@Composable
@@ -206,6 +210,7 @@ fun DropMenuProfileNotMy(
 @Composable
 fun DropMenuProfileMy(
     modifier: Modifier = Modifier,
+    balance: Long?,
     expanded: Boolean,
     onDismiss: () -> Unit,
     onNotification: () -> Unit,
@@ -214,9 +219,28 @@ fun DropMenuProfileMy(
     onStatusEdit: () -> Unit,
     onSettings: () -> Unit,
     onShare: () -> Unit,
-    content: @Composable() (BoxScope.() -> Unit),
+    content: @Composable (RowScope.() -> Unit),
 ) {
-    Box(modifier = Modifier.then(modifier)) {
+    Row(modifier = Modifier.then(modifier)) {
+        Text(
+            modifier = Modifier
+                .align(Alignment.CenterVertically),
+            color = AppTheme.colors.textPrimary,
+            style = AppTheme.typography.titleMedium,
+            text = balance?.toString() ?: "0"
+        )
+        Icon(
+            modifier = Modifier
+                .align(Alignment.CenterVertically)
+                .padding(
+                    start = dimensionResource(R.dimen.small_def_padding) / 2,
+                    end = dimensionResource(R.dimen.default_padding)
+                )
+                .size(24.dp),
+            painter = painterResource(R.drawable.ic_heronic_logo),
+            contentDescription = "",
+            tint = AppTheme.colors.pink100
+        )
         content.invoke(this)
         DropdownMenu(
             modifier = Modifier
@@ -418,6 +442,56 @@ fun DropMenuDeleteActivity(
                 },
                 contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
             )
+        }
+    }
+}
+
+@Composable
+fun DropMenuLangSelect(
+    modifier: Modifier = Modifier,
+    expanded: Boolean,
+    onDismiss: () -> Unit,
+    onSelect: (String) -> Unit,
+    languages: List<Pair<String, String>>, // Pair of language name and language code
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val context = LocalContext.current
+    val activity = context as? MainActivity
+    Box(modifier = modifier) {
+        content.invoke(this)
+        DropdownMenu(
+            modifier = Modifier
+                .background(AppTheme.colors.backgroundPrimary)
+                .clip(AppTheme.shape.smallAll),
+            expanded = expanded,
+            onDismissRequest = onDismiss,
+            properties = PopupProperties(securePolicy = SecureFlagPolicy.SecureOff),
+            offset = DpOffset(x = (-16).dp, y = 0.dp)
+        ) {
+            languages.forEach { (name, code) ->
+                DropdownMenuItem(
+                    text = {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = dimensionResource(R.dimen.default_padding)),
+                                text = name,
+                                color = AppTheme.colors.textPrimary
+                            )
+                        }
+                    },
+                    onClick = {
+                        onDismiss.invoke()
+                        onSelect.invoke(code)
+                        activity?.changeLanguage(code)
+                    },
+                    contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.default_padding))
+                )
+            }
         }
     }
 }

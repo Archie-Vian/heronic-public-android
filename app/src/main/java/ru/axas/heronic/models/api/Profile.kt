@@ -17,6 +17,7 @@ data class UserData(
     val senseTags: List<UserSenseTag>,
     @SerializedName("avatarImageId")
     val avatarId: String,
+    val balance: Long? = null
 )
 
 @Serializable

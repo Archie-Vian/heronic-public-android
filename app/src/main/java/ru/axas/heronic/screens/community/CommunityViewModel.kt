@@ -1,8 +1,11 @@
 package ru.axas.heronic.screens.community
 
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -17,8 +20,8 @@ import ru.axas.heronic.models.api.sense.MarketSense
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.NextDirection
+import ru.axas.heronic.models.ui.User
 import ru.axas.heronic.screens.community.model.RegionHierarchy
-import ru.axas.heronic.screens.community.model.User
 import ru.axas.heronic.screens.profile.detail.ProfileScreen
 import javax.inject.Inject
 
@@ -29,6 +32,8 @@ enum class CommunityContentState {
 data class CommunityScreenState(
     val contentState: CommunityContentState = CommunityContentState.CONTACTS,
     val nextDirection: NextDirection = NextDirection.RIGHT,
+    val searchUserValue: TextFieldValue = TextFieldValue(),
+    val searchSenseValue: TextFieldValue = TextFieldValue(),
     val contacts: List<User> = emptyList(),
     val senses: List<MarketSense> = emptyList(),
     val ideologs: List<Ideolog> = emptyList(),
@@ -54,16 +59,19 @@ class CommunityViewModel @Inject constructor(
     )
     val viewState = _viewState.asStateFlow()
 
+    private var jobSearch: Job? = null
+
     init {
         viewModelScope.launch {
-            getContacts()
-            getMarketSenses()
+            getContacts("")
+            getMarketSenses("", "ALL")
             getRegions()
         }
     }
 
-    private suspend fun getContacts() {
+    private suspend fun getContacts(name: String) {
         profileUseCase.getContacts(
+            name = name,
             startFlow = ::gDLoaderStart,
             messageFlow = ::message,
             errorFlow = ::gDLoaderStop,
@@ -83,8 +91,19 @@ class CommunityViewModel @Inject constructor(
         )
     }
 
-    private suspend fun getMarketSenses() {
+    fun updateSearchUserValue(newValue: TextFieldValue) {
+        jobSearch?.cancel()
+        jobSearch = viewModelScope.launch {
+            _viewState.update { it.copy(searchUserValue = newValue) }
+            delay(500L)
+            getContacts(newValue.text)
+        }
+    }
+
+    private suspend fun getMarketSenses(name: String, regionCode: String) {
         senseUseCase.getMarketSenses(
+            name = name,
+            regionCode = regionCode,
             startFlow = ::gDLoaderStart,
             messageFlow = ::message,
             errorFlow = ::gDLoaderStop,
@@ -164,10 +183,25 @@ class CommunityViewModel @Inject constructor(
     }
 
     fun saveRegion(value: RegionHierarchy?) {
-        _viewState.update { it.copy(savedRegion = value) }
+        _viewState.update {
+            it.copy(savedRegion = value)
+        }
+        updateSearchSenseValue(
+            textFieldValue = viewState.value.searchSenseValue,
+            regionCode = value?.code ?: "ALL"
+        )
     }
 
     fun goToProfile(userId: String, navController: NavHostController) {
         ProfileScreen.route(navController, userId)
+    }
+
+    fun updateSearchSenseValue(textFieldValue: TextFieldValue, regionCode: String) {
+        jobSearch?.cancel()
+        jobSearch = viewModelScope.launch {
+            _viewState.update { it.copy(searchSenseValue = textFieldValue) }
+            delay(500L)
+            getMarketSenses(textFieldValue.text, regionCode)
+        }
     }
 }

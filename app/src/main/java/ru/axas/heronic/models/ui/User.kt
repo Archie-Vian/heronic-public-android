@@ -1,9 +1,11 @@
-package ru.axas.heronic.screens.community.model
+package ru.axas.heronic.models.ui
 
 data class User(
     val id: String,
     val fullName: String,
     val status: String,
     val nickname: String,
-    val avatarId: String
+    val avatarId: String,
+
+    val selected: Boolean = false
 )

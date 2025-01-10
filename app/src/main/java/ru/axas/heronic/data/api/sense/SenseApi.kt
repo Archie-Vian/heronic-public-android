@@ -22,11 +22,14 @@ interface SenseApi {
     @POST("sense")
     suspend fun createSense(
         @Body body: CreateSenseBody
-    )
+    ): Response<RudApi<Sense>>
 
     // Рынок ценностей
     @GET("sense/market/snapshot?page=0")
-    suspend fun getMarketSenses(): Response<RudApi<List<MarketSense>>>
+    suspend fun getMarketSenses(
+        @Query("name") name: String,
+        @Query("region") region: String
+    ): Response<RudApi<List<MarketSense>>>
 
     /**
      * Рейтинг идеологов

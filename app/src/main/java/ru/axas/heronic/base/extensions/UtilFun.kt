@@ -141,7 +141,13 @@ fun @receiver:StringRes Int.asString() = stringResource(this)
 fun @receiver:StringRes Int.asString(vararg formatArgs: Any) = stringResource(this, *formatArgs)
 
 @Composable
-fun @receiver:PluralsRes Int.asPlural(count: Int) = pluralStringResource(this, count, count)
+fun @receiver:PluralsRes Int.asPlural(count: Int): String {
+    return if (count == 0) {
+        ""
+    } else {
+        pluralStringResource(this, count, count)
+    }
+}
 
 @Composable
 fun @receiver:DrawableRes Int.asPainter() = painterResource(this)

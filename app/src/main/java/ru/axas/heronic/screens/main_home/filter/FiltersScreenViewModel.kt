@@ -3,10 +3,14 @@ package ru.axas.heronic.screens.main_home.filter
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.extensions.toDateString
@@ -18,9 +22,12 @@ import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.Region
+import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
+import ru.axas.heronic.screens.common.sense.screen.SensePickerCompatibleState
+import ru.axas.heronic.screens.common.sense.screen.SenseScreenCompatibleViewModel
 import javax.inject.Inject
 
 enum class FiltersContentState {
@@ -53,7 +60,7 @@ enum class FiltersContentState {
 
 data class FiltersScreenState(
     val contentState: FiltersContentState = FiltersContentState.init(),
-    val searchSenseValue: TextFieldValue = TextFieldValue(),
+    override val searchSenseTagValue: TextFieldValue = TextFieldValue(),
     val regions: List<Region> = emptyList(),
     val currentRegion: Region? = null,
     val startDate: Long? = null,
@@ -64,16 +71,49 @@ data class FiltersScreenState(
     val endPrice: TextFieldValue = TextFieldValue(),
     val isMeetingsOpen: Boolean = false,
     val isMeetingsCheck: Boolean = false,
-    val senses: List<SenseTag> = emptyList(),
-    val meetings: List<Meeting> = emptyList()
+    override val senseTags: List<SenseTag> = emptyList(),
+    override val isSensesSearchResultEmpty: Boolean = false,
+    val meetings: List<Meeting> = emptyList(),
+    val meetingCount: Int? = null
+) : SensePickerCompatibleState
+
+private data class MeetingCountingKey(
+    val regions: List<Region>,
+    val currentRegion: Region?,
+    val startDate: Long?,
+    val startTime: Long?,
+    val endDate: Long?,
+    val endTime: Long?,
+    val startPrice: TextFieldValue,
+    val endPrice: TextFieldValue,
+    val isMeetingsOpen: Boolean,
+    val isMeetingsCheck: Boolean,
+    val senses: List<SenseTag>
 )
 
+private fun FiltersScreenState.toMeetingCountingKey(): MeetingCountingKey {
+    return MeetingCountingKey(
+        regions = regions,
+        currentRegion = currentRegion,
+        startDate = startDate,
+        startTime = startTime,
+        endDate = endDate,
+        endTime = endTime,
+        startPrice = startPrice,
+        endPrice = endPrice,
+        isMeetingsOpen = isMeetingsOpen,
+        isMeetingsCheck = isMeetingsCheck,
+        senses = senseTags
+    )
+}
+
+@OptIn(FlowPreview::class)
 @HiltViewModel
 class FiltersScreenViewModel @Inject constructor(
     private val regionUseCase: RegionUseCase,
     private val senseUseCase: SenseUseCase,
     private val meetingUseCase: MeetingUseCase
-) : BaseViewModel() {
+) : BaseViewModel(), SenseScreenCompatibleViewModel {
 
     private var _viewState = MutableStateFlow(FiltersScreenState())
     val viewState = _viewState.asStateFlow()
@@ -82,6 +122,17 @@ class FiltersScreenViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            viewState
+                .debounce(300L)
+                .map { it.toMeetingCountingKey() }
+                .distinctUntilChanged()
+                .collect {
+                    countMeetings()
+                }
+        }
+
+        viewModelScope.launch {
+            countMeetings()
             getRegions()
             getSenses("")
         }
@@ -106,12 +157,17 @@ class FiltersScreenViewModel @Inject constructor(
             errorFlow = ::gDLoaderStop,
             successFlow = { newValue ->
                 _viewState.update { state ->
-                    state.copy(senses = newValue.map {
-                        SenseTag(
-                            it.code,
-                            it.name,
-                        )
-                    })
+                    val selectedSenses = state.senseTags.filter { it.selected }.toMutableList()
+                    val selectedSensesCodes = selectedSenses.map { it.code }
+                    selectedSenses.addAll(
+                        newValue
+                            .filter { !selectedSensesCodes.contains(it.code) }
+                            .map { SenseTag(it.code, it.name) }
+                    )
+                    state.copy(
+                        senseTags = selectedSenses,
+                        isSensesSearchResultEmpty = newValue.isEmpty()
+                    )
                 }
             }
         )
@@ -129,7 +185,7 @@ class FiltersScreenViewModel @Inject constructor(
                 endPrice = TextFieldValue(),
                 isMeetingsOpen = false,
                 isMeetingsCheck = false,
-                senses = it.senses.map { sense -> sense.copy(selected = false) }
+                senseTags = it.senseTags.map { sense -> sense.copy(selected = false) }
             )
         }
     }
@@ -170,18 +226,36 @@ class FiltersScreenViewModel @Inject constructor(
         _viewState.update { it.copy(isMeetingsCheck = newValue) }
     }
 
-    fun selectSense(code: String) {
+    override fun selectSenseTag(code: String) {
         _viewState.update { state ->
-            val senses = state.senses.map { sense ->
+            val senses = state.senseTags.map { sense ->
                 if (sense.code == code) {
                     sense.copy(selected = !sense.selected)
                 } else {
                     sense
                 }
             }
-            state.copy(senses = senses)
+            state.copy(senseTags = senses)
         }
     }
+
+    override fun createSense(name: String) {
+        val senses = viewState.value.senseTags.toMutableList()
+        viewModelScope.launch {
+            senseUseCase.createSense(
+                CreateSenseBody(name),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update {
+                        senses.add(SenseTag(newValue.code, newValue.name))
+                        it.copy(senseTags = senses, isSensesSearchResultEmpty = false)
+                    }
+                })
+        }
+    }
+
 
     fun nextState() {
         _viewState.update {
@@ -189,16 +263,16 @@ class FiltersScreenViewModel @Inject constructor(
         }
     }
 
-    fun prevState() {
+    override fun prevState() {
         _viewState.update {
             it.copy(contentState = FiltersContentState.prev())
         }
     }
 
-    fun updateSearchSenseValue(newValue: TextFieldValue) {
+    override fun updateSearchSenseValue(newValue: TextFieldValue) {
         jobSearch?.cancel()
         jobSearch = viewModelScope.launch {
-            _viewState.update { it.copy(searchSenseValue = newValue) }
+            _viewState.update { it.copy(searchSenseTagValue = newValue) }
             delay(500L)
             getSenses(newValue.text)
         }
@@ -238,7 +312,7 @@ class FiltersScreenViewModel @Inject constructor(
                     maxFee = if (state.endPrice.text.isEmpty()) null else state.endPrice.text.toInt(),
                     validated = state.isMeetingsCheck,
                     restricted = state.isMeetingsOpen,
-                    senseTagCodes = state.senses.filter { it.selected }.map { it.code }
+                    senseTagCodes = state.senseTags.filter { it.selected }.map { it.code }
                 ),
                 page = 0,
                 startFlow = ::gDLoaderStart,
@@ -251,6 +325,41 @@ class FiltersScreenViewModel @Inject constructor(
                     // value -> datastore.save(value)
                 }
             )
+        }
+    }
+
+    fun countMeetings() {
+        val state = viewState.value
+        viewModelScope.launch {
+            meetingUseCase.countMeetings(
+                filterBody = FilterMeetingBody(
+                    regionCode = state.currentRegion?.code,
+                    minDate = state.startDate?.toDateString(),
+                    maxDate = state.endDate?.toDateString(),
+                    minTime = state.startTime?.toTimeString(),
+                    maxTime = state.endTime?.toTimeString(),
+                    minFee = if (state.startPrice.text.isEmpty()) null else state.startPrice.text.toInt(),
+                    maxFee = if (state.endPrice.text.isEmpty()) null else state.endPrice.text.toInt(),
+                    validated = state.isMeetingsCheck,
+                    restricted = state.isMeetingsOpen,
+                    senseTagCodes = state.senseTags.filter { it.selected }.map { it.code }
+                ),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { result ->
+                    _viewState.update { it.copy(meetingCount = result.count) }
+                }
+            )
+        }
+    }
+
+    fun clearSenseScreenState() {
+        val emptyTextFieldValue = TextFieldValue()
+        jobSearch?.cancel()
+        jobSearch = viewModelScope.launch {
+            _viewState.update { it.copy(searchSenseTagValue = emptyTextFieldValue, senseTags = emptyList()) }
+            getSenses(emptyTextFieldValue.text)
         }
     }
 }

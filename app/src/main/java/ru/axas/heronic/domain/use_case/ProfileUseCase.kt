@@ -365,6 +365,7 @@ class ProfileUseCase @Inject constructor(
 
     // Все контакты
     suspend fun getContacts(
+        name: String,
         startFlow: () -> Unit,
         messageFlow: (String) -> Unit,
         errorFlow: () -> Unit,
@@ -373,7 +374,7 @@ class ProfileUseCase @Inject constructor(
         val functionName = getFunctionName
         startFlow.invoke()
         val response = try {
-            profileApi.getContacts()
+            profileApi.getContacts(name)
         } catch (e: Exception) {
             logE("$functionName 1 ${e.message.toString()}")
             e.printStackTrace()

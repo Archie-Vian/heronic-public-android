@@ -28,15 +28,21 @@ data class LevelDestinationBar(
     val iconText: String
 )
 
-enum class ActivitiesType{
+enum class ActivitiesType {
     FAVORITE,
     RECENT,
     MY
 }
 
-class MyDayOfWeek(){
+enum class IdeaDetailsType {
+    PRINCIPLES,
+    RESOURCES,
+    CONTACTS
+}
+
+class MyDayOfWeek() {
     fun getDayText(day: String): String {
-        return when (day){
+        return when (day) {
             "MONDAY" -> "пн"
             "TUESDAY" -> "вт"
             "WEDNESDAY" -> "ср"

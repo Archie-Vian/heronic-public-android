@@ -37,9 +37,19 @@
     </plurals>
     <string name="meeting_short_info_past">The event has already passed</string>
     <string name="meeting_short_info_today">The event is today</string>
+    <string name="meeting_short_info_tomorrow">The event is tomorrow</string>
     <string name="meeting_short_info_members">%1$s people out of %2$s</string>
     <string name="meeting_short_info_go">I will go</string>
     <string name="meeting_short_info_not_go">I won\'t go</string>
+    <plurals name="meeting_short_info_contacts_participants_count">
+        <item quantity="one">"%d friend and "</item>
+        <item quantity="other">"%d friends and "</item>
+    </plurals>
+    <plurals name="meeting_short_info_current_participants_count">
+        <item quantity="one">%d person</item>
+        <item quantity="other">%d people</item>
+    </plurals>
+    <string name="meeting_short_info_max_participants_count">" out of %d"</string>
 
     <!-- EditProfileScreen -->
     <string name="edit_profile_screen_title">Profile editing</string>
@@ -108,6 +118,7 @@
     <string name="new_meeting_screen_done">Done</string>
     <string name="new_meeting_screen_search_senses">Search</string>
     <string name="new_meeting_screen_senses_not_found">Values not found</string>
+    <string name="new_meeting_screen_create_sense">Create a value</string>
 
     <!-- MeetingScreen -->
     <string name="meeting_screen_expand_description">Expand</string>
@@ -135,6 +146,9 @@
 
     <!-- VideoScreen -->
     <string name="video_screen_more_details">More details</string>
+    <string name="video_screen_go_filter">To filter</string>
+    <string name="video_screen_meetings_not_found_1">The events seem to be on a different timeline!</string>
+    <string name="video_screen_meetings_not_found_2">Shall we try a different filter?</string>
 
     <!-- NotificationScreen -->
     <string name="notification_screen_title">Notifications</string>
@@ -144,6 +158,11 @@
     <string name="notification_screen_refuse">Refuse</string>
     <string name="notification_screen_time">In %1$s days</string>
     <string name="notification_screen_empty">No notifications yet</string>
+    <string name="notification_screen_message_notification">Starting soon</string>
+    <string name="notification_screen_message_invite">Invites you to attend the event</string>
+
+    <!-- MapScreen -->
+    <string name="map_screen_participants_count">Participants: %d</string>
 
     <!-- FiltersScreen -->
     <string name="filters_screen_title">Filters</string>
@@ -163,8 +182,10 @@
     <string name="filters_screen_add_sense">Add value</string>
     <string name="filters_screen_apply">Apply</string>
     <string name="filters_screen_search_senses">Search</string>
-    <string name="filters_screen_senses_not_found">Values not found</string>
+    <string name="filters_screen_senses_not_found_line1">It seems this place is waiting for your idea…</string>
+    <string name="filters_screen_senses_not_found_line2">Create a value that will inspire others!</string>
     <string name="filters_screen_save">Save</string>
+    <string name="filters_screen_create_sense">Create a value</string>
 
     <!-- RegistrationScreen -->
     <string name="registration_screen_title">Registration</string>
@@ -219,29 +240,45 @@
     <string name="calendar_screen_tab_3">7D</string>
     <string name="calendar_screen_dialog">Are you sure you want to delete the event from the calendar?</string>
 
-    <!-- ContactsScreen -->
+    <!-- CommunityScreen (Contacts, Senses, Ideologs) -->
     <string name="contacts_screen_title">Contacts</string>
     <string name="contacts_screen_search">Search</string>
     <string name="contacts_screen_not_found">Users not found</string>
-
+    <string name="senses_screen_title">Values</string>
+    <string name="senses_screen_not_found">Values not found</string>
+    <string name="senses_screen_sense">Value</string>
+    <string name="senses_screen_score">Rating</string>
+    <string name="senses_screen_dynamic">Dynamics</string>
+    <string name="senses_screen_all_regions">All regions</string>
+    <string name="regions_screen_all_regions">All regions</string>
+    <string name="regions_screen_not_found">Regions not found</string>
+    <string name="ideologs_screen_all_regions">All regions</string>
+    <string name="ideologs_screen_not_found">Ideologists not found</string>
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
-    <!-- TODO - arrange alphabetically (a-z) -->
+    <string name="common_cancel">Cancel</string>
     <string name="common_collapse">Collapse</string>
+    <string name="common_continue">Continue</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_done">Done</string>
     <string name="common_expand">Expand</string>
     <string name="common_hide">Hide</string>
-    <string name="common_show">Show</string>
-    <string name="common_done">Done</string>
-    <string name="common_delete">Delete</string>
-    <string name="common_cancel">Cancel</string>
     <string name="common_login">Login</string>
-    <string name="common_password">Password</string>
-    <string name="common_continue">Continue</string>
-    <string name="common_reset">Reset</string>
+    <string name="common_meeting_past">The event has already passed</string>
+    <string name="common_meeting_today">The event is today</string>
+    <string name="common_meeting_tomorrow">The event is tomorrow</string>
+    <plurals name="common_meeting_days_count">
+        <item quantity="one">In %d day</item>      <!-- Для 1 день -->
+        <item quantity="other">In %d days</item>  <!-- Резервное значение -->
+    </plurals>
     <string name="common_no">No</string>
+    <string name="common_password">Password</string>
+    <string name="common_reset">Reset</string>
+    <string name="common_search">Search</string>
+    <string name="common_show">Show</string>
+    <string name="common_text_exit">Do you want to exit the application?</string>
     <string name="common_yes">Yes</string>
-
 
     <string name="pas_vis_toggle">Password visibility toggle</string>
     <string name="text_exit_app">Do you want to exit the app?</string>

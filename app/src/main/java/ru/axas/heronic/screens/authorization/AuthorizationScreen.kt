@@ -15,6 +15,7 @@ import ru.axas.heronic.base.extensions.hiltViewModelApp
 import ru.axas.heronic.base.utils.router.ScreenCompanionRouter
 import ru.axas.heronic.base.utils.ui.BaseScreen
 import ru.axas.heronic.models.local.StatusCode
+import ru.axas.heronic.screens.splash.SplashScreen
 
 class AuthorizationScreen(
     navBuilder: NavGraphBuilder,
@@ -48,7 +49,8 @@ class AuthorizationScreen(
             onSendCodeClick = { code, status -> viewModel.sendCode(code, status, navController) },
             onBackClick = viewModel::clearPhoneAndCode,
             isTermsChoose = isTermsChoose,
-            checkTerms = viewModel::changeChecked
+            checkTerms = viewModel::changeChecked,
+            navController = navController
         )
     }
 }
@@ -64,7 +66,8 @@ private fun AuthorizationContent(
     onSendCodeClick: (String, StatusCode) -> Unit = { _, _ -> },
     onBackClick: () -> Unit = {},
     isTermsChoose: Boolean,
-    checkTerms: () -> Unit
+    checkTerms: () -> Unit,
+    navController: NavHostController
 ) {
     AnimatedVisibility(
         modifier = Modifier.fillMaxSize(),
@@ -77,7 +80,8 @@ private fun AuthorizationContent(
             onClickSignIn = onSendLogAndPassClick,
             onClickSignUp = onSendPhoneClick,
             isChooseTerms = isTermsChoose,
-            checkTerms = checkTerms
+            checkTerms = checkTerms,
+            onChangeLanguage = { navController.popBackStack(SplashScreen.route, false) },
         )
     }
 

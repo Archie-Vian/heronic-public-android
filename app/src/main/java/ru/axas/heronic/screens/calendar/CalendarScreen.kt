@@ -97,7 +97,8 @@ class CalendarScreen(
             meetings = viewState.meetings,
             currentMeeting = viewState.currentMeeting,
             onDelete = viewModel::leaveMeeting,
-            goToNew = { viewModel.goToNewMeeting(navController) },
+            goToNewMeeting = { viewModel.goToNewMeeting(navController) },
+            goToNewIdea = { viewModel.goToNewIdea(navController) },
             onMeetingClick = viewModel::getMeetingDetails,
             onMeetingClose = viewModel::closeMeetingDetails,
             token = viewState.token
@@ -114,7 +115,8 @@ private fun CalendarContent(
     meetings: List<CalendarMeeting>,
     currentMeeting: CalendarMeeting?,
     onDelete: (String) -> Unit,
-    goToNew: () -> Unit,
+    goToNewMeeting: () -> Unit,
+    goToNewIdea: () -> Unit,
     onMeetingClick: (String) -> Unit,
     onMeetingClose: () -> Unit,
     token: String
@@ -123,7 +125,8 @@ private fun CalendarContent(
         meetings = meetings,
         currentMeeting = currentMeeting,
         onDelete = onDelete,
-        goToNew = goToNew,
+        goToNewMeeting = goToNewMeeting,
+        goToNewIdea = goToNewIdea,
         onMeetingClick = onMeetingClick,
         onMeetingClose = onMeetingClose,
         token = token
@@ -136,10 +139,11 @@ private fun Week(
     meetings: List<CalendarMeeting>,
     currentMeeting: CalendarMeeting?,
     onDelete: (String) -> Unit,
-    goToNew: () -> Unit,
+    goToNewMeeting: () -> Unit,
+    goToNewIdea: () -> Unit,
     onMeetingClick: (String) -> Unit,
     onMeetingClose: () -> Unit,
-    token: String
+    token: String,
 ) {
     val currentDate = remember { LocalDate.now() }
     val currentMonth = remember { YearMonth.now() }
@@ -195,15 +199,27 @@ private fun Week(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Icon(
-                modifier = Modifier
-                    .padding(bottom = dimensionResource(R.dimen.default_padding))
-                    .size(25.dp)
-                    .clickable(onClick = goToNew),
-                painter = painterResource(R.drawable.ic_new_meeting),
-                contentDescription = "",
-                tint = AppTheme.colors.pink100
-            )
+            Row(
+                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.default_padding)),
+                horizontalArrangement = Arrangement.spacedBy(24.dp)
+            ) {
+                Icon(
+                    modifier = Modifier
+                        .size(25.dp)
+                        .clickable(onClick = goToNewMeeting),
+                    painter = painterResource(R.drawable.ic_new_meeting),
+                    contentDescription = "",
+                    tint = AppTheme.colors.pink100
+                )
+                Icon(
+                    modifier = Modifier
+                        .size(25.dp)
+                        .clickable(onClick = goToNewIdea),
+                    painter = painterResource(R.drawable.ic_new_idea),
+                    contentDescription = "",
+                    tint = AppTheme.colors.pink100
+                )
+            }
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(

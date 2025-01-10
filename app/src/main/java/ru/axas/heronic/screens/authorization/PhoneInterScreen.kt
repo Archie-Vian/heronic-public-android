@@ -1,5 +1,6 @@
 package ru.axas.heronic.screens.authorization
 
+import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -10,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,6 +24,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -32,11 +37,15 @@ import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.AnnotatedClickableTextAgree
 import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.CheckerApp
+import ru.axas.heronic.base.compose_items.CommonTopBar
+import ru.axas.heronic.base.compose_items.DropMenuLangSelect
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.PasswordInputTextField
 import ru.axas.heronic.base.compose_items.PhoneTextField
 import ru.axas.heronic.base.extensions.asString
 import ru.axas.heronic.base.extensions.onlyDigit
+import ru.axas.heronic.base.extensions.rememberState
+import ru.axas.heronic.main.LocaleHelper
 import ru.axas.heronic.ui.theme.AppTheme
 
 @Preview
@@ -45,14 +54,18 @@ fun InterPhoneScreen(
     phoneSuccessOld: String = "",
     onClickSignUp: (String) -> Unit = {},
     onClickSignIn: (String, String) -> Unit = { _, _ -> },
+    onChangeLanguage: () -> Unit = {},
     isChooseTerms: Boolean = false,
     checkTerms: () -> Unit = {}
 ) {
     val focusManager = LocalFocusManager.current
+    val context = LocalContext.current as? Activity
 
     var phoneValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(text = phoneSuccessOld))
     }
+
+    var isExpandLangSelectDropMenu by rememberState { false }
 
     var loginValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue())
@@ -100,7 +113,37 @@ fun InterPhoneScreen(
                     .size(dimensionResource(R.dimen.reg_logo_size)),
                 painter = painterResource(R.drawable.ic_heronic_logo),
                 contentDescription = "heronic logo",
-                tint = AppTheme.colors.backgroundPrimary
+                tint = AppTheme.colors.onPink100
+            )
+            CommonTopBar(
+                containerColor = Color.Transparent,
+                rightContent = {
+                    DropMenuLangSelect(
+                        modifier = Modifier.clip(AppTheme.shape.mediumAll),
+                        expanded = isExpandLangSelectDropMenu,
+                        onDismiss = { isExpandLangSelectDropMenu = false },
+                        onSelect = {
+                            onChangeLanguage.invoke()
+                        },
+                        languages = LocaleHelper.languages,
+                        content = {
+                            FilledTonalIconButton(
+                                modifier = Modifier.clip(AppTheme.shape.mediumAll),
+                                colors = IconButtonDefaults.iconButtonColors(
+                                    containerColor = AppTheme.colors.transparentTopIconBackground,
+                                    contentColor = AppTheme.colors.transparentTopIconTint
+                                ),
+                                onClick = { isExpandLangSelectDropMenu = true }
+                            ) {
+                                Icon(
+                                    modifier = Modifier,
+                                    painter = painterResource(R.drawable.ic_globe),
+                                    contentDescription = "Language select"
+                                )
+                            }
+                        }
+                    )
+                }
             )
         }
         Box(

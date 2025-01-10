@@ -1,12 +1,9 @@
 package ru.axas.heronic.screens.main_home.filter
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,8 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -40,17 +35,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.ButtonApp
-import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.ItemForeInterData
 import ru.axas.heronic.base.compose_items.ItemForeInterTime
 import ru.axas.heronic.base.compose_items.OutlinedTextFieldApp
 import ru.axas.heronic.base.compose_items.SwitchRow
 import ru.axas.heronic.base.compose_items.TextDropMenu
-import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.compose_items.TopPanelBackWithReset
 import ru.axas.heronic.base.extensions.asString
-import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
+import ru.axas.heronic.screens.common.sense.screen.SensesScreen
 import ru.axas.heronic.ui.theme.AppTheme
 
 @Composable
@@ -107,7 +100,7 @@ private fun FiltersScreenLocal(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
-                text = R.string.filters_screen_apply.asString(),
+                text = "${R.string.filters_screen_apply.asString()} (${viewState.meetingCount})",
                 onClick = onFiltersApply,
                 backgroundColor = AppTheme.colors.pink100,
                 contentColor = AppTheme.colors.onPink100
@@ -316,7 +309,7 @@ private fun FiltersScreenLocal(
                         style = AppTheme.typography.titleMedium
                     )
 
-                    val senses by rememberUpdatedState(viewState.senses.filter { it.selected })
+                    val senses by rememberUpdatedState(viewState.senseTags.filter { it.selected })
 
                     if (senses.isNotEmpty()) {
                         senses.forEach { sense ->
@@ -336,7 +329,7 @@ private fun FiltersScreenLocal(
                                                 shape = CircleShape
                                             )
                                             .clip(CircleShape)
-                                            .clickableRipple { viewModel.selectSense(sense.code) }
+                                            .clickableRipple { viewModel.selectSenseTag(sense.code) }
                                             .padding(8.dp)
                                             .size(16.dp),
                                         painter = painterResource(R.drawable.ic_cross),
@@ -384,106 +377,6 @@ private fun FiltersScreenLocal(
                         )
                     }
                 }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun SensesScreen(
-    viewModel: FiltersScreenViewModel,
-    viewState: FiltersScreenState
-) {
-    val senses by rememberUpdatedState(viewState.senses)
-
-    BackHandler(onBack = viewModel::prevState)
-
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = AppTheme.colors.backgroundPrimary,
-        topBar = {
-            TopPanelBack(
-                modifier = Modifier,
-                text = R.string.filters_screen_senses.asString(),
-                textStyle = AppTheme.typography.titleSmall,
-                onBackClick = viewModel::prevState
-            )
-        },
-        bottomBar = {
-            ButtonApp(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.default_padding)),
-                text = R.string.filters_screen_save.asString(),
-                onClick = viewModel::prevState,
-                backgroundColor = AppTheme.colors.pink100,
-                contentColor = AppTheme.colors.onPink100
-            )
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(
-                    top = innerPadding.calculateTopPadding(),
-                    bottom = innerPadding.calculateBottomPadding()
-                )
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = dimensionResource(R.dimen.default_padding))
-        ) {
-            InputTextField(
-                modifier = Modifier.padding(top = 16.dp),
-                value = viewState.searchSenseValue,
-                onValueChange = viewModel::updateSearchSenseValue,
-                placeholder = R.string.common_search.asString(),
-                textStyle = AppTheme.typography.bodyLarge,
-                textColor = AppTheme.colors.textPrimary,
-                containerColor = AppTheme.colors.backgroundSecondary,
-                leadingIcon = {
-                    Icon(
-                        modifier = Modifier.size(24.dp),
-                        imageVector = Icons.Default.Search,
-                        contentDescription = null,
-                        tint = AppTheme.colors.textSecondary
-                    )
-                }
-            )
-            if (senses.isNotEmpty()) {
-                FlowRow(
-                    modifier = Modifier
-                        .padding(vertical = dimensionResource(R.dimen.default_padding))
-                        .fillMaxWidth()
-                        .animateContentSize(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    senses.forEach { sense ->
-                        Text(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(
-                                    if (sense.selected) AppTheme.colors.pink100
-                                    else AppTheme.colors.pink20
-                                )
-                                .padding(horizontal = 14.dp, vertical = 8.dp)
-                                .clickableNoRipple { viewModel.selectSense(sense.code) },
-                            text = sense.name,
-                            color = if (sense.selected) AppTheme.colors.onPink100
-                            else AppTheme.colors.onPink20
-                        )
-                    }
-                }
-            } else {
-                Text(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.default_padding)),
-                    text = R.string.filters_screen_senses_not_found.asString(),
-                    textAlign = TextAlign.Center,
-                    color = AppTheme.colors.textSecondary,
-                    style = AppTheme.typography.bodyLarge
-                )
             }
         }
     }

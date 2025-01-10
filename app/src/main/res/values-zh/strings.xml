@@ -36,9 +36,17 @@
     </plurals>
     <string name="meeting_short_info_past">活动已结束</string>
     <string name="meeting_short_info_today">活动在今天</string>
+    <string name="meeting_short_info_tomorrow">活动在明天</string>
     <string name="meeting_short_info_members">%1$s 人，共 %2$s 人</string>
     <string name="meeting_short_info_go">我会去</string>
     <string name="meeting_short_info_not_go">我不来</string>
+    <plurals name="meeting_short_info_contacts_participants_count">
+        <item quantity="other">"%d 朋友和 "</item>
+    </plurals>
+    <plurals name="meeting_short_info_current_participants_count">
+        <item quantity="other">%d 人</item>
+    </plurals>
+    <string name="meeting_short_info_max_participants_count">" 共 %d"</string>
 
     <!-- EditProfileScreen -->
     <string name="edit_profile_screen_title">编辑个人资料</string>
@@ -107,6 +115,7 @@
     <string name="new_meeting_screen_done">完成</string>
     <string name="new_meeting_screen_search_senses">搜索</string>
     <string name="new_meeting_screen_senses_not_found">未找到价值观</string>
+    <string name="new_meeting_screen_create_sense">创建价值</string>
 
     <!-- MeetingScreen -->
     <string name="meeting_screen_expand_description">展开</string>
@@ -133,7 +142,13 @@
     <string name="invite_users_screen_not_found">未找到用户</string>
 
     <!-- VideoScreen -->
-    <string name="video_screen_more_details">详情</string>
+    <string name="video_screen_more_details">详细信息</string>
+    <string name="video_screen_go_filter">前往筛选</string>
+    <string name="video_screen_meetings_not_found_1">事件似乎出现在另一个时间线中！</string>
+    <string name="video_screen_meetings_not_found_2">我们试试其他筛选器？</string>
+
+    <!-- MapScreen -->
+    <string name="map_screen_participants_count">参与者：%d</string>
 
     <!-- NotificationScreen -->
     <string name="notification_screen_title">通知</string>
@@ -143,6 +158,8 @@
     <string name="notification_screen_refuse">拒绝</string>
     <string name="notification_screen_time">在 %1$s 天后</string>
     <string name="notification_screen_empty">暂时没有通知</string>
+    <string name="notification_screen_message_notification">即将开始</string>
+    <string name="notification_screen_message_invite">邀请您参加活动</string>
 
     <!-- FiltersScreen -->
     <string name="filters_screen_title">过滤器</string>
@@ -162,8 +179,10 @@
     <string name="filters_screen_add_sense">添加价值观</string>
     <string name="filters_screen_apply">应用</string>
     <string name="filters_screen_search_senses">搜索</string>
-    <string name="filters_screen_senses_not_found">未找到价值观</string>
+    <string name="filters_screen_senses_not_found_line1">这里似乎在等待你的想法……</string>
+    <string name="filters_screen_senses_not_found_line2">创造一个能够激励他人的价值！</string>
     <string name="filters_screen_save">保存</string>
+    <string name="filters_screen_create_sense">创建价值</string>
 
     <!-- RegistrationScreen -->
     <string name="registration_screen_title">注册</string>
@@ -222,24 +241,43 @@
     <string name="contacts_screen_title">联系人</string>
     <string name="contacts_screen_search">搜索</string>
     <string name="contacts_screen_not_found">未找到用户</string>
+    <string name="senses_screen_title">价值观</string>
+    <string name="senses_screen_not_found">未找到价值观</string>
+    <string name="senses_screen_sense">价值</string>
+    <string name="senses_screen_score">评分</string>
+    <string name="senses_screen_dynamic">动态</string>
+    <string name="senses_screen_all_regions">所有地区</string>
+    <string name="regions_screen_all_regions">所有地区</string>
+    <string name="regions_screen_not_found">未找到地区</string>
+    <string name="ideologs_screen_all_regions">所有地区</string>
+    <string name="ideologs_screen_not_found">未找到思想家</string>
 
 
     <!-- Common TODO (for example: done, save, search, etc...) -->
     <!-- Example: name="common_..." -->
     <!-- TODO - 排列成字母顺序 (a-z) -->
+    <string name="common_cancel">取消</string>
     <string name="common_collapse">收起</string>
+    <string name="common_continue">继续</string>
+    <string name="common_delete">删除</string>
+    <string name="common_done">完成</string>
     <string name="common_expand">展开</string>
     <string name="common_hide">隐藏</string>
-    <string name="common_show">显示</string>
-    <string name="common_done">完成</string>
-    <string name="common_delete">删除</string>
-    <string name="common_cancel">取消</string>
     <string name="common_login">登录名</string>
-    <string name="common_password">密码</string>
-    <string name="common_continue">继续</string>
-    <string name="common_reset">重置</string>
+    <string name="common_meeting_past">活动已结束</string>
+    <string name="common_meeting_today">活动是今天</string>
+    <string name="common_meeting_tomorrow">活动是明天</string>
+    <plurals name="common_meeting_days_count">
+        <item quantity="other">%d 天后</item>
+    </plurals>
     <string name="common_no">否</string>
+    <string name="common_password">密码</string>
+    <string name="common_reset">重置</string>
+    <string name="common_search">搜索</string>
+    <string name="common_show">显示</string>
+    <string name="common_text_exit">您想退出应用程序吗？</string>
     <string name="common_yes">是</string>
+
 
 
     <string name="pas_vis_toggle">切换密码可见性</string>

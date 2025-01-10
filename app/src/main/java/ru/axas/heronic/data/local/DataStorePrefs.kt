@@ -4,7 +4,9 @@ import android.content.Context
 import androidx.datastore.core.Serializer
 import androidx.datastore.dataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -29,10 +31,9 @@ class DataStorePrefs @Inject constructor(@ApplicationContext val context: Contex
         //Токен с сервера
         fun putToken(token: String) = updateLocalData { it.copy(token = token) }
         fun getToken() = getLocalData().token
-
-//        //Токен Firebase
-//        fun putTokenFirebase(token: String) = updateLocalData { it.copy(tokenFirebase = token) }
-//        fun getTokenFirebase() = getLocalData().tokenFirebase
+        fun getTokenFlow(): Flow<String?> {
+            return context.dataStore.data.map { it.token }
+        }
     }
 
 //    //Переключение уведомлений
