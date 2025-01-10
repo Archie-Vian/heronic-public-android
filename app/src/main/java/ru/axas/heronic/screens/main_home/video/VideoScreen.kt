@@ -156,7 +156,7 @@ private fun VideoPager(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    meeting.senseTags.forEach { sense ->
+                    meeting.senseTags.take(5).forEach { sense ->
                         Text(
                             modifier = Modifier
                                 .clip(AppTheme.shape.smallAll)

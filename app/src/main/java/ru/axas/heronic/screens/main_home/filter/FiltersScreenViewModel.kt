@@ -294,7 +294,7 @@ class FiltersScreenViewModel @Inject constructor(
             maxFee = if (endPrice.text.isEmpty()) null else endPrice.text.toInt(),
             validated = isMeetingsCheck,
             restricted = isMeetingsOpen,
-            senseTagCodes = senses.filter { it.selected }.map { it.code }
+            senseTagCodes = senseTags.filter { it.selected }.map { it.code }
         )
     }
 

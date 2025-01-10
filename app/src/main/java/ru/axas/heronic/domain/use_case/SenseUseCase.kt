@@ -33,7 +33,6 @@ class SenseUseCase @Inject constructor(
         )
     }
 
-
     suspend fun createSense(
         body: CreateSenseBody,
         startFlow: () -> Unit,

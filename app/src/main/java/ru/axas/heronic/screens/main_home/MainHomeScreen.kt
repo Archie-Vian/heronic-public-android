@@ -94,7 +94,6 @@ private fun MainHomeContent(
 
     LaunchedEffect(meetings) {
         videoViewModel.updateMeetings(meetings)
-        mapViewModel.updateMeetings(meetings)
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
