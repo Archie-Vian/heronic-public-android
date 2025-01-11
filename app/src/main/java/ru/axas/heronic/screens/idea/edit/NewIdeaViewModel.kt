@@ -477,6 +477,25 @@ class NewIdeaViewModel @Inject constructor(
         }
     }
 
+    fun removePrinciple(id: String) {
+        val value = viewState.value
+        viewModelScope.launch {
+            ideaUseCase.deletePrinciple(ideaId = value.code!!,
+                principleId = id,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    _viewState.update { state ->
+                        state.copy(principles = value.principles.filter {
+                            it.id != id
+                        })
+                    }
+                }
+            )
+        }
+    }
+
     fun selectDetailsType(detailsType: IdeaDetailsType) {
         _viewState.update { state ->
             state.copy(selectedDetailsType = detailsType)

@@ -48,6 +48,7 @@ import ru.axas.heronic.models.api.idea.IdeaPrinciple
 import ru.axas.heronic.models.api.idea.IdeaResource
 import ru.axas.heronic.models.local.IdeaDetailsType
 import ru.axas.heronic.screens.common.user.UserCardWithEditableTitle
+import ru.axas.heronic.screens.idea.DismissibleItem
 import ru.axas.heronic.screens.idea.IdeaPrincipleItem
 import ru.axas.heronic.screens.idea.edit.NewIdeaScreenState
 import ru.axas.heronic.screens.idea.edit.NewIdeaViewModel
@@ -236,11 +237,23 @@ private fun LazyListScope.ideaSectionPrinciples(
 ) {
     if (principles.isNotEmpty()) {
         items(principles) { principle ->
-            IdeaPrincipleItem(principle) { name, description ->
-                viewModel.updatePrinciple(
-                    principle.copy(name = name, description = description)
-                )
-            }
+            // Обёртка для свайпа
+            DismissibleItem(
+                item = principle,
+                onDelete = { deletedPrinciple ->
+                    viewModel.removePrinciple(deletedPrinciple.id)
+                },
+                content = {
+                    IdeaPrincipleItem(
+                        principle = principle,
+                        onEdit = { name, description ->
+                            viewModel.updatePrinciple(
+                                principle.copy(name = name, description = description)
+                            )
+                        }
+                    )
+                }
+            )
         }
     } else {
         item {
@@ -340,14 +353,23 @@ private fun LazyListScope.ideaSectionContacts(
 ) {
     if (contacts.isNotEmpty()) {
         items(contacts) { contact ->
-            UserCardWithEditableTitle(
-                fullName = contact.user.fullName,
-                status = contact.title.ifEmpty { contact.user.status },
-                nickname = contact.user.nickname,
-                avatarId = contact.user.avatarId,
-                token = token,
-                onCardClick = { viewModel.goToProfile(contact.user.id, navController) },
-                assignNewTitle = { title -> viewModel.updateContact(contact.copy(title = title)) }
+
+            DismissibleItem(
+                item = contact,
+                onDelete = { deletedPrinciple ->
+                    viewModel.selectUser(deletedPrinciple.user.id)
+                },
+                content = {
+                    UserCardWithEditableTitle(
+                        fullName = contact.user.fullName,
+                        status = contact.title.ifEmpty { contact.user.status },
+                        nickname = contact.user.nickname,
+                        avatarId = contact.user.avatarId,
+                        token = token,
+                        onCardClick = { viewModel.goToProfile(contact.user.id, navController) },
+                        assignNewTitle = { title -> viewModel.updateContact(contact.copy(title = title)) }
+                    )
+                }
             )
         }
     } else {
