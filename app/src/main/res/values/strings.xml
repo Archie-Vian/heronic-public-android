@@ -102,7 +102,7 @@
     <string name="new_idea_screen_empty_senses">Здесь будут ценности, которые реализует твоя идея</string>
     <string name="idea_screen_principles_section">Принципы</string>
     <string name="idea_screen_resources_section">Ресурсы</string>
-    <string name="idea_screen_contacts_section">Контакты</string>
+    <string name="idea_screen_contacts_section">Лица</string>
     <string name="idea_screen_empty_principles">Пока нет принципов</string>
     <string name="idea_screen_empty_resources">Пока нет ресурсов</string>
     <string name="idea_screen_empty_contacts">Пока нет контактов</string>

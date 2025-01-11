@@ -24,6 +24,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,7 +47,7 @@ import ru.axas.heronic.models.api.idea.IdeaContact
 import ru.axas.heronic.models.api.idea.IdeaPrinciple
 import ru.axas.heronic.models.api.idea.IdeaResource
 import ru.axas.heronic.models.local.IdeaDetailsType
-import ru.axas.heronic.screens.common.user.UserCard
+import ru.axas.heronic.screens.common.user.UserCardWithEditableTitle
 import ru.axas.heronic.screens.idea.IdeaPrincipleItem
 import ru.axas.heronic.screens.idea.edit.NewIdeaScreenState
 import ru.axas.heronic.screens.idea.edit.NewIdeaViewModel
@@ -62,7 +63,7 @@ fun NewIdeaDetailsScreen(
     onBackClick: () -> Unit = {},
     onNextClick: () -> Unit = {}
 ) {
-    var selectedDetailsType by rememberState { IdeaDetailsType.PRINCIPLES }
+    val selectedDetailsType by rememberUpdatedState(viewState.selectedDetailsType)
     var showBottomSheet by rememberState { false }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
@@ -101,7 +102,7 @@ fun NewIdeaDetailsScreen(
                     detailsType = IdeaDetailsType.PRINCIPLES,
                     selectedDetailsType = selectedDetailsType,
                     onTabSelect = {
-                        selectedDetailsType = it
+                        viewModel.selectDetailsType(it)
                         scope.launch {
                             sheetState.hide()
                             showBottomSheet = false
@@ -113,7 +114,7 @@ fun NewIdeaDetailsScreen(
                     detailsType = IdeaDetailsType.RESOURCES,
                     selectedDetailsType = selectedDetailsType,
                     onTabSelect = {
-                        selectedDetailsType = it
+                        viewModel.selectDetailsType(it)
                         scope.launch {
                             sheetState.hide()
                             showBottomSheet = false
@@ -125,7 +126,7 @@ fun NewIdeaDetailsScreen(
                     detailsType = IdeaDetailsType.CONTACTS,
                     selectedDetailsType = selectedDetailsType,
                     onTabSelect = {
-                        selectedDetailsType = it
+                        viewModel.selectDetailsType(it)
                         scope.launch {
                             sheetState.hide()
                             showBottomSheet = false
@@ -339,13 +340,14 @@ private fun LazyListScope.ideaSectionContacts(
 ) {
     if (contacts.isNotEmpty()) {
         items(contacts) { contact ->
-            UserCard(
+            UserCardWithEditableTitle(
                 fullName = contact.user.fullName,
-                status = contact.user.status,
+                status = contact.title.ifEmpty { contact.user.status },
                 nickname = contact.user.nickname,
                 avatarId = contact.user.avatarId,
                 token = token,
-                onCardClick = { viewModel.goToProfile(contact.user.id, navController) }
+                onCardClick = { viewModel.goToProfile(contact.user.id, navController) },
+                assignNewTitle = { title -> viewModel.updateContact(contact.copy(title = title)) }
             )
         }
     } else {

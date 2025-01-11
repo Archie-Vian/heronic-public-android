@@ -31,6 +31,7 @@ import ru.axas.heronic.models.api.idea.IdeaPrincipleRequestBody
 import ru.axas.heronic.models.api.idea.IdeaRequestBody
 import ru.axas.heronic.models.api.idea.IdeaResource
 import ru.axas.heronic.models.api.sense.CreateSenseBody
+import ru.axas.heronic.models.local.IdeaDetailsType
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
@@ -49,7 +50,7 @@ enum class NewIdeaContentState {
     DESCRIPTION, SENSES, DETAILS, CONTACTS;
 
     companion object {
-        private var currentIndex = 0
+        private var currentIndex = 2
 
         private fun current() = entries[currentIndex]
 
@@ -74,10 +75,11 @@ enum class NewIdeaContentState {
 }
 
 data class NewIdeaScreenState(
-    val contentState: NewIdeaContentState = NewIdeaContentState.DESCRIPTION,
+    val contentState: NewIdeaContentState = NewIdeaContentState.DETAILS,
+    val selectedDetailsType: IdeaDetailsType = IdeaDetailsType.PRINCIPLES,
     override val searchSenseTagValue: TextFieldValue = TextFieldValue(),
     override val searchUserValue: TextFieldValue = TextFieldValue(),
-    val code: String? = null,
+    val code: String? = "OCHMT",
     val title: TextFieldValue = TextFieldValue(),
     val description: TextFieldValue = TextFieldValue(),
     override val senseTags: List<SenseTag> = emptyList(),
@@ -473,7 +475,46 @@ class NewIdeaViewModel @Inject constructor(
                 }
             )
         }
+    }
 
+    fun selectDetailsType(detailsType: IdeaDetailsType) {
+        _viewState.update { state ->
+            state.copy(selectedDetailsType = detailsType)
+        }
+    }
+
+    override fun onCleared() {
+        NewIdeaContentState.clear()
+        super.onCleared()
+    }
+
+    fun updateContact(updatedItem: IdeaContact) {
+        val state = viewState.value
+        viewModelScope.launch {
+            ideaUseCase.updateContact(ideaId = state.code!!,
+                userId = updatedItem.user.id,
+                body = IdeaContactRequestBody(
+                    userId = updatedItem.user.id,
+                    title = updatedItem.title,
+                    position = updatedItem.position
+                ),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { updatedValue ->
+                    _viewState.update { state ->
+                        val updatedContacts = state.contacts.map { contact ->
+                            if (contact.user.id == updatedItem.user.id) {
+                                updatedValue
+                            } else {
+                                contact
+                            }
+                        }
+                        state.copy(contacts = updatedContacts)
+                    }
+                }
+            )
+        }
     }
 
 }
