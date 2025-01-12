@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
@@ -47,9 +48,10 @@ import ru.axas.heronic.models.api.idea.IdeaContact
 import ru.axas.heronic.models.api.idea.IdeaPrinciple
 import ru.axas.heronic.models.api.idea.IdeaResource
 import ru.axas.heronic.models.local.IdeaDetailsType
+import ru.axas.heronic.screens.common.DismissibleItem
 import ru.axas.heronic.screens.common.user.UserCardWithEditableTitle
-import ru.axas.heronic.screens.idea.DismissibleItem
 import ru.axas.heronic.screens.idea.IdeaPrincipleItem
+import ru.axas.heronic.screens.idea.IdeaResourceItem
 import ru.axas.heronic.screens.idea.edit.NewIdeaScreenState
 import ru.axas.heronic.screens.idea.edit.NewIdeaViewModel
 import ru.axas.heronic.ui.theme.AppTheme
@@ -302,12 +304,38 @@ private fun LazyListScope.ideaSectionResources(
     resources: List<IdeaResource>,
 ) {
     if (resources.isNotEmpty()) {
-
+        items(resources) { resource ->
+            val context = LocalContext.current
+            // Обёртка для свайпа
+            DismissibleItem(
+                item = resource,
+                onDelete = { deletedPrinciple ->
+                    viewModel.removeResource(deletedPrinciple.id)
+                },
+                content = {
+                    IdeaResourceItem(
+                        resource = resource,
+                        onEdit = { name, link ->
+                            viewModel.updateResource(
+                                resource.copy(name = name, link = link)
+                            )
+                        },
+                        uploadResource = { path, resourceId ->
+                            viewModel.uploadResource(
+                                path,
+                                resourceId,
+                                context
+                            )
+                        }
+                    )
+                }
+            )
+        }
     } else {
         item {
             Text(
                 modifier = Modifier.padding(vertical = dimensionResource(R.dimen.default_padding)),
-                text = R.string.idea_screen_empty_resources.asString(),
+                text = R.string.idea_screen_empty_principles.asString(),
                 textAlign = TextAlign.Center,
                 color = AppTheme.colors.textSecondary,
                 style = AppTheme.typography.bodyLarge
@@ -320,9 +348,7 @@ private fun LazyListScope.ideaSectionResources(
                 .fillMaxWidth()
                 .padding(top = dimensionResource(R.dimen.default_padding))
                 .clip(RoundedCornerShape(8.dp))
-                .clickableRipple(onClick = {
-//                    TODO: Добавление ресурса
-                })
+                .clickableRipple(onClick = { viewModel.addResource() })
                 .padding(vertical = 12.dp, horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -334,7 +360,6 @@ private fun LazyListScope.ideaSectionResources(
                 contentDescription = "",
                 tint = AppTheme.colors.pink100
             )
-
             Text(
                 modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.small_def_padding)),
                 text = R.string.new_meeting_screen_add_resource.asString(),

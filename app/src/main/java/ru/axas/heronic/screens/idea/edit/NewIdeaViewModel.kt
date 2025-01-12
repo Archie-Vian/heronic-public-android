@@ -1,6 +1,8 @@
 package ru.axas.heronic.screens.idea.edit
 
 import android.content.Context
+import android.net.Uri
+import android.webkit.MimeTypeMap
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
@@ -30,6 +32,7 @@ import ru.axas.heronic.models.api.idea.IdeaPrinciple
 import ru.axas.heronic.models.api.idea.IdeaPrincipleRequestBody
 import ru.axas.heronic.models.api.idea.IdeaRequestBody
 import ru.axas.heronic.models.api.idea.IdeaResource
+import ru.axas.heronic.models.api.idea.IdeaResourceRequestBody
 import ru.axas.heronic.models.api.sense.CreateSenseBody
 import ru.axas.heronic.models.local.IdeaDetailsType
 import ru.axas.heronic.models.local.gDLoaderStart
@@ -69,7 +72,7 @@ enum class NewIdeaContentState {
         }
 
         fun clear() {
-            currentIndex = 0
+            currentIndex = 2
         }
     }
 }
@@ -113,6 +116,7 @@ class NewIdeaViewModel @Inject constructor(
     private var jobSearch: Job? = null
 
     init {
+        onCleared()
         viewModelScope.launch {
             getSenses("")
             getContacts("")
@@ -449,6 +453,88 @@ class NewIdeaViewModel @Inject constructor(
         }
     }
 
+    fun addResource() {
+        val state = viewState.value
+        viewModelScope.launch {
+            ideaUseCase.addResource(ideaId = state.code!!,
+                IdeaResourceRequestBody(
+                    name = "Ресурс ${state.resources.size + 1}",
+                    link = "http://heronic.io",
+                    position = state.resources.size + 1,
+                    mimeType = ""
+                ),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    _viewState.update { state ->
+                        state.copy(
+                            resources = Stream.concat(
+                                state.resources.stream(), Stream.of(
+                                    IdeaResource(
+                                        id = newValue.id,
+                                        name = newValue.name,
+                                        link = newValue.link,
+                                        position = newValue.position,
+                                        mimeType = newValue.mimeType
+                                    )
+                                )
+                            ).collect(Collectors.toList())
+                        )
+                    }
+                }
+            )
+        }
+    }
+
+    fun updateResource(updatedItem: IdeaResource) {
+        val state = viewState.value
+        viewModelScope.launch {
+            ideaUseCase.updateResource(ideaId = state.code!!,
+                updatedItem.id, IdeaResourceRequestBody(
+                    name = updatedItem.name,
+                    link = updatedItem.link,
+                    position = updatedItem.position,
+                    mimeType = updatedItem.mimeType
+                ),
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { updatedValue ->
+                    _viewState.update { state ->
+                        val updatedPrinciples = state.resources.map { resource ->
+                            if (resource.id == updatedItem.id) {
+                                updatedValue
+                            } else {
+                                resource
+                            }
+                        }
+                        state.copy(resources = updatedPrinciples)
+                    }
+                }
+            )
+        }
+    }
+
+    fun removeResource(id: String) {
+        val value = viewState.value
+        viewModelScope.launch {
+            ideaUseCase.deleteResource(ideaId = value.code!!,
+                resourceId = id,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = {
+                    _viewState.update { state ->
+                        state.copy(resources = value.resources.filter {
+                            it.id != id
+                        })
+                    }
+                }
+            )
+        }
+    }
+
     fun updatePrinciple(updatedItem: IdeaPrinciple) {
         val state = viewState.value
         viewModelScope.launch {
@@ -536,4 +622,50 @@ class NewIdeaViewModel @Inject constructor(
         }
     }
 
+    fun uploadResource(imagePath: Uri, resourceId: String, context: Context) {
+        val type = context.contentResolver.getType(imagePath)
+            ?: MimeTypeMap.getFileExtensionFromUrl(imagePath.toString())
+                ?.let { MimeTypeMap.getSingleton().getMimeTypeFromExtension(it) }
+            ?: "application/octet-stream"
+
+        val file = createTempFileFromUri(context, imagePath)
+
+        viewModelScope.launch {
+            val requestBody: RequestBody = file.asRequestBody(type.toMediaTypeOrNull())
+
+            val imagePart = MultipartBody.Part.createFormData(
+                "file",
+                file.name,
+                requestBody
+            )
+
+
+            mediaUseCase.uploadAvatar(
+                body = imagePart,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop,
+                successFlow = { newValue ->
+                    val state = viewState.value
+                    state.resources.map { resource ->
+                        if (resource.id == resourceId) {
+                            updateResource(resource.copy(link = "http://heronic.io/api/file/${newValue.id}"))
+                        }
+                    }
+                }
+            )
+        }
+    }
+
+    private fun createTempFileFromUri(context: Context, uri: Uri): File {
+        val inputStream = context.contentResolver.openInputStream(uri)
+            ?: error("Не удалось открыть поток для Uri=$uri")
+        val tempFile = File.createTempFile("temp", null, context.cacheDir)
+        inputStream.use { input ->
+            tempFile.outputStream().use { output ->
+                input.copyTo(output)
+            }
+        }
+        return tempFile
+    }
 }

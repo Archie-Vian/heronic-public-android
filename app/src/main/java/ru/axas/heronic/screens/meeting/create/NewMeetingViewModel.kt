@@ -108,6 +108,7 @@ class NewMeetingViewModel @Inject constructor(
     private var jobSearch: Job? = null
 
     init {
+        onCleared()
         viewModelScope.launch {
             getSenses("")
         }

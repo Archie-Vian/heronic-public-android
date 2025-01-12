@@ -25,7 +25,7 @@ data class IdeaResource(
     val id: String,
     val name: String,
     val link: String,
-    val mimeType: String,
+    val mimeType: String?,
     val position: Int
 )
 
