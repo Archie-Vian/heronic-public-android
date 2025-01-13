@@ -185,7 +185,7 @@ private fun LazyListScope.detailsSection(
         }
 
         IdeaDetailsType.RESOURCES -> {
-            ideaSectionResources(viewModel, resources)
+            ideaSectionResources(viewModel, resources, token)
         }
 
         IdeaDetailsType.CONTACTS -> {
@@ -302,6 +302,7 @@ private fun LazyListScope.ideaSectionPrinciples(
 private fun LazyListScope.ideaSectionResources(
     viewModel: NewIdeaViewModel,
     resources: List<IdeaResource>,
+    token: String,
 ) {
     if (resources.isNotEmpty()) {
         items(resources) { resource ->
@@ -324,9 +325,10 @@ private fun LazyListScope.ideaSectionResources(
                             viewModel.uploadResource(
                                 path,
                                 resourceId,
-                                context
+                                context,
                             )
-                        }
+                        },
+                        token = token
                     )
                 }
             )

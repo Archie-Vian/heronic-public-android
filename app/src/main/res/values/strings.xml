@@ -106,6 +106,8 @@
     <string name="idea_screen_empty_principles">Пока нет принципов</string>
     <string name="idea_screen_empty_resources">Пока нет ресурсов</string>
     <string name="idea_screen_empty_contacts">Пока нет контактов</string>
+    <string name="idea_screen_upload_resource">Загрузить ресурс</string>
+    <string name="idea_screen_link_resource">Сохранить</string>
     <string name="new_meeting_screen_add_principle">Добавить принцип</string>
     <string name="new_meeting_screen_add_resource">Добавить ресурс</string>
     <string name="new_meeting_screen_add_contact">Добавить контакт</string>

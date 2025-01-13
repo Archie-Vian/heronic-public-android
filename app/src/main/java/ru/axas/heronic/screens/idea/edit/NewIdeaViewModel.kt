@@ -649,7 +649,7 @@ class NewIdeaViewModel @Inject constructor(
                     val state = viewState.value
                     state.resources.map { resource ->
                         if (resource.id == resourceId) {
-                            updateResource(resource.copy(link = "http://heronic.io/api/file/${newValue.id}"))
+                            updateResource(resource.copy(link = "http://api.heronic.io/api/file/${newValue.id}"))
                         }
                     }
                 }
