@@ -71,8 +71,9 @@ data class MetaApi(
 
 @Serializable
 data class PaginationApi(
-    val has_next: Boolean? = null,
-    val has_prev: Boolean? = null,
+    val hasNext: Boolean? = null,
+    val hasPrev: Boolean? = null,
     val page: Int? = null,
-    val total: Int? = null
+    val total: Int? = null,
+    val isFirst: Boolean? = null
 )

@@ -90,10 +90,10 @@ private fun MainHomeContent(
     val meetings = filtersViewState.meetings
     val token = mainViewState.token
 
-    LaunchedEffect(Unit) { filtersViewModel.filterMeetings { } }
-
-    LaunchedEffect(meetings) {
-        videoViewModel.updateMeetings(meetings)
+    LaunchedEffect(Unit) {
+        filtersViewModel.filterMeetings { hasNext ->
+            videoViewModel.updateHasNext(hasNext)
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -104,7 +104,12 @@ private fun MainHomeContent(
                 } else {
                     VideoScreen(
                         viewModel = videoViewModel,
-                        navController = navController
+                        navController = navController,
+                        meetings = meetings,
+                        filterBody = filtersViewModel.getFilterBody(),
+                        onMeetingsUpdate = { meetings ->
+                            filtersViewModel.updateMeetings(meetings)
+                        }
                     )
                 }
             }
@@ -128,7 +133,7 @@ private fun MainHomeContent(
                 FiltersScreenContent(
                     viewModel = filtersViewModel,
                     onBackClick = {
-                        filtersViewModel.clearScreenState()
+                        filtersViewModel.clearScreenState() // TODO
                         when (prevContentState) {
                             MainHomeContentState.VIDEO -> mainViewModel.goToVideo()
                             MainHomeContentState.MAP -> mainViewModel.goToMap()
@@ -137,7 +142,8 @@ private fun MainHomeContent(
                         }
                     },
                     onFiltersApply = {
-                        filtersViewModel.filterMeetings {
+                        filtersViewModel.filterMeetings { hasNext ->
+                            videoViewModel.updateHasNext(hasNext)
                             when (prevContentState) {
                                 MainHomeContentState.VIDEO -> mainViewModel.goToVideo()
                                 MainHomeContentState.MAP -> mainViewModel.goToMap()

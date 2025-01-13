@@ -298,29 +298,17 @@ class FiltersScreenViewModel @Inject constructor(
         )
     }
 
-    fun filterMeetings(onSuccess: () -> Unit) {
-        val state = viewState.value
+    fun filterMeetings(onSuccess: (hasNext: Boolean) -> Unit) {
         viewModelScope.launch {
             meetingUseCase.filterMeetings(
-                filterBody = FilterMeetingBody(
-                    regionCode = state.currentRegion?.code,
-                    minDate = state.startDate?.toDateString(),
-                    maxDate = state.endDate?.toDateString(),
-                    minTime = state.startTime?.toTimeString(),
-                    maxTime = state.endTime?.toTimeString(),
-                    minFee = if (state.startPrice.text.isEmpty()) null else state.startPrice.text.toInt(),
-                    maxFee = if (state.endPrice.text.isEmpty()) null else state.endPrice.text.toInt(),
-                    validated = state.isMeetingsCheck,
-                    restricted = state.isMeetingsOpen,
-                    senseTagCodes = state.senseTags.filter { it.selected }.map { it.code }
-                ),
+                filterBody = getFilterBody(),
                 page = 0,
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
-                successFlow = { meetings ->
+                successFlow = { meetings, meta ->
                     _viewState.update { it.copy(meetings = meetings) }
-                    onSuccess()
+                    onSuccess(meta.paginator?.hasNext ?: false)
                     // закрыть экран и установить значение в датастор
                     // value -> datastore.save(value)
                 }
@@ -358,8 +346,19 @@ class FiltersScreenViewModel @Inject constructor(
         val emptyTextFieldValue = TextFieldValue()
         jobSearch?.cancel()
         jobSearch = viewModelScope.launch {
-            _viewState.update { it.copy(searchSenseTagValue = emptyTextFieldValue, senseTags = emptyList()) }
+            _viewState.update {
+                it.copy(
+                    searchSenseTagValue = emptyTextFieldValue,
+                    senseTags = emptyList()
+                )
+            }
             getSenses(emptyTextFieldValue.text)
+        }
+    }
+
+    fun updateMeetings(meetings: List<Meeting>) {
+        _viewState.update {
+            it.copy(meetings = meetings)
         }
     }
 }

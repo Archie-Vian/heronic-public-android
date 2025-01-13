@@ -77,6 +77,8 @@ import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.findActivity
 import ru.axas.heronic.base.extensions.rememberState
 import ru.axas.heronic.base.utils.log.logE
+import ru.axas.heronic.models.api.FilterMeetingBody
+import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.MeetingPromo
 import ru.axas.heronic.ui.effect.AnimationEffect
 import ru.axas.heronic.ui.effect.PlayerErrorEffect
@@ -86,7 +88,10 @@ import ru.axas.heronic.ui.theme.AppTheme
 @Composable
 fun VideoScreen(
     viewModel: VideoViewModel,
-    navController: NavHostController
+    navController: NavHostController,
+    meetings: List<Meeting>,
+    filterBody: FilterMeetingBody,
+    onMeetingsUpdate: (List<Meeting>) -> Unit // для обновления списка meetings при пагинации
 ) {
     Box(
         modifier = Modifier
@@ -96,7 +101,14 @@ fun VideoScreen(
     ) {
         val state by viewModel.viewState.collectAsState()
 
-        VideoPager(state, viewModel, navController)
+        VideoPager(
+            state = state,
+            viewModel = viewModel,
+            navController = navController,
+            meetings = meetings,
+            filterBody = filterBody,
+            onMeetingsUpdate = onMeetingsUpdate
+        )
     }
 
     DisposableEffect(Unit) {
@@ -111,9 +123,12 @@ fun VideoScreen(
 private fun VideoPager(
     state: VideoScreenState,
     viewModel: VideoViewModel,
-    navController: NavHostController
+    navController: NavHostController,
+    meetings: List<Meeting>,
+    filterBody: FilterMeetingBody,
+    onMeetingsUpdate: (List<Meeting>) -> Unit
 ) {
-    val pagerState = rememberPagerState(pageCount = { state.meetings.size })
+    val pagerState = rememberPagerState(pageCount = { meetings.size })
 
     val fling = PagerDefaults.flingBehavior(
         state = pagerState,
@@ -128,18 +143,29 @@ private fun VideoPager(
     VerticalPager(
         state = pagerState,
         horizontalAlignment = Alignment.CenterHorizontally,
-        key = { state.meetings[it].id },
+        key = { meetings[it].id },
         beyondViewportPageCount = 1,
         flingBehavior = fling,
     ) { index ->
-        val meeting = state.meetings[index]
-        Box(modifier = Modifier.fillMaxSize()) {
+
+        if (index == pagerState.pageCount - 2 && state.hasNext) {
+            viewModel.loadMeetings(
+                filterBody = filterBody,
+                currentMeetings = meetings,
+                onSuccess = onMeetingsUpdate
+            )
+        }
+
+        val meeting = meetings[index]
+
+        Box(Modifier.fillMaxSize()) {
             if (index == pagerState.settledPage) {
                 state.playMediaAt(index)
                 VideoCard(
                     player = state.player,
                     viewModel = viewModel,
-                    isBuffering = state.isBuffering
+                    isBuffering = state.isBuffering,
+                    meetings = meetings
                 )
             } else {
 //                VideoThumbnail(video = state.videos[index])
@@ -238,7 +264,7 @@ private fun VideoPager(
                         onClick = {
                             viewModel.goMeetingScreen(
                                 navController,
-                                state.meetings[index].id
+                                meetings[index].id
                             )
                         }
                     )
@@ -253,7 +279,8 @@ private fun VideoPager(
 private fun VideoCard(
     player: Player?,
     viewModel: VideoViewModel,
-    isBuffering: Boolean
+    isBuffering: Boolean,
+    meetings: List<Meeting>
 ) {
     val context = LocalContext.current
     var aspectRatio by rememberState { 1f }
@@ -262,7 +289,7 @@ private fun VideoCard(
         when (lifecycleEvent) {
             Lifecycle.Event.ON_START -> {
 //                logE("VerticalPager [createPlayer]")
-                viewModel.createPlayer(context)
+                viewModel.createPlayer(context, meetings)
             }
 
             Lifecycle.Event.ON_STOP -> {
