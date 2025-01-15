@@ -1,8 +1,6 @@
 package ru.axas.heronic.screens.common
 
-import android.content.Context
 import android.net.Uri
-import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -273,6 +271,7 @@ fun FileOrLinkBottomSheet(
     headerText: String,
     placeholderTextFirst: String,
     placeholderTextSecond: String,
+    uploadButtonText: String,
     doneButtonText: String,
     currentContentFirst: String,
     currentContentSecond: String,
@@ -291,6 +290,7 @@ fun FileOrLinkBottomSheet(
                 // Обработка и загрузка файла
                     CoroutineScope(Dispatchers.IO).launch {
                         uploadResource(it)
+                        onDismiss()
                 }
             }
         }
@@ -341,7 +341,7 @@ fun FileOrLinkBottomSheet(
             OutlinedTextFieldApp(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f),
+                    .weight(2f),
                 value = newFirstValue,
                 isEnabledBorder = false,
                 onValueChange = { newFirstValue = it },
@@ -385,7 +385,7 @@ fun FileOrLinkBottomSheet(
             )
 
             ButtonApp(
-                text = doneButtonText,
+                text = uploadButtonText,
                 onClick = {
                     pickFileLauncher.launch("*/*")
                 },
@@ -409,16 +409,5 @@ fun FileOrLinkBottomSheet(
                     .fillMaxWidth()
             )
         }
-    }
-}
-
-private fun getPathFromUri(context: Context, uri: Uri): String? {
-    val filePathColumn = arrayOf(MediaStore.Files.FileColumns.DATA)
-    val cursor = context.contentResolver.query(uri, filePathColumn, null, null, null)
-    return cursor?.use {
-        if (it.moveToFirst()) {
-            val columnIndex = it.getColumnIndexOrThrow(filePathColumn[0])
-            it.getString(columnIndex)
-        } else null
     }
 }
