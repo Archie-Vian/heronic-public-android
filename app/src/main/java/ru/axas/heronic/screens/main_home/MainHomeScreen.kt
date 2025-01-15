@@ -92,7 +92,7 @@ private fun MainHomeContent(
 
     LaunchedEffect(Unit) {
         filtersViewModel.filterMeetings { hasNext ->
-            videoViewModel.updateHasNext(hasNext)
+            videoViewModel.refreshAfterFirstResponse(hasNext)
         }
     }
 
@@ -143,7 +143,7 @@ private fun MainHomeContent(
                     },
                     onFiltersApply = {
                         filtersViewModel.filterMeetings { hasNext ->
-                            videoViewModel.updateHasNext(hasNext)
+                            videoViewModel.refreshAfterFirstResponse(hasNext)
                             when (prevContentState) {
                                 MainHomeContentState.VIDEO -> mainViewModel.goToVideo()
                                 MainHomeContentState.MAP -> mainViewModel.goToMap()

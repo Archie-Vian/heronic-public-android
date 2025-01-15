@@ -186,24 +186,33 @@ class VideoViewModel @Inject constructor(
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
-                successFlow = { meetings, meta ->
-                    _viewState.update { it.copy(hasNext = meta.paginator?.hasNext ?: false) }
-                    page++
-                    val newMeetings = currentMeetings + meetings.filter { it !in currentMeetings }
-                    onSuccess(newMeetings)
-                    viewState.value.player?.apply {
-                        setMediaItems(newMeetings.toMediaItems())
-                        prepare()
+                successFlow = { api ->
+                    val meetings = api.data
+                    val hasNext = api.meta?.paginator?.hasNext ?: false
+                    if (meetings != null) {
+                        logE("Что-то произошло")
+                        logE("page: $page")
+                        _viewState.update { it.copy(hasNext = hasNext) }
+                        page++
+                        val newMeetings = currentMeetings + meetings.filter {
+                            it !in currentMeetings
+                        }
+                        viewState.value.player?.apply {
+                            setMediaItems(newMeetings.toMediaItems())
+                            prepare()
+                        }
+                        onSuccess(newMeetings)
                     }
                 }
             )
         }
     }
 
-    fun updateHasNext(hasNext: Boolean) {
+    fun refreshAfterFirstResponse(hasNext: Boolean) {
         _viewState.update {
             it.copy(hasNext = hasNext)
         }
+        page = 1
     }
 
 //    fun updateMeetings(meetings: List<Meeting>) {

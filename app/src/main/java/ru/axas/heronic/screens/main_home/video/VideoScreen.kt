@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -148,7 +149,23 @@ private fun VideoPager(
         flingBehavior = fling,
     ) { index ->
 
-        if (index == pagerState.pageCount - 2 && state.hasNext) {
+//        logE("index = $index")
+//        logE("currentPage = ${pagerState.currentPage}")
+//        logE("pageCount = ${pagerState.pageCount}")
+//        logE("hasNext = ${state.hasNext}")
+//        logE(
+//            "RESULT = ${
+//                index == pagerState.currentPage &&
+//                        pagerState.currentPage == pagerState.pageCount - 2 &&
+//                        state.hasNext
+//            }"
+//        )
+//        logE("--------------------------")
+        if (
+            index == pagerState.currentPage &&
+            pagerState.currentPage == pagerState.pageCount - 2 &&
+            state.hasNext
+        ) {
             viewModel.loadMeetings(
                 filterBody = filterBody,
                 currentMeetings = meetings,

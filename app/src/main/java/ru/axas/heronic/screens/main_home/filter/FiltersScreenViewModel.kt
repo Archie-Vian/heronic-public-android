@@ -306,9 +306,13 @@ class FiltersScreenViewModel @Inject constructor(
                 startFlow = ::gDLoaderStart,
                 messageFlow = ::message,
                 errorFlow = ::gDLoaderStop,
-                successFlow = { meetings, meta ->
-                    _viewState.update { it.copy(meetings = meetings) }
-                    onSuccess(meta.paginator?.hasNext ?: false)
+                successFlow = { api ->
+                    val meetings = api.data
+                    val hasNext = api.meta?.paginator?.hasNext ?: false
+                    if (meetings != null) {
+                        _viewState.update { it.copy(meetings = meetings) }
+                        onSuccess(hasNext)
+                    }
                     // закрыть экран и установить значение в датастор
                     // value -> datastore.save(value)
                 }
