@@ -2,9 +2,6 @@ package ru.axas.heronic.domain.use_case
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import ru.axas.heronic.R
-import ru.axas.heronic.base.extensions.errorBodyToMap
-import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.data.api.meeting.MeetingApi
 import ru.axas.heronic.models.api.CalendarMeeting
 import ru.axas.heronic.models.api.CreateMeetingBody
@@ -12,7 +9,6 @@ import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.MeetingCount
 import ru.axas.heronic.models.api.MeetingDetails
-import ru.axas.heronic.models.api.MetaApi
 import ru.axas.heronic.models.api.RudApi
 import javax.inject.Inject
 
