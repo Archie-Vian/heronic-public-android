@@ -96,7 +96,7 @@ private fun MainHomeContent(
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize()) {
         when (currentContentState) {
             MainHomeContentState.VIDEO -> {
                 if (meetings.isEmpty()) {

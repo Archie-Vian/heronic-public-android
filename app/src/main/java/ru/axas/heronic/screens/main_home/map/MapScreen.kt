@@ -2,6 +2,8 @@ package ru.axas.heronic.screens.main_home.map
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -9,6 +11,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,6 +67,7 @@ import ru.axas.heronic.base.compose_items.utils.getLocationDevice
 import ru.axas.heronic.base.extensions.asPainter
 import ru.axas.heronic.base.extensions.asPlural
 import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.base.extensions.clickableNoRipple
 import ru.axas.heronic.base.extensions.clickableRipple
 import ru.axas.heronic.base.extensions.daysUntilNextDate
 import ru.axas.heronic.base.extensions.rememberState
@@ -98,8 +102,12 @@ fun MapScreen(
         )
     }
 
-    var chosen by rememberState { false }
     val cameraPositionState = rememberCameraPositionState()
+    val animateBackgroundColorAlpha = animateFloatAsState(
+        targetValue = if (currentMeeting != null) 0.5f else 0f,
+        label = ""
+    )
+//    var chosen by rememberState { false }
 //    var coordinates by rememberState { LatLng(45.03, 38.98) }
 
 //    LaunchedEffect(Unit) {
@@ -159,36 +167,42 @@ fun MapScreen(
                         }
                     },
                     onClick = {
-                        if (chosen) {
-                            chosen = false
-                            releaseInfo()
-                        } else {
-                            chosen = true
-                            setNewInfo(meeting)
-                        }
+//                        if (chosen) {
+//                            chosen = false
+//                            releaseInfo()
+//                        } else {
+//                            chosen = true
+//                            setNewInfo(meeting)
+//                        }
+                        setNewInfo(meeting)
                         false
                     }
                 )
             }
         }
 
-        AnimatedVisibility(
-            visible = currentMeeting != null,
-            enter = fadeIn(animationSpec = tween(300)) + scaleIn(
-                initialScale = 0.8f,
-                animationSpec = tween(300)
-            ),
-            exit = fadeOut(animationSpec = tween(300)) + scaleOut(
-                targetScale = 0.8f,
-                animationSpec = tween(300)
-            )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(AppTheme.colors.backgroundPrimary.copy(animateBackgroundColorAlpha.value))
+                .then(if (currentMeeting != null) Modifier.clickableNoRipple(releaseInfo) else Modifier)
         ) {
-            Box(Modifier.fillMaxSize()) {
+            AnimatedVisibility(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(16.dp),
+                visible = currentMeeting != null,
+                enter = fadeIn(animationSpec = tween(300)) + scaleIn(
+                    initialScale = 0.8f,
+                    animationSpec = tween(300)
+                ),
+                exit = fadeOut(animationSpec = tween(300)) + scaleOut(
+                    targetScale = 0.8f,
+                    animationSpec = tween(300)
+                )
+            ) {
                 currentMeeting?.let {
                     MeetingShortInfo(
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(dimensionResource(R.dimen.default_padding)),
                         meeting = MeetingModelUi(
                             id = currentMeeting.id,
                             name = currentMeeting.name,
@@ -280,11 +294,6 @@ fun MeetingShortInfo(
                                 else -> R.plurals.meeting_short_info_days_count.asPlural(days)
                             }
                         },
-//                        if (meetingDays > 1L) R.plurals.meeting_short_info_days_count.asPlural(
-//                            meetingDays.toInt()
-//                        )
-//                        else if (meetingDays > 0L) R.string.meeting_short_info_today.asString()
-//                        else R.string.meeting_short_info_past.asString(),
                         color = AppTheme.colors.pink100,
                         style = AppTheme.typography.caption
                     )
@@ -477,74 +486,3 @@ fun MeetingShortInfo(
         }
     }
 }
-
-//val tempMeetings: List<Meeting> = listOf(
-//    Meeting(
-//        id = "1",
-//        name = "Всем приветик",
-//        description = "Описание",
-//        author = Author(
-//            id = "1",
-//            fullName = "Alex",
-//            status = "Gooool",
-//            nickname = "Alex228",
-//            avatarId = ""
-//        ),
-//        latitude = 60.064258,
-//        longitude = 30.467577,
-//        currentParticipants = 3,
-//        maxParticipants = 25,
-//        contactParticipants = 0,
-//        senseTags = listOf(
-//            Sense(
-//                code = "qwe",
-//                name = "всем",
-//            ),
-//            Sense(
-//                code = "wer",
-//                name = "привет",
-//            ),
-//            Sense(
-//                code = "ert",
-//                name = "ранетки",
-//            )
-//        ),
-//        startDate = "23.09.2024",
-//        coverId = "",
-//        promoUrl = ""
-//    ),
-//    Meeting(
-//        id = "2",
-//        name = "Катаем в дотку",
-//        description = "Описание",
-//        author = Author(
-//            id = "1",
-//            fullName = "Alex",
-//            status = "Gooool",
-//            nickname = "SteLeNa",
-//            avatarId = ""
-//        ),
-//        latitude = 60.064258,
-//        longitude = 30.465577,
-//        currentParticipants = 3,
-//        maxParticipants = 25,
-//        contactParticipants = 0,
-//        senseTags = listOf(
-//            Sense(
-//                code = "qwe",
-//                name = "dota",
-//            ),
-//            Sense(
-//                code = "wer",
-//                name = "game",
-//            ),
-//            Sense(
-//                code = "ert",
-//                name = "FreeDurov",
-//            )
-//        ),
-//        startDate = "26.09.2024",
-//        coverId = "",
-//        promoUrl = ""
-//    )
-//)

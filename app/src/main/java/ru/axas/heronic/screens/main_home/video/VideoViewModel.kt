@@ -79,7 +79,6 @@ class VideoViewModel @Inject constructor(
 //        }
     }
 
-    //    @OptIn(UnstableApi::class)
     fun createPlayer(context: Context, meetings: List<Meeting>) {
         _viewState.update { state ->
             if (state.player == null) {
@@ -95,19 +94,6 @@ class VideoViewModel @Inject constructor(
                 state
             }
         }
-
-//        if (_viewState.value.player == null) {
-//            _viewState.update { state ->
-//                state.copy(
-//                    player = ExoPlayer.Builder(context).build().apply {
-//                        repeatMode = Player.REPEAT_MODE_ONE
-//                        addListener(getPlayerListener())
-//                        setMediaItems(state.meetings.toMediaItems())
-//                        prepare()
-//                    }
-//                )
-//            }
-//        }
     }
 
     fun releasePlayer(isChangingConfigurations: Boolean) {

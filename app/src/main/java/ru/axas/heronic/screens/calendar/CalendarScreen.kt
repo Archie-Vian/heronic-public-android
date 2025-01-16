@@ -3,6 +3,7 @@ package ru.axas.heronic.screens.calendar
 import android.content.ClipData
 import android.content.ClipDescription
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -161,6 +162,10 @@ private fun Week(
     var isDragStart by rememberState { false }
     var meetingIdForDelete by rememberState<String?> { null }
     var currentTab by rememberState { 3 }
+    val animateBackgroundColorAlpha = animateFloatAsState(
+        targetValue = if (currentMeeting != null) 0.5f else 0f,
+        label = ""
+    )
 
     val callback = remember {
         object : DragAndDropTarget {
@@ -438,29 +443,28 @@ private fun Week(
 //            alignment = Alignment.BottomCenter
 //        ) {
 
-    AnimatedVisibility(
-        visible = currentMeeting != null,
-        enter = fadeIn(animationSpec = tween(300)) + scaleIn(
-            initialScale = 0.8f,
-            animationSpec = tween(300)
-        ),
-        exit = fadeOut(animationSpec = tween(300)) + scaleOut(
-            targetScale = 0.8f,
-            animationSpec = tween(300)
-        )
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AppTheme.colors.backgroundPrimary.copy(animateBackgroundColorAlpha.value))
+            .then(if (currentMeeting != null) Modifier.clickableNoRipple(onMeetingClose) else Modifier)
     ) {
-        Box(
+        AnimatedVisibility(
             modifier = Modifier
-                .fillMaxSize()
-                .background(AppTheme.colors.backgroundPrimary.copy(0.5f))
-                .clickableNoRipple(onClick = onMeetingClose)
+                .align(Alignment.BottomCenter)
+                .padding(16.dp),
+            visible = currentMeeting != null,
+            enter = fadeIn(animationSpec = tween(300)) + scaleIn(
+                initialScale = 0.8f,
+                animationSpec = tween(300)
+            ),
+            exit = fadeOut(animationSpec = tween(300)) + scaleOut(
+                targetScale = 0.8f,
+                animationSpec = tween(300)
+            )
         ) {
             currentMeeting?.let {
                 MeetingShortInfo(
-                    modifier = Modifier
-                        .padding(dimensionResource(R.dimen.default_padding))
-                        .align(Alignment.BottomCenter)
-                        .clickable(null, null) {},
                     meeting = MeetingModelUi(
                         id = currentMeeting.id,
                         name = currentMeeting.name,
