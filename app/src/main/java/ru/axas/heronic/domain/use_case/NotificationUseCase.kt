@@ -14,21 +14,37 @@ class NotificationUseCase @Inject constructor(
     private val TAG = javaClass.simpleName
 
     suspend fun getNotifications(
-        startFlow: () -> Unit,
-        messageFlow: (String) -> Unit,
-        errorFlow: () -> Unit,
-        successFlow: (List<Info>) -> Unit,
-    ) {
-        getRequest(
-            tag = TAG,
-            context = context,
-            result = api::getNotifications,
-            startFlow = startFlow,
-            messageFlow = messageFlow,
-            errorFlow = errorFlow,
-            successFlow = successFlow
+        page: Int? = null,
+        listStatus: (hasNext: Boolean?, total: Int?) -> Unit
+    ): List<Info> {
+        val response = api.getNotifications(
+            page = page
+        ).body() ?: return emptyList()
+
+        listStatus.invoke(
+            response.meta?.paginator?.hasNext,
+            response.meta?.paginator?.total
         )
+
+        return response.data ?: emptyList()
     }
+
+//    suspend fun getNotifications(
+//        startFlow: () -> Unit,
+//        messageFlow: (String) -> Unit,
+//        errorFlow: () -> Unit,
+//        successFlow: (List<Info>) -> Unit,
+//    ) {
+//        getRequest(
+//            tag = TAG,
+//            context = context,
+//            result = api::getNotifications,
+//            startFlow = startFlow,
+//            messageFlow = messageFlow,
+//            errorFlow = errorFlow,
+//            successFlow = successFlow
+//        )
+//    }
 
     suspend fun getInvites(
         startFlow: () -> Unit,

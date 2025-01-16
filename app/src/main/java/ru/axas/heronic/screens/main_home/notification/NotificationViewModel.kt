@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import ru.axas.heronic.base.utils.pagination.BasePagination
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.NotificationUseCase
@@ -26,6 +27,7 @@ class NotificationViewModel @Inject constructor(
     private val notificationUseCase: NotificationUseCase,
     prefs: DataStorePrefs
 ) : BaseViewModel() {
+
     private var _viewState = MutableStateFlow(
         NotificationScreenState(
             token = prefs.TokenData().getToken() ?: ""
@@ -34,6 +36,14 @@ class NotificationViewModel @Inject constructor(
     val viewState = _viewState.asStateFlow()
 
     suspend fun getNotifications() {
+        val pagerNotifications = BasePagination(
+            scope = viewModelScope,
+            unit = { hasNext, total ->
+                notificationUseCase.getNotifications(
+                    page =
+                )
+            }
+        )
         notificationUseCase.getNotifications(
             startFlow = ::gDLoaderStart,
             messageFlow = ::message,

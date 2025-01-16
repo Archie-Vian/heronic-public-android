@@ -70,35 +70,6 @@ class MeetingUseCase @Inject constructor(
             errorFlow = errorFlow,
             successFlow = successFlow
         )
-//        startFlow.invoke()
-//        val response = try {
-//            api.filterMeetings(filterBody, page)
-//        } catch (e: Exception) {
-//            logE(TAG, e.message.toString())
-//            e.printStackTrace()
-//            errorFlow.invoke()
-//            messageFlow.invoke(context.getString(R.string.text_something_wrong))
-//            return
-//        }
-//
-//        if (!response.isSuccessful) {
-//            val errorMessage = response.errorBodyToMap()
-//            logE(TAG, errorMessage.toString())
-//            val errorFlowMessage = errorMessage.description ?: response.code().toString()
-//            errorFlow.invoke()
-//            messageFlow.invoke(errorFlowMessage)
-//            return
-//        }
-//
-//        if (response.body()?.status != "SUCCESS") {
-//            logE(TAG, response.body()?.description)
-//            errorFlow.invoke()
-//            messageFlow.invoke(
-//                response.body()?.description ?: context.getString(R.string.text_something_wrong)
-//            )
-//        } else {
-//            response.body()?.let(successFlow)
-//        }
     }
 
     suspend fun countMeetings(
