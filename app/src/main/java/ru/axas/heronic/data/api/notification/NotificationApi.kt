@@ -17,7 +17,9 @@ interface NotificationApi {
     ): Response<RudApi<List<Info>>>
 
     @GET("meeting/invite")
-    suspend fun getInvites(): Response<RudApi<List<Invite>>>
+    suspend fun getInvites(
+        @Query("page") page: Int?
+    ): Response<RudApi<List<Invite>>>
 
     @PATCH("meeting/notification/dismiss/{notificationId}")
     suspend fun dismissNotification(

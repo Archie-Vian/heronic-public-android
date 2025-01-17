@@ -11,13 +11,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -30,6 +28,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.itemKey
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import ru.axas.heronic.R
@@ -62,21 +62,23 @@ class NotificationScreen(
         NotificationContent(
             viewModel = viewModel,
             onBackClick = { viewModel.popBackStack(navController) },
-            notifications = buildList {
-                addAll(viewState.notifications)
-                addAll(viewState.invites)
-            },
+            inviteItems = viewModel.getInvitesFlow(),
+//            notifications = buildList {
+//                addAll(viewState.notifications)
+//                addAll(viewState.invites)
+//            },
             token = viewState.token
         )
 
-        LaunchedEffect(Unit) { viewModel.getNotifications() }
+//        LaunchedEffect(Unit) { viewModel.getNotifications() }
     }
 }
 
 @Composable
 private fun NotificationContent(
     viewModel: NotificationViewModel,
-    notifications: List<Notification>,
+    inviteItems: LazyPagingItems<Notification.Invite>,
+//    notifications: List<Notification>,
     onBackClick: () -> Unit,
     token: String
 ) {
@@ -90,19 +92,7 @@ private fun NotificationContent(
             )
         }
     ) { innerPadding ->
-        if (notifications.isNotEmpty()) {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = innerPadding.calculateTopPadding()),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(vertical = 12.dp)
-            ) {
-                items(notifications, key = { item -> item.id }) { item ->
-                    NotificationItem(viewModel, item, token)
-                }
-            }
-        } else {
+        if (inviteItems.itemCount == 0) {
             Text(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -113,7 +103,51 @@ private fun NotificationContent(
                 color = AppTheme.colors.textSecondary,
                 style = AppTheme.typography.bodyLarge
             )
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(top = innerPadding.calculateTopPadding()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(vertical = 12.dp)
+            ) {
+                items(
+                    count = inviteItems.itemCount,
+                    key = inviteItems.itemKey { item -> item.id }
+                ) { index ->
+                    val invite = inviteItems[index] ?: return@items
+                    NotificationItem(
+                        viewModel = viewModel,
+                        notification = invite,
+                        token = token
+                    )
+                }
+            }
         }
+//        if (notifications.isNotEmpty()) {
+//            LazyColumn(
+//                modifier = Modifier
+//                    .fillMaxSize()
+//                    .padding(top = innerPadding.calculateTopPadding()),
+//                verticalArrangement = Arrangement.spacedBy(12.dp),
+//                contentPadding = PaddingValues(vertical = 12.dp)
+//            ) {
+//                items(notifications, key = { item -> item.id }) { item ->
+//                    NotificationItem(viewModel, item, token)
+//                }
+//            }
+//        } else {
+//            Text(
+//                modifier = Modifier
+//                    .fillMaxWidth()
+//                    .padding(top = innerPadding.calculateTopPadding())
+//                    .padding(top = 12.dp),
+//                text = R.string.notification_screen_empty.asString(),
+//                textAlign = TextAlign.Center,
+//                color = AppTheme.colors.textSecondary,
+//                style = AppTheme.typography.bodyLarge
+//            )
+//        }
     }
 }
 

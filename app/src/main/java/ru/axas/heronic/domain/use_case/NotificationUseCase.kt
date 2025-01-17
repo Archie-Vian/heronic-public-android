@@ -13,6 +13,7 @@ class NotificationUseCase @Inject constructor(
 ) {
     private val TAG = javaClass.simpleName
 
+    @Deprecated("не надо")
     suspend fun getNotifications(
         page: Int? = null,
         listStatus: (hasNext: Boolean?, total: Int?) -> Unit
@@ -46,22 +47,22 @@ class NotificationUseCase @Inject constructor(
 //        )
 //    }
 
-    suspend fun getInvites(
-        startFlow: () -> Unit,
-        messageFlow: (String) -> Unit,
-        errorFlow: () -> Unit,
-        successFlow: (List<Invite>) -> Unit,
-    ) {
-        getRequest(
-            tag = TAG,
-            context = context,
-            result = api::getInvites,
-            startFlow = startFlow,
-            messageFlow = messageFlow,
-            errorFlow = errorFlow,
-            successFlow = successFlow
-        )
-    }
+//    suspend fun getInvites(
+//        startFlow: () -> Unit,
+//        messageFlow: (String) -> Unit,
+//        errorFlow: () -> Unit,
+//        successFlow: (List<Invite>) -> Unit,
+//    ) {
+//        getRequest(
+//            tag = TAG,
+//            context = context,
+//            result = api::getInvites,
+//            startFlow = startFlow,
+//            messageFlow = messageFlow,
+//            errorFlow = errorFlow,
+//            successFlow = successFlow
+//        )
+//    }
 
     suspend fun dismissNotification(
         notificationId: String,

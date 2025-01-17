@@ -1,13 +1,22 @@
 package ru.axas.heronic.screens.main_home.notification
 
+import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewModelScope
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingSource
+import androidx.paging.PagingState
+import androidx.paging.cachedIn
+import androidx.paging.compose.collectAsLazyPagingItems
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import ru.axas.heronic.base.utils.pagination.BasePagination
+import retrofit2.HttpException
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
+import ru.axas.heronic.data.api.notification.NotificationApi
 import ru.axas.heronic.data.local.DataStorePrefs
 import ru.axas.heronic.domain.use_case.NotificationUseCase
 import ru.axas.heronic.models.api.Notification.Info
@@ -25,6 +34,7 @@ data class NotificationScreenState(
 @HiltViewModel
 class NotificationViewModel @Inject constructor(
     private val notificationUseCase: NotificationUseCase,
+    private val notificationApi: NotificationApi,
     prefs: DataStorePrefs
 ) : BaseViewModel() {
 
@@ -35,61 +45,66 @@ class NotificationViewModel @Inject constructor(
     )
     val viewState = _viewState.asStateFlow()
 
-    suspend fun getNotifications() {
-        val pagerNotifications = BasePagination(
-            scope = viewModelScope,
-            unit = { hasNext, total ->
-                notificationUseCase.getNotifications(
-                    page =
-                )
+    private var refresh: () -> Unit = {}
+
+    private val invitesFlow =
+        Pager(PagingConfig(pageSize = 20, enablePlaceholders = true)) {
+            object : PagingSource<Int, Invite>() {
+                override val keyReuseSupported = true
+
+                override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Invite> {
+                    val pageCurrent = params.key ?: 0
+                    delay(1000)
+                    return runCatching {
+                        notificationApi.getInvites(
+                            page = pageCurrent
+                        )
+                    }.mapCatching { response ->
+                        if (response.isSuccessful) {
+                            val faqList = response.body()?.data as List<Invite>
+                            val nextKey =
+                                response.body()?.meta?.paginator?.hasNext?.let { hasNext ->
+                                    if (hasNext) pageCurrent + 1 else null
+                                }
+                            val prevKey = if (pageCurrent == 0) null else pageCurrent - 1
+                            LoadResult.Page(faqList, prevKey, nextKey)
+                        } else {
+                            LoadResult.Error(HttpException(response))
+                        }
+                    }.getOrElse { LoadResult.Error(it) }
+                }
+
+                override fun getRefreshKey(state: PagingState<Int, Invite>): Int {
+                    return state.anchorPosition?.let { anchorPosition ->
+                        state.closestPageToPosition(anchorPosition)?.prevKey ?: 1
+                    } ?: 1
+                }
             }
-        )
-        notificationUseCase.getNotifications(
-            startFlow = ::gDLoaderStart,
-            messageFlow = ::message,
-            errorFlow = ::gDLoaderStop,
-            successFlow = { value ->
-                _viewState.update { it.copy(notifications = value) }
-            }
-        )
-        notificationUseCase.getInvites(
-            startFlow = ::gDLoaderStart,
-            messageFlow = ::message,
-            errorFlow = ::gDLoaderStop,
-            successFlow = { value ->
-                _viewState.update { it.copy(invites = value) }
-            }
-        )
-//            _viewState.update {
-//                it.copy(
-//                    notifications = buildList {
-//                        addAll(it.notifications)
-//                        addAll(List(2) {
-//                            Info(
-//                                id = it.toString(),
-//                                eventName = "Событие №$it"
-//                            )
-//                        })
-//                    },
-//                    invites = buildList {
-//                        addAll(it.invites)
-//                        addAll(List(2) {
-//                            Invite(
-//                                id = (it + 20).toString(),
-//                                eventName = "Приглашение №$it",
-//                                author = Author(
-//                                    id = it.toString(),
-//                                    fullName = "Иван",
-//                                    status = "Временный",
-//                                    nickname = "Sequence"
-//                                ),
-//                                date = "12.12.21"
-//                            )
-//                        })
-//                    }
-//                )
-//            }
+        }.flow.cachedIn(viewModelScope)
+
+    @Composable
+    fun getInvitesFlow() = invitesFlow.collectAsLazyPagingItems().also { paging ->
+        refresh = { paging.refresh() }
     }
+
+//    suspend fun getNotifications() {
+//        notificationUseCase.getNotifications(
+//            startFlow = ::gDLoaderStart,
+//            messageFlow = ::message,
+//            errorFlow = ::gDLoaderStop,
+//            successFlow = { value ->
+//                _viewState.update { it.copy(notifications = value) }
+//            }
+//        )
+//        notificationUseCase.getInvites(
+//            startFlow = ::gDLoaderStart,
+//            messageFlow = ::message,
+//            errorFlow = ::gDLoaderStop,
+//            successFlow = { value ->
+//                _viewState.update { it.copy(invites = value) }
+//            }
+//        )
+//    }
 
     fun dismissInvite(inviteId: String) {
         viewModelScope.launch {
@@ -100,9 +115,15 @@ class NotificationViewModel @Inject constructor(
                 errorFlow = ::gDLoaderStop,
                 successFlow = {
                     message("Вы отклонили приглашение")
+                    val state = viewState.value
+                    val newNotifications = state.notifications
+                        .toMutableList()
+                        .apply { removeIf { it.id == inviteId } }
+                        .toList()
+                    _viewState.update { it.copy(notifications = newNotifications) }
                 }
             )
-            getNotifications()
+//            getNotifications()
         }
     }
 
@@ -115,9 +136,15 @@ class NotificationViewModel @Inject constructor(
                 errorFlow = ::gDLoaderStop,
                 successFlow = {
                     message("Вы приняли приглашение")
+                    val state = viewState.value
+                    val newNotifications = state.notifications
+                        .toMutableList()
+                        .apply { removeIf { it.id == inviteId } }
+                        .toList()
+                    _viewState.update { it.copy(notifications = newNotifications) }
                 }
             )
-            getNotifications()
+//            getNotifications()
         }
     }
 }
