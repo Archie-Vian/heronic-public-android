@@ -2,7 +2,9 @@ package ru.axas.heronic.domain.use_case
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
+import ru.axas.heronic.base.extensions.errorBodyParsing
 import ru.axas.heronic.data.api.notification.NotificationApi
+import ru.axas.heronic.domain.network.NetworkState
 import ru.axas.heronic.models.api.Notification.Info
 import ru.axas.heronic.models.api.Notification.Invite
 import javax.inject.Inject
@@ -13,22 +15,22 @@ class NotificationUseCase @Inject constructor(
 ) {
     private val TAG = javaClass.simpleName
 
-    @Deprecated("не надо")
-    suspend fun getNotifications(
-        page: Int? = null,
-        listStatus: (hasNext: Boolean?, total: Int?) -> Unit
-    ): List<Info> {
-        val response = api.getNotifications(
-            page = page
-        ).body() ?: return emptyList()
-
-        listStatus.invoke(
-            response.meta?.paginator?.hasNext,
-            response.meta?.paginator?.total
-        )
-
-        return response.data ?: emptyList()
-    }
+//    @Deprecated("не надо")
+//    suspend fun getNotifications(
+//        page: Int? = null,
+//        listStatus: (hasNext: Boolean?, total: Int?) -> Unit
+//    ): List<Info> {
+//        val response = api.getNotifications(
+//            page = page
+//        ).body() ?: return emptyList()
+//
+//        listStatus.invoke(
+//            response.meta?.paginator?.hasNext,
+//            response.meta?.paginator?.total
+//        )
+//
+//        return response.data ?: emptyList()
+//    }
 
 //    suspend fun getNotifications(
 //        startFlow: () -> Unit,
@@ -83,22 +85,36 @@ class NotificationUseCase @Inject constructor(
     }
 
     suspend fun dismissInvite(
-        inviteId: String,
-        startFlow: () -> Unit,
-        messageFlow: (String) -> Unit,
-        errorFlow: () -> Unit,
-        successFlow: () -> Unit,
-    ) {
-        patchRequest(
-            tag = TAG,
-            context = context,
-            result = { api.dismissInvite(inviteId) },
-            startFlow = startFlow,
-            messageFlow = messageFlow,
-            errorFlow = errorFlow,
-            successFlow = successFlow
-        )
-    }
+        inviteId: String
+    ): NetworkState = runCatching {
+        api.dismissInvite(inviteId)
+    }.mapCatching { response ->
+        if (response.isSuccessful) {
+            NetworkState.Success(response.body()?.data)
+        } else {
+            NetworkState.ServerError(
+                response.errorBodyParsing()?.description ?: ""
+            )
+        }
+    }.getOrElse(NetworkState::Error)
+
+//    suspend fun dismissInvite(
+//        inviteId: String,
+//        startFlow: () -> Unit,
+//        messageFlow: (String) -> Unit,
+//        errorFlow: () -> Unit,
+//        successFlow: () -> Unit,
+//    ) {
+//        patchRequest(
+//            tag = TAG,
+//            context = context,
+//            result = { api.dismissInvite(inviteId) },
+//            startFlow = startFlow,
+//            messageFlow = messageFlow,
+//            errorFlow = errorFlow,
+//            successFlow = successFlow
+//        )
+//    }
 
     suspend fun acceptInvite(
         inviteId: String,

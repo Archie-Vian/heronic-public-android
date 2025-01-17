@@ -108,19 +108,20 @@ private fun NotificationContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(top = innerPadding.calculateTopPadding()),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(vertical = 12.dp)
+                contentPadding = PaddingValues(top = 12.dp)
             ) {
                 items(
                     count = inviteItems.itemCount,
                     key = inviteItems.itemKey { item -> item.id }
                 ) { index ->
                     val invite = inviteItems[index] ?: return@items
-                    NotificationItem(
-                        viewModel = viewModel,
-                        notification = invite,
-                        token = token
-                    )
+                    if (invite.id !in viewModel.removedInvites)
+                        NotificationItem(
+                            modifier = Modifier.padding(bottom = 12.dp),
+                            viewModel = viewModel,
+                            notification = invite,
+                            token = token
+                        )
                 }
             }
         }
@@ -153,6 +154,7 @@ private fun NotificationContent(
 
 @Composable
 private fun NotificationItem(
+    modifier: Modifier = Modifier,
     viewModel: NotificationViewModel,
     notification: Notification,
     token: String
@@ -160,13 +162,13 @@ private fun NotificationItem(
     val context = LocalContext.current
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .background(
                 color = AppTheme.colors.backgroundSecondary,
                 shape = RoundedCornerShape(16.dp)
             )
-            .padding(dimensionResource(R.dimen.default_padding))
+            .padding(16.dp)
     ) {
         if (notification is Notification.Invite) {
             AsyncImage(
