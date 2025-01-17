@@ -98,6 +98,20 @@ class NotificationUseCase @Inject constructor(
         }
     }.getOrElse(NetworkState::Error)
 
+    suspend fun acceptInvite(
+        inviteId: String
+    ): NetworkState = runCatching {
+        api.acceptInvite(inviteId)
+    }.mapCatching { response ->
+        if (response.isSuccessful) {
+            NetworkState.Success(response.body()?.data)
+        } else {
+            NetworkState.ServerError(
+                response.errorBodyParsing()?.description ?: ""
+            )
+        }
+    }.getOrElse(NetworkState::Error)
+
 //    suspend fun dismissInvite(
 //        inviteId: String,
 //        startFlow: () -> Unit,
@@ -116,21 +130,21 @@ class NotificationUseCase @Inject constructor(
 //        )
 //    }
 
-    suspend fun acceptInvite(
-        inviteId: String,
-        startFlow: () -> Unit,
-        messageFlow: (String) -> Unit,
-        errorFlow: () -> Unit,
-        successFlow: () -> Unit,
-    ) {
-        patchRequest(
-            tag = TAG,
-            context = context,
-            result = { api.acceptInvite(inviteId) },
-            startFlow = startFlow,
-            messageFlow = messageFlow,
-            errorFlow = errorFlow,
-            successFlow = successFlow
-        )
-    }
+//    suspend fun acceptInvite(
+//        inviteId: String,
+//        startFlow: () -> Unit,
+//        messageFlow: (String) -> Unit,
+//        errorFlow: () -> Unit,
+//        successFlow: () -> Unit,
+//    ) {
+//        patchRequest(
+//            tag = TAG,
+//            context = context,
+//            result = { api.acceptInvite(inviteId) },
+//            startFlow = startFlow,
+//            messageFlow = messageFlow,
+//            errorFlow = errorFlow,
+//            successFlow = successFlow
+//        )
+//    }
 }

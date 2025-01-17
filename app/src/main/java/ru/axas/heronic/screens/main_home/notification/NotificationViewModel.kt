@@ -51,6 +51,8 @@ class NotificationViewModel @Inject constructor(
 
     val removedInvites = mutableListOf<String>()
 
+    val removedNotifications = mutableListOf<String>()
+
     private val invitesFlow =
         Pager(PagingConfig(pageSize = 20, enablePlaceholders = true)) {
             object : PagingSource<Int, Invite>() {
@@ -131,7 +133,32 @@ class NotificationViewModel @Inject constructor(
 
     @Composable
     fun getNotificationsFlow() = notificationsFlow.collectAsLazyPagingItems().also { paging ->
-        refresh = { paging.refresh() }
+        refresh = {
+            removedNotifications.clear()
+            paging.refresh()
+        }
+    }
+
+    fun dismissInvite(inviteId: String) = viewModelScope.launch {
+        when (val response = notificationUseCase.dismissInvite(inviteId)) {
+            is NetworkState.Error -> {}
+            is NetworkState.ServerError -> gDMessage(response.descriptionError)
+            is NetworkState.Success<*> -> {
+                message("Вы отклонили приглашение")
+                removedInvites.add(inviteId)
+            }
+        }
+    }
+
+    fun acceptInvite(inviteId: String) = viewModelScope.launch {
+        when (val response = notificationUseCase.acceptInvite(inviteId)) {
+            is NetworkState.Error -> {}
+            is NetworkState.ServerError -> gDMessage(response.descriptionError)
+            is NetworkState.Success<*> -> {
+                message("Вы приняли приглашение")
+                removedInvites.add(inviteId)
+            }
+        }
     }
 
 //    suspend fun getNotifications() {
@@ -152,17 +179,6 @@ class NotificationViewModel @Inject constructor(
 //            }
 //        )
 //    }
-
-    fun dismissInvite(inviteId: String) = viewModelScope.launch {
-        when (val response = notificationUseCase.dismissInvite(inviteId)) {
-            is NetworkState.Error -> {}
-            is NetworkState.ServerError -> gDMessage(response.descriptionError)
-            is NetworkState.Success<*> -> {
-                message("Вы отклонили приглашение")
-                removedInvites.add(inviteId)
-            }
-        }
-    }
 
 //    fun dismissInvite(inviteId: String) {
 //        viewModelScope.launch {
@@ -185,24 +201,24 @@ class NotificationViewModel @Inject constructor(
 //        }
 //    }
 
-    fun acceptInvite(inviteId: String) {
-        viewModelScope.launch {
-            notificationUseCase.acceptInvite(
-                inviteId = inviteId,
-                startFlow = ::gDLoaderStart,
-                messageFlow = ::message,
-                errorFlow = ::gDLoaderStop,
-                successFlow = {
-                    message("Вы приняли приглашение")
-                    val state = viewState.value
-                    val newNotifications = state.notifications
-                        .toMutableList()
-                        .apply { removeIf { it.id == inviteId } }
-                        .toList()
-                    _viewState.update { it.copy(notifications = newNotifications) }
-                }
-            )
-//            getNotifications()
-        }
-    }
+//    fun acceptInvite(inviteId: String) {
+//        viewModelScope.launch {
+//            notificationUseCase.acceptInvite(
+//                inviteId = inviteId,
+//                startFlow = ::gDLoaderStart,
+//                messageFlow = ::message,
+//                errorFlow = ::gDLoaderStop,
+//                successFlow = {
+//                    message("Вы приняли приглашение")
+//                    val state = viewState.value
+//                    val newNotifications = state.notifications
+//                        .toMutableList()
+//                        .apply { removeIf { it.id == inviteId } }
+//                        .toList()
+//                    _viewState.update { it.copy(notifications = newNotifications) }
+//                }
+//            )
+////            getNotifications()
+//        }
+//    }
 }
