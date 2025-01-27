@@ -2,6 +2,7 @@ package ru.axas.heronic.screens.meeting.create.content
 
 import android.Manifest
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -189,41 +190,44 @@ fun NewMeetingDetailsScreen(
                     style = AppTheme.typography.bodyLarge
                 )
 
-                Row(
-                    modifier = Modifier.padding(top = 16.dp, bottom = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = R.string.new_meeting_screen_fee_for_party.asString(),
-                        color = AppTheme.colors.textSecondary,
-                        style = AppTheme.typography.bodyMedium
-                    )
-                    Box(
-                        modifier = Modifier
-                            .size(20.dp)
-                            .background(
-                                color = AppTheme.colors.topIconBackground,
-                                shape = CircleShape
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "i",
-                            color = AppTheme.colors.textPrimary,
-                            style = AppTheme.typography.bodyMedium,
-                            textAlign = TextAlign.Center
+                AnimatedVisibility(visible = viewState.hasFee) {
+                    Column {
+                        Row(
+                            modifier = Modifier.padding(top = 16.dp, bottom = 16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = R.string.new_meeting_screen_fee_for_party.asString(),
+                                color = AppTheme.colors.textSecondary,
+                                style = AppTheme.typography.bodyMedium
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .background(
+                                        color = AppTheme.colors.topIconBackground,
+                                        shape = CircleShape
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "i",
+                                    color = AppTheme.colors.textPrimary,
+                                    style = AppTheme.typography.bodyMedium,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                        }
+                        InputTextField(
+                            value = viewState.fee,
+                            onValueChange = { viewModel.updateFee(it) },
+                            placeholder = R.string.new_meeting_screen_fee_amount.asString(),
+                            textStyle = AppTheme.typography.bodyLarge,
+                            keyboardType = KeyboardType.Number,
+                            containerColor = AppTheme.colors.backgroundSecondary,
                         )
                     }
                 }
-
-                InputTextField(
-                    value = viewState.fee,
-                    onValueChange = { viewModel.updateFee(it) },
-                    placeholder = R.string.new_meeting_screen_fee_amount.asString(),
-                    textStyle = AppTheme.typography.bodyLarge,
-                    keyboardType = KeyboardType.Number,
-                    containerColor = AppTheme.colors.backgroundSecondary,
-                )
 
                 // Ценности
                 SensesSection(
