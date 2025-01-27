@@ -21,6 +21,7 @@ import ru.axas.heronic.models.api.UserData
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.screens.main_home.notification.NotificationScreen
+import ru.axas.heronic.screens.meeting.detail.MeetingScreen
 import ru.axas.heronic.screens.profile.edit.EditProfileScreen
 import ru.axas.heronic.screens.profile.settings.SettingsScreen
 
@@ -238,6 +239,10 @@ class ProfileViewModel @AssistedInject constructor(
 
     fun goToNotification(navController: NavHostController) {
         NotificationScreen.route(navController)
+    }
+
+    fun goMeetingScreen(navController: NavHostController, meetingId: String) {
+        MeetingScreen.route(navController, meetingId)
     }
 
     private fun getTrueUserId(userId: String) = userId.ifBlank {

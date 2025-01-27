@@ -102,6 +102,8 @@ class ProfileScreen(
             CircleIndicatorForeground()
         } else {
             ProfileContent(
+                viewModel = viewModel,
+                navController = navController,
                 isMy = isMy,
                 onBackClick = { viewModel.popBackStack(navController) },
                 onProfileEdit = { viewModel.goToEditProfile(navController) },
@@ -123,6 +125,8 @@ class ProfileScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ProfileContent(
+    viewModel: ProfileViewModel,
+    navController: NavHostController,
     isMy: Boolean,
     onBackClick: () -> Unit,
     onProfileEdit: () -> Unit,
@@ -250,6 +254,8 @@ private fun ProfileContent(
                 onButtonClick = { isValuesExpanded = !isValuesExpanded },
             )
             activitySection(
+                viewModel = viewModel,
+                navController = navController,
                 selectedActivityType = selectedActivityType,
                 isMy = isMy,
                 onTabSelect = { selectedActivityType = it },
@@ -417,6 +423,8 @@ private fun LazyListScope.sensesSection(
 }
 
 private fun LazyListScope.activitySection(
+    viewModel: ProfileViewModel,
+    navController: NavHostController,
     selectedActivityType: ActivitiesType,
     isMy: Boolean,
     onTabSelect: (ActivitiesType) -> Unit,
@@ -474,15 +482,15 @@ private fun LazyListScope.activitySection(
 
     when (selectedActivityType) {
         ActivitiesType.FAVORITE -> {
-            activitySectionMeetings(favoriteMeetings, isMy, token)
+            activitySectionMeetings(viewModel, navController, favoriteMeetings, isMy, token)
         }
 
         ActivitiesType.RECENT -> {
-            activitySectionMeetings(recentMeetings, isMy, token)
+            activitySectionMeetings(viewModel, navController, recentMeetings, isMy, token)
         }
 
         ActivitiesType.MY -> {
-            activitySectionMeetings(myMeetings, isMy, token)
+            activitySectionMeetings(viewModel, navController, myMeetings, isMy, token)
         }
     }
 }
@@ -527,6 +535,8 @@ private fun RowScope.ActivitySectionRowTab(
 }
 
 private fun LazyListScope.activitySectionMeetings(
+    viewModel: ProfileViewModel,
+    navController: NavHostController,
     meetings: List<Meeting>,
     isMy: Boolean,
     token: String
@@ -557,7 +567,13 @@ private fun LazyListScope.activitySectionMeetings(
                     avatarPreviewUrls = meeting.avatarPreviewUrls
                 ),
                 isMy = isMy,
-                token = token
+                token = token,
+                onCardClick = {
+                    viewModel.goMeetingScreen(
+                        navController,
+                        meeting.id
+                    )
+                }
             )
         }
     } else {
