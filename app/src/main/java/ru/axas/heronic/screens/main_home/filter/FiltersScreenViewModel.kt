@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.extensions.toDateString
 import ru.axas.heronic.base.extensions.toTimeString
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.domain.use_case.RegionUseCase
@@ -109,7 +110,7 @@ private fun FiltersScreenState.toMeetingCountingKey(): MeetingCountingKey {
 
 @OptIn(FlowPreview::class)
 @HiltViewModel
-class   FiltersScreenViewModel @Inject constructor(
+class FiltersScreenViewModel @Inject constructor(
     private val regionUseCase: RegionUseCase,
     private val senseUseCase: SenseUseCase,
     private val meetingUseCase: MeetingUseCase
@@ -149,28 +150,39 @@ class   FiltersScreenViewModel @Inject constructor(
         )
     }
 
-    suspend fun getSenses(name: String) {
-        senseUseCase.getSenses(
-            name = name,
-            startFlow = ::gDLoaderStart,
-            messageFlow = ::message,
-            errorFlow = ::gDLoaderStop,
-            successFlow = { newValue ->
+    private suspend fun getSenses(name: String) {
+        var page = 0
+        var newSenses: Any?
+        do {
+            newSenses = senseUseCase.getSenses(
+                name = name,
+                page = page,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop
+            )
+            if (newSenses != null) {
                 _viewState.update { state ->
                     val selectedSenses = state.senseTags.filter { it.selected }.toMutableList()
                     val selectedSensesCodes = selectedSenses.map { it.code }
-                    selectedSenses.addAll(
-                        newValue
-                            .filter { !selectedSensesCodes.contains(it.code) }
-                            .map { SenseTag(it.code, it.name) }
-                    )
+                    selectedSenses.apply {
+                        if (page != 0) {
+                            addAll(state.senseTags
+                                .filter { it.code !in selectedSensesCodes }
+                                .map { SenseTag(it.code, it.name) })
+                        }
+                        addAll(newSenses
+                            .filter { it.code !in selectedSensesCodes }
+                            .map { SenseTag(it.code, it.name) })
+                    }
                     state.copy(
                         senseTags = selectedSenses,
-                        isSensesSearchResultEmpty = newValue.isEmpty()
+                        isSensesSearchResultEmpty = newSenses.isEmpty()
                     )
                 }
             }
-        )
+            page++
+        } while (newSenses != null)
     }
 
     fun clearScreenState() {

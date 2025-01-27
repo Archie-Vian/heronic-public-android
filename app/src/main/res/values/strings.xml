@@ -323,6 +323,7 @@
     <string name="error_empty_password">Введите пароль</string>
     <string name="error_empty_confirm_password">Повторите пароль</string>
     <string name="error_password_match">Пароли не совпадают</string>
+    <string name="error_permission_location">Ошибка: предоставьте доступ к местоположению в настройках приложения</string>
 
     <string name="holder_symbol_limit">Вы превысили лимит символов</string>
     <string name="intent_link_tg">tg://resolve?domain=</string>

@@ -4,6 +4,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Path
 import retrofit2.http.Query
 import ru.axas.heronic.models.api.RudApi
 import ru.axas.heronic.models.api.sense.CreateSenseBody
@@ -13,9 +14,10 @@ import ru.axas.heronic.models.api.sense.Sense
 
 interface SenseApi {
     // Ценности
-    @GET("sense?page=0")
+    @GET("sense")
     suspend fun getSenses(
-        @Query("name") name: String
+        @Query("name") name: String,
+        @Query("page") page: Int?
     ): Response<RudApi<List<Sense>>>
 
     // Создать ценность

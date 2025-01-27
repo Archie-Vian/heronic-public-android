@@ -83,7 +83,7 @@ fun NewMeetingDetailsScreen(
                     onNext = { isOpenMap = false },
                 )
             } else {
-                makeMessage("Ошибка: предоставьте доступ к местоположению в настройках приложения")
+                makeMessage(R.string.error_permission_location.asString())
                 isOpenMap = false
             }
         }
