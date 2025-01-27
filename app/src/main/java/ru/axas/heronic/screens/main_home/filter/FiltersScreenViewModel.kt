@@ -109,7 +109,7 @@ private fun FiltersScreenState.toMeetingCountingKey(): MeetingCountingKey {
 
 @OptIn(FlowPreview::class)
 @HiltViewModel
-class FiltersScreenViewModel @Inject constructor(
+class   FiltersScreenViewModel @Inject constructor(
     private val regionUseCase: RegionUseCase,
     private val senseUseCase: SenseUseCase,
     private val meetingUseCase: MeetingUseCase

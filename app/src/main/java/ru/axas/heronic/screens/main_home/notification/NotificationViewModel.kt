@@ -12,7 +12,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
@@ -22,8 +21,6 @@ import ru.axas.heronic.domain.network.NetworkState
 import ru.axas.heronic.domain.use_case.NotificationUseCase
 import ru.axas.heronic.models.api.Notification.Info
 import ru.axas.heronic.models.api.Notification.Invite
-import ru.axas.heronic.models.local.gDLoaderStart
-import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.local.gDMessage
 import javax.inject.Inject
 

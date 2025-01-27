@@ -24,7 +24,7 @@ import ru.axas.heronic.ui.theme.AppTheme
 fun SensesFlowRow(
     senseTags: List<SenseTag>,
     onSelectSenseTag: (code: String) -> Unit,
-    ) {
+) {
     FlowRow(
         modifier = Modifier
             .padding(vertical = dimensionResource(R.dimen.default_padding))

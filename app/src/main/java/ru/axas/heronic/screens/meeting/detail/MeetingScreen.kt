@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -42,6 +43,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -52,6 +54,8 @@ import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import ru.axas.heronic.R
 import ru.axas.heronic.base.compose_items.AnimateExpandableFlowRow
 import ru.axas.heronic.base.compose_items.ButtonApp
@@ -147,6 +151,7 @@ private fun MeetingContent(
     var isDescriptionHide by rememberState { true }
     val maxDescriptionLines = 3
     var currentDescriptionLines by rememberState { 0 }
+    val context = LocalContext.current
 
     LaunchedEffect(scrollState) {
         snapshotFlow { scrollState.value }
@@ -221,12 +226,21 @@ private fun MeetingContent(
                 .padding(horizontal = dimensionResource(R.dimen.default_padding))
                 .verticalScroll(scrollState)
         ) {
-            Image(
+            AsyncImage(
                 modifier = Modifier
                     .ignoreHorizontalParentPadding(dimensionResource(R.dimen.default_padding))
                     .height(headerImageDp)
                     .fillMaxWidth(),
-                painter = R.drawable.meeting_header.asPainter(),
+                model = ImageRequest.Builder(context).apply {
+                    crossfade(true)
+                    addHeader(
+                        "Authorization",
+                        "Bearer ${viewState.token}"
+                    )
+                    data(meeting.coverUrl)
+                }.build(),
+                placeholder = R.drawable.ic_avatar.asPainter(),
+                error = R.drawable.ic_avatar.asPainter(),
                 contentDescription = "Meeting header",
                 contentScale = ContentScale.Crop
             )
