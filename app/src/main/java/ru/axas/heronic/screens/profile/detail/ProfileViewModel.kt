@@ -66,7 +66,7 @@ class ProfileViewModel @AssistedInject constructor(
                 successFlow = {
                     launch {
                         getUserData(prefs.UserData().get().id ?: "")
-                    } // TODO - state.userData.id
+                    }
                 }
             )
         }
@@ -241,8 +241,12 @@ class ProfileViewModel @AssistedInject constructor(
         NotificationScreen.route(navController)
     }
 
-    fun goMeetingScreen(navController: NavHostController, meetingId: String) {
+    fun goToMeetingScreen(navController: NavHostController, meetingId: String) {
         MeetingScreen.route(navController, meetingId)
+    }
+
+    fun goToProfileScreen(navController: NavHostController, userId: String) {
+        ProfileScreen.route(navController, userId)
     }
 
     private fun getTrueUserId(userId: String) = userId.ifBlank {

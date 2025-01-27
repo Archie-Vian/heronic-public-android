@@ -568,10 +568,16 @@ private fun LazyListScope.activitySectionMeetings(
                 ),
                 isMy = isMy,
                 token = token,
-                onCardClick = {
-                    viewModel.goMeetingScreen(
+                onMeetingClick = {
+                    viewModel.goToMeetingScreen(
                         navController,
                         meeting.id
+                    )
+                },
+                onOrganizerClick = {
+                    viewModel.goToProfileScreen(
+                        navController,
+                        meeting.author.id
                     )
                 }
             )

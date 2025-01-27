@@ -225,7 +225,6 @@ fun MapScreen(
     }
 }
 
-// TODO убрать как отдельный компонент
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MeetingShortInfo(
@@ -234,25 +233,19 @@ fun MeetingShortInfo(
     isMy: Boolean = false,
     isGo: Boolean = false,
     onGoClick: () -> Unit = {},
-    onCardClick: () -> Unit = {},
+    onMeetingClick: () -> Unit = {},
+    onOrganizerClick: () -> Unit = {},
     token: String
 ) {
     var isExpandDropMenu by remember { mutableStateOf(false) }
     val context = LocalContext.current
-//    val meetingDays = remember {
-//        val currentDateMillis = LocalDate.now().dateToMillis()
-//        val meetingDateMillis = meeting.startDate.dateToMillisForMeetingCard()
-//        val days = meetingDateMillis.subtractMillis(currentDateMillis)
-////        logE("Card days $days check recompose")
-//        return@remember days
-//    }
 
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(AppTheme.shape.mediumAll)
             .background(AppTheme.colors.backgroundSecondary)
-            .clickableRipple(onCardClick)
+            .clickableRipple(onMeetingClick)
     ) {
         Column {
             AsyncImage(
@@ -427,7 +420,7 @@ fun MeetingShortInfo(
                 modifier = Modifier
                     .clip(AppTheme.shape.largeAll)
                     .background(AppTheme.colors.topIconBackground)
-                    .clickableRipple { } // TODO
+                    .clickableRipple(onOrganizerClick)
                     .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
