@@ -73,7 +73,8 @@ class SenseUseCase @Inject constructor(
             return null
         } else {
             val result = response.body()?.data
-            return if (result.isNullOrEmpty()) null else result
+            return result
+//            return if (result.isNullOrEmpty()) null else result
         }
     }
 

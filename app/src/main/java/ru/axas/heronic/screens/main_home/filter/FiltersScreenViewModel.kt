@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
@@ -15,6 +14,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.extensions.toDateString
 import ru.axas.heronic.base.extensions.toTimeString
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.domain.use_case.RegionUseCase
@@ -23,6 +23,7 @@ import ru.axas.heronic.models.api.FilterMeetingBody
 import ru.axas.heronic.models.api.Meeting
 import ru.axas.heronic.models.api.Region
 import ru.axas.heronic.models.api.sense.CreateSenseBody
+import ru.axas.heronic.models.api.sense.Sense
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
@@ -72,7 +73,7 @@ data class FiltersScreenState(
     val isMeetingsOpen: Boolean = false,
     val isMeetingsCheck: Boolean = false,
     override val senseTags: List<SenseTag> = emptyList(),
-    override val isSensesSearchResultEmpty: Boolean = false,
+    override val isSensesSearchResultEmpty: Boolean = false, // Deprecated
     val meetings: List<Meeting> = emptyList(),
     val meetingCount: Int? = null
 ) : SensePickerCompatibleState
@@ -118,8 +119,6 @@ class FiltersScreenViewModel @Inject constructor(
     private var _viewState = MutableStateFlow(FiltersScreenState())
     val viewState = _viewState.asStateFlow()
 
-    private var jobSearch: Job? = null
-
     init {
         viewModelScope.launch {
             viewState
@@ -128,6 +127,17 @@ class FiltersScreenViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .collect {
                     countMeetings()
+                }
+        }
+
+        viewModelScope.launch {
+            viewState
+                .debounce(500L)
+                .map { it.searchSenseTagValue.text }
+                .distinctUntilChanged()
+                .collect {
+                    logE("Запрос на [$it]")
+                    getSenses(it)
                 }
         }
 
@@ -151,7 +161,7 @@ class FiltersScreenViewModel @Inject constructor(
 
     private suspend fun getSenses(name: String) {
         var page = 0
-        var newSenses: Any?
+        var newSenses: List<Sense>?
         do {
             newSenses = senseUseCase.getSenses(
                 name = name,
@@ -174,14 +184,11 @@ class FiltersScreenViewModel @Inject constructor(
                             .filter { it.code !in selectedSensesCodes }
                             .map { SenseTag(it.code, it.name) })
                     }
-                    state.copy(
-                        senseTags = selectedSenses,
-                        isSensesSearchResultEmpty = newSenses.isEmpty()
-                    )
+                    state.copy(senseTags = selectedSenses)
                 }
             }
             page++
-        } while (newSenses != null)
+        } while (!newSenses.isNullOrEmpty())
     }
 
     fun clearScreenState() {
@@ -261,7 +268,7 @@ class FiltersScreenViewModel @Inject constructor(
                 successFlow = { newValue ->
                     _viewState.update {
                         senses.add(SenseTag(newValue.code, newValue.name))
-                        it.copy(senseTags = senses, isSensesSearchResultEmpty = false)
+                        it.copy(senseTags = senses)
                     }
                 })
         }
@@ -281,12 +288,7 @@ class FiltersScreenViewModel @Inject constructor(
     }
 
     override fun updateSearchSenseValue(newValue: TextFieldValue) {
-        jobSearch?.cancel()
-        jobSearch = viewModelScope.launch {
-            _viewState.update { it.copy(searchSenseTagValue = newValue) }
-            delay(500L)
-            getSenses(newValue.text)
-        }
+        _viewState.update { it.copy(searchSenseTagValue = newValue) }
     }
 
     override fun onCleared() {
@@ -357,19 +359,19 @@ class FiltersScreenViewModel @Inject constructor(
         }
     }
 
-    fun clearSenseScreenState() {
-        val emptyTextFieldValue = TextFieldValue()
-        jobSearch?.cancel()
-        jobSearch = viewModelScope.launch {
-            _viewState.update {
-                it.copy(
-                    searchSenseTagValue = emptyTextFieldValue,
-                    senseTags = emptyList()
-                )
-            }
-            getSenses(emptyTextFieldValue.text)
-        }
-    }
+//    fun clearSenseScreenState() {
+//        val emptyTextFieldValue = TextFieldValue()
+//        jobSearch?.cancel()
+//        jobSearch = viewModelScope.launch {
+//            _viewState.update {
+//                it.copy(
+//                    searchSenseTagValue = emptyTextFieldValue,
+//                    senseTags = emptyList()
+//                )
+//            }
+//            getSenses(emptyTextFieldValue.text)
+//        }
+//    }
 
     fun updateMeetings(meetings: List<Meeting>) {
         _viewState.update {

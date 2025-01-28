@@ -23,6 +23,7 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.asString
+import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.screens.common.sense.EmptySenseListPlaceholder
 import ru.axas.heronic.screens.common.sense.SensesFlowRow
 import ru.axas.heronic.ui.theme.AppTheme
@@ -34,8 +35,7 @@ fun SensesScreen(
 ) {
     BackHandler(onBack = viewModel::prevState)
     val senseTags by rememberUpdatedState(viewState.senseTags)
-    val isAddMode =
-        viewState.searchSenseTagValue.text.isNotEmpty() && viewState.isSensesSearchResultEmpty
+    val isAddMode = senseTags.isEmpty()
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = AppTheme.colors.backgroundPrimary,
@@ -94,7 +94,7 @@ fun SensesScreen(
                     )
                 }
             )
-            if (viewState.isSensesSearchResultEmpty.not()) {
+            if (!isAddMode) {
                 SensesFlowRow(senseTags) { name -> viewModel.selectSenseTag(name) }
             } else {
                 EmptySenseListPlaceholder()
