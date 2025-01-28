@@ -5,8 +5,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import ru.axas.heronic.base.extensions.errorBodyParsing
 import ru.axas.heronic.data.api.notification.NotificationApi
 import ru.axas.heronic.domain.network.NetworkState
-import ru.axas.heronic.models.api.Notification.Info
-import ru.axas.heronic.models.api.Notification.Invite
 import javax.inject.Inject
 
 class NotificationUseCase @Inject constructor(
