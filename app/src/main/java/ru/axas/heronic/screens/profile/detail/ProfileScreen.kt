@@ -542,14 +542,15 @@ private fun LazyListScope.activitySectionMeetings(
     token: String
 ) {
     if (meetings.isNotEmpty()) {
-        items(meetings, key = { item -> item.id }) { meeting ->
+        items(meetings, key = { meeting -> meeting.id }) { meeting ->
             MeetingShortInfo(
                 modifier = Modifier
                     .padding(vertical = dimensionResource(R.dimen.small_def_padding))
                     .shadow(
                         elevation = 3.dp,
                         shape = AppTheme.shape.mediumAll
-                    ),
+                    )
+                    .animateItem(),
                 meeting = MeetingModelUi(
                     id = meeting.id,
                     name = meeting.name,
