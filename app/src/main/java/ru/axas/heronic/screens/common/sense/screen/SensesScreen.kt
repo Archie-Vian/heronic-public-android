@@ -23,7 +23,6 @@ import ru.axas.heronic.base.compose_items.ButtonApp
 import ru.axas.heronic.base.compose_items.InputTextField
 import ru.axas.heronic.base.compose_items.TopPanelBack
 import ru.axas.heronic.base.extensions.asString
-import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.screens.common.sense.EmptySenseListPlaceholder
 import ru.axas.heronic.screens.common.sense.SensesFlowRow
 import ru.axas.heronic.ui.theme.AppTheme

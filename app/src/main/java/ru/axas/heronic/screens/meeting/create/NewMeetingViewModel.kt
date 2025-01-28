@@ -8,10 +8,12 @@ import androidx.navigation.NavHostController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.zelory.compressor.Compressor
 import id.zelory.compressor.constraint.default
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -27,6 +29,7 @@ import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.domain.use_case.SenseUseCase
 import ru.axas.heronic.models.api.CreateMeetingBody
 import ru.axas.heronic.models.api.sense.CreateSenseBody
+import ru.axas.heronic.models.api.sense.Sense
 import ru.axas.heronic.models.local.gDLoaderStart
 import ru.axas.heronic.models.local.gDLoaderStop
 import ru.axas.heronic.models.ui.SenseTag
@@ -95,6 +98,7 @@ data class NewMeetingScreenState(
     val promoId: String = ""
 ) : SensePickerCompatibleState
 
+@OptIn(FlowPreview::class)
 @HiltViewModel
 class NewMeetingViewModel @Inject constructor(
     private val meetingUseCase: MeetingUseCase,
@@ -105,10 +109,19 @@ class NewMeetingViewModel @Inject constructor(
     private val _viewState = MutableStateFlow(NewMeetingScreenState())
     val viewState = _viewState.asStateFlow()
 
-    private var jobSearch: Job? = null
-
     init {
         onCleared()
+
+        viewModelScope.launch {
+            viewState
+                .debounce(500L)
+                .map { it.searchSenseTagValue.text }
+                .distinctUntilChanged()
+                .collect {
+                    getSenses(it)
+                }
+        }
+
         viewModelScope.launch {
             getSenses("")
         }
@@ -225,28 +238,36 @@ class NewMeetingViewModel @Inject constructor(
         _viewState.update { it.copy(promoOriginalPath = newValue) }
     }
 
-    suspend fun getSenses(name: String) {
-        senseUseCase.getSenses(
-            name = name,
-            startFlow = ::gDLoaderStart,
-            messageFlow = ::message,
-            errorFlow = ::gDLoaderStop,
-            successFlow = { newValue ->
+    private suspend fun getSenses(name: String) {
+        var page = 0
+        var newSenses: List<Sense>?
+        do {
+            newSenses = senseUseCase.getSenses(
+                name = name,
+                page = page,
+                startFlow = ::gDLoaderStart,
+                messageFlow = ::message,
+                errorFlow = ::gDLoaderStop
+            )
+            if (newSenses != null) {
                 _viewState.update { state ->
                     val selectedSenses = state.senseTags.filter { it.selected }.toMutableList()
                     val selectedSensesCodes = selectedSenses.map { it.code }
-                    selectedSenses.addAll(
-                        newValue
-                            .filter { !selectedSensesCodes.contains(it.code) }
-                            .map { SenseTag(it.code, it.name) }
-                    )
-                    state.copy(
-                        senseTags = selectedSenses,
-                        isSensesSearchResultEmpty = newValue.isEmpty()
-                    )
+                    selectedSenses.apply {
+                        if (page != 0) {
+                            addAll(state.senseTags
+                                .filter { it.code !in selectedSensesCodes }
+                                .map { SenseTag(it.code, it.name) })
+                        }
+                        addAll(newSenses
+                            .filter { it.code !in selectedSensesCodes }
+                            .map { SenseTag(it.code, it.name) })
+                    }
+                    state.copy(senseTags = selectedSenses)
                 }
             }
-        )
+            page++
+        } while (!newSenses.isNullOrEmpty())
     }
 
     override fun createSense(name: String) {
@@ -260,7 +281,7 @@ class NewMeetingViewModel @Inject constructor(
                 successFlow = { newValue ->
                     _viewState.update {
                         senses.add(SenseTag(newValue.code, newValue.name))
-                        it.copy(senseTags = senses, isSensesSearchResultEmpty = false)
+                        it.copy(senseTags = senses)
                     }
                 })
         }
@@ -525,12 +546,7 @@ class NewMeetingViewModel @Inject constructor(
     }
 
     override fun updateSearchSenseValue(newValue: TextFieldValue) {
-        jobSearch?.cancel()
-        jobSearch = viewModelScope.launch {
-            _viewState.update { it.copy(searchSenseTagValue = newValue) }
-            delay(500L)
-            getSenses(newValue.text)
-        }
+        _viewState.update { it.copy(searchSenseTagValue = newValue) }
     }
 
     override fun onCleared() {

@@ -4,7 +4,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
@@ -14,7 +13,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.axas.heronic.base.extensions.toDateString
 import ru.axas.heronic.base.extensions.toTimeString
-import ru.axas.heronic.base.utils.log.logE
 import ru.axas.heronic.base.utils.viewmodel.BaseViewModel
 import ru.axas.heronic.domain.use_case.MeetingUseCase
 import ru.axas.heronic.domain.use_case.RegionUseCase
@@ -136,7 +134,6 @@ class FiltersScreenViewModel @Inject constructor(
                 .map { it.searchSenseTagValue.text }
                 .distinctUntilChanged()
                 .collect {
-                    logE("Запрос на [$it]")
                     getSenses(it)
                 }
         }
@@ -144,6 +141,9 @@ class FiltersScreenViewModel @Inject constructor(
         viewModelScope.launch {
             countMeetings()
             getRegions()
+            // TODO
+            // мб делать запрос по state.searchSenseTagValue в LaunchedEffect(Unit) на экране Sense?
+            // иначе значения остаются при переходе на экран Sense, если их удалять из списка на предыдущем экране
             getSenses("")
         }
     }
